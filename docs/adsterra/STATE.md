@@ -5,7 +5,8 @@
 - 工作树：`/workspace/tgbox-adsterra-native-docs`
 - 分支：`codex/adsterra-native-banner-records`
 - 基线：`origin/main`（`58f81c0`，已包含已合并的 #102 首页横幅、#103 TinyAdz、#105 移除 Adcash；不含未合并的 #104 详情侧栏 300×250）
-- PR：待开独立文档 PR
+- PR：https://github.com/forfreek/tgbox/pull/106 （正式 PR，未合并）
+- 提交：`40556662`（记录提交；本条交付说明另计）
 - 生产：首页横幅已在线上；Native Banner 以用户 2026-12-02 确认为已在线上；Social Bar 尚未接入仓库
 
 ## 已完成
@@ -21,5 +22,5 @@
 
 ## 下一步
 
-- 独立文档 PR 开出后，等待授权再合并。
+- [PR #106](https://github.com/forfreek/tgbox/pull/106) 已开，等待授权再合并。
 - Social Bar 若后续授权，另开独立 PR，将官方脚本放在公共页 `</body>` 前，不与本次文档 PR 混在一起。
