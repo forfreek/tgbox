@@ -22,3 +22,5 @@
 - 保留 data-aa/src/70% 宽度，增加 display:block，iframe title 沿用；不再有关闭 checkbox、fixed/absolute 悬浮容器。
 - 当前分支 codex/aads-inline-ad，main d09d395；#98 已合并。本节点仅 Biome 五文件（1 已有 warning）和 git diff --check 通过；按最新用户要求不跑完整测试，旧 86/86 不能算新方案通过。
 
+
+- 本节点独立草稿 PR #99 https://github.com/forfreek/tgbox/pull/99 ，代码 c5d903e，2026-12-01 交付。
