@@ -333,7 +333,42 @@ describe("site build from snapshot data", () => {
     for (const route of ["detail/techdaily", "channel", "guides", "app"]) {
       const page = html(route);
       expect(page, route).not.toContain("data-adsterra-leaderboard");
+    }
+    for (const route of ["channel", "guides", "app"]) {
+      const page = html(route);
       expect(page, route).not.toContain("bauval.org");
+    }
+  });
+
+  test("Adsterra 300×250 is only on detail pages, after the house promo card", () => {
+    const rectangleKey = "451f53c9cf87dcba1e4126dd49f3b455";
+    const desktopKey = "84f7ed9b2c8e21c839f4b197e911b17e";
+    const mobileKey = "e2ecf0a441f8438e8587961af523ffa1";
+    for (const route of ["detail/techdaily", "en/detail/techdaily", "zh-hant/detail/techdaily"]) {
+      const page = html(route);
+      expect(page.match(/data-adsterra-rectangle/g), route).toHaveLength(1);
+      expect(page, route).not.toContain("data-adsterra-leaderboard");
+      expect(page, route).toContain(rectangleKey);
+      expect(page, route).toContain("https://bauval.org/22/");
+      expect(page, route).toContain('data-cfasync", "false"');
+      expect(page, route).not.toContain(desktopKey);
+      expect(page, route).not.toContain(mobileKey);
+      expect(page, route).not.toMatch(
+        new RegExp(`<script[^>]+src="https://bauval.org/22/${rectangleKey}"`),
+      );
+      const promo = Math.max(page.search(/data-promo-slot/), page.search(/data-promo-sponsored/));
+      const adsterra = page.search(/data-adsterra-rectangle/);
+      const tinySide = page.search(/data-tinyadz-slot="detail-sidebar"/);
+      const aads = page.search(/data-aa="2463850"/);
+      expect(promo, route).toBeGreaterThanOrEqual(0);
+      expect(adsterra, route).toBeGreaterThan(promo);
+      expect(tinySide, route).toBeGreaterThan(adsterra);
+      expect(aads, route).toBeGreaterThan(tinySide);
+    }
+    for (const route of ["", "en", "zh-hant", "channel", "guides", "app"]) {
+      const page = html(route);
+      expect(page, route).not.toContain("data-adsterra-rectangle");
+      expect(page, route).not.toContain(rectangleKey);
     }
   });
 

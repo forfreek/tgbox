@@ -1,0 +1,48 @@
+---
+import type { SiteLocale } from "@tgbox/shared";
+
+const { locale } = Astro.props as { locale: SiteLocale };
+const adLabel = locale === "en" ? "Advertisement" : locale === "zh-hant" ? "廣告" : "广告";
+---
+
+<aside
+  class="adsterra-rectangle flex w-full min-w-0 justify-center"
+  data-adsterra-rectangle
+  data-pagefind-ignore
+  aria-label={adLabel}
+>
+  {/*
+    Reserve 300×250 and center it in the 20–22rem sidebar (full width on small screens).
+    This page loads only this official unit. atOptions is a single global, so the
+    homepage 728×90 / 320×50 leaderboard must not also run here.
+  */}
+  <div class="adsterra-rectangle__slot" data-adsterra-slot></div>
+  <script is:inline>
+  (() => {
+    const slot = document.currentScript?.previousElementSibling;
+    if (!(slot instanceof HTMLElement)) return;
+    const key = "451f53c9cf87dcba1e4126dd49f3b455";
+    Object.assign(window, {
+      atOptions: {
+        key: key,
+        format: "iframe",
+        height: 250,
+        width: 300,
+        params: {},
+      },
+    });
+    const script = document.createElement("script");
+    script.setAttribute("data-cfasync", "false");
+    script.src = `https://bauval.org/22/${key}`;
+    slot.appendChild(script);
+  })();
+  </script>
+</aside>
+
+<style>
+.adsterra-rectangle__slot {
+  width: 300px;
+  height: 250px;
+  overflow: hidden;
+}
+</style>

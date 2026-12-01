@@ -11,6 +11,7 @@ import UsersGroup from "@tabler/icons/outline/users-group.svg";
 import World from "@tabler/icons/outline/world.svg";
 import { type EntryView, type SiteLocale, t, telegramLinks } from "@tgbox/shared";
 import AadsAd from "@/components/AadsAd.astro";
+import AdsterraRectangle from "@/components/AdsterraRectangle.astro";
 import Avatar from "@/components/Avatar.astro";
 import DetailPosts from "@/components/DetailPosts.astro";
 import DetailPromos from "@/components/DetailPromos.astro";
@@ -455,6 +456,7 @@ const statCell =
             </dl>
           </div>
           <DetailPromos locale={locale} />
+          <AdsterraRectangle locale={locale} />
           <TinyAdzSlot locale={locale} placement="detail-sidebar" />
           <AadsAd locale={locale} />
         </div>

@@ -166,7 +166,9 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 
 ## Adsterra 横幅广告接入
 
-2026-12-01 在三语言首页搜索区与赞助商推广之间接入 Adsterra 桌面 728×90 / 移动 320×50 横幅，按视口只加载一套脚本。恢复 [状态](adsterra/STATE.md)、[计划](adsterra/PLAN.md)、[记忆](adsterra/MEMORY.md)。工作树 `/workspace/tgbox-adsterra`，分支 `codex/adsterra-leaderboard`，基线 `origin/main`。正式 PR #102 https://github.com/forfreek/tgbox/pull/102 ；不合并、不部署。
+2026-12-01 在三语言首页搜索区与赞助商推广之间接入 Adsterra 桌面 728×90 / 移动 320×50 横幅，按视口只加载一套脚本。恢复 [状态](adsterra/STATE.md)、[计划](adsterra/PLAN.md)、[记忆](adsterra/MEMORY.md)。工作树 `/workspace/tgbox-adsterra`，分支 `codex/adsterra-leaderboard`，基线 `origin/main`。正式 PR #102 https://github.com/forfreek/tgbox/pull/102 已合并。
+
+2026-12-01 在三语言详情页右侧「推广」栏、「广告位招租」之后接入 Adsterra 300×250（key `451f53c9cf87dcba1e4126dd49f3b455`），位于既有 TinyAdz 与 AADS 之前；详情页不加载首页横幅，避免 `atOptions` 冲突。恢复 [状态](adsterra/STATE.md)、[计划](adsterra/PLAN.md)、[记忆](adsterra/MEMORY.md)。工作树 `/workspace/tgbox-adsterra-detail`，分支 `codex/adsterra-detail-sidebar`，基线 `origin/main`（已含 #102、#103）。独立正式 PR 待开；不合并、不部署。
 
 ## TinyAdz 广告接入
 
