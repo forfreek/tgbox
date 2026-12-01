@@ -1,0 +1,14 @@
+# AADS 项目记忆
+
+核验日期：2026-12-01。
+
+- 使用用户最新的顶部悬浮代码，广告位 2463850。验证码在本任务指广告代码检测，不是人机验证。
+- 验证依赖页面 HTML 中的 iframe data-aa 和 src，采用共享 BaseLayout + AadsSticky.astro 静态输出，不使用 Zaraz 注入 AADS。
+- 源码入口 apps/web/src/components/layout/AadsSticky.astro；布局 apps/web/src/layouts/BaseLayout.astro；构建契约 apps/web/test/build.test.ts。
+- 原始粘贴的反斜线、HTML 空格转义不写入源码；无效 padding-top:auto 删除；iframe 增加 title，复选框由 hidden 改为 sr-only，保留原生空格关闭并将焦点显示在关闭标签上，无额外 JavaScript。
+- 独立于现有赞助商占位 showAdSlots 设置，所有使用共享布局的页面均输出 AADS；不修改既有 Adcash Zaraz 配置。
+- AADS 官方验证说明：https://help.aads.com/en/article/how-to-place-an-ad-unit-code-correctly-12n1ti5/ 。后台仅核验指定 URL，需站点能被验证机器人访问。
+- 本地验证与未验证限制见 STATE.md；广告填充和后台验证只有生产部署后才能确认。
+
+
+- 实际检查：Astro 329 文件无错误/警告（1 既有 hint）；Biome 三文件通过（1 既有 warning）；静态构建 86/86 通过，Windows 内链检查使用 CLI 30 秒时限，未更改测试默认配置；git diff --check 通过。浏览器真实广告与 AADS 后台验证未做。

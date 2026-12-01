@@ -153,3 +153,7 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 2026-11-28 搜索分析阶段二共享服务在C:/Users/123/tgbox-search-analytics-service，按[STATE](search-analytics/STATE.md)恢复；实现和成本见[SERVICE](search-analytics/SERVICE.md)、[RESOURCE-USAGE](search-analytics/RESOURCE-USAGE.md)。阶段三入口接入尚未开始，生产未变更。
 
 2026-11-28 搜索分析进入已授权生产发布，当前codex/search-analytics-release仍位于verification工作树，恢复STATE及PRODUCTION-RELEASE.md；已创建资源，按实时记录判断，不引用历史“未创建”快照。
+
+## AADS 广告接入
+
+2026-12-01 顶部悬浮广告 2463850 代码接入，恢复 [状态](aads/STATE.md)、[计划](aads/PLAN.md)、[记忆](aads/MEMORY.md)。工作树 C:/Users/123/tgbox-aads，生产未部署。
