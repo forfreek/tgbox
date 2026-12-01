@@ -14,4 +14,4 @@
 - 合并部署后，只向 Google Search Console 提交 `https://tgsearch.app/sitemap-core.xml`；不要把该地址写入 robots.txt。已提交的 `sitemap-index.xml` 应在 GSC 中停用或删除。本次 PR 不提交、不改任何 GSC 设置，因为提交会指向尚未上线的文件。
 - 回滚时：移除 `googleNoindex` 及相关 meta，恢复 robots.txt 的 Sitemap 声明，并去掉核心 sitemap 路由即可。
 
-- 本节点独立草稿 PR #101 https://github.com/forfreek/tgbox/pull/101 ，首次代码 `a2e752e`，2026-12-01 交付。详情页移出核心收录的后续提交为 `cd15216`。赞助页和隐私政策改回核心收录的提交以 STATE 为准。
+- 本节点独立草稿 PR #101 https://github.com/forfreek/tgbox/pull/101 ，首次代码 `a2e752e`，2026-12-01 交付。详情页移出核心收录的后续提交为 `cd15216`。赞助页和隐私政策改回核心收录的后续提交为 `b982490`。
