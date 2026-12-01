@@ -2,11 +2,9 @@
 
 核验日期：2026-12-01。
 
-- 工作树 C:/Users/123/tgbox-aads；分支 codex/aads-sticky-ad；基线 origin/main 8663137。
-- 共享布局接入顶部悬浮 AADS 2463850，保留复选框关闭和直接 iframe 输出。
-- PR：草稿 PR #98 https://github.com/forfreek/tgbox/pull/98 ，代码 f66125c。
-- 实际验证：Astro 类型检查 329 文件 0 错误/0 警告/1 条已有 keyCode hint；Biome 3 文件通过，1 条已有 gtag arguments 提示；首轮构建 85/86 通过，内链检查超过默认 5 秒；使用命令行 --testTimeout=30000 重跑，86/86 全通过（117.99 秒）；git diff --check 通过。
-- 未合并、未部署；AADS 后台验证与真实广告展示未验证。下一步交付独立 PR，发布等待用户指示。
-
-
-
+- 工作树 C:/Users/123/tgbox-aads；当前分支 codex/aads-inline-ad；基线 main d09d395（#98 已合并，07:45 UTC）。
+- 最新用户要求替换顶部悬浮：删除共享布局 AadsSticky；普通 AadsAd 仅放首页热门榜/排行榜入口之后、新近收录之前，以及详情侧栏 DetailPromos 之后。三语言共用。
+- 广告位 2463850 与 iframe 地址保留，按最新代码 display:block、70% 宽度；不再固定定位或包含关闭控件。
+- 本节点独立 PR 提交中；不自动合并部署，当前生产是否更新未核验。
+- 实际验证：Biome 五文件通过（1 条原有 gtag arguments warning），git diff --check 通过；源码核对插入位置。按用户要求本次不跑完整构建/类型/浏览器流程。原静态构建断言已移除旧悬浮结构要求，本次未执行。
+- 历史 #98 的 86/86 构建结果属于旧悬浮版本，不能当本次验收。广告填充和后台验证待上线后确认。

@@ -1,7 +1,6 @@
 ---
 import "@/styles/starwind.css";
 import { type SiteLocale, siteLocales } from "@tgbox/shared";
-import AadsSticky from "@/components/layout/AadsSticky.astro";
 import Announcement from "@/components/layout/Announcement.astro";
 import BackToTop from "@/components/layout/BackToTop.astro";
 import Footer from "@/components/layout/Footer.astro";
@@ -140,7 +139,6 @@ const pagefindUrl = locale === "zh-hant" ? `${pagefindBase}/zh-hant` : pagefindB
     <slot name="head" />
   </head>
   <body class="flex min-h-dvh flex-col">
-    <AadsSticky locale={locale} />
     <a
       href="#main"
       class="sr-only z-50 rounded-md bg-primary px-3 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
