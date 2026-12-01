@@ -159,3 +159,7 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 2026-12-01 顶部悬浮广告 2463850 代码接入，恢复 [状态](aads/STATE.md)、[计划](aads/PLAN.md)、[记忆](aads/MEMORY.md)。工作树 C:/Users/123/tgbox-aads，生产未部署。
 
 2026-12-01 AADS 改为普通页面内展示，替代#98顶部悬浮方案；首页热门榜与新近收录之间、详情推广位之后。当前分支 codex/aads-inline-ad，恢复 [STATE](aads/STATE.md)。
+
+## Adcash In-Page Push 广告接入
+
+2026-12-01 按用户提供的 In-Page Push 代码（zoneId 12512254，maxAds 2）接入公共网站 BaseLayout head。恢复 [状态](adcash/STATE.md)、[计划](adcash/PLAN.md)、[记忆](adcash/MEMORY.md)。独立分支 `codex/adcash-in-page-push`，生产未部署。
