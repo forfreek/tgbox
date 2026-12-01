@@ -170,6 +170,8 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 
 2026-12-01 在三语言首页搜索区与赞助商推广之间接入 Adsterra 桌面 728×90 / 移动 320×50 横幅，按视口只加载一套脚本。恢复 [状态](adsterra/STATE.md)、[计划](adsterra/PLAN.md)、[记忆](adsterra/MEMORY.md)。工作树 `/workspace/tgbox-adsterra`，分支 `codex/adsterra-leaderboard`，基线 `origin/main`。正式 PR #102 https://github.com/forfreek/tgbox/pull/102 ；不合并、不部署。
 
+2026-12-02 先补记已在线上的 Native Banner；随后用户授权把 Social Bar（key `9b067bd76d3b274abf91bc951fc26e85`，`https://bauval.org/14/{key}`，放在公共页 `</body>` 前）加进同一 PR，并合并、触发部署，不等待部署结束。不改首页横幅、#104、TinyAdz、AADS、AdSense、GTM，不进入 Mini App。恢复 [状态](adsterra/STATE.md)、[计划](adsterra/PLAN.md)、[记忆](adsterra/MEMORY.md)。工作树 `/workspace/tgbox-adsterra-native-docs`，分支 `codex/adsterra-native-banner-records`，基线 `origin/main`（`58f81c0`）。正式 PR #106 https://github.com/forfreek/tgbox/pull/106 。
+
 ## TinyAdz 广告接入
 
 2026-12-01 按用户指定的三个位置接入 TinyAdz 手动广告位，页面脚本 site id `6b0ed8466d8c8bff56d2757d`，生产 `data-test-mode="false"`，容器宽度自适应、不另放移动端标签。恢复 [状态](tinyadz/STATE.md)、[计划](tinyadz/PLAN.md)、[记忆](tinyadz/MEMORY.md)。工作树 `/workspace/tgbox-tinyadz`，分支 `codex/tinyadz-placements`，基线 `origin/main`。正式 PR #103 https://github.com/forfreek/tgbox/pull/103 ；不合并、不部署。

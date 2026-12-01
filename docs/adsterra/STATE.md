@@ -1,28 +1,24 @@
-# Adsterra 横幅广告状态
+# Adsterra 广告状态
 
-核验日期：2026-12-01。
+核验日期：2026-12-02。
 
-- 工作树：`/workspace/tgbox-adsterra`
-- 分支：`codex/adsterra-leaderboard`
-- 基线：`origin/main`（`2906453`，已包含已合并的 #101，不含其他未合并分支）
-- PR：https://github.com/forfreek/tgbox/pull/102 （正式 PR，未合并）
-- 提交：`762d484536154ad61c48fe93f214fb8538cdce1f`
-- 生产：未合并、未部署
+- 工作树：`/workspace/tgbox-adsterra-native-docs`
+- 分支：`codex/adsterra-native-banner-records`
+- 基线：`origin/main`（`58f81c0`，已包含已合并的 #102 首页横幅、#103 TinyAdz、#105 移除 Adcash；不含未合并的 #104 详情侧栏 300×250）
+- PR：https://github.com/forfreek/tgbox/pull/106 （正式 PR；用户已授权合并并触发部署）
+- 生产：首页横幅已在线上；Native Banner 以用户确认为已在线上；Social Bar 在 #106 合并并完成部署后上线
 
 ## 已完成
 
-- 新增 `apps/web/src/components/AdsterraBanner.astro`，在 `HomePage.astro` 中插入于 `HomeHero` 与 `HomePromos` 之间。
-- 用 `matchMedia("(min-width: 800px)")` 只注入对应一套官方脚本，避免 `atOptions` 互相覆盖。
-- 同步计划、记忆、索引，并增加首页构建契约测试。
+- 已补记线上 Native Banner（key `bc093558556970a201ae5249c1d40a5d`）。
+- 已将 Social Bar 官方标签接入公共页 `BaseLayout`（`</body>` 前），组件 `AdsterraSocialBar.astro`，不进入 Mini App。
+- 已更新构建契约测试、本专题计划/状态/记忆，以及 `docs/INDEX.md`。
 
-## 本地校验（2026-12-01）
+## 背景
 
-- `pnpm check`（`biome check .` + `turbo run typecheck`）通过。Biome 仍有 3 条既有 warning（admin 无效 suppress、BaseLayout `arguments`、超大 JSON），与本次改动无关。`astro check` 0 error / 0 warning；仅剩既有 `SearchDialog` `keyCode` hint，未引入新 hint。
-- `apps/web/test/build.test.ts`：88/88 通过。
-- `git diff --check` 通过。
-- 未做浏览器真实填充或 Adsterra 后台验证。
+- [PR #102](https://github.com/forfreek/tgbox/pull/102) 已于 2026-12-01 合并并部署。
+- [PR #104](https://github.com/forfreek/tgbox/pull/104) 仍未合并，本次不改动。
 
 ## 下一步
 
-- [PR #102](https://github.com/forfreek/tgbox/pull/102) 已开，等待授权再合并或部署。
-- 上线后再核验真实填充与 Adsterra 后台统计。
+- 按 2026-12-02 授权合并 [PR #106](https://github.com/forfreek/tgbox/pull/106) 并触发部署，不等待部署结束。

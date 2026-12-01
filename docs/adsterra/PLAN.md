@@ -7,3 +7,19 @@
 3. 仅覆盖 `HomePage.astro` 驱动的三语言首页（`/`、`/en/`、`/zh-hant/`）。搜索+赞助结构只出现在首页，不扩散到 Mini App（`AppLayout`）或其他公共页。不修改既有赞助卡、搜索框、Adcash In-Page Push、AADS、AdSense、GTM。
 4. 广告位用 CSS 按同样的 800px 断点预留 320×50 或 728×90 高度，居中且不撑破现有布局。
 5. 本节点做 Biome、相关构建测试与 `git diff --check`。独立 PR 交付，合并、部署及广告填充/后台验证按后续授权执行。
+
+## 2026-12-02 补记已上线 Native Banner
+
+核验日期：2026-12-02。
+
+1. 按用户确认，把已在线上的 Adsterra Native Banner 写入本专题记录：key `bc093558556970a201ae5249c1d40a5d`，官方脚本 `https://bauval.org/21/{key}`，配套 `div#container-{key}`。记录用户反馈：该单元影响手机端布局。不把该标签再写入仓库模板，以免与现有线上注入重复。
+2. 同步记录用户提供的 Social Bar 官方标签（key `9b067bd76d3b274abf91bc951fc26e85`，`https://bauval.org/14/{key}`，须放在 `</body>` 前）及官方效果/限制，供后续授权时使用。本次不接入 Social Bar、不改广告代码。
+3. 只更新 `docs/adsterra/` 与 `docs/INDEX.md`。独立文档 PR 交付；不合并、不部署；不改动已上线的首页横幅、未合并的 #104、TinyAdz、AADS、AdSense、GTM。
+
+## 2026-12-02 将 Social Bar 并入 #106 并部署
+
+核验日期：2026-12-02。
+
+1. 在公共页 `BaseLayout` 的 `</body>` 前接入用户提供的 Social Bar 官方标签（key `9b067bd76d3b274abf91bc951fc26e85`），放在页面级 `before-body-end` 插槽之后，保证紧挨 `</body>`。
+2. 不接入 Mini App，不改动首页横幅、#104、TinyAdz、AADS、AdSense、GTM。补充构建契约测试。
+3. 同步本专题文档与 `docs/INDEX.md`，提交到已有 PR #106，随后按授权合并并触发自动部署；不等待部署跑完。

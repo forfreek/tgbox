@@ -330,11 +330,32 @@ describe("site build from snapshot data", () => {
       expect(page).not.toMatch(new RegExp(`<script[^>]+src="https://bauval.org/22/${desktopKey}"`));
       expect(page).not.toMatch(new RegExp(`<script[^>]+src="https://bauval.org/22/${mobileKey}"`));
     }
-    for (const route of ["detail/techdaily", "channel", "guides", "app"]) {
+    for (const route of ["detail/techdaily", "channel", "guides"]) {
       const page = html(route);
       expect(page, route).not.toContain("data-adsterra-leaderboard");
-      expect(page, route).not.toContain("bauval.org");
+      expect(page, route).not.toContain("bauval.org/22/");
     }
+    const app = html("app");
+    expect(app).not.toContain("data-adsterra-leaderboard");
+    expect(app).not.toContain("bauval.org");
+  });
+
+  test("Adsterra Social Bar sits immediately before </body> on public pages, not in the Mini App", () => {
+    const src = "https://bauval.org/14/9b067bd76d3b274abf91bc951fc26e85";
+    const tag = `<script data-cfasync="false" src="${src}"></script>`;
+    for (const route of ["", "en", "zh-hant", "detail/techdaily", "channel", "guides"]) {
+      const page = html(route);
+      expect(page.match(new RegExp(src.replaceAll("/", "\\/"), "g")), route).toHaveLength(1);
+      expect(page, route).toContain(tag);
+      const scriptAt = page.indexOf(tag);
+      const tinyAt = page.lastIndexOf("cdn.apitiny.net");
+      const bodyAt = page.lastIndexOf("</body>");
+      expect(scriptAt, route).toBeGreaterThan(-1);
+      expect(bodyAt, route).toBeGreaterThan(scriptAt);
+      if (tinyAt !== -1) expect(scriptAt, route).toBeGreaterThan(tinyAt);
+    }
+    expect(html("app")).not.toContain(src);
+    expect(html("app")).not.toContain("bauval.org");
   });
 
   test("TinyAdz is on home and detail pages only, beside existing ad units", () => {
