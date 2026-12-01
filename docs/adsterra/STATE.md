@@ -5,7 +5,8 @@
 - 工作树：`/workspace/tgbox-adsterra-detail`
 - 分支：`codex/adsterra-detail-sidebar`
 - 基线：`origin/main`（`fadb936`，已包含已合并的 #102 首页横幅与 #103 TinyAdz，不含其他未合并分支）
-- PR：待开正式 PR（独立于其他未合并工作，不合并、不部署）
+- PR：https://github.com/forfreek/tgbox/pull/104 （正式 PR，未合并）
+- 提交：`04b7f4a`
 - 生产：本节点未合并、未部署。首页 728×90 / 320×50 已随 #102 在线上。
 
 ## 已完成
@@ -24,5 +25,5 @@
 
 ## 下一步
 
-- 开独立正式 PR，等待授权再合并或部署。
+- [PR #104](https://github.com/forfreek/tgbox/pull/104) 已开，等待授权再合并或部署。
 - 上线后再核验真实填充与 Adsterra 后台统计。

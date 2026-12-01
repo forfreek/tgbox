@@ -10,3 +10,4 @@
 - 预留尺寸用 CSS 写死对应盒子，减少 CLS。容器居中，`overflow: hidden` 防止撑破布局。`data-cfasync="false"` 在动态创建的脚本上保留。Astro 使用 `is:inline`，与既有广告脚本一致。
 - 不挂钩原有赞助商占位开关，也不改 Adcash、AADS、TinyAdz、AdSense、GTM。不改 Mini App（`AppLayout` / `/app/`）。本次不移除详情页 TinyAdz 槽。构建契约见 `apps/web/test/build.test.ts`。
 - 本节点独立 PR 交付，不合并、不部署。真实填充只有生产部署后才能确认。
+- 正式 PR #104：https://github.com/forfreek/tgbox/pull/104 ，功能提交 `04b7f4a`。2026-12-01 交付，不合并、不部署。
