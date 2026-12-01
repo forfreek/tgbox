@@ -1460,7 +1460,15 @@ describe("site build from snapshot data", () => {
 
   test("every sitemap URL has a lastmod: entries report their own, listings the snapshot", () => {
     const generatedAt = fixtureNow.toISOString();
-    for (const shard of ["pages", "core-pages", "guides", "channel-zh", "channel-en", "bot-zh"]) {
+    for (const shard of [
+      "pages",
+      "core-pages",
+      "guides",
+      "channel-zh",
+      "core-channel-zh",
+      "channel-en",
+      "bot-zh",
+    ]) {
       const sitemap = readFileSync(path.join(client, `sitemap-${shard}.xml`), "utf8");
       const locs = sitemap.match(/<loc>/g)?.length ?? 0;
       expect(locs, shard).toBeGreaterThan(0);
@@ -1565,11 +1573,12 @@ describe("site build from snapshot data", () => {
     const coreIndex = readFileSync(path.join(client, "sitemap-core.xml"), "utf8");
     expect(coreIndex).toContain(`${siteUrl}/sitemap-core-pages.xml`);
     expect(coreIndex).toContain(`${siteUrl}/sitemap-guides.xml`);
-    expect(coreIndex).toContain(`${siteUrl}/sitemap-channel-zh.xml`);
+    expect(coreIndex).toContain(`${siteUrl}/sitemap-core-channel-zh.xml`);
     expect(coreIndex).not.toContain("/sitemap-pages.xml");
-    expect(readFileSync(path.join(client, "sitemap-index.xml"), "utf8")).not.toContain(
-      "sitemap-core",
-    );
+    expect(coreIndex).not.toContain("/sitemap-channel-zh.xml");
+    const fullIndex = readFileSync(path.join(client, "sitemap-index.xml"), "utf8");
+    expect(fullIndex).not.toContain("sitemap-core");
+    expect(fullIndex).toContain(`${siteUrl}/sitemap-channel-zh.xml`);
 
     const corePages = readFileSync(path.join(client, "sitemap-core-pages.xml"), "utf8");
     for (const route of [
@@ -1602,10 +1611,20 @@ describe("site build from snapshot data", () => {
     expect(guides).toContain(`<loc>${siteUrl}/zh-hant/help/telegram-chinese-language-pack/</loc>`);
     expect(guides).not.toContain(`<loc>${siteUrl}/en/help/telegram-chinese-language-pack/</loc>`);
 
-    const channels = readFileSync(path.join(client, "sitemap-channel-zh.xml"), "utf8");
-    expect(channels).toContain(`<loc>${siteUrl}/channel/games/</loc>`);
-    expect(channels).not.toContain("/latest/");
-    expect(channels).not.toContain("/channel/tech/");
+    const coreChannels = readFileSync(path.join(client, "sitemap-core-channel-zh.xml"), "utf8");
+    expect(coreChannels).toContain(`<loc>${siteUrl}/channel/</loc>`);
+    expect(coreChannels).toContain(`<loc>${siteUrl}/channel/games/</loc>`);
+    expect(coreChannels).toContain(`<loc>${siteUrl}/channel/games/2/</loc>`);
+    expect(coreChannels).not.toContain("/latest/");
+    expect(coreChannels).not.toContain("/channel/tech/");
+    expect(coreChannels).not.toContain("/detail/");
+    expect(readFileSync(path.join(client, "sitemap-channel-zh.xml"), "utf8")).toContain(
+      `<loc>${siteUrl}/detail/techdaily/</loc>`,
+    );
+
+    for (const file of allFiles(client).filter((name) => name.includes("sitemap-core"))) {
+      expect(readFileSync(file, "utf8"), file).not.toContain("/detail/");
+    }
 
     for (const prefix of ["", "en/", "zh-hant/"]) {
       for (const route of ["enroll", "advertise", "donate", "links", "random", "privacy-policy"]) {
@@ -1620,10 +1639,20 @@ describe("site build from snapshot data", () => {
       expect(about, `${prefix}about`).not.toContain('name="googlebot"');
       expect(about, `${prefix}about`).not.toContain('<meta name="robots"');
       expect(about, `${prefix}about`).toContain('<link rel="canonical"');
+      const detail = html(`${prefix}detail/techdaily`);
+      expect(detail, `${prefix}detail/techdaily`).toContain(
+        '<meta name="googlebot" content="noindex, follow">',
+      );
+      expect(detail, `${prefix}detail/techdaily`).not.toContain('<meta name="robots"');
+      expect(detail, `${prefix}detail/techdaily`).toContain('<link rel="canonical"');
     }
 
     expect(html("")).not.toContain('name="googlebot"');
     expect(html("")).not.toContain('<meta name="robots"');
+    for (const route of ["channel", "channel/games", "rank", "tag/programming", "guides"]) {
+      expect(html(route), route).not.toContain('name="googlebot"');
+      expect(html(route), route).not.toContain('<meta name="robots"');
+    }
     for (const route of ["channel/tech", "tag/movies", "channel/games/latest"]) {
       expect(html(route), route).toContain('<meta name="robots" content="noindex, follow">');
       expect(html(route), route).not.toContain('name="googlebot"');

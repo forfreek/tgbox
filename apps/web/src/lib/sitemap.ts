@@ -89,7 +89,7 @@ export function sitemapIndex() {
 }
 
 /**
- * Google-only core sitemap index. Kind and guides shards already omit thin /latest/ listings;
+ * Google-only core sitemap index. Kind listing shards omit detail pages, thin lists and /latest/;
  * the pages shard is a filtered copy so enroll/advertise/donate/links/random/privacy stay out.
  * Do not advertise this file (or sitemap-index.xml) in robots.txt.
  */
@@ -97,7 +97,7 @@ export function coreSitemapIndex() {
   return sitemapIndexBody([
     "core-pages",
     "guides",
-    ...entryKinds.flatMap((kind) => siteLocales.map((locale) => `${kind}-${locale}`)),
+    ...entryKinds.flatMap((kind) => siteLocales.map((locale) => `core-${kind}-${locale}`)),
   ]);
 }
 
@@ -147,18 +147,30 @@ export async function guidesSitemap() {
   return urlset(shards.flat());
 }
 
-/** Kind index, its category listings and detail pages, for one locale. */
-export function kindSitemap(kind: EntryKind, locale: SiteLocale) {
+function kindListingItems(kind: EntryKind) {
   const data = getSiteData();
   // Categories holding one or two entries are noindexed for the same reason thin tags are.
-  const listings = [
+  return [
     `/${kind}/`,
     ...data.categories
       .filter((category) => category.kind === kind && category.count >= MIN_INDEXED_LISTING_ENTRIES)
       .flatMap((category) => pagedPaths(`/${kind}/${category.slug}/`, category.count)),
   ].map((path) => ({ path, lastmod: data.generatedAt }));
-  const details = data.entries
+}
+
+function kindDetailItems(kind: EntryKind) {
+  const data = getSiteData();
+  return data.entries
     .filter((entry) => entry.kind === kind)
     .map((entry) => ({ path: `/detail/${entry.username}/`, lastmod: entry.updatedAt }));
-  return urlset(urls([...listings, ...details], locale));
+}
+
+/** Kind index, its category listings and detail pages, for one locale. */
+export function kindSitemap(kind: EntryKind, locale: SiteLocale) {
+  return urlset(urls([...kindListingItems(kind), ...kindDetailItems(kind)], locale));
+}
+
+/** Kind index and indexable category listings only, for the Google core sitemap. */
+export function coreKindListingsSitemap(kind: EntryKind, locale: SiteLocale) {
+  return urlset(urls(kindListingItems(kind), locale));
 }
