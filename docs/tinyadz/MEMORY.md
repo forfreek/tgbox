@@ -12,3 +12,4 @@
 - 容器 CSS 预留 `width: 100%` 和 `min-height: 90px`，减少填充前塌缩，但不写固定桌面宽度。详情侧栏在 `lg` 为 20rem、`xl` 为 22rem，宽度足够。
 - 不挂钩原有赞助商占位开关，也不改 Adcash、Adsterra、AADS、AdSense、GTM。构建契约见 `apps/web/test/build.test.ts`。
 - 独立 PR 交付，不合并、不部署。真实填充只有生产部署后才能确认。
+- 正式 PR #103：https://github.com/forfreek/tgbox/pull/103 ，提交 `3b95ac7`。2026-12-01 交付，不合并、不部署。

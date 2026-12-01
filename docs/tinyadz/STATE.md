@@ -5,7 +5,8 @@
 - 工作树：`/workspace/tgbox-tinyadz`
 - 分支：`codex/tinyadz-placements`
 - 基线：`origin/main`（`b9c254b`，已包含已合并的 #102 Adsterra，不含其他未合并分支）
-- PR：待开出后回填
+- PR：https://github.com/forfreek/tgbox/pull/103 （正式 PR，未合并）
+- 提交：`3b95ac79674a1bd3f6644c155e0c5256a8d897bf`
 - 生产：未合并、未部署
 
 ## 已完成
@@ -25,5 +26,5 @@
 
 ## 下一步
 
-- 独立正式 PR 开出后，等待授权再合并或部署。
+- [PR #103](https://github.com/forfreek/tgbox/pull/103) 已开，等待授权再合并或部署。
 - 上线后再核验真实填充与 TinyAdz 后台统计。

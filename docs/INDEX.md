@@ -170,7 +170,7 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 
 ## TinyAdz 广告接入
 
-2026-12-01 按用户指定的三个位置接入 TinyAdz 手动广告位，页面脚本 site id `6b0ed8466d8c8bff56d2757d`，生产 `data-test-mode="false"`，容器宽度自适应、不另放移动端标签。恢复 [状态](tinyadz/STATE.md)、[计划](tinyadz/PLAN.md)、[记忆](tinyadz/MEMORY.md)。工作树 `/workspace/tgbox-tinyadz`，分支 `codex/tinyadz-placements`，基线 `origin/main`。独立正式 PR 待开出；不合并、不部署。
+2026-12-01 按用户指定的三个位置接入 TinyAdz 手动广告位，页面脚本 site id `6b0ed8466d8c8bff56d2757d`，生产 `data-test-mode="false"`，容器宽度自适应、不另放移动端标签。恢复 [状态](tinyadz/STATE.md)、[计划](tinyadz/PLAN.md)、[记忆](tinyadz/MEMORY.md)。工作树 `/workspace/tgbox-tinyadz`，分支 `codex/tinyadz-placements`，基线 `origin/main`。正式 PR #103 https://github.com/forfreek/tgbox/pull/103 ；不合并、不部署。
 
 ## Google 核心收录
 
