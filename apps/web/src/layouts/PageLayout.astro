@@ -22,6 +22,7 @@ interface Props {
   updated?: string | undefined;
   /** Off for pages built from cards rather than running text: no prose styles, full width. */
   prose?: boolean | undefined;
+  googleNoindex?: boolean | undefined;
 }
 
 const {
@@ -34,6 +35,7 @@ const {
   eyebrow,
   updated,
   prose = true,
+  googleNoindex,
 } = Astro.props;
 ---
 
@@ -43,6 +45,7 @@ const {
   description={metaDescription ?? description}
   keywords={keywords}
   type="article"
+  googleNoindex={googleNoindex}
 >
   <slot name="head" slot="head" />
   <div class="relative isolate overflow-hidden border-b border-border">

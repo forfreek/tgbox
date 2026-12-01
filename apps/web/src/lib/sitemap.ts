@@ -64,6 +64,9 @@ const STATIC_PAGES = [
   "/links/",
 ];
 
+/** Static URLs Google should be asked to index; excludes utility pages. */
+const CORE_STATIC_PAGES = ["/", "/rank/", "/tags/", "/about/", "/donate/", "/privacy-policy/"];
+
 function shardNames() {
   return [
     "pages",
@@ -72,8 +75,8 @@ function shardNames() {
   ];
 }
 
-export function sitemapIndex() {
-  const items = shardNames().map(
+function sitemapIndexBody(names: string[]) {
+  const items = names.map(
     (name) => `<sitemap><loc>${escapeXml(absoluteUrl(`/sitemap-${name}.xml`))}</loc></sitemap>`,
   );
   return xmlResponse(
@@ -81,19 +84,45 @@ export function sitemapIndex() {
   );
 }
 
-/** Home, content pages and tag listings in every locale. */
-export function pagesSitemap() {
+export function sitemapIndex() {
+  return sitemapIndexBody(shardNames());
+}
+
+/**
+ * Google-only core sitemap index. Kind listing shards omit detail pages, thin lists and /latest/;
+ * the pages shard is a filtered copy so enroll/advertise/links/random stay out.
+ * Do not advertise this file (or sitemap-index.xml) in robots.txt.
+ */
+export function coreSitemapIndex() {
+  return sitemapIndexBody([
+    "core-pages",
+    "guides",
+    ...entryKinds.flatMap((kind) => siteLocales.map((locale) => `core-${kind}-${locale}`)),
+  ]);
+}
+
+function pagesSitemapFrom(staticPages: string[]) {
   const data = getSiteData();
   // Tags below the threshold are noindexed (see MIN_INDEXED_LISTING_ENTRIES), so don't advertise them.
   const tagPaths = data.tags
     .filter((tag) => tag.count >= MIN_INDEXED_LISTING_ENTRIES)
     .flatMap((tag) => pagedPaths(`/tag/${tag.slug}/`, tag.count));
   // These pages are assembled from the directory as a whole, so the snapshot is their last change.
-  const items = [...STATIC_PAGES, ...tagPaths].map((path) => ({
+  const items = [...staticPages, ...tagPaths].map((path) => ({
     path,
     lastmod: data.generatedAt,
   }));
   return urlset(siteLocales.flatMap((locale) => urls(items, locale)));
+}
+
+/** Home, content pages and tag listings in every locale. */
+export function pagesSitemap() {
+  return pagesSitemapFrom(STATIC_PAGES);
+}
+
+/** Core static pages and indexable tag listings, for the Google core sitemap index. */
+export function corePagesSitemap() {
+  return pagesSitemapFrom(CORE_STATIC_PAGES);
 }
 
 /** The guides index and every article, each dated by its own `updatedAt`. */
@@ -118,18 +147,30 @@ export async function guidesSitemap() {
   return urlset(shards.flat());
 }
 
-/** Kind index, its category listings and detail pages, for one locale. */
-export function kindSitemap(kind: EntryKind, locale: SiteLocale) {
+function kindListingItems(kind: EntryKind) {
   const data = getSiteData();
   // Categories holding one or two entries are noindexed for the same reason thin tags are.
-  const listings = [
+  return [
     `/${kind}/`,
     ...data.categories
       .filter((category) => category.kind === kind && category.count >= MIN_INDEXED_LISTING_ENTRIES)
       .flatMap((category) => pagedPaths(`/${kind}/${category.slug}/`, category.count)),
   ].map((path) => ({ path, lastmod: data.generatedAt }));
-  const details = data.entries
+}
+
+function kindDetailItems(kind: EntryKind) {
+  const data = getSiteData();
+  return data.entries
     .filter((entry) => entry.kind === kind)
     .map((entry) => ({ path: `/detail/${entry.username}/`, lastmod: entry.updatedAt }));
-  return urlset(urls([...listings, ...details], locale));
+}
+
+/** Kind index, its category listings and detail pages, for one locale. */
+export function kindSitemap(kind: EntryKind, locale: SiteLocale) {
+  return urlset(urls([...kindListingItems(kind), ...kindDetailItems(kind)], locale));
+}
+
+/** Kind index and indexable category listings only, for the Google core sitemap. */
+export function coreKindListingsSitemap(kind: EntryKind, locale: SiteLocale) {
+  return urlset(urls(kindListingItems(kind), locale));
 }

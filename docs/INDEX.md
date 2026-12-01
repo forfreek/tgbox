@@ -163,3 +163,7 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 ## Adcash In-Page Push 广告接入
 
 2026-12-01 按用户提供的 In-Page Push 代码（zoneId 12512254，maxAds 2）接入公共网站 BaseLayout head。恢复 [状态](adcash/STATE.md)、[计划](adcash/PLAN.md)、[记忆](adcash/MEMORY.md)。草稿 PR #100 https://github.com/forfreek/tgbox/pull/100 ，分支 `codex/adcash-in-page-push`，生产未部署。
+
+## Google 核心收录
+
+2026-12-01 只让 Google 收录已确认的核心页，其他搜索引擎不受这条新限制。恢复 [状态](google-seo/STATE.md)、[计划](google-seo/PLAN.md)、[记忆](google-seo/MEMORY.md)。工作树 `/workspace/tgbox-google-seo`，分支 `codex/google-core-index`，基线 `main`。草稿 PR #101 https://github.com/forfreek/tgbox/pull/101 。2026-12-01 范围变更为目录页仍给 Google 收录，各条详情页先不对 Google 收录；随后确认赞助页和隐私政策也给 Google 收录。不合并、不部署；本次不向 Search Console 提交 sitemap。
