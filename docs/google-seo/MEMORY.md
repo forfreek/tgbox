@@ -11,3 +11,5 @@
 - 核心 sitemap 路径：`/sitemap-core.xml` 为索引，指向 `sitemap-core-pages.xml`、既有 `sitemap-guides.xml` 以及各 `sitemap-{kind}-{locale}.xml`。分类与指南分片本身已不含薄列表和 `/latest/`；核心 pages 分片只含 `/`、`/rank/`、`/tags/`、`/about/` 和可索引标签及分页。完整 `sitemap-pages.xml` 仍含报名/广告等页，但不再通过 robots.txt 声明。
 - 合并部署后，只向 Google Search Console 提交 `https://tgsearch.app/sitemap-core.xml`；不要把该地址写入 robots.txt。已提交的 `sitemap-index.xml` 应在 GSC 中停用或删除。本次 PR 不提交、不改任何 GSC 设置，因为提交会指向尚未上线的文件。
 - 回滚时：移除 `googleNoindex` 及相关 meta，恢复 robots.txt 的 Sitemap 声明，并去掉核心 sitemap 路由即可。
+
+- 本节点独立草稿 PR #101 https://github.com/forfreek/tgbox/pull/101 ，代码 `a2e752e`，2026-12-01 交付。

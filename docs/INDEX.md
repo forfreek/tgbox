@@ -166,4 +166,4 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 
 ## Google 核心收录
 
-2026-12-01 只让 Google 收录已确认的核心页，其他搜索引擎不受这条新限制。恢复 [状态](google-seo/STATE.md)、[计划](google-seo/PLAN.md)、[记忆](google-seo/MEMORY.md)。工作树 `/workspace/tgbox-google-seo`，分支 `codex/google-core-index`，基线 `main`。独立 PR 交付，不合并、不部署；本次不向 Search Console 提交 sitemap。
+2026-12-01 只让 Google 收录已确认的核心页，其他搜索引擎不受这条新限制。恢复 [状态](google-seo/STATE.md)、[计划](google-seo/PLAN.md)、[记忆](google-seo/MEMORY.md)。工作树 `/workspace/tgbox-google-seo`，分支 `codex/google-core-index`，基线 `main`。草稿 PR #101 https://github.com/forfreek/tgbox/pull/101 ，代码 `a2e752e`。不合并、不部署；本次不向 Search Console 提交 sitemap。
