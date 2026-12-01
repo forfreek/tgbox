@@ -5,7 +5,8 @@
 - 工作树：`/workspace/tgbox-adsterra`
 - 分支：`codex/adsterra-leaderboard`
 - 基线：`origin/main`（`2906453`，已包含已合并的 #101，不含其他未合并分支）
-- PR：待推送后回填
+- PR：https://github.com/forfreek/tgbox/pull/102 （正式 PR，未合并）
+- 提交：`762d484536154ad61c48fe93f214fb8538cdce1f`
 - 生产：未合并、未部署
 
 ## 已完成
@@ -23,5 +24,5 @@
 
 ## 下一步
 
-- 独立 PR 交付后等待授权再合并或部署。
+- [PR #102](https://github.com/forfreek/tgbox/pull/102) 已开，等待授权再合并或部署。
 - 上线后再核验真实填充与 Adsterra 后台统计。

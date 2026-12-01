@@ -166,7 +166,7 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 
 ## Adsterra 横幅广告接入
 
-2026-12-01 在三语言首页搜索区与赞助商推广之间接入 Adsterra 桌面 728×90 / 移动 320×50 横幅，按视口只加载一套脚本。恢复 [状态](adsterra/STATE.md)、[计划](adsterra/PLAN.md)、[记忆](adsterra/MEMORY.md)。工作树 `/workspace/tgbox-adsterra`，分支 `codex/adsterra-leaderboard`，基线 `origin/main`。独立 PR 待回填；不合并、不部署。
+2026-12-01 在三语言首页搜索区与赞助商推广之间接入 Adsterra 桌面 728×90 / 移动 320×50 横幅，按视口只加载一套脚本。恢复 [状态](adsterra/STATE.md)、[计划](adsterra/PLAN.md)、[记忆](adsterra/MEMORY.md)。工作树 `/workspace/tgbox-adsterra`，分支 `codex/adsterra-leaderboard`，基线 `origin/main`。正式 PR #102 https://github.com/forfreek/tgbox/pull/102 ；不合并、不部署。
 
 ## Google 核心收录
 
