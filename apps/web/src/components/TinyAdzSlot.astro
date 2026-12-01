@@ -1,0 +1,28 @@
+---
+import type { SiteLocale } from "@tgbox/shared";
+
+interface Props {
+  locale: SiteLocale;
+  placement: "home-hero-promos" | "home-rank-latest" | "detail-sidebar";
+}
+
+const { locale, placement } = Astro.props;
+const adLabel = locale === "en" ? "Advertisement" : locale === "zh-hant" ? "廣告" : "广告";
+---
+
+<aside
+  class="tinyadz-slot w-full min-w-0"
+  data-tinyadz-slot={placement}
+  data-pagefind-ignore
+  aria-label={adLabel}
+>
+  {/* Official manual placement: the creative uses the full container width on every viewport. */}
+  <div ta-ad-container class="tinyadz-slot__container"></div>
+</aside>
+
+<style>
+.tinyadz-slot__container {
+  width: 100%;
+  min-height: 90px;
+}
+</style>

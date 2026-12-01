@@ -13,6 +13,8 @@ import HomePromos from "@/components/HomePromos.astro";
 import HomeSectionHeader from "@/components/HomeSectionHeader.astro";
 import HomeStats from "@/components/HomeStats.astro";
 import JsonLd from "@/components/layout/JsonLd.astro";
+import TinyAdzScript from "@/components/TinyAdzScript.astro";
+import TinyAdzSlot from "@/components/TinyAdzSlot.astro";
 import { htmlLang, localizePath } from "@/i18n/locale.ts";
 import { homeUi } from "@/i18n/ui-home.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -58,6 +60,9 @@ const jsonLd = [
   <JsonLd slot="head" data={jsonLd} />
   <HomeHero locale={locale} />
   <AdsterraBanner locale={locale} />
+  <div class="mx-auto max-w-7xl px-4 pt-4 sm:px-6">
+    <TinyAdzSlot locale={locale} placement="home-hero-promos" />
+  </div>
   <HomePromos locale={locale} />
 
   {hotKinds.length > 0 && (
@@ -81,6 +86,9 @@ const jsonLd = [
 
   <div class="mx-auto max-w-7xl px-4 pt-8 sm:px-6">
     <AadsAd locale={locale} />
+    <div class="pt-6">
+      <TinyAdzSlot locale={locale} placement="home-rank-latest" />
+    </div>
   </div>
 
   {latest.length > 0 && (
@@ -103,4 +111,5 @@ const jsonLd = [
   <section class="mx-auto max-w-7xl px-4 pt-8 pb-4 sm:px-6">
     <HomeCta locale={locale} />
   </section>
+  <TinyAdzScript slot="before-body-end" />
 </BaseLayout>
