@@ -12,3 +12,5 @@
 
 
 - 实际检查：Astro 329 文件无错误/警告（1 既有 hint）；Biome 三文件通过（1 既有 warning）；静态构建 86/86 通过，Windows 内链检查使用 CLI 30 秒时限，未更改测试默认配置；git diff --check 通过。浏览器真实广告与 AADS 后台验证未做。
+
+- 交付草稿 PR #98：https://github.com/forfreek/tgbox/pull/98 。提交使用 GitHub noreply 邮箱以满足邮箱隐私保护。
