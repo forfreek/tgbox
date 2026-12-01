@@ -1591,18 +1591,16 @@ describe("site build from snapshot data", () => {
       "/rank/",
       "/tags/",
       "/tag/programming/",
+      "/donate/",
+      "/en/donate/",
+      "/zh-hant/donate/",
+      "/privacy-policy/",
+      "/en/privacy-policy/",
+      "/zh-hant/privacy-policy/",
     ]) {
       expect(corePages).toContain(`<loc>${siteUrl}${route}</loc>`);
     }
-    for (const excluded of [
-      "/enroll/",
-      "/advertise/",
-      "/donate/",
-      "/links/",
-      "/random/",
-      "/privacy-policy/",
-      "/tag/movies/",
-    ]) {
+    for (const excluded of ["/enroll/", "/advertise/", "/links/", "/random/", "/tag/movies/"]) {
       expect(corePages).not.toContain(excluded);
     }
 
@@ -1627,7 +1625,7 @@ describe("site build from snapshot data", () => {
     }
 
     for (const prefix of ["", "en/", "zh-hant/"]) {
-      for (const route of ["enroll", "advertise", "donate", "links", "random", "privacy-policy"]) {
+      for (const route of ["enroll", "advertise", "links", "random"]) {
         const page = html(`${prefix}${route}`);
         expect(page, `${prefix}${route}`).toContain(
           '<meta name="googlebot" content="noindex, follow">',
@@ -1635,10 +1633,12 @@ describe("site build from snapshot data", () => {
         expect(page, `${prefix}${route}`).not.toContain('<meta name="robots"');
         expect(page, `${prefix}${route}`).toContain('<link rel="canonical"');
       }
-      const about = html(`${prefix}about`);
-      expect(about, `${prefix}about`).not.toContain('name="googlebot"');
-      expect(about, `${prefix}about`).not.toContain('<meta name="robots"');
-      expect(about, `${prefix}about`).toContain('<link rel="canonical"');
+      for (const route of ["about", "donate", "privacy-policy"]) {
+        const page = html(`${prefix}${route}`);
+        expect(page, `${prefix}${route}`).not.toContain('name="googlebot"');
+        expect(page, `${prefix}${route}`).not.toContain('<meta name="robots"');
+        expect(page, `${prefix}${route}`).toContain('<link rel="canonical"');
+      }
       const detail = html(`${prefix}detail/techdaily`);
       expect(detail, `${prefix}detail/techdaily`).toContain(
         '<meta name="googlebot" content="noindex, follow">',

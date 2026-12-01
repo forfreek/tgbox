@@ -64,8 +64,8 @@ const STATIC_PAGES = [
   "/links/",
 ];
 
-/** Static URLs Google should be asked to index; excludes utility and policy pages. */
-const CORE_STATIC_PAGES = ["/", "/rank/", "/tags/", "/about/"];
+/** Static URLs Google should be asked to index; excludes utility pages. */
+const CORE_STATIC_PAGES = ["/", "/rank/", "/tags/", "/about/", "/donate/", "/privacy-policy/"];
 
 function shardNames() {
   return [
@@ -90,7 +90,7 @@ export function sitemapIndex() {
 
 /**
  * Google-only core sitemap index. Kind listing shards omit detail pages, thin lists and /latest/;
- * the pages shard is a filtered copy so enroll/advertise/donate/links/random/privacy stay out.
+ * the pages shard is a filtered copy so enroll/advertise/links/random stay out.
  * Do not advertise this file (or sitemap-index.xml) in robots.txt.
  */
 export function coreSitemapIndex() {
