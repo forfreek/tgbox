@@ -306,8 +306,7 @@ describe("site build from snapshot data", () => {
       const page = html(route);
       expect(page.match(/data-aa="2463850"/g)).toHaveLength(1);
       expect(page).toContain('src="//acceptable.a-ads.com/2463850/?size=Adaptive"');
-      expect(page).toContain('id="aadsstickymx4dn0rp"');
-      expect(page).toContain("#aadsstickymx4dn0rp:checked");
+      expect(page).not.toContain("aadsstickymx4dn0rp");
     }
   });
   test.each(approved)("zh + en detail pages exist for $username", (entry) => {

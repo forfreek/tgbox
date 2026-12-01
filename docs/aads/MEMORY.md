@@ -14,3 +14,13 @@
 - 实际检查：Astro 329 文件无错误/警告（1 既有 hint）；Biome 三文件通过（1 既有 warning）；静态构建 86/86 通过，Windows 内链检查使用 CLI 30 秒时限，未更改测试默认配置；git diff --check 通过。浏览器真实广告与 AADS 后台验证未做。
 
 - 交付草稿 PR #98：https://github.com/forfreek/tgbox/pull/98 。提交使用 GitHub noreply 邮箱以满足邮箱隐私保护。
+
+## 2026-12-01 普通页面内广告替换
+
+- 用户反馈顶部悬浮影响使用，最新普通 iframe 代码取代旧悬浮方案。共享布局删除广告，AadsSticky 删除，新增 components/AadsAd.astro。
+- HomePage 位于热门榜与新近收录之间；DetailPage 紧跟 DetailPromos。其他页面不再全局显示；不挂钩原有赞助商占位开关。
+- 保留 data-aa/src/70% 宽度，增加 display:block，iframe title 沿用；不再有关闭 checkbox、fixed/absolute 悬浮容器。
+- 当前分支 codex/aads-inline-ad，main d09d395；#98 已合并。本节点仅 Biome 五文件（1 已有 warning）和 git diff --check 通过；按最新用户要求不跑完整测试，旧 86/86 不能算新方案通过。
+
+
+- 本节点独立草稿 PR #99 https://github.com/forfreek/tgbox/pull/99 ，代码 c5d903e，2026-12-01 交付。

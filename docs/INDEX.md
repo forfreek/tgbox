@@ -157,3 +157,5 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 ## AADS 广告接入
 
 2026-12-01 顶部悬浮广告 2463850 代码接入，恢复 [状态](aads/STATE.md)、[计划](aads/PLAN.md)、[记忆](aads/MEMORY.md)。工作树 C:/Users/123/tgbox-aads，生产未部署。
+
+2026-12-01 AADS 改为普通页面内展示，替代#98顶部悬浮方案；首页热门榜与新近收录之间、详情推广位之后。当前分支 codex/aads-inline-ad，恢复 [STATE](aads/STATE.md)。
