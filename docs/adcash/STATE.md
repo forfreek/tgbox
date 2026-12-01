@@ -1,10 +1,26 @@
-# Adcash In-Page Push 接入状态
+# Adcash In-Page Push 移除状态
 
 核验日期：2026-12-01。
 
-- 工作树 `/workspace/tgbox-adcash`；当前分支 `codex/adcash-in-page-push`；基线 `main` `1e00ec7`（#99 已合并）。
-- 最新用户要求：按提供的 In-Page Push 代码接入网站，并按 Codex 专题要求写入记录；不允许做其他操作。
-- 已在 `apps/web/src/layouts/BaseLayout.astro` 的 `<head>` 中接入 `aclib.js` 与 `aclib.runInPagePush({ zoneId: '12512254', maxAds: 2 })`。
-- 本节点草稿 PR #100 https://github.com/forfreek/tgbox/pull/100 ，代码 `58b3a65`；不自动合并或部署，当前生产是否包含该脚本未核验。
-- 实际验证：源码核对插入位置与给定代码一致；`git diff --check` 通过。按用户要求本次不跑完整构建、类型检查或浏览器流程。
-- 线上脚本加载、广告填充和 Adcash 后台验证待上线后确认。
+- 工作树：`/workspace/tgbox-remove-adcash`
+- 分支：`codex/remove-adcash`
+- 基线：`origin/main`（`fadb936`，已包含已合并的 #100 Adcash 与 #103 TinyAdz，不含未合并的 #104 Adsterra 详情侧栏）
+- PR：待开独立正式 PR；不合并、不部署
+- 生产：线上仍可能含已合并的 #100 标签，需合并并部署后才会从 https://tgsearch.app/ 消失
+
+## 已完成
+
+- 已从 `apps/web/src/layouts/BaseLayout.astro` 的 `<head>` 移除 `aclib.js` 与 `aclib.runInPagePush({ zoneId: '12512254', maxAds: 2 })`。charset/viewport 之后直接接既有 GTM 与 AdSense 标签，二者未改。
+- 全库检索 `adcash`、`aclib`、`acscdn`、`12512254`、`runInPagePush`、`In-Page Push`：运行时代码仅这一处；无独立组件、配置或测试断言。其他广告专题文档中的历史提及（例如「本次不改 Adcash」）保持原样。
+- 同步更新本专题计划、状态、记忆，以及 `docs/INDEX.md`。
+
+## 本地校验（2026-12-01）
+
+- `pnpm check`（`biome check .` + `turbo run typecheck`）通过。Biome 仍有 3 条既有 warning（admin 无效 suppress、BaseLayout `arguments`、超大 JSON），与本次改动无关。`astro check` 0 error / 0 warning；仅剩既有 `SearchDialog` `keyCode` hint，未引入新 hint。
+- `apps/web/test/build.test.ts`：89/89 通过。构建测试原本未断言 Adcash 脚本存在，无需改测试。
+- `git diff --check` 通过。
+
+## 下一步
+
+- 开独立正式 PR，等待授权再合并或部署。
+- 未获授权前不合并、不部署。

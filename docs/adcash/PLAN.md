@@ -1,8 +1,8 @@
-# Adcash In-Page Push 接入计划
+# Adcash In-Page Push 移除计划
 
 核验日期：2026-12-01。
 
-1. 按用户提供的 In-Page Push 代码，在公共网站 `BaseLayout.astro` 的 `<head>` 中、charset/viewport 之后尽早接入 Adcash 库脚本，并在其后立即放入广告位脚本。
-2. 广告位 `zoneId` 为 `12512254`，`maxAds` 为 2。使用 Astro `is:inline` 原样输出，不参与打包；库脚本保持用户给定的协议相对地址，不加 async/defer，以便标签脚本执行时 `aclib` 已可用。
-3. 仅覆盖共用该布局的三语言公共页面；不修改 Mini App 布局、既有 AADS/AdSense/Google 标签，以及既有 Adcash Zaraz 配置。
-4. 本节点做源码核对与 `git diff --check`；独立 PR 交付，合并、部署及广告填充/后台验证按后续授权执行。
+1. 按用户要求移除已拒绝的 Adcash 接入：删除公共网站 `BaseLayout.astro` `<head>` 中的 `aclib.js` 库脚本，以及紧随其后的 `aclib.runInPagePush({ zoneId: '12512254', maxAds: 2 })` 标签脚本。
+2. 仅移除上述 Adcash In-Page Push 运行时代码。不修改 Mini App 布局（`AppLayout` 本就未接入），也不改动既有 AdSense、Google Tag / GTM、AADS、Adsterra、TinyAdz。仓库内无单独的 Adcash 组件或配置文件；构建测试原本未断言 Adcash 脚本存在，无需改测试契约。
+3. 保留 `docs/adcash/` 专题目录，更新本计划、状态与记忆，记录接入历史与此次移除原因；不删除历史，不假装从未接入。同步更新 `docs/INDEX.md` 入口。
+4. 本节点跑 `pnpm check`、相关构建测试与 `git diff --check`。从当前 `origin/main` 拉出独立正式 PR，不合并、不部署。
