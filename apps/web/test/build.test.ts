@@ -309,6 +309,34 @@ describe("site build from snapshot data", () => {
       expect(page).not.toContain("aadsstickymx4dn0rp");
     }
   });
+
+  test("Adsterra leaderboard is only on the home page, between search and sponsored promos", () => {
+    const desktopKey = "84f7ed9b2c8e21c839f4b197e911b17e";
+    const mobileKey = "e2ecf0a441f8438e8587961af523ffa1";
+    for (const route of ["", "en", "zh-hant"]) {
+      const page = html(route);
+      expect(page.match(/data-adsterra-leaderboard/g)).toHaveLength(1);
+      const start = page.search(/data-search-trigger/);
+      const promo = page.search(/data-home-promos/);
+      const ad = page.search(/data-adsterra-leaderboard/);
+      expect(ad, route).toBeGreaterThan(start);
+      expect(promo, route).toBeGreaterThan(ad);
+      // Loader HTML contains both keys, but does not emit both official tags up front.
+      expect(page).toContain(desktopKey);
+      expect(page).toContain(mobileKey);
+      expect(page).toContain("https://bauval.org/22/");
+      expect(page).toContain('matchMedia("(min-width: 800px)")');
+      expect(page).toContain('data-cfasync", "false"');
+      expect(page).not.toMatch(new RegExp(`<script[^>]+src="https://bauval.org/22/${desktopKey}"`));
+      expect(page).not.toMatch(new RegExp(`<script[^>]+src="https://bauval.org/22/${mobileKey}"`));
+    }
+    for (const route of ["detail/techdaily", "channel", "guides", "app"]) {
+      const page = html(route);
+      expect(page, route).not.toContain("data-adsterra-leaderboard");
+      expect(page, route).not.toContain("bauval.org");
+    }
+  });
+
   test.each(approved)("zh + en detail pages exist for $username", (entry) => {
     for (const [prefix, description] of [
       ["", entry.descriptionZh ?? entry.description],

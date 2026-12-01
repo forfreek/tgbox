@@ -4,6 +4,7 @@ import ClockIcon from "@tabler/icons/outline/clock.svg";
 import Trophy from "@tabler/icons/outline/trophy.svg";
 import { entryKinds, type SiteLocale, t } from "@tgbox/shared";
 import AadsAd from "@/components/AadsAd.astro";
+import AdsterraBanner from "@/components/AdsterraBanner.astro";
 import EntryCardCompact from "@/components/EntryCardCompact.astro";
 import HomeCta from "@/components/HomeCta.astro";
 import HomeHero from "@/components/HomeHero.astro";
@@ -56,6 +57,7 @@ const jsonLd = [
 <BaseLayout locale={locale} title={seo.title} description={seo.description} keywords={seo.keywords}>
   <JsonLd slot="head" data={jsonLd} />
   <HomeHero locale={locale} />
+  <AdsterraBanner locale={locale} />
   <HomePromos locale={locale} />
 
   {hotKinds.length > 0 && (
