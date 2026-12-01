@@ -203,5 +203,7 @@ const pagefindUrl = locale === "zh-hant" ? `${pagefindBase}/zh-hant` : pagefindB
     <script>
     import "@/scripts/motion.ts";
     </script>
+    {/* Page-level scripts that should sit just before </body>, e.g. TinyAdz on pages with a slot. */}
+    <slot name="before-body-end" />
   </body>
 </html>

@@ -337,6 +337,56 @@ describe("site build from snapshot data", () => {
     }
   });
 
+  test("TinyAdz is on home and detail pages only, beside existing ad units", () => {
+    const scriptSrc = "https://cdn.apitiny.net/scripts/v2.0/main.js";
+    const siteId = "6b0ed8466d8c8bff56d2757d";
+    for (const route of ["", "en", "zh-hant"]) {
+      const page = html(route);
+      expect(page.match(/ta-ad-container/g), route).toHaveLength(2);
+      expect(page.match(/cdn\.apitiny\.net\/scripts\/v2\.0\/main\.js/g), route).toHaveLength(1);
+      expect(page, route).toContain(`src="${scriptSrc}"`);
+      expect(page, route).toContain(`data-site-id="${siteId}"`);
+      expect(page, route).toContain('data-test-mode="false"');
+      const start = page.search(/data-search-trigger/);
+      const adsterra = page.search(/data-adsterra-leaderboard/);
+      const tinyTop = page.search(/data-tinyadz-slot="home-hero-promos"/);
+      const promo = page.search(/data-home-promos/);
+      expect(adsterra, route).toBeGreaterThan(start);
+      expect(tinyTop, route).toBeGreaterThan(adsterra);
+      expect(promo, route).toBeGreaterThan(tinyTop);
+      const rank = page.search(/data-home-rankings/);
+      const aads = page.search(/data-aa="2463850"/);
+      const tinyLower = page.search(/data-tinyadz-slot="home-rank-latest"/);
+      const latest = Math.max(
+        page.indexOf("新近收录"),
+        page.indexOf("Recently listed"),
+        page.indexOf("最新收錄"),
+      );
+      expect(aads, route).toBeGreaterThan(rank);
+      expect(tinyLower, route).toBeGreaterThan(aads);
+      expect(latest, route).toBeGreaterThan(tinyLower);
+    }
+    for (const route of ["detail/techdaily", "en/detail/techdaily", "zh-hant/detail/techdaily"]) {
+      const page = html(route);
+      expect(page.match(/ta-ad-container/g), route).toHaveLength(1);
+      expect(page, route).toContain('data-tinyadz-slot="detail-sidebar"');
+      expect(page.match(/cdn\.apitiny\.net\/scripts\/v2\.0\/main\.js/g), route).toHaveLength(1);
+      expect(page, route).toContain(`src="${scriptSrc}"`);
+      expect(page, route).toContain(`data-site-id="${siteId}"`);
+      expect(page, route).toContain('data-test-mode="false"');
+      expect(page, route).toContain('data-aa="2463850"');
+      const tinySide = page.search(/data-tinyadz-slot="detail-sidebar"/);
+      const aads = page.search(/data-aa="2463850"/);
+      expect(aads, route).toBeGreaterThan(tinySide);
+    }
+    for (const route of ["channel", "guides", "app"]) {
+      const page = html(route);
+      expect(page, route).not.toContain("ta-ad-container");
+      expect(page, route).not.toContain("cdn.apitiny.net");
+      expect(page, route).not.toContain("data-tinyadz-slot");
+    }
+  });
+
   test.each(approved)("zh + en detail pages exist for $username", (entry) => {
     for (const [prefix, description] of [
       ["", entry.descriptionZh ?? entry.description],

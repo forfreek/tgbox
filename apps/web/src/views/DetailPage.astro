@@ -20,6 +20,8 @@ import EntryCardCompact from "@/components/EntryCardCompact.astro";
 import JsonLd from "@/components/layout/JsonLd.astro";
 import ShareButton from "@/components/ShareButton.astro";
 import SubmitButton from "@/components/SubmitButton.astro";
+import TinyAdzScript from "@/components/TinyAdzScript.astro";
+import TinyAdzSlot from "@/components/TinyAdzSlot.astro";
 import { htmlLang, localizePath } from "@/i18n/locale.ts";
 import { kindTitles, ui } from "@/i18n/ui.ts";
 import { detailUi } from "@/i18n/ui-detail.ts";
@@ -453,6 +455,7 @@ const statCell =
             </dl>
           </div>
           <DetailPromos locale={locale} />
+          <TinyAdzSlot locale={locale} placement="detail-sidebar" />
           <AadsAd locale={locale} />
         </div>
 
@@ -494,4 +497,5 @@ const statCell =
   </div>
   {/* Filled and shown by src/scripts/overlays.ts when a [data-copy] button succeeds. */}
   <div data-toast role="status" class="site-toast"></div>
+  <TinyAdzScript slot="before-body-end" />
 </BaseLayout>
