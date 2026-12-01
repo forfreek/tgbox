@@ -22,3 +22,4 @@
 - 2026-12-02 源码核验：`main` `58f81c0` 的公共页模板、以及 GTM-5VXM285L 容器脚本中未见 key `bc093558556970a201ae5249c1d40a5d`。线上是否已展示以用户确认的生产状态为准。后续若要把该单元写入仓库，须先确认现有注入路径，避免重复植入。
 - 首页 728×90 / 320×50 横幅已随 [PR #102](https://github.com/forfreek/tgbox/pull/102) 合并并部署。详情页 300×250 仍在未合并的 [PR #104](https://github.com/forfreek/tgbox/pull/104)，本次不改动。
 - 正式文档 PR #106：https://github.com/forfreek/tgbox/pull/106 ，记录提交 `4055666`。2026-12-02 交付，不合并、不部署。
+- 2026-12-02 用户授权把 Social Bar 加进同一份 [PR #106](https://github.com/forfreek/tgbox/pull/106)，并合并、触发部署，不等待部署结束。接入位置：公共页 `BaseLayout.astro` 在 `before-body-end` 插槽之后、`</body>` 之前；组件 `apps/web/src/components/AdsterraSocialBar.astro`，官方标签原样保留 `data-cfasync="false"` 与 `https://bauval.org/14/9b067bd76d3b274abf91bc951fc26e85`。不进入 Mini App（`AppLayout`）。不改首页横幅、未合并的 #104、TinyAdz、AADS、AdSense、GTM。
