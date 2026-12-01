@@ -64,6 +64,9 @@ const STATIC_PAGES = [
   "/links/",
 ];
 
+/** Static URLs Google should be asked to index; excludes utility and policy pages. */
+const CORE_STATIC_PAGES = ["/", "/rank/", "/tags/", "/about/"];
+
 function shardNames() {
   return [
     "pages",
@@ -72,8 +75,8 @@ function shardNames() {
   ];
 }
 
-export function sitemapIndex() {
-  const items = shardNames().map(
+function sitemapIndexBody(names: string[]) {
+  const items = names.map(
     (name) => `<sitemap><loc>${escapeXml(absoluteUrl(`/sitemap-${name}.xml`))}</loc></sitemap>`,
   );
   return xmlResponse(
@@ -81,19 +84,45 @@ export function sitemapIndex() {
   );
 }
 
-/** Home, content pages and tag listings in every locale. */
-export function pagesSitemap() {
+export function sitemapIndex() {
+  return sitemapIndexBody(shardNames());
+}
+
+/**
+ * Google-only core sitemap index. Kind and guides shards already omit thin /latest/ listings;
+ * the pages shard is a filtered copy so enroll/advertise/donate/links/random/privacy stay out.
+ * Do not advertise this file (or sitemap-index.xml) in robots.txt.
+ */
+export function coreSitemapIndex() {
+  return sitemapIndexBody([
+    "core-pages",
+    "guides",
+    ...entryKinds.flatMap((kind) => siteLocales.map((locale) => `${kind}-${locale}`)),
+  ]);
+}
+
+function pagesSitemapFrom(staticPages: string[]) {
   const data = getSiteData();
   // Tags below the threshold are noindexed (see MIN_INDEXED_LISTING_ENTRIES), so don't advertise them.
   const tagPaths = data.tags
     .filter((tag) => tag.count >= MIN_INDEXED_LISTING_ENTRIES)
     .flatMap((tag) => pagedPaths(`/tag/${tag.slug}/`, tag.count));
   // These pages are assembled from the directory as a whole, so the snapshot is their last change.
-  const items = [...STATIC_PAGES, ...tagPaths].map((path) => ({
+  const items = [...staticPages, ...tagPaths].map((path) => ({
     path,
     lastmod: data.generatedAt,
   }));
   return urlset(siteLocales.flatMap((locale) => urls(items, locale)));
+}
+
+/** Home, content pages and tag listings in every locale. */
+export function pagesSitemap() {
+  return pagesSitemapFrom(STATIC_PAGES);
+}
+
+/** Core static pages and indexable tag listings, for the Google core sitemap index. */
+export function corePagesSitemap() {
+  return pagesSitemapFrom(CORE_STATIC_PAGES);
 }
 
 /** The guides index and every article, each dated by its own `updatedAt`. */

@@ -17,6 +17,8 @@ interface Props {
   image?: string | undefined;
   type?: "website" | "article" | undefined;
   noindex?: boolean | undefined;
+  /** Google-only; other engines still see canonical + hreflang. */
+  googleNoindex?: boolean | undefined;
 }
 
 const {
@@ -29,6 +31,7 @@ const {
   image,
   type = "website",
   noindex = false,
+  googleNoindex = false,
 } = Astro.props;
 const siteName = t(locale, "site.title");
 const fullTitle =
@@ -47,6 +50,7 @@ const ogImage = absoluteUrl(image ?? "/og-default.png");
 <meta name="description" content={metaDescription}>
 {keywords && <meta name="keywords" content={keywords}>}
 {noindex ? <meta name="robots" content="noindex, follow"> : <link rel="canonical" href={canonical}>}
+{!noindex && googleNoindex && <meta name="googlebot" content="noindex, follow">}
 {!noindex && (
     <>
       {siteLocales.map((other) => (

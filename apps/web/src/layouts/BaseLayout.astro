@@ -25,6 +25,7 @@ interface Props {
   image?: string | undefined;
   type?: "website" | "article" | undefined;
   noindex?: boolean | undefined;
+  googleNoindex?: boolean | undefined;
   /** Slots: default (page body), "head" (extra head tags, e.g. JSON-LD). */
   /** Hide the announcement bar (e.g. on the 404 page). */
   announcement?: boolean | undefined;
@@ -39,6 +40,7 @@ const {
   image,
   type,
   noindex,
+  googleNoindex,
   announcement: showAnnouncement = true,
 } = Astro.props;
 const path = Astro.url.pathname;
@@ -119,6 +121,7 @@ const pagefindUrl = locale === "zh-hant" ? `${pagefindBase}/zh-hant` : pagefindB
       image={image}
       type={type}
       noindex={noindex}
+      googleNoindex={googleNoindex}
     />
     <meta name="theme-color" content="#f5f8fb" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#0e1621" media="(prefers-color-scheme: dark)">

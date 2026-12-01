@@ -1460,7 +1460,7 @@ describe("site build from snapshot data", () => {
 
   test("every sitemap URL has a lastmod: entries report their own, listings the snapshot", () => {
     const generatedAt = fixtureNow.toISOString();
-    for (const shard of ["pages", "guides", "channel-zh", "channel-en", "bot-zh"]) {
+    for (const shard of ["pages", "core-pages", "guides", "channel-zh", "channel-en", "bot-zh"]) {
       const sitemap = readFileSync(path.join(client, `sitemap-${shard}.xml`), "utf8");
       const locs = sitemap.match(/<loc>/g)?.length ?? 0;
       expect(locs, shard).toBeGreaterThan(0);
@@ -1545,6 +1545,89 @@ describe("site build from snapshot data", () => {
     const robots = readFileSync(path.join(client, "robots.txt"), "utf8");
     expect(robots).toContain("Disallow: /app/");
     expect(robots).toContain("Disallow: /en/app/");
+  });
+
+  test("Google is asked to index only core pages, without changing other engines", () => {
+    const robots = readFileSync(path.join(client, "robots.txt"), "utf8");
+    expect(robots).not.toContain("Sitemap:");
+    for (const rule of [
+      "Disallow: /api/",
+      "Disallow: /data/",
+      "Disallow: /go/",
+      "Disallow: /en/go/",
+      "Disallow: /r/",
+      "Disallow: /app/",
+      "Disallow: /en/app/",
+    ]) {
+      expect(robots).toContain(rule);
+    }
+
+    const coreIndex = readFileSync(path.join(client, "sitemap-core.xml"), "utf8");
+    expect(coreIndex).toContain(`${siteUrl}/sitemap-core-pages.xml`);
+    expect(coreIndex).toContain(`${siteUrl}/sitemap-guides.xml`);
+    expect(coreIndex).toContain(`${siteUrl}/sitemap-channel-zh.xml`);
+    expect(coreIndex).not.toContain("/sitemap-pages.xml");
+    expect(readFileSync(path.join(client, "sitemap-index.xml"), "utf8")).not.toContain(
+      "sitemap-core",
+    );
+
+    const corePages = readFileSync(path.join(client, "sitemap-core-pages.xml"), "utf8");
+    for (const route of [
+      "/",
+      "/en/",
+      "/zh-hant/",
+      "/about/",
+      "/en/about/",
+      "/zh-hant/about/",
+      "/rank/",
+      "/tags/",
+      "/tag/programming/",
+    ]) {
+      expect(corePages).toContain(`<loc>${siteUrl}${route}</loc>`);
+    }
+    for (const excluded of [
+      "/enroll/",
+      "/advertise/",
+      "/donate/",
+      "/links/",
+      "/random/",
+      "/privacy-policy/",
+      "/tag/movies/",
+    ]) {
+      expect(corePages).not.toContain(excluded);
+    }
+
+    const guides = readFileSync(path.join(client, "sitemap-guides.xml"), "utf8");
+    expect(guides).toContain(`<loc>${siteUrl}/help/telegram-chinese-language-pack/</loc>`);
+    expect(guides).toContain(`<loc>${siteUrl}/zh-hant/help/telegram-chinese-language-pack/</loc>`);
+    expect(guides).not.toContain(`<loc>${siteUrl}/en/help/telegram-chinese-language-pack/</loc>`);
+
+    const channels = readFileSync(path.join(client, "sitemap-channel-zh.xml"), "utf8");
+    expect(channels).toContain(`<loc>${siteUrl}/channel/games/</loc>`);
+    expect(channels).not.toContain("/latest/");
+    expect(channels).not.toContain("/channel/tech/");
+
+    for (const prefix of ["", "en/", "zh-hant/"]) {
+      for (const route of ["enroll", "advertise", "donate", "links", "random", "privacy-policy"]) {
+        const page = html(`${prefix}${route}`);
+        expect(page, `${prefix}${route}`).toContain(
+          '<meta name="googlebot" content="noindex, follow">',
+        );
+        expect(page, `${prefix}${route}`).not.toContain('<meta name="robots"');
+        expect(page, `${prefix}${route}`).toContain('<link rel="canonical"');
+      }
+      const about = html(`${prefix}about`);
+      expect(about, `${prefix}about`).not.toContain('name="googlebot"');
+      expect(about, `${prefix}about`).not.toContain('<meta name="robots"');
+      expect(about, `${prefix}about`).toContain('<link rel="canonical"');
+    }
+
+    expect(html("")).not.toContain('name="googlebot"');
+    expect(html("")).not.toContain('<meta name="robots"');
+    for (const route of ["channel/tech", "tag/movies", "channel/games/latest"]) {
+      expect(html(route), route).toContain('<meta name="robots" content="noindex, follow">');
+      expect(html(route), route).not.toContain('name="googlebot"');
+    }
   });
 
   test("the app reads entries, taxonomy and products as static files, not from the Worker", () => {

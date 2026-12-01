@@ -1,5 +1,4 @@
 import type { APIRoute } from "astro";
-import { absoluteUrl } from "@/lib/site.ts";
 
 export const GET: APIRoute = () =>
   new Response(
@@ -16,8 +15,7 @@ export const GET: APIRoute = () =>
       "Disallow: /app/",
       "Disallow: /en/app/",
       "",
-      `Sitemap: ${absoluteUrl("/sitemap-index.xml")}`,
-      "",
+      // The Google core sitemap is submitted via Search Console after deploy, not advertised here.
     ].join("\n"),
     { headers: { "Content-Type": "text/plain; charset=utf-8" } },
   );
