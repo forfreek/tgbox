@@ -301,6 +301,15 @@ describe("sponsor block with ad slots off", () => {
 });
 
 describe("site build from snapshot data", () => {
+  test("AADS verification iframe is emitted once in static HTML in all locales", () => {
+    for (const route of ["", "en", "zh-hant", "detail/techdaily"]) {
+      const page = html(route);
+      expect(page.match(/data-aa="2463850"/g)).toHaveLength(1);
+      expect(page).toContain('src="//acceptable.a-ads.com/2463850/?size=Adaptive"');
+      expect(page).toContain('id="aadsstickymx4dn0rp"');
+      expect(page).toContain("#aadsstickymx4dn0rp:checked");
+    }
+  });
   test.each(approved)("zh + en detail pages exist for $username", (entry) => {
     for (const [prefix, description] of [
       ["", entry.descriptionZh ?? entry.description],
