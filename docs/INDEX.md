@@ -162,4 +162,4 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 
 ## Adcash In-Page Push 广告接入
 
-2026-12-01 按用户提供的 In-Page Push 代码（zoneId 12512254，maxAds 2）接入公共网站 BaseLayout head。恢复 [状态](adcash/STATE.md)、[计划](adcash/PLAN.md)、[记忆](adcash/MEMORY.md)。独立分支 `codex/adcash-in-page-push`，生产未部署。
+2026-12-01 按用户提供的 In-Page Push 代码（zoneId 12512254，maxAds 2）接入公共网站 BaseLayout head。恢复 [状态](adcash/STATE.md)、[计划](adcash/PLAN.md)、[记忆](adcash/MEMORY.md)。草稿 PR #100 https://github.com/forfreek/tgbox/pull/100 ，分支 `codex/adcash-in-page-push`，生产未部署。

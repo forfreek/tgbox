@@ -10,3 +10,6 @@
 - 回滚时移除本次新增的两个 script 即可。
 - 本地验证与未验证限制见 STATE.md；广告填充和后台验证只有生产部署后才能确认。
 - 提交使用 GitHub noreply 邮箱以满足邮箱隐私保护。
+
+- 本节点独立草稿 PR #100 https://github.com/forfreek/tgbox/pull/100 ，代码 `58b3a65`，2026-12-01 交付。
+
