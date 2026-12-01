@@ -5,7 +5,8 @@
 - 工作树：`/workspace/tgbox-remove-adcash`
 - 分支：`codex/remove-adcash`
 - 基线：`origin/main`（`fadb936`，已包含已合并的 #100 Adcash 与 #103 TinyAdz，不含未合并的 #104 Adsterra 详情侧栏）
-- PR：待开独立正式 PR；不合并、不部署
+- PR：https://github.com/forfreek/tgbox/pull/105 （正式 PR，未合并）
+- 提交：`259ef0ddd8568dc8266d84ce291e8747a2d446ba`
 - 生产：线上仍可能含已合并的 #100 标签，需合并并部署后才会从 https://tgsearch.app/ 消失
 
 ## 已完成
@@ -22,5 +23,5 @@
 
 ## 下一步
 
-- 开独立正式 PR，等待授权再合并或部署。
+- [PR #105](https://github.com/forfreek/tgbox/pull/105) 已开，等待授权再合并或部署。
 - 未获授权前不合并、不部署。

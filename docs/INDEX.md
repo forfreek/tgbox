@@ -164,7 +164,7 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 
 2026-12-01 按用户提供的 In-Page Push 代码（zoneId 12512254，maxAds 2）接入公共网站 BaseLayout head。恢复 [状态](adcash/STATE.md)、[计划](adcash/PLAN.md)、[记忆](adcash/MEMORY.md)。草稿 PR #100 https://github.com/forfreek/tgbox/pull/100 ，分支 `codex/adcash-in-page-push`，生产未部署。
 
-2026-12-01 用户反馈 Adcash 审核拒绝，移除公共页 BaseLayout 中的 In-Page Push 标签（zone 12512254）。保留本专题文档记录接入与移除历史，不假装从未接入。工作树 `/workspace/tgbox-remove-adcash`，分支 `codex/remove-adcash`，基线 `origin/main`（已含已合并的 #100）。正式 PR 待开；不合并、不部署。不改动 AdSense、GTM、AADS、Adsterra、TinyAdz。
+2026-12-01 用户反馈 Adcash 审核拒绝，移除公共页 BaseLayout 中的 In-Page Push 标签（zone 12512254）。保留本专题文档记录接入与移除历史，不假装从未接入。工作树 `/workspace/tgbox-remove-adcash`，分支 `codex/remove-adcash`，基线 `origin/main`（已含已合并的 #100）。正式 PR #105 https://github.com/forfreek/tgbox/pull/105 ；不合并、不部署。不改动 AdSense、GTM、AADS、Adsterra、TinyAdz。
 
 ## Adsterra 横幅广告接入
 

@@ -8,3 +8,4 @@
 - 2026-12-01 用户告知 Adcash 审核已拒绝，要求移除相关代码。本次从 `BaseLayout.astro` 删除上述两个 script；仓库内无其他 Adcash 运行时代码、组件或测试断言。
 - 保留 `docs/adcash/` 目录与索引入口，记录接入与移除历史，不假装从未接入。独立正式 PR 交付，合并与部署未经授权。
 - 提交使用 GitHub noreply 邮箱以满足邮箱隐私保护。
+- 正式 PR #105：https://github.com/forfreek/tgbox/pull/105 ，代码提交 `259ef0d`。2026-12-01 交付，不合并、不部署。
