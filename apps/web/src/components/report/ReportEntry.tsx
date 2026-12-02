@@ -389,11 +389,20 @@ export default function ReportEntry({
   botUrl: string;
 }) {
   const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const host = trigger.current?.closest<HTMLElement>("astro-island");
+    if (host?.hasAttribute("data-report-pending")) {
+      delete host.dataset.reportPending;
+      setOpen(true);
+    }
+  }, []);
   return (
     <>
       <button
         type="button"
         data-report-trigger
+        ref={trigger}
         aria-haspopup="dialog"
         aria-expanded={open}
         onClick={() => setOpen(true)}
@@ -402,6 +411,9 @@ export default function ReportEntry({
         <FlagIcon className="size-4" aria-hidden />
         {reportUi(locale).trigger}
       </button>
+      <a data-report-load-fallback hidden href={botUrl} rel="noopener" target="_blank">
+        {reportUi(locale).bot}
+      </a>
       {open && (
         <ReportDialog
           subject={subject}

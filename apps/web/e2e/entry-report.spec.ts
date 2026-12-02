@@ -35,6 +35,7 @@ async function open(page: Page, path = "/detail/devnews_cn/", name = "报告失�
   await page.goto(path);
   const trigger = page.getByRole("button", { name, exact: true });
   await trigger.scrollIntoViewIfNeeded();
+  await trigger.hover();
   await expect(trigger.locator("xpath=ancestor::astro-island")).not.toHaveAttribute("ssr", "");
   await trigger.click();
   const dialog = page.locator("dialog.report-dialog");
@@ -79,6 +80,8 @@ test("entry does not call API or provider before opening; disabled configuration
   await trigger.scrollIntoViewIfNeeded();
   expect(requests).toBe(0);
   expect(providers).toBe(0);
+  await expect(trigger.locator("xpath=ancestor::astro-island")).toHaveAttribute("ssr", "");
+  await trigger.hover();
   await expect(trigger.locator("xpath=ancestor::astro-island")).not.toHaveAttribute("ssr", "");
   await trigger.click();
   const dialog = page.locator("dialog.report-dialog");
@@ -114,6 +117,16 @@ test("keyboard focus stays in native dialog, missing reason blocks submit, Escap
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
   await expect(page.getByRole("button", { name: "报告失效", exact: true })).toBeFocused();
+});
+
+test("cold first press is retained while the report island hydrates", async ({ page }) => {
+  await api(page);
+  await page.goto("/detail/devnews_cn/");
+  const trigger = page.getByRole("button", { name: "报告失效", exact: true });
+  await trigger.scrollIntoViewIfNeeded();
+  await expect(trigger.locator("xpath=ancestor::astro-island")).toHaveAttribute("ssr", "");
+  await trigger.evaluate((node) => (node as HTMLButtonElement).click());
+  await expect(page.locator("dialog.report-dialog")).toBeVisible();
 });
 test("network retry keeps draft and idempotency key, success prevents another submit", async ({
   page,

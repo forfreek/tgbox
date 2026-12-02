@@ -821,7 +821,7 @@ describe("site build from snapshot data", () => {
     }
   });
 
-  test("detail pages load only the shared motion module, the sticky bar module and no page-specific islands", () => {
+  test("detail pages eagerly load only motion/sticky modules; search and report hydrate on interaction", () => {
     const modulesSeen = new Set<string>();
     for (const entry of approved) {
       const page = html(`detail/${entry.username}`);
@@ -831,14 +831,17 @@ describe("site build from snapshot data", () => {
       expect(modules).toHaveLength(2);
       expect(page.match(/<script[^>]*type="module"/g)).toHaveLength(2);
       for (const module of modules) modulesSeen.add(module);
-      // The header search dialog is the only React island allowed on detail pages.
+      // Exactly two intentional islands, both interaction-triggered; no React on visibility/idle.
       const islands = [...page.matchAll(/<astro-island[^>]*component-url="([^"]+)"/g)].map(
         (match) => match[1] ?? "",
       );
-      expect(islands).toHaveLength(1);
-      expect(islands[0]).toMatch(/SearchDialog/);
+      expect(islands).toHaveLength(2);
+      expect(islands.some((island) => /SearchDialog/.test(island))).toBe(true);
+      expect(islands.some((island) => /ReportEntry/.test(island))).toBe(true);
       // React loads when the visitor reaches for search, not on every page view.
       expect(page).toMatch(/<astro-island[^>]*SearchDialog[^>]*client="search"/);
+      expect(page).toMatch(/<astro-island[^>]*ReportEntry[^>]*client="report"/);
+      expect(page).not.toMatch(/<astro-island[^>]*ReportEntry[^>]*client="(?:visible|idle|load)"/);
     }
     expect(modulesSeen.size).toBe(2);
     // Each entry module plus the chunks it statically imports (Motion is shared between them).

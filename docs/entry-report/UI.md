@@ -55,3 +55,7 @@ Browser 插件/对应技能不存在，按前端测试技能使用项目 Playwri
 ![桌面卡片底部入口](evidence/desktop-entry.png)
 ![桌面反馈表单](evidence/desktop-form.png)
 ![移动深色反馈表单，验证码为离线stub](evidence/mobile-form.png)
+
+## 首轮 CI 后的加载策略修补
+
+2026-12-02 CI46875972113的Web构建性能测试拒绝第二个React岛。反馈岛现改用client:report：只有悬停、聚焦或点击入口才加载React；滚动到入口不加载。冷点击写入pending标记，hydrate后打开表单；脚本加载失败提供静态机器人帮助链接，不旁路写入。构建测试明确两个允许岛及各自交互指令，仍保留首屏仅motion/sticky两个模块和原6KB/1KB gzip预算。修复后14项Edge及Web类型通过；新增冷启动测试及最终CI以STATE为准。此修补没有改变后端配额、资源或生产开关。
