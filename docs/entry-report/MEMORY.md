@@ -98,3 +98,7 @@ Bot5分钟tick在预算内加入4个清理语句，每表1000条，上限1000/5�
 2026-12-03核验CI外部异常：本PR创建/同步/重开均无run，repo Actions开启、CI active、PR clean。官方状态事件121bhnw0ptrb报告Actions/Webhooks异常（UTC12-02 16:34），只记可能相关，不臆断PR根因；保留Linux补验门禁，禁止称全仓CI通过。
 
 2026-12-03最终本地回归：core187（含反馈26）、db115、shared205、Admin142、Bot专项21、反馈API31通过；全仓类型11/11、Admin生产构建及修改文件Biome/lint通过（3条既有警告）。最终Actions查询仍为空，不改写为Linux通过。
+
+2026-12-03CI排查记录见CI.md：不同Bot/snapshot用例5秒超时提示资源竞争，但尚未证明唯一根因；按包及相关文件串行作为修补，保留超时/断言，不自动重试。Cloudflare503属于旧部署API失败，后续main成功；#118无run不是测试失败。GitHub实时状态Actions major_outage、Webhooks延迟，生产未操作。
+
+2026-12-03本次修补本地验收：CI=true下snapshot全量56/56、Bot刷新36/36通过，Bot/snapshot类型检查及修改文件Biome/diff检查通过；原超时保持。GitHub Linux执行仍待恢复，不能称已验证CI稳定。

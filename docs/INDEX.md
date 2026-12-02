@@ -204,3 +204,5 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 2026-12-02 节点3实现a290ef5已通过Linux全仓CI46877659792 attempt2（https://github.com/forfreek/tgbox/actions/runs/46877659792/attempts/2），Edge15项通过；下一步节点4待指示，后续文档头CI另核验。
 
 2026-12-03节点5草稿PR #118 https://github.com/forfreek/tgbox/pull/118 ，恢复tgbox-entry-report-verification的STATE/PERFORMANCE/RELEASE，依赖#115；Linux CI待核验。
+
+2026-12-03反馈项目CI排查及并行度修补见[CI](entry-report/CI.md)，追加草稿#118；本地快照56/Bot刷新36通过，GitHub当前故障下Linux待补验。

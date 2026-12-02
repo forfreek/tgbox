@@ -23,3 +23,7 @@
 
 
 2026-12-03最终本地回归：core187（含反馈26）、db115、shared205、Admin142、Bot专项21、反馈API31通过；全仓类型11/11、Admin生产构建及修改文件Biome/lint通过（3条既有警告）。最终Actions查询仍为空，不改写为Linux通过。
+
+2026-12-03应用户要求排查CI：#118仍无run，与真正失败区分；main最新CI已通过。日志核验三次不同用例的5秒超时及一次Cloudflare API503，详见CI.md。追加CI按包串行、Bot/snapshot在CI内按文件串行；不增加超时、不跳过断言、不重发部署，Linux效果待平台恢复验证。
+
+2026-12-03本次修补本地验收：CI=true下snapshot全量56/56、Bot刷新36/36通过，Bot/snapshot类型检查及修改文件Biome/diff检查通过；原超时保持。GitHub Linux执行仍待恢复，不能称已验证CI稳定。

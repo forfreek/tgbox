@@ -26,7 +26,8 @@ jobs:
       - name: Lint + typecheck
         run: pnpm check
       - name: Test
-        run: pnpm test
+        # Workerd/SQLite suites compete for the small hosted runner when all packages start together.
+        run: pnpm exec turbo run test --concurrency=1
       - name: Typecheck + test scripts
         run: |
           pnpm exec tsc -p scripts
