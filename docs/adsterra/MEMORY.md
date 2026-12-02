@@ -32,3 +32,4 @@
 - 本次删除该组件，并从 `BaseLayout.astro` 去掉 import 与渲染。构建测试改为断言公共页与 Mini App 均不含该脚本、`bauval.org/14/` 及 key `9b067bd76d3b274abf91bc951fc26e85`。首页横幅 `/22/`（keys `84f7ed9b2c8e21c839f4b197e911b17e`、`e2ecf0a441f8438e8587961af523ffa1`）保持不变。
 - 不以未合并的 #104、#107 为基线，也不把 Native Banner / Bitmedia 的文档或测试改动带进本分支。不改 AADS、AdSense、GTM、Mini App（`AppLayout` 本就未接入 Social Bar）、HTTP→HTTPS 重定向。
 - 与 TinyAdz 移除同一独立 PR 交付，不合并、不部署。线上标签需在合并并部署后才会从 https://tgsearch.app/ 消失。
+- 正式 PR #116：https://github.com/forfreek/tgbox/pull/116 ，代码提交 `d959f0c`。2026-12-02 交付，不合并、不部署。
