@@ -3,7 +3,7 @@
 核验日期：2026-12-02（Asia/Shanghai）。
 
 - 工作树：C:/Users/123/tgbox-entry-report-api；分支 codex/entry-report-api。
-- 基线：节点1文档头 ad62d4b；依赖 PR #111 → #112，origin/main核验 e281b1a。节点2独立堆叠 PR 待创建，base=codex/entry-report-data。
+- 基线：节点1文档头 ad62d4b；依赖 PR #111 → #112，origin/main核验 e281b1a。节点2独立草稿 [PR #113](https://github.com/forfreek/tgbox/pull/113)，base=codex/entry-report-data。
 - 节点0、1已交付；节点2已实现独立设置存取、最小配置、网站签名会话和Mini App反馈接口、请求限流、配额预检、Siteverify与token重放保护、最终设置守卫。详细契约见 [API](API.md)。节点3—6未开始。
 - 默认功能关闭、验证码关闭，limits/attempts为null；没有写入生产初值。只有完整显式配置及Secret后才能开启。
 - 没有页面入口或后台开关界面，后台适配器鉴权留节点4；没有绕过验证码的机器人直接反馈写入路径。
