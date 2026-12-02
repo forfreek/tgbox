@@ -38,3 +38,4 @@
 - 测试文件 packages/core/test/entry-reports.test.ts 与 packages/db/src/entry-reports-migration.test.ts；最终验证结果以 STATE 为准。曾出现 ID 复用回归测试 fixture 缺 updated_at，补齐 fixture 后通过，非运行时缺陷。
 2026-12-02 验证：core178/db114，全仓类型11/11与lint通过；最终专项17项复跑通过。全仓check受未修改文件CRLF影响，仅本节点9个代码文件Biome通过；Linux CI待核验。
 2026-12-02 节点1实现 dacf40f 已提交独立草稿 PR #112 https://github.com/forfreek/tgbox/pull/112 ，依赖 #111/base=codex/entry-report-plan；Linux CI结果另核验，未合并部署。
+2026-12-02 实现头8e4beb6的Linux CI46861478341全部通过：https://github.com/forfreek/tgbox/actions/runs/46861478341 ，包含lint/全仓类型/测试/脚本检查；Windows CRLF未通过不冒充本地check通过。文档相对链接11项、diff检查通过，源码审查复核身份边界、SQL原子守卫、整数ID复用与无公开入口。后续只文档记录提交，最新头CI须单独查。
