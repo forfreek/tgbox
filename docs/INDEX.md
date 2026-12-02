@@ -208,3 +208,5 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 2026-12-03反馈项目CI排查及并行度修补见[CI](entry-report/CI.md)，追加草稿#118；本地快照56/Bot刷新36通过，GitHub当前故障下Linux待补验。
 
 2026-12-03最新：反馈节点5/CI修补6135b44已通过Linux全仓CI46931322084，恢复tgbox-entry-report-verification的STATE及CI.md；#118仍草稿，生产门槛见RELEASE，尚未生产操作。
+
+2026-12-03最新依赖审查恢复C:/Users/123/tgbox-entry-report-preflight，先读[STATE](entry-report/STATE.md)及[PREFLIGHT](entry-report/PREFLIGHT.md)。发现main合并自动部署Web的顺序约束，已补操作单；文档节点未生产操作。

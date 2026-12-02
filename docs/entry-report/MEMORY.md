@@ -106,3 +106,5 @@ Bot5分钟tick在预算内加入4个清理语句，每表1000条，上限1000/5�
 ## 2026-12-03 最新Linux验收（覆盖此前无run门禁）
 
 修补SHA6135b44的Linux全仓CI46931322084已成功：https://github.com/forfreek/tgbox/actions/runs/46931322084 。北京时间01:05:09—01:09:00，job约3分51秒，测试步骤2分35秒；check、全仓测试与脚本类型/测试均通过，无修改超时、断言或自动重试。仅说明此SHA本次通过，不能据一次成功保证长期无波动。先前无run记录保留为历史，不再是当前阻塞；随后只同步文档，最新头CI另核验。节点5开发与Linux验收完成，真实CPU/持续清理/客户端/生产备份与迁移仍按RELEASE门槛执行，未合并、部署或调整额度。
+
+2026-12-03依赖预审：工作树tgbox-entry-report-preflight，分支codex/entry-report-preflight，基于#118的7e85185。#111—#115当前头及#118实现修补有成功CI，文档头分开核验。merge-tree与main7504dda无冲突但未集成测试。重要操作约束：main代码push会自动Web部署，因此合并须视作生产影响；analytics-migrations仅限分析库，不能用于反馈主库。PREFLIGHT/RELEASE已补协调顺序；未合并部署。
