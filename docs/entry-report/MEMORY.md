@@ -37,3 +37,4 @@
 - 提交服务不发通知、不抓 URL、不运行巡检/AI/构建、不改条目可见性。处理字段为仓储 CAS，管理员鉴权须在节点 4 接入。
 - 测试文件 packages/core/test/entry-reports.test.ts 与 packages/db/src/entry-reports-migration.test.ts；最终验证结果以 STATE 为准。曾出现 ID 复用回归测试 fixture 缺 updated_at，补齐 fixture 后通过，非运行时缺陷。
 2026-12-02 验证：core178/db114，全仓类型11/11与lint通过；最终专项17项复跑通过。全仓check受未修改文件CRLF影响，仅本节点9个代码文件Biome通过；Linux CI待核验。
+2026-12-02 节点1实现 dacf40f 已提交独立草稿 PR #112 https://github.com/forfreek/tgbox/pull/112 ，依赖 #111/base=codex/entry-report-plan；Linux CI结果另核验，未合并部署。
