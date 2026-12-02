@@ -35,3 +35,7 @@ apps/web/wrangler.jsonc的assets.run_worker_first仍仅/api/*和/r/*，普通详
 验收状态：本地core26/API31/Bot21、类型11/11、Admin构建、修改文件Biome/lint通过。PR #118的Linux全仓CI尚未触发；GitHub官方同期报告Actions/Webhooks故障，详见STATE。不能用前置节点CI替代本次。
 
 2026-12-03最终本地回归：core187（含反馈26）、db115、shared205、Admin142、Bot专项21、反馈API31通过；全仓类型11/11、Admin生产构建及修改文件Biome/lint通过（3条既有警告）。最终Actions查询仍为空，不改写为Linux通过。
+
+## 2026-12-03 最新Linux验收（覆盖此前无run门禁）
+
+修补SHA6135b44的Linux全仓CI46931322084已成功：https://github.com/forfreek/tgbox/actions/runs/46931322084 。北京时间01:05:09—01:09:00，job约3分51秒，测试步骤2分35秒；check、全仓测试与脚本类型/测试均通过，无修改超时、断言或自动重试。仅说明此SHA本次通过，不能据一次成功保证长期无波动。先前无run记录保留为历史，不再是当前阻塞；随后只同步文档，最新头CI另核验。节点5开发与Linux验收完成，真实CPU/持续清理/客户端/生产备份与迁移仍按RELEASE门槛执行，未合并、部署或调整额度。
