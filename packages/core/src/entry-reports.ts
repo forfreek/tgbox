@@ -7,7 +7,7 @@ export type EntryReportPrincipal =
   | { kind: "telegram"; userId: number }
   | { kind: "anonymous"; sessionId: string };
 
-async function digest(secret: string, namespace: string, value: string) {
+export async function entryReportDigest(secret: string, namespace: string, value: string) {
   const encoder = new TextEncoder();
   const key = await crypto.subtle.importKey(
     "raw",
@@ -29,6 +29,7 @@ export async function submitEntryReport(
     principal: EntryReportPrincipal;
     trustedIp: string;
     identitySecret: string;
+    settingsValue?: string;
   },
 ): Promise<EntryReportResult> {
   const parsed = EntryReportInput.safeParse(input);
@@ -50,8 +51,8 @@ export async function submitEntryReport(
   }
   const value = principal.kind === "telegram" ? String(principal.userId) : principal.sessionId;
   const [key, ipKey] = await Promise.all([
-    digest(options.identitySecret, principal.kind, value),
-    digest(options.identitySecret, "ip", options.trustedIp),
+    entryReportDigest(options.identitySecret, principal.kind, value),
+    entryReportDigest(options.identitySecret, "ip", options.trustedIp),
   ]);
   return insertEntryReport(
     ctx.db,
@@ -64,5 +65,6 @@ export async function submitEntryReport(
     },
     policy.data,
     ctx.now(),
+    options.settingsValue,
   );
 }

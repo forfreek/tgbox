@@ -39,3 +39,14 @@
 2026-12-02 验证：core178/db114，全仓类型11/11与lint通过；最终专项17项复跑通过。全仓check受未修改文件CRLF影响，仅本节点9个代码文件Biome通过；Linux CI待核验。
 2026-12-02 节点1实现 dacf40f 已提交独立草稿 PR #112 https://github.com/forfreek/tgbox/pull/112 ，依赖 #111/base=codex/entry-report-plan；Linux CI结果另核验，未合并部署。
 2026-12-02 实现头8e4beb6的Linux CI46861478341全部通过：https://github.com/forfreek/tgbox/actions/runs/46861478341 ，包含lint/全仓类型/测试/脚本检查；Windows CRLF未通过不冒充本地check通过。文档相对链接11项、diff检查通过，源码审查复核身份边界、SQL原子守卫、整数ID复用与无公开入口。后续只文档记录提交，最新头CI须单独查。
+
+## 2026-12-02 节点2 API与验证码
+
+最新入口 C:/Users/123/tgbox-entry-report-api / codex/entry-report-api，base=节点1 codex/entry-report-data / ad62d4b，按 #111 → #112 → 本节点依赖合并。接口、SQL预算和限制见 [API](API.md)，实际结果以 STATE 为准。
+
+- 设置复用D1 settings但使用独立entry_report键；默认off/null，不复用或写入收录/搜索配额。每次读主库且no-store，最后SQL比对原始设置值，配置变化409要求刷新表单，解决跨Worker旧配置绕过。
+- 身份复用Telegram签名函数及黑名单；匿名另签HttpOnly会话，不把可清Cookie的会话数说成人数。CF连接IP规范化且只在实际Pseudo IPv4时使用IPv6备用头。
+- identity/session Secret配对HMAC标记固定，意外漂移503，避免静默重置配额。没有在线轮换功能，不能删标记强行放行。
+- 请求尝试预算固定分钟，真实报告配额滑动24小时；先预算/身份/幂等/报告预检，再验证，最后重复原子守卫。token哈希先占用补足供应商重放检测传播延迟；网络失败需新token，成功报告重试可返旧结果且不写入。
+- 节点2新增0030仅两个独立台账，不新增Cloudflare服务；clear函数有界但未调度。页面入口/后台权限/真实验证码成功验证不属于已完成项。
+- 本地API30、旧app-api63、Web集成38通过/容量1跳过，core串行178、db114及0030迁移1通过，全仓类型11/11和lint通过。首次并行运行内存不足及开发期修正保留STATE记录；未将中止的本地完整Web回归写为通过，Linux CI另核验。
