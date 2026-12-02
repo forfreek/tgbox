@@ -92,3 +92,5 @@ Bot5分钟tick在预算内加入4个清理语句，每表1000条，上限1000/5�
 2026-12-03节点5本地core26/API31/Bot21、最终类型11/11、Admin本地生产构建、lint通过，源码审查完成；独立PR及Linux CI待登记。开发期类型失败已修复，未改变超时或跳过检查。
 
 2026-12-03实现885134c已提交独立草稿PR #118 https://github.com/forfreek/tgbox/pull/118 ，base=codex/entry-report-admin，Linux CI待核验；不放行生产。
+
+2026-12-03当前main迁移最高0028，0032/0033须跟随本专题0029—0031。PR #118初始Actions事件尚无run，先记录并通过本次文档同步再触发，不伪造Linux验证结果。相对文档链接23项通过。

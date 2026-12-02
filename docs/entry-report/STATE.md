@@ -16,3 +16,5 @@
 
 恢复先读本文件；[PLAN](PLAN.md)、[MEMORY](MEMORY.md)、[PERFORMANCE](PERFORMANCE.md)、[RELEASE](RELEASE.md)。
 
+
+2026-12-03复核：PR #118 OPEN/DRAFT且可干净合并至#115分支；工作流active，但PR初次创建及同步后尚无Actions记录，不称CI通过。文档相对链接23项通过，main迁移目前最高0028，0032/0033在本依赖链内无编号冲突。
