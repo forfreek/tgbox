@@ -1,5 +1,15 @@
 # 当前状态
 
+## 2026-12-02 健康异常通知链
+
+本节为当前节点，后续2026-11-27段落是历史边界。工作树 C:/Users/123/tgbox-health-notifications，分支 codex/health-notifications，基线main 953367a。用户已授权开发交付，生产迁移/合并/部署未授权、未执行。独立草稿PR #109：https://github.com/forfreek/tgbox/pull/109 。最新远端CI按PR头提交检查核验。
+
+- 已完成新健康结果到现有审核群/管理员通道的通知连接、同事务outbox、按接收人去重/失败退避/429暂停、异常恢复和来源汇总。实现及上线操作单见NOTIFICATIONS.md。
+- 每15分钟有预算时最多2条接收人投递，预留最多11次子请求；保留USDT/广播优先。只通知复核，不隐藏/恢复条目、不测试机器人回复。
+- 最终数据库113项通过；Bot全量187项、core161项通过；最终schema和领取预算改动后的Bot通知专项7项通过；旧库升级1项、scripts类型检查、全仓typecheck11任务通过。初轮发现来源CAS依赖meta.changes=1，已改RETURNING并经回归修复。
+- 本地源码审查已核对事务、去重、租约/迟到确认、绑定/status保护、恢复收件人、429、请求预算及Secret日志保护。实现80e877d已通过Linux全仓CI [46835156588](https://github.com/forfreek/tgbox/actions/runs/46835156588)（格式/全仓类型、全仓测试、scripts类型与测试全部成功）；后续仅文档提交，PR头检查另核验。没有发送真实消息或修改生产数据/资源/AI设置，真实收件尚未验证。
+- 下一步：PR审查；等待明确生产授权后按操作单上线。历史健康专题阶段三/四未完成项保持。
+
 核验日期：2026-11-27，Asia/Shanghai。
 
 - 工作树C:/Users/123/tgbox-health-check，分支codex/health-check-stage1，基线main 31778c9。
