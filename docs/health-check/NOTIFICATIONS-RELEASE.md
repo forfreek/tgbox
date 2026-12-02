@@ -1,6 +1,6 @@
 # 健康通知生产发布记录
 
-2026-12-02，Asia/Shanghai。用户明确授权“pr推送部署”。记录工作树 C:/Users/123/tgbox-health-notifications-release，分支 codex/health-notifications-release；代码PR #109已合并至main e281b1aeb23285ade4dd6b67f268f1dca066a0fb。
+2026-12-02，Asia/Shanghai。用户明确授权“pr推送部署”。记录位于本地受控发布工作树（路径已脱敏），分支 codex/health-notifications-release；代码PR #109已合并至main e281b1aeb23285ade4dd6b67f268f1dca066a0fb。
 
 ## 发布前核验
 

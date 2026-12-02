@@ -1,6 +1,6 @@
 # 项目资料索引
 
-2026-12-02 健康通知PR #109已合并，0028/Bot已生产发布，16:30真实Cron通知首次投递成功；最新工作树 C:/Users/123/tgbox-health-notifications-release，分支 codex/health-notifications-release。恢复 [STATE](health-check/STATE.md#2026-12-02-通知链生产发布) 与 [发布记录](health-check/NOTIFICATIONS-RELEASE.md)；下方开发记录为历史。
+2026-12-02 健康通知PR #109已合并，0028/Bot已生产发布，16:30真实Cron通知首次投递成功；最新本地发布工作树（路径已脱敏），分支 codex/health-notifications-release。恢复 [STATE](health-check/STATE.md#2026-12-02-通知链生产发布) 与 [发布记录](health-check/NOTIFICATIONS-RELEASE.md)；下方开发记录为历史。
 
 2026-12-02 健康异常通知链修复草稿 [PR #109](https://github.com/forfreek/tgbox/pull/109)，工作树 C:/Users/123/tgbox-health-notifications，分支 codex/health-notifications。恢复先读 [健康检查STATE](health-check/STATE.md#2026-12-02-健康异常通知链)，阈值与上线操作单见 [NOTIFICATIONS](health-check/NOTIFICATIONS.md)。实现80e877d的Linux全仓CI46835156588通过。本节点仅开发交付，未生产迁移、合并、部署或发送真实消息。
 

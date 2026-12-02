@@ -3,11 +3,12 @@
 ## 2026-12-02 通知链发布记录
 
 - 用户明确授权合并部署；PR #109合并main e281b1a，0028成功应用（id28，16:20:41），原部署工作流target=bot 46840452408成功，Bot新版本于16:23:30接100%流量。独立记录工作树tgbox-health-notifications-release/分支codex/health-notifications-release；详见NOTIFICATIONS-RELEASE.md。
-- 生产绑定与源码plain_text一致，使用既有keep-vars工作流，未读取Secret值。发布后绑定/兼容日期/Cron、业务settings、AI设置/配额、人工摘要数和发布状态计数逐项一致。本机旧健康/证据/site_state备份在.codex/backups/tgbox/2026-12-02-health-notices，不入Git。
+- 生产绑定与源码plain_text一致，使用既有keep-vars工作流，未读取Secret值。发布后绑定/兼容日期/Cron、业务settings、AI设置/配额、人工摘要数和发布状态计数逐项一致。本机旧健康/证据/site_state备份保存在受控私有备份目录，精确路径不公开、不入Git。
 - 已有身份复核在16:30:42通过真实Cron投递成功，sent=1/failed=0、attempts=1、last_error=NULL，通知7次/共享总计42<=45且outcome=ok；16:25常规tick32请求通过。接收通道不变，只证明Telegram接受，不声称人工阅读。未改变来源退避、频率、发布状态或制造生产异常。迁移回填不确定记录只记一次观察；记录PR在STATE登记。
 - 发布记录为独立草稿PR #110：https://github.com/forfreek/tgbox/pull/110 ，仅改文档，git diff --check通过；最终CI以PR头检查为准，不将记录PR当再次部署。代码PR #109已合并上线。
 - 记录PR初轮CI46842366968在旧AI摘要admin.test.ts:328触发5000ms超时；保持原配置，单worker完整文件22项本地通过（13秒，tests2.51秒）。最终远端CI另按PR头核验，保留初轮失败证据，不将文档记录导致的全仓重跑超时混同线上异常。
 - PR #110的安全评论4766740271要求最小披露：公开发布记录只保留“账号与权限已核验/未读取Secret”结论，不复制账号标识、权限列表或部署UUID；STATE/MEMORY及PR描述同样遵守，细节查私有备份。已按此范围移除本节点新增副本；仅证实元数据披露，未报告Token正文。保留Git提交/工作流作为公开审计入口，旧提交及审查引用不因普通修补提交消失；未擅自重写Git历史、撤销凭据或修改生产配置。
+- 评论4766792743/4766792819的新增工作站路径一并脱敏：公开文档保留分支与相对恢复链接，本机原任务索引保留准确本地路径。定向检查覆盖本PR新增行，不以此声称清除了主分支既有历史文档或Git历史。
 
 ## 2026-12-02 通知链修复
 
