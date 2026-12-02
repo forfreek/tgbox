@@ -112,3 +112,5 @@ Bot5分钟tick在预算内加入4个清理语句，每表1000条，上限1000/5�
 2026-12-03依赖预审文档首提交fbf16ad交付草稿PR #119 https://github.com/forfreek/tgbox/pull/119 ，base=#118分支。23项本地相对链接及diff检查通过，无运行时代码修改，无生产操作。
 
 2026-12-03最终交付修正STATE额外EOF空行并重新检查diff；没有代码或生产变更。
+
+2026-12-03隔离集成工作树tgbox-entry-report-integration/分支codex/entry-report-integration，基于#119的b746447，本地合入main7504dda得到69a9ef8。main广告移除与反馈两岛/按交互加载都保留，无GitHub PR合并或生产操作；集成测试及CI见STATE/INTEGRATION，不能沿用前置CI。
