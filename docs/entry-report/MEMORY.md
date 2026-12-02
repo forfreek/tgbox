@@ -25,3 +25,15 @@
 
 2026-12-02 文档交付检查：9 个本地相对链接存在、git diff --check 通过；只提交专题文档和索引，不包含原入口用户修改。
 2026-12-02 已交付草稿 PR #111 https://github.com/forfreek/tgbox/pull/111 ，base=main；计划提交 eba897e，后续记录提交只同步交付状态。GitHub 首次推送因作者邮箱隐私保护拒绝，改用该账户现有 noreply 邮箱重建未推送提交后成功，未更改账户或仓库邮箱设置。CI 结果行动前重查。
+
+## 2026-12-02 节点 1 数据服务
+
+实施位于 C:/Users/123/tgbox-entry-report-data / codex/entry-report-data，依赖计划 PR #111；仅开发，未上线。完整身份、配额、保留、SQL 成本和 API 接入边界见 [DATA](DATA.md)。
+
+- entries 整数 ID 可能被 SQLite 复用；新增 subject UUID 映射、删除级联映射但保留报告快照，避免旧报告污染新条目。改名不改变当前 subject。
+- 去重/配额在同条 INSERT SELECT 内判断，subject 创建和报告写入在 D1 batch 事务内。不能用先查询计数再插入替代；外部验证码去重不能替代业务幂等。
+- daily 固定为滑动 24 小时；policy 显式输入，无默认生产值。匿名会话与 Telegram 命名空间分开，IP 只作辅助限额，另有全局有效报告上限。
+- 报告身份/IP 用 HMAC，不存原始标识。密钥需高熵且稳定；认证、IP 规范化及无效请求限流留至节点 2。保留目标 30 天，本节点只交付最多删 100 条的清理函数，不含调度，不能说已自动清理。
+- 提交服务不发通知、不抓 URL、不运行巡检/AI/构建、不改条目可见性。处理字段为仓储 CAS，管理员鉴权须在节点 4 接入。
+- 测试文件 packages/core/test/entry-reports.test.ts 与 packages/db/src/entry-reports-migration.test.ts；最终验证结果以 STATE 为准。曾出现 ID 复用回归测试 fixture 缺 updated_at，补齐 fixture 后通过，非运行时缺陷。
+2026-12-02 验证：core178/db114，全仓类型11/11与lint通过；最终专项17项复跑通过。全仓check受未修改文件CRLF影响，仅本节点9个代码文件Biome通过；Linux CI待核验。

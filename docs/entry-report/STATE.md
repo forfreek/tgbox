@@ -2,21 +2,16 @@
 
 核验日期：2026-12-02（Asia/Shanghai）。
 
-- 当前工作树：`C:/Users/123/tgbox-entry-report`。
-- 分支：`codex/entry-report-plan`；基线 `origin/main` / `e281b1a`（创建时只读 fetch 核验）。
-- 当前节点：0，计划文档交付。草稿 [PR #111](https://github.com/forfreek/tgbox/pull/111)，base=main；节点 1—6 均未开始。
-- 用户要求：详情页含移动/Mini App 增加失效反馈，视觉沿用现有页面；复用机器人环节、防滥用限额、Turnstile 后台手动开关；本轮列计划并保存项目记录。
-- 已完成：检查原入口差异、建立独立工作树、编写计划及容量评估记录、登记项目记忆与索引。
-- 本地检查：文档相对链接 9 项通过、git diff --check 通过，交付范围仅 docs/INDEX.md 与本专题 4 份文档；本节点无运行时代码，不运行功能测试，不声称功能通过。
-- 生产：未迁移、未创建/修改资源或 Secret、未部署、未发送消息。此前只读指标查询见 [CAPACITY](CAPACITY.md)。
-- 原入口 `C:/Users/123/tgbox` / `cursor/about-drop-awesome-list` 的已有源码及未跟踪文件保持，入口只追加本专题恢复说明；不提交其既有修改。
+- 工作树：C:/Users/123/tgbox-entry-report-data；分支 codex/entry-report-data。
+- 基线：计划分支 b0ed8e9，依赖草稿 PR #111；origin/main 核验 e281b1a。节点 1 独立堆叠 PR 待创建，base=codex/entry-report-plan，按 #111 → 本节点顺序合并。
+- 节点 0 已交付；节点 1 已实现数据契约、0029 migration、快照/实例 UUID、HMAC 身份、原子限额和幂等服务、处理状态 CAS、统计及有界清理；详见 [DATA](DATA.md)。节点 2—6 未开始。
+- 验证：core 全量 178 项、db 全量 114 项通过；最终守卫修改后 17 项专项复跑通过，含 1 项旧库 migration 在 db 全量内通过。全仓 typecheck 11/11 通过，lint 通过（3 条既有警告）；新增/修改代码 Biome 9 文件通过。全仓 pnpm check 被未修改文件的 Windows CRLF 格式差异阻断，未批量改格式；Linux CI 待核验。
+- 没有 API/UI/Turnstile/后台开关接入，不向公网暴露新操作。运行参数须显式传入，未写生产默认值或修改收录配额。
+- 未生产迁移、资源创建/修改、Secret 配置、部署、合并或发送真实通知。
+- 原入口源码/未跟踪文件保持。计划入口 C:/Users/123/tgbox-entry-report 及 C:/Users/123/tgbox 的索引追加最新恢复路径，不套用本节点进度到其他分支。
 
 ## 下一步
 
-等待后续实施指示，按 [PLAN](PLAN.md) 节点 1 先定义契约、身份策略和原子限额，再进入 API/验证码。各节点独立 PR；参数为候选值，不能当作用户已指定的生产配置。
+完成本节点检查和独立 PR 交付后等待后续指示，再进入节点 2 的身份适配/API/验证码。匿名会话签发、IP 规范化、配置持久化、无效请求限流和清理调度尚未接入；不能宣称匿名认证、30 天自动保留或验证码已完成。
 
-## 恢复路由
-
-- 实施顺序及验收：[PLAN](PLAN.md)。
-- 决策与源码入口：[MEMORY](MEMORY.md)。
-- 负载指标与能力边界：[CAPACITY](CAPACITY.md)。
+恢复先读本文件；实施按 [PLAN](PLAN.md)，决策见 [MEMORY](MEMORY.md)，契约/测试/回滚见 [DATA](DATA.md)，历史负载见 [CAPACITY](CAPACITY.md)。
