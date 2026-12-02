@@ -1,7 +1,6 @@
 ---
 import "@/styles/starwind.css";
 import { type SiteLocale, siteLocales } from "@tgbox/shared";
-import AdsterraSocialBar from "@/components/AdsterraSocialBar.astro";
 import Announcement from "@/components/layout/Announcement.astro";
 import BackToTop from "@/components/layout/BackToTop.astro";
 import Footer from "@/components/layout/Footer.astro";
@@ -194,8 +193,5 @@ const pagefindUrl = locale === "zh-hant" ? `${pagefindBase}/zh-hant` : pagefindB
     <script>
     import "@/scripts/motion.ts";
     </script>
-    {/* Page-level scripts that should sit just before </body>, e.g. TinyAdz on pages with a slot. */}
-    <slot name="before-body-end" />
-    <AdsterraSocialBar />
   </body>
 </html>
