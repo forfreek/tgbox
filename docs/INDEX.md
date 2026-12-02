@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-03失效反馈节点5恢复 C:/Users/123/tgbox-entry-report-verification，分支codex/entry-report-verification，依赖#115。先读[STATE](entry-report/STATE.md)，隔离SQL/耗时与清理约束见[PERFORMANCE](entry-report/PERFORMANCE.md)，待授权发布操作与未放行门槛见[RELEASE](entry-report/RELEASE.md)。未生产操作，PR/测试以STATE为准。
+
 2026-12-02失效反馈节点4独立草稿[PR #115](https://github.com/forfreek/tgbox/pull/115)，工作树C:/Users/123/tgbox-entry-report-admin，分支codex/entry-report-admin，依赖节点3草稿#114。先读[STATE](entry-report/STATE.md)，后台开关/分页/原子审计/通知重试与权限验收见[ADMIN](entry-report/ADMIN.md)，步骤见[PLAN](entry-report/PLAN.md)。f38427b的Linux全仓CI46887301705通过，随后仅补记录；节点5待指示，生产未变更。
 
 2026-12-02 健康异常通知链修复草稿 [PR #109](https://github.com/forfreek/tgbox/pull/109)，工作树 C:/Users/123/tgbox-health-notifications，分支 codex/health-notifications。恢复先读 [健康检查STATE](health-check/STATE.md#2026-12-02-健康异常通知链)，阈值与上线操作单见 [NOTIFICATIONS](health-check/NOTIFICATIONS.md)。实现80e877d的Linux全仓CI46835156588通过。本节点仅开发交付，未生产迁移、合并、部署或发送真实消息。

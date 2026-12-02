@@ -70,6 +70,8 @@
 
 ### 5：集成、性能与发布准备
 
+2026-12-03用户授权进入节点5，独立工作树C:/Users/123/tgbox-entry-report-verification，base=#115。新增清理调度、0032/0033及事务汇总、隔离容量回归；结果与限制见[PERFORMANCE](PERFORMANCE.md)，发布/回滚/未放行门槛见[RELEASE](RELEASE.md)。线上CPU与真实客户端等门槛保留，不把开发验收写成生产放行。
+
 2026-12-02节点4开发验收已完成：独立草稿[PR #115](https://github.com/forfreek/tgbox/pull/115)，实现/文档头f38427b的Linux全仓CI46887301705通过。本地core25/Bot21/Admin20/API31、类型11/11、Admin构建、Edge六组及无绕过鉴权验证通过，证据见ADMIN/STATE。节点5等待用户后续指示；节点6仍须单独授权。
 
 - 运行相关 db/core/shared/Web/Bot/Admin 测试、类型检查、lint、构建和 Linux CI；对状态机、身份、并发限额和开关做交叉审查。

@@ -1,5 +1,11 @@
 # 内容失效反馈项目记忆
 
+## 2026-12-03 节点5集成与发布准备
+
+工作树C:/Users/123/tgbox-entry-report-verification，基于6965f66，依赖#115；当前进度查STATE。新增0032清理时间索引、0033事务汇总，通知/后台不再每次GROUP BY原始报告。两个subject、10,000旧报告的隔离样本：通知rows_read 30065→4，后台60124→2；正常core写入多3行左右，成本口径见PERFORMANCE。没有把少subject样本外推成所有负载的固定成本。
+
+Bot5分钟tick在预算内加入4个清理语句，每表1000条，上限1000/5分钟不是实际保证。请求限额schema上限远超清理吞吐，发布须先选定并验证配置和积压，不能自行改限额或自动开启。通知只在无保留报告且旧于30天时清理，防止抹掉去重屏障；events随reports FK清理，totals触发器同步。CPU尚未取得，wall time不可替代；真实三端/供应商/持续峰值/备份与迁移窗口仍阻止放行。详见PERFORMANCE/RELEASE。
+
 ## 2026-12-02 节点4后台与管理员通知
 
 当前入口C:/Users/123/tgbox-entry-report-admin / codex/entry-report-admin，基线a5b2a98、依赖#114。完整契约及验证限制见[ADMIN](ADMIN.md)，易变进度以STATE为准。
@@ -82,3 +88,5 @@
 2026-12-02 节点3实现2af8034已交付独立草稿PR #114 https://github.com/forfreek/tgbox/pull/114 ，base=codex/entry-report-api，按#111→#112→#113→#114合并。Linux CI待核验；当前仅开发，不将后台界面或真实验证码写为完成。
 2026-12-02 首轮Linux CI46875972113只有Web构建断言失败：原约束详情仅一个SearchDialog岛，新ReportEntry成第二个。修复不放弃性能边界：新增client:report按hover/focus/press加载，保留未就绪的首次点击；没有交互时不加载React。构建契约精确允许SearchDialog/ReportEntry两岛且分别client:search/client:report，仍保留2个首屏外部模块、非React和原体积门槛。修复后原14项Edge及Web类型再次通过，新增冷点击专项和Linux复核待补。
 2026-12-02 最终实现a290ef5的Linux全仓CI46877659792 attempt2全部通过：https://github.com/forfreek/tgbox/actions/runs/46877659792/attempts/2 。attempt1既有快照支付方式测试5000ms超时，保持超时/CI原配置复跑成功；未抹去首轮岛数量失败。Edge最终15项（含冷点击）及定向Mini App2项通过，英文320px弹层交互console error/warn为空。节点3完成，节点4待指示，生产不变。
+
+2026-12-03节点5本地core26/API31/Bot21、最终类型11/11、Admin本地生产构建、lint通过，源码审查完成；独立PR及Linux CI待登记。开发期类型失败已修复，未改变超时或跳过检查。

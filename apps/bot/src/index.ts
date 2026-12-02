@@ -1,4 +1,5 @@
 import { runDueBroadcasts, runRefresh } from "@tgbox/core";
+import { maintainEntryReports } from "@tgbox/db";
 import { webhookCallback } from "grammy";
 import { createApp, createBot } from "./bot/index.ts";
 import { handleCryptoPayWebhook } from "./cryptopay.ts";
@@ -94,11 +95,27 @@ export default {
             console.error("health notice run failed; durable records retained");
           }
         }
+        // Reserve cleanup before optional notices; even a failed batch may have spent its budget.
+        let cleanup = 0;
+        if (spent + broadcast + notices + 4 <= 45) {
+          cleanup = 4;
+          try {
+            console.log(
+              "entry_report_cleanup",
+              JSON.stringify(await maintainEntryReports(app.db, controller.scheduledTime)),
+            );
+          } catch {
+            console.error("entry report cleanup failed; retry next tick");
+          }
+        }
         let reports = 0;
-        if (spent + broadcast + notices + REPORT_NOTICE_BUDGET <= 45) {
+        if (spent + broadcast + notices + cleanup + REPORT_NOTICE_BUDGET <= 45) {
           reports = REPORT_NOTICE_BUDGET;
           try {
-            const result = await runEntryReportNotices(app, 45 - spent - broadcast - notices);
+            const result = await runEntryReportNotices(
+              app,
+              45 - spent - broadcast - notices - cleanup,
+            );
             reports = result.subrequests;
             console.log("entry_report_notices", JSON.stringify(result));
           } catch {
@@ -109,7 +126,7 @@ export default {
           env,
           controller.scheduledTime,
           undefined,
-          spent + broadcast + notices + reports,
+          spent + broadcast + notices + cleanup + reports,
         );
         // One line per run in Workers Logs: the only record of what the cron did.
         console.log("refresh", JSON.stringify(result));
