@@ -96,3 +96,5 @@ Bot5分钟tick在预算内加入4个清理语句，每表1000条，上限1000/5�
 2026-12-03当前main迁移最高0028，0032/0033须跟随本专题0029—0031。PR #118初始Actions事件尚无run，先记录并通过本次文档同步再触发，不伪造Linux验证结果。相对文档链接23项通过。
 
 2026-12-03核验CI外部异常：本PR创建/同步/重开均无run，repo Actions开启、CI active、PR clean。官方状态事件121bhnw0ptrb报告Actions/Webhooks异常（UTC12-02 16:34），只记可能相关，不臆断PR根因；保留Linux补验门禁，禁止称全仓CI通过。
+
+2026-12-03最终本地回归：core187（含反馈26）、db115、shared205、Admin142、Bot专项21、反馈API31通过；全仓类型11/11、Admin生产构建及修改文件Biome/lint通过（3条既有警告）。最终Actions查询仍为空，不改写为Linux通过。

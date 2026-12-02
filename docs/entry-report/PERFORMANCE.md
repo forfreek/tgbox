@@ -33,3 +33,5 @@ apps/web/wrangler.jsonc的assets.run_worker_first仍仅/api/*和/r/*，普通详
 没有新增Containers、Queue或Worker。此实现仍适合现有静态分发+少量写API架构，但线上CPU、D1总负载、真实网络P95、验证码可达性、Telegram三端真机和长期清理积压均未独立验收，不做上线放行结论。[Workers官方指标](https://developers.cloudflare.com/workers/observability/metrics-and-analytics/)区分CPU与wall time；发布操作见[RELEASE](RELEASE.md)。
 
 验收状态：本地core26/API31/Bot21、类型11/11、Admin构建、修改文件Biome/lint通过。PR #118的Linux全仓CI尚未触发；GitHub官方同期报告Actions/Webhooks故障，详见STATE。不能用前置节点CI替代本次。
+
+2026-12-03最终本地回归：core187（含反馈26）、db115、shared205、Admin142、Bot专项21、反馈API31通过；全仓类型11/11、Admin生产构建及修改文件Biome/lint通过（3条既有警告）。最终Actions查询仍为空，不改写为Linux通过。
