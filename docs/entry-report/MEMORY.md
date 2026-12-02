@@ -66,3 +66,4 @@
 2026-12-02 全仓类型11/11通过；文档本地相对链接21项、diff检查通过。启动串行检查避免重现前节点并行内存不足；Linux CI待核验。读取Mini App launch时优先URL/已加载SDK，避免sessionStorage写入异常丢失可用的签名串。
 2026-12-02 节点3实现2af8034已交付独立草稿PR #114 https://github.com/forfreek/tgbox/pull/114 ，base=codex/entry-report-api，按#111→#112→#113→#114合并。Linux CI待核验；当前仅开发，不将后台界面或真实验证码写为完成。
 2026-12-02 首轮Linux CI46875972113只有Web构建断言失败：原约束详情仅一个SearchDialog岛，新ReportEntry成第二个。修复不放弃性能边界：新增client:report按hover/focus/press加载，保留未就绪的首次点击；没有交互时不加载React。构建契约精确允许SearchDialog/ReportEntry两岛且分别client:search/client:report，仍保留2个首屏外部模块、非React和原体积门槛。修复后原14项Edge及Web类型再次通过，新增冷点击专项和Linux复核待补。
+2026-12-02 最终实现a290ef5的Linux全仓CI46877659792 attempt2全部通过：https://github.com/forfreek/tgbox/actions/runs/46877659792/attempts/2 。attempt1既有快照支付方式测试5000ms超时，保持超时/CI原配置复跑成功；未抹去首轮岛数量失败。Edge最终15项（含冷点击）及定向Mini App2项通过，英文320px弹层交互console error/warn为空。节点3完成，节点4待指示，生产不变。

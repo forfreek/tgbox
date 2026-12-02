@@ -102,3 +102,4 @@
 ## 2026-12-02 节点3实施记录
 
 用户授权继续节点3；当前工作树 C:/Users/123/tgbox-entry-report-ui，分支codex/entry-report-ui，依赖#113。三语详情及Mini App列表/搜索入口、共用表单和按需验证码已开发，截图/行为/验收见 [UI](UI.md)。必要衔接：公开快照新增可选reportEntryId，经静态JSON及Pagefind传递；API新增可选expectedUsername并原子检查，避免ID复用导致误报，无新增migration。旧快照兼容，缺ID时提供详情/机器人帮助。发现原有英文320px顶部操作组溢出，仅增加换行。节点4—6仍等待指示，不接后台界面或生产发布。
+节点3开发验收完成：Edge最终15项、客户端3/API31/core反馈17/snapshot56、全仓类型11/11及Linux全仓CI46877659792 attempt2通过。首轮岛数量约束失败已通过按交互加载修补；随后快照既有5秒超时保持配置复跑通过，详细记录见STATE/UI。下一步节点4后台/管理员闭环等待指示，未生产部署。

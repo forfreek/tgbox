@@ -35,11 +35,11 @@ Browser 插件/对应技能不存在，按前端测试技能使用项目 Playwri
 | 框架报错层 | 未出现 Astro 错误覆盖层 |
 | 控制台/运行时 | 正常桌面及三语移动流程无 pageerror；外部请求按既有离线规则阻断，故障用例主动模拟失败，不当作生产错误 |
 | 视觉 | 已查看下方三个截图，桌面入口对齐底部链接行、表单一致圆角/色彩，移动无横向溢出、长表单提交可滚动到达 |
-| 交互 | 14项 E2E 最终复跑全部通过，含 Esc恢复焦点、必填校验、幂等重试、验证码开关/过期/失败、三语、Mini App签名头/搜索/BackButton、旧ID回退 |
+| 交互 | 15项 E2E 最终复跑全部通过（含冷启动点击），含 Esc恢复焦点、必填校验、幂等重试、验证码开关/过期/失败、三语、Mini App签名头/搜索/BackButton、旧ID回退 |
 
 代码验证：客户端3项、API31项、core反馈17项、snapshot全量56项通过，修改代码19文件Biome和lint通过（lint有3条既有警告）；全仓类型检查、Linux CI最终状态见 STATE。E2E不是生产API验证，不能替代这些代码测试。
 
-开发期曾修正 EntryView缺ID、loader类型及E2E参数元组类型。浏览器首轮发现语言自动跳转和测试脚本在隔离frame访问storage错误，已限定测试偏好/保护storage；原生dialog Tab到浏览器工具栏是正常行为，检查背景控件不获焦而非添加手工陷阱。英文320px原有顶部操作组溢出已最小修复，最终14项复跑通过。
+开发期曾修正 EntryView缺ID、loader类型及E2E参数元组类型。浏览器首轮发现语言自动跳转和测试脚本在隔离frame访问storage错误，已限定测试偏好/保护storage；原生dialog Tab到浏览器工具栏是正常行为，检查背景控件不获焦而非添加手工陷阱。英文320px原有顶部操作组溢出已最小修复，最终15项复跑通过。
 
 主要命令：`pnpm --filter @tgbox/web exec playwright test entry-report.spec.ts --workers=1`（设置Edge channel和artifact目录），`pnpm --filter @tgbox/web exec vitest run src/lib/report-client.test.ts`，`pnpm --filter @tgbox/web exec vitest run --config vitest.analytics.config.ts test/entry-report.integration.ts`，`pnpm --filter @tgbox/core exec vitest run test/entry-reports.test.ts`，`pnpm --filter @tgbox/snapshot test -- --no-file-parallelism`。源测试为 `apps/web/e2e/entry-report.spec.ts`，截图在本专题 evidence。
 
@@ -59,3 +59,5 @@ Browser 插件/对应技能不存在，按前端测试技能使用项目 Playwri
 ## 首轮 CI 后的加载策略修补
 
 2026-12-02 CI46875972113的Web构建性能测试拒绝第二个React岛。反馈岛现改用client:report：只有悬停、聚焦或点击入口才加载React；滚动到入口不加载。冷点击写入pending标记，hydrate后打开表单；脚本加载失败提供静态机器人帮助链接，不旁路写入。构建测试明确两个允许岛及各自交互指令，仍保留首屏仅motion/sticky两个模块和原6KB/1KB gzip预算。修复后14项Edge及Web类型通过；新增冷启动测试及最终CI以STATE为准。此修补没有改变后端配额、资源或生产开关。
+
+2026-12-02 最终：Edge15/15通过，Mini App末次签名读取路径定向2项通过；英文320px弹层回放控制台error/warn为空。实现头a290ef5的Linux全仓CI46877659792 attempt2通过：https://github.com/forfreek/tgbox/actions/runs/46877659792/attempts/2 。attempt1未修改的快照支付方式测试5000ms超时，保持配置复跑成功；保留两轮失败与修复记录，不把重试写成首次即通过。随后只同步文档。
