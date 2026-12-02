@@ -66,19 +66,16 @@ const otherLocales = isNotFoundPath(path)
       .filter((other) => other !== locale)
       .map((other) => ({ locale: other, href: alternatePaths(path)[other] }));
 const otherPaths = Object.fromEntries(otherLocales.map((other) => [other.locale, other.href]));
-// A remembered language wins before first paint; otherwise the browser's may earn a suggestion.
+// Follow the stored choice or browser language before first paint.
 const langScript =
   otherLocales.length > 0 &&
   `(() => {
-  const root = document.documentElement;
   let stored = null;
   try { stored = localStorage.getItem("locale"); } catch {}
-  const choice = (${langChoice.toString()})(stored, navigator.languages || [navigator.language], ${JSON.stringify(locale)});
+  const choice = (${langChoice.toString()})(stored, navigator.languages?.length ? navigator.languages : [navigator.language], ${JSON.stringify(locale)});
   const paths = ${JSON.stringify(otherPaths)};
   if (choice && "redirect" in choice) {
     location.replace(paths[choice.redirect] + location.search + location.hash);
-  } else if (choice) {
-    root.dataset.langSuggest = choice.suggest;
   }
 })();`;
 const pagefindBase = (import.meta.env.PUBLIC_PAGEFIND_URL ?? "/pagefind").replace(/\/$/, "");
