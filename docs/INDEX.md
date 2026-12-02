@@ -1,6 +1,6 @@
 # 项目资料索引
 
-2026-12-02 健康异常通知链修复工作树 C:/Users/123/tgbox-health-notifications，分支 codex/health-notifications。恢复先读 [健康检查STATE](health-check/STATE.md#2026-12-02-健康异常通知链)，阈值与上线操作单见 [NOTIFICATIONS](health-check/NOTIFICATIONS.md)。本节点仅开发交付，未生产迁移、合并、部署或发送真实消息。
+2026-12-02 健康异常通知链修复草稿 [PR #109](https://github.com/forfreek/tgbox/pull/109)，工作树 C:/Users/123/tgbox-health-notifications，分支 codex/health-notifications。恢复先读 [健康检查STATE](health-check/STATE.md#2026-12-02-健康异常通知链)，阈值与上线操作单见 [NOTIFICATIONS](health-check/NOTIFICATIONS.md)。实现80e877d的Linux全仓CI46835156588通过。本节点仅开发交付，未生产迁移、合并、部署或发送真实消息。
 
 2026-11-28搜索分析最终验收工作树C:/Users/123/tgbox-search-analytics-verification；恢复[STATE](search-analytics/STATE.md)，报告[VERIFICATION](search-analytics/VERIFICATION.md)、待确认[发布操作单](search-analytics/RELEASE.md)、当前[技术债](search-analytics/DEBT.md)。生产未修改；工具扫描ACL限制和真实站点验收门槛明确保留。
 

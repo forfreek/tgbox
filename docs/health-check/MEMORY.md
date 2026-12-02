@@ -8,6 +8,7 @@
 - 触发器副作用计入D1 meta.changes；compareAndSetSiteState已改RETURNING判断实际CAS行。回归证据为health-source.test.ts及数据库全套113项。不能再用meta.changes===1判断带触发器的主表写入。
 - 代码入口：packages/db/src/health-notices.ts、0028_health_notices.sql、apps/bot/src/health-notices.ts与index.ts。测试：db健康通知14项/来源3项、Bot通知7项（含scheduled与来源恢复文案）、scripts迁移1项；Bot全套187/core161通过，全仓typecheck11任务与scripts类型检查通过。Linux最终CI在STATE登记。
 - 发布边界及回填策略见NOTIFICATIONS.md：旧不确定回填仅一次观察、等新鲜复查；旧身份复核排队；不硬编码生产15+1历史快照。生产迁移/消息/部署未执行。独立工作树和分支见STATE。
+- 草稿PR #109：https://github.com/forfreek/tgbox/pull/109 。实现80e877d的Linux全仓CI 46835156588全部通过；最后补齐文档后的PR头检查另核验。复用这一证据时应区分代码提交和后续文档提交。
 
 2026-11-27，Asia/Shanghai。
 
