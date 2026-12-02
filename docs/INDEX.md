@@ -185,3 +185,4 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 2026-12-02 页面标题与浏览器语言自动选择：[状态](title-language/STATE.md)、[计划](title-language/PLAN.md)、[记忆](title-language/MEMORY.md)。
 
 2026-12-02 内容失效反馈与可切换 Turnstile 实施计划：独立工作树 C:/Users/123/tgbox-entry-report，分支 codex/entry-report-plan。恢复先读 [STATE](entry-report/STATE.md)，再按需读 [PLAN](entry-report/PLAN.md)、[MEMORY](entry-report/MEMORY.md)、[CAPACITY](entry-report/CAPACITY.md)。本节点仅计划，功能未实现、生产未变更；后续各节点独立 PR。
+草稿 PR #111：https://github.com/forfreek/tgbox/pull/111 ，base=main，未合并；本专题仍仅计划。
