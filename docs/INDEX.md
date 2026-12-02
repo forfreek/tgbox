@@ -218,3 +218,5 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 依赖预审独立草稿PR #119 https://github.com/forfreek/tgbox/pull/119 ，base=codex/entry-report-verification；先读本工作树STATE/PREFLIGHT。
 
 2026-12-03最新集成验证入口 C:/Users/123/tgbox-entry-report-integration，先读STATE及[INTEGRATION](entry-report/INTEGRATION.md)，本地合入main7504dda但未生产操作，PR/测试结果见状态。
+
+集成验证草稿PR #120 https://github.com/forfreek/tgbox/pull/120 ，依赖#119，当前测试/CI查STATE。

@@ -114,3 +114,5 @@ Bot5分钟tick在预算内加入4个清理语句，每表1000条，上限1000/5�
 2026-12-03最终交付修正STATE额外EOF空行并重新检查diff；没有代码或生产变更。
 
 2026-12-03隔离集成工作树tgbox-entry-report-integration/分支codex/entry-report-integration，基于#119的b746447，本地合入main7504dda得到69a9ef8。main广告移除与反馈两岛/按交互加载都保留，无GitHub PR合并或生产操作；集成测试及CI见STATE/INTEGRATION，不能沿用前置CI。
+
+2026-12-03集成记录首提交49640d0交付独立草稿PR #120 https://github.com/forfreek/tgbox/pull/120 ，base=#119分支；测试仍按集成SHA核验，生产未操作。

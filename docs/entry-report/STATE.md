@@ -2,7 +2,7 @@
 
 核验日期2026-12-03（Asia/Shanghai）。
 
-- 工作树C:/Users/123/tgbox-entry-report-integration，分支codex/entry-report-integration，基线#119的b746447，本地合入main7504dda得到69a9ef8。独立草稿PR待创建，base=codex/entry-report-preflight。
+- 工作树C:/Users/123/tgbox-entry-report-integration，分支codex/entry-report-integration，基线#119的b746447，本地合入main7504dda得到69a9ef8。独立草稿[PR #120](https://github.com/forfreek/tgbox/pull/120)，base=codex/entry-report-preflight，记录首提交49640d0。
 - 用户授权隔离集成验证；没有合并GitHub PR、变更生产main、迁移、设置资源/Secret、部署或发送真实消息。#117仍关闭。
 - main已有广告移除与反馈入口/交互加载契约已同时保留，详情/构建断言/索引自动合并无文本冲突。迁移0029—0033和CI稳定性修补保持；没有调高配额或增加容器。
 - 当前正在运行安装、全仓串行类型与测试；后续Admin构建、Web构建契约、反馈E2E及Linux CI结果按实际追加。不能用前置6135b44 CI代替本分支。
