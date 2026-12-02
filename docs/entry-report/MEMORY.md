@@ -51,3 +51,4 @@
 - 节点2新增0030仅两个独立台账，不新增Cloudflare服务；clear函数有界但未调度。页面入口/后台权限/真实验证码成功验证不属于已完成项。
 - 本地API30、旧app-api63、Web集成38通过/容量1跳过，core串行178、db114及0030迁移1通过，全仓类型11/11和lint通过。首次并行运行内存不足及开发期修正保留STATE记录；未将中止的本地完整Web回归写为通过，Linux CI另核验。
 2026-12-02 节点2实现 d913469 已提交独立草稿 PR #113 https://github.com/forfreek/tgbox/pull/113 ，base=codex/entry-report-data，依赖 #111/#112。文档链接15项通过，源码审查复核默认关闭、来源/会话/黑名单、限流、token重放、设置SQL守卫及密钥漂移；Linux CI待核验，生产未变更。
+2026-12-02 实现头9292f2b的Linux全仓CI46867558312全部通过：https://github.com/forfreek/tgbox/actions/runs/46867558312 ，覆盖完整Web/core/db等测试与脚本检查，弥补本地Web全量中止的验证缺口；不抹去本地内存不足记录。后续仅同步文档，最新头检查另核验；节点3等待指示，生产未变更。
