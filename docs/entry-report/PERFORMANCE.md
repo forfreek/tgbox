@@ -31,3 +31,5 @@
 apps/web/wrangler.jsonc的assets.run_worker_first仍仅/api/*和/r/*，普通详情静态分发未改；前置client:report仍只在交互后加载和读取配置，无浏览即反馈配置/验证码请求。Linux构建契约继续覆盖岛数量、交互加载与首屏模块预算。每次打开表单有1次no-store配置请求，匿名提交另有会话请求，开验证码才调用供应商；关闭验证码不移除预算检查。
 
 没有新增Containers、Queue或Worker。此实现仍适合现有静态分发+少量写API架构，但线上CPU、D1总负载、真实网络P95、验证码可达性、Telegram三端真机和长期清理积压均未独立验收，不做上线放行结论。[Workers官方指标](https://developers.cloudflare.com/workers/observability/metrics-and-analytics/)区分CPU与wall time；发布操作见[RELEASE](RELEASE.md)。
+
+验收状态：本地core26/API31/Bot21、类型11/11、Admin构建、修改文件Biome/lint通过。PR #118的Linux全仓CI尚未触发；GitHub官方同期报告Actions/Webhooks故障，详见STATE。不能用前置节点CI替代本次。
