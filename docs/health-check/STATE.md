@@ -1,5 +1,11 @@
 # 当前状态
 
+## 2026-12-02 通知链生产发布
+
+最新工作树 C:/Users/123/tgbox-health-notifications-release，分支 codex/health-notifications-release，基线main e281b1a。用户已明确授权“pr推送部署”；PR #109已合并，0028生产迁移已完成，Bot95b2330a于16:23:30接100%流量，原Web自动发布成功。发布记录见NOTIFICATIONS-RELEASE.md。以下开发节保留上线前历史边界。
+
+发布前备份、本地dry-run、main CI46840295095及runtime发布46840452408成功；保护读回全部保持。16:25常规tick成功（32子请求），16:30真实通知sent=1/failed=0（通知7次、共享总计42<=45）；D1首次投递成功、无错误。Telegram已接受，不冒充管理员已阅读。记录PR交付后登记。未改AI设置/配额、人工稿或条目发布状态，未人工伪造异常。
+
 ## 2026-12-02 健康异常通知链
 
 本节为当前节点，后续2026-11-27段落是历史边界。工作树 C:/Users/123/tgbox-health-notifications，分支 codex/health-notifications，基线main 953367a。用户已授权开发交付，生产迁移/合并/部署未授权、未执行。独立草稿PR #109：https://github.com/forfreek/tgbox/pull/109 。最新远端CI按PR头提交检查核验。

@@ -1,5 +1,11 @@
 # 决策与证据入口
 
+## 2026-12-02 通知链发布记录
+
+- 用户明确授权合并部署；PR #109合并main e281b1a，0028成功应用（id28，16:20:41），原部署工作流target=bot 46840452408成功，Bot95b2330a于16:23:30接100%流量。独立记录工作树tgbox-health-notifications-release/分支codex/health-notifications-release；详见NOTIFICATIONS-RELEASE.md。
+- 生产绑定与源码plain_text一致，使用既有keep-vars工作流，未读取Secret值。发布后绑定/兼容日期/Cron、业务settings、AI设置/配额、人工摘要数和发布状态计数逐项一致。本机旧健康/证据/site_state备份在.codex/backups/tgbox/2026-12-02-health-notices，不入Git。
+- 已有身份复核在16:30:42通过真实Cron投递成功，sent=1/failed=0、attempts=1、last_error=NULL，通知7次/共享总计42<=45且outcome=ok；16:25常规tick32请求通过。接收通道不变，只证明Telegram接受，不声称人工阅读。未改变来源退避、频率、发布状态或制造生产异常。迁移回填不确定记录只记一次观察；记录PR在STATE登记。
+
 ## 2026-12-02 通知链修复
 
 - 原通知随旧自动隐藏/恢复停用，新通知从entry_health和health_source_v1变化产生；公开网页诊断不修改发布状态。复用reviewRecipients及既有Bot token/管理员配置，不另建外部通知服务。
