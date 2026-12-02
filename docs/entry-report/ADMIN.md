@@ -29,7 +29,7 @@
 
 ## 本地验证与证据
 
-- core反馈及管理专项、Bot反馈/健康通知/收录回归、Admin鉴权/Origin、API31项、类型及Linux CI最终结果在STATE登记。源码审查覆盖权限、DTO、原子处理/审计、序号边界、通知并发/重试、cron预算、配置冲突和旧Worker兼容。
+- 本地core25、Bot21、Admin20、API31、全仓串行类型11/11、Admin本地生产构建、修改代码21文件Biome和lint通过（3条既有警告）。实现及文档头f38427b的[Linux全仓CI46887301705](https://github.com/forfreek/tgbox/actions/runs/46887301705)全部通过，覆盖完整测试和脚本检查；后续文档提交CI另核验。源码审查覆盖权限、DTO、原子处理/审计、序号边界、通知并发/重试、cron预算、配置冲突和旧Worker兼容。
 - Edge/Playwright真实Admin+D1流程6组通过：页面标题/真实渲染/无覆盖层；汇总与详情25+2分页及HTML文本化；27条处理/重复无操作/审计展示；两个开关重新加载持久化及关闭验证码限额不变；响应无密钥；390/320px页面无溢出及可键盘滚动。console/pageerror为空。
 - 独立8796实例在启动时关闭开发登录绕过：6个实际server functions（会话及新增5项）×4类无权身份均401；合法管理员GET成功，两项写操作缺Origin/跨源/null均403。没有借用开发绕过冒充权限验收。
 - Browser插件不在会话中，按frontend-testing-debugging使用项目Playwright及已安装Edge，无新增浏览器依赖。截图已实际查看，桌面/移动与既有后台风格一致；移动表格有意保留横向滚动，固定底栏沿用原外壳。供应商widget、Telegram真机和真实管理员消息仍未验证。
