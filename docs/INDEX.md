@@ -172,9 +172,15 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 
 2026-12-02 先补记已在线上的 Native Banner；随后用户授权把 Social Bar（key `9b067bd76d3b274abf91bc951fc26e85`，`https://bauval.org/14/{key}`，放在公共页 `</body>` 前）加进同一 PR，并合并、触发部署，不等待部署结束。不改首页横幅、#104、TinyAdz、AADS、AdSense、GTM，不进入 Mini App。恢复 [状态](adsterra/STATE.md)、[计划](adsterra/PLAN.md)、[记忆](adsterra/MEMORY.md)。工作树 `/workspace/tgbox-adsterra-native-docs`，分支 `codex/adsterra-native-banner-records`，基线 `origin/main`（`58f81c0`）。正式 PR #106 https://github.com/forfreek/tgbox/pull/106 。
 
+2026-12-02 用户要求移除已在线上的 Native Banner（key `bc093558556970a201ae5249c1d40a5d`，`https://bauval.org/21/{key}` + `container-{key}`），因其影响手机端布局。按用户确认仍视为线上单元；在最新 `origin/main`（`165746c`）、全部分支、线上首屏 HTML、已发布 GTM-5VXM285L 以及 Cloudflare Zaraz/Snippets/`tgbox-web` 中未找到可经 git 删除的注入代码，故本 PR 只记录请求与检索结果，并增加构建断言防止误植，不宣称站点已移除该广告。不改 Social Bar、首页横幅、#104、TinyAdz、AADS、AdSense、GTM、Mini App。恢复 [状态](adsterra/STATE.md)、[计划](adsterra/PLAN.md)、[记忆](adsterra/MEMORY.md)。工作树 `/workspace/tgbox-remove-adsterra-native`，分支 `codex/remove-adsterra-native-banner`，基线 `origin/main`（`165746c`）。正式 PR 待填；不合并、不部署。
+
 ## TinyAdz 广告接入
 
 2026-12-01 按用户指定的三个位置接入 TinyAdz 手动广告位，页面脚本 site id `6b0ed8466d8c8bff56d2757d`，生产 `data-test-mode="false"`，容器宽度自适应、不另放移动端标签。恢复 [状态](tinyadz/STATE.md)、[计划](tinyadz/PLAN.md)、[记忆](tinyadz/MEMORY.md)。工作树 `/workspace/tgbox-tinyadz`，分支 `codex/tinyadz-placements`，基线 `origin/main`。正式 PR #103 https://github.com/forfreek/tgbox/pull/103 ；不合并、不部署。
+
+## Bitmedia 广告
+
+2026-12-02 用户要求删除全部 `https://bitmedia.io/` 广告代码。仓库、全部分支、线上首屏 HTML、已发布 GTM-5VXM285L 与 Cloudflare Zaraz/Snippets/`tgbox-web` 中未见 `bitmedia.io` 或官方脚本域 `cdn.bmcdn6.com` / `cdn.bmcdn7.com` / `bitmediacdn.com`，故本节点只记录请求与检索结果，并增加构建断言防止误植，不宣称站点已移除该广告。与 Native Banner 移除记录放在同一 PR。不改 Social Bar、首页横幅、#104、TinyAdz、AADS、AdSense、GTM、Mini App。恢复 [状态](bitmedia/STATE.md)、[计划](bitmedia/PLAN.md)、[记忆](bitmedia/MEMORY.md)。工作树 `/workspace/tgbox-remove-adsterra-native`，分支 `codex/remove-adsterra-native-banner`，基线 `origin/main`（`165746c`）。正式 PR 待填；不合并、不部署。
 
 ## Google 核心收录
 

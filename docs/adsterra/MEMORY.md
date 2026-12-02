@@ -23,3 +23,15 @@
 - 首页 728×90 / 320×50 横幅已随 [PR #102](https://github.com/forfreek/tgbox/pull/102) 合并并部署。详情页 300×250 仍在未合并的 [PR #104](https://github.com/forfreek/tgbox/pull/104)，本次不改动。
 - 正式文档 PR #106：https://github.com/forfreek/tgbox/pull/106 ，记录提交 `4055666`。2026-12-02 交付，不合并、不部署。
 - 2026-12-02 用户授权把 Social Bar 加进同一份 [PR #106](https://github.com/forfreek/tgbox/pull/106)，并合并、触发部署，不等待部署结束。接入位置：公共页 `BaseLayout.astro` 在 `before-body-end` 插槽之后、`</body>` 之前；组件 `apps/web/src/components/AdsterraSocialBar.astro`，官方标签原样保留 `data-cfasync="false"` 与 `https://bauval.org/14/9b067bd76d3b274abf91bc951fc26e85`。不进入 Mini App（`AppLayout`）。不改首页横幅、未合并的 #104、TinyAdz、AADS、AdSense、GTM。
+
+## 2026-12-02 用户要求移除线上 Native Banner
+
+核验日期：2026-12-02。
+
+- 用户要求把已在线上的 Adsterra Native Banner 广告代码移除掉，原因仍是该单元影响手机端布局。目标单元不变：key `bc093558556970a201ae5249c1d40a5d`，官方 JSAsync 脚本 `https://bauval.org/21/bc093558556970a201ae5249c1d40a5d`，配套 `<div id="container-bc093558556970a201ae5249c1d40a5d"></div>`。`/21/` 自适应内容块与首页 `/22/` 横幅、公共页 `/14/` Social Bar 不是同一类单元。按用户确认，将该单元视为仍在线上；本次任务是定位真实注入路径并移除，而不是再写入一份标签。
+- 仓库检索：最新 `origin/main`（`165746c`，已含已合并的 #106 Social Bar）以及全部本地/远程分支中，该 key、`bauval.org/21/`、`container-bc093558556970a201ae5249c1d40a5d` 只出现在本专题文档，从未进入公共页或 Mini App 模板。历史里也没有 `AdsterraNative` 一类组件；已有组件仍是 `AdsterraBanner.astro`（首页 `/22/` 横幅）、`AdsterraSocialBar.astro`（公共页 `</body>` 前 `/14/` Social Bar），以及未合并 [PR #104](https://github.com/forfreek/tgbox/pull/104) 的 `AdsterraRectangle.astro`（详情 300×250，key `451f53c9cf87dcba1e4126dd49f3b455`）。本次不改这些文件，也不改 #104。
+- 线上首屏 HTML（2026-12-02，#106 部署已成功结束后拉取，含缓存 HIT 与 MISS）：`/`、`/en/`、`/zh-hant/`、`/rank/`、`/detail/durov/`、`/detail/telegram/`、`/donate/`、`/advertise/`、`/about/`、`/guides/`、`/channel/`、`/group/`、`/bot/`，以及 `www.tgsearch.app`（301 到 apex）均未见该 key、`/21/` 脚本或 `container-{key}`。首屏可见的 Adsterra 标签仍是首页 `/22/` 横幅与公共页 Social Bar；同时可见 TinyAdz、AADS、AdSense（`ca-pub-1797920702200847`）、GTM-5VXM285L。站点 JS 资源与 Social Bar 脚本本身也不包含该 Native Banner key。官方 `https://bauval.org/21/{key}` 脚本可以单独取到（单元在广告侧存在），但当前页面 HTML 未引用它。
+- 只读检查 GTM-5VXM285L 已发布容器（约 553KB）未见 `bauval.org`、adsterra 或该 key。Cloudflare（账号只读）：`tgsearch.app` 的 Zaraz `tools` 为空；Zone Snippets 数量为 0；无 HTML 改写/响应转换规则；动态重定向仅 `www.tgsearch.app` → `https://tgsearch.app`；`tgbox-web` 工人脚本与设置中无该 key、无 `bauval.org`、无 `HTMLRewriter`；Workers 路由由自定义域绑定到 `tgbox-web`，页面资源不经 `run_worker_first`（仅 `/api/*`、`/r/*`）；无相关 Pages 项目。公共页无 Service Worker / `noscript` GTM 注入该单元。
+- 因此本次无法在 git 可改路径中删除一条实际注入的标签，也不把「仓库文档里删掉记录」或空操作写成「站点已移除该广告」。构建测试补充断言公共页与 Mini App 产物不含该 key / `bauval.org/21/` / `container-{key}`，避免日后误植第二份；不改 Social Bar 与 `/22/` 横幅既有断言。
+- 若线上仍能看到该 Native Banner，剩余可疑路径需用浏览器跟进：首屏之后的客户端注入、未出现在已发布 `gtm.js` 中的 GTM 工作区/预览、Adsterra 后台对该单元的投放或其它仓库外控制台。本次不改 Cloudflare 控制台，不暂停广告后台单元，不合并、不部署。
+- 独立 PR 待填。不改首页横幅、Social Bar、未合并的 #104、TinyAdz、AADS、AdSense、GTM、Mini App、HTTP→HTTPS 重定向。

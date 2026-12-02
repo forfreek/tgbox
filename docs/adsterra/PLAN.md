@@ -23,3 +23,13 @@
 1. 在公共页 `BaseLayout` 的 `</body>` 前接入用户提供的 Social Bar 官方标签（key `9b067bd76d3b274abf91bc951fc26e85`），放在页面级 `before-body-end` 插槽之后，保证紧挨 `</body>`。
 2. 不接入 Mini App，不改动首页横幅、#104、TinyAdz、AADS、AdSense、GTM。补充构建契约测试。
 3. 同步本专题文档与 `docs/INDEX.md`，提交到已有 PR #106，随后按授权合并并触发自动部署；不等待部署跑完。
+
+
+## 2026-12-02 按授权移除线上 Native Banner
+
+核验日期：2026-12-02。
+
+1. 按用户要求移除已在线上的 Adsterra Native Banner（key `bc093558556970a201ae5249c1d40a5d`，`https://bauval.org/21/{key}` + `div#container-{key}`），原因是该单元影响手机端布局。只移除这一条，不改 Social Bar、首页 `/22/` 横幅、未合并的 #104、TinyAdz、AADS、AdSense、GTM、Mini App。
+2. 从最新 `origin/main` 拉独立分支，完整检索仓库、线上首屏 HTML，以及可只读检查的 GTM / Cloudflare（Zaraz、Snippets、Workers、转换规则）。若找到 git 可改的注入路径，只删除该标签并补测试与文档。
+3. 本次检索未在仓库模板或可经 git 变更的注入路径中定位到该标签（仅专题文档有记录）。因此本节点不虚构「已从站点删掉代码」；文档记录移除请求与检索范围，构建测试锁定产物不含该 `/21/` 单元。线上若仍可见，需在浏览器或广告/标签管理后台继续定位，不在未授权时改控制台。
+4. 本节点做 Biome、相关构建测试与 `git diff --check`。独立 PR 交付；不合并、不部署，也不等待 CI。
