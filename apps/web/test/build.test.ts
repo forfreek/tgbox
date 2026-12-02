@@ -1165,6 +1165,8 @@ describe("site build from snapshot data", () => {
   test("every internal link on every page points to a built file", () => {
     const pages = allFiles(client).filter((file) => file.endsWith(".html"));
     const missing = new Set<string>();
+    // Build output is immutable during this check; shared navigation repeats the same targets.
+    const targets = new Map<string, boolean>();
     for (const file of pages) {
       // <template> rows are filled in by scripts, so their placeholder links are not real targets.
       const page = readFileSync(file, "utf8").replace(/<template[\s\S]*?<\/template>/g, "");
@@ -1173,7 +1175,8 @@ describe("site build from snapshot data", () => {
         // /go/ query links, the Pagefind bundle, JSON pools and the promo counter aren't pages.
         if (/^\/(go|pagefind|data|r)\//.test(target)) continue;
         const resolved = path.join(client, target.endsWith("/") ? `${target}index.html` : target);
-        if (!existsSync(resolved)) missing.add(`${path.relative(client, file)} → ${href}`);
+        if (!targets.has(resolved)) targets.set(resolved, existsSync(resolved));
+        if (!targets.get(resolved)) missing.add(`${path.relative(client, file)} → ${href}`);
       }
     }
     expect([...missing]).toEqual([]);
