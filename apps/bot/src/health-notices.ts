@@ -30,8 +30,11 @@ export function healthNoticeText(n: HealthNotice, adminUrl: string) {
   const target = source
     ? n.subject.slice("health_source_v1:".length)
     : `@${n.binding.split(":")[0]}`;
-  const reason =
-    healthReasonLabels[n.reason as keyof typeof healthReasonLabels] ?? "检查来源连续失败";
+  const reason = source
+    ? n.state === "accessible"
+      ? "检查来源恢复正常解析"
+      : "检查来源连续失败"
+    : (healthReasonLabels[n.reason as keyof typeof healthReasonLabels] ?? "需人工复核");
   return [
     title,
     target,

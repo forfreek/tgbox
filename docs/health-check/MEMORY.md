@@ -6,7 +6,7 @@
 - 0028用D1事务内触发器写subjects/events；准备/领取均核对当前episode、binding及status。来源故障不逐条发通知；一般不确定2次/30分钟、来源2次/5分钟、身份异常立即排队。严重程度升级保留同一连续异常episode，使恢复可覆盖升级前已经收到异常的人。
 - event_id/chat_id台账保存部分成功，2分钟租约、10秒HTTP超时、token栅栏；指数退避最高6小时，429至少等待供应商retry_after并暂停本链。Telegram接受而本地确认前崩溃仍可能重复，保留事件编号，不承诺恰好一次。
 - 触发器副作用计入D1 meta.changes；compareAndSetSiteState已改RETURNING判断实际CAS行。回归证据为health-source.test.ts及数据库全套113项。不能再用meta.changes===1判断带触发器的主表写入。
-- 代码入口：packages/db/src/health-notices.ts、0028_health_notices.sql、apps/bot/src/health-notices.ts与index.ts。测试：db健康通知14项/来源3项、Bot通知6项（含scheduled）、scripts迁移1项；Bot全套187/core161通过，全仓typecheck11任务与scripts类型检查通过。Linux最终CI在STATE登记。
+- 代码入口：packages/db/src/health-notices.ts、0028_health_notices.sql、apps/bot/src/health-notices.ts与index.ts。测试：db健康通知14项/来源3项、Bot通知7项（含scheduled与来源恢复文案）、scripts迁移1项；Bot全套187/core161通过，全仓typecheck11任务与scripts类型检查通过。Linux最终CI在STATE登记。
 - 发布边界及回填策略见NOTIFICATIONS.md：旧不确定回填仅一次观察、等新鲜复查；旧身份复核排队；不硬编码生产15+1历史快照。生产迁移/消息/部署未执行。独立工作树和分支见STATE。
 
 2026-11-27，Asia/Shanghai。

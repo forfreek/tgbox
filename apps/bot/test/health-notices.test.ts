@@ -9,7 +9,7 @@ import {
 import { HEALTH_POLICY_VERSION, settingsDefaults } from "@tgbox/shared";
 import { beforeEach, expect, test, vi } from "vitest";
 import { createApp } from "../src/bot/index.ts";
-import { HEALTH_NOTICE_BUDGET, runHealthNotices } from "../src/health-notices.ts";
+import { HEALTH_NOTICE_BUDGET, healthNoticeText, runHealthNotices } from "../src/health-notices.ts";
 import { startHarness } from "./bot/harness.ts";
 
 const db = createDb(env.DB),
@@ -76,6 +76,25 @@ beforeEach(async () => {
       ok: true,
       result: { message_id: 1, date: 0, chat: { id: b.chat_id, type: "private" }, text: b.text },
     });
+});
+
+test("source recovery text describes the recovery rather than the previous failure", () => {
+  const text = healthNoticeText(
+    {
+      event_id: "source:recovery",
+      chat_id: "10",
+      subject: "health_source_v1:tme_profile",
+      binding: "health_source_v1:tme_profile",
+      state: "accessible",
+      reason: "source_health",
+      first_at: T,
+      last_at: T + 1,
+      attempts: 0,
+    },
+    "https://admin.example",
+  );
+  expect(text).toContain("检查来源恢复正常解析");
+  expect(text).not.toContain("连续失败");
 });
 
 test("uses the configured review chat and sends each event once", async () => {
