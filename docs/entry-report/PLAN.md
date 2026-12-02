@@ -119,3 +119,5 @@
 2026-12-03独立文档节点审查依赖与关闭态发布顺序，工作树tgbox-entry-report-preflight；见[PREFLIGHT](PREFLIGHT.md)。合并会自动部署Web，不能在无生产影响授权时执行；前置CI/merge-tree不替代合并后整体验证。
 
 2026-12-03开始独立隔离集成验证节点，base=#119，本地整合main7504dda；见[INTEGRATION](INTEGRATION.md)。全仓、构建契约、E2E及Linux CI完成后记录，不把本地git merge等同于生产main合并。
+
+2026-12-03集成节点#120本地验证完成，具体包数与初轮失败/修补见STATE和INTEGRATION。Linux集成CI仍无run，前置#118不替代；生产操作门槛保持。

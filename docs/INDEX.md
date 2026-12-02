@@ -220,3 +220,5 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 2026-12-03最新集成验证入口 C:/Users/123/tgbox-entry-report-integration，先读STATE及[INTEGRATION](entry-report/INTEGRATION.md)，本地合入main7504dda但未生产操作，PR/测试结果见状态。
 
 集成验证草稿PR #120 https://github.com/forfreek/tgbox/pull/120 ，依赖#119，当前测试/CI查STATE。
+
+2026-12-03集成#120的b19c879已完成本地10包/类型/构建/E2E/脚本验证，Linux待触发；源代码已整合main7504dda，未生产部署。详见本工作树STATE/INTEGRATION。
