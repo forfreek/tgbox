@@ -6,6 +6,7 @@
 - 生产绑定与源码plain_text一致，使用既有keep-vars工作流，未读取Secret值。发布后绑定/兼容日期/Cron、业务settings、AI设置/配额、人工摘要数和发布状态计数逐项一致。本机旧健康/证据/site_state备份在.codex/backups/tgbox/2026-12-02-health-notices，不入Git。
 - 已有身份复核在16:30:42通过真实Cron投递成功，sent=1/failed=0、attempts=1、last_error=NULL，通知7次/共享总计42<=45且outcome=ok；16:25常规tick32请求通过。接收通道不变，只证明Telegram接受，不声称人工阅读。未改变来源退避、频率、发布状态或制造生产异常。迁移回填不确定记录只记一次观察；记录PR在STATE登记。
 - 发布记录为独立草稿PR #110：https://github.com/forfreek/tgbox/pull/110 ，仅改文档，git diff --check通过；最终CI以PR头检查为准，不将记录PR当再次部署。代码PR #109已合并上线。
+- 记录PR初轮CI46842366968在旧AI摘要admin.test.ts:328触发5000ms超时；保持原配置，单worker完整文件22项本地通过（13秒，tests2.51秒）。最终远端CI另按PR头核验，保留初轮失败证据，不将文档记录导致的全仓重跑超时混同线上异常。
 
 ## 2026-12-02 通知链修复
 

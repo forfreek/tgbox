@@ -6,6 +6,8 @@
 
 发布前备份、本地dry-run、main CI46840295095及runtime发布46840452408成功；保护读回全部保持。16:25常规tick成功（32子请求），16:30真实通知sent=1/failed=0（通知7次、共享总计42<=45）；D1首次投递成功、无错误。Telegram已接受，不冒充管理员已阅读。发布记录独立草稿 [PR #110](https://github.com/forfreek/tgbox/pull/110)，文档检查通过，远端CI按PR最新头核验。未改AI设置/配额、人工稿或条目发布状态，未人工伪造异常。
 
+记录PR初轮CI46842366968的既有AI摘要admin测试超时5000ms，未改配置本地单worker复跑该文件22项通过；详见发布报告。此记录节点只改文档，最后远端状态按PR头核验，不能把初轮超时当通过或生产发布失败。
+
 ## 2026-12-02 健康异常通知链
 
 本节为当前节点，后续2026-11-27段落是历史边界。工作树 C:/Users/123/tgbox-health-notifications，分支 codex/health-notifications，基线main 953367a。用户已授权开发交付，生产迁移/合并/部署未授权、未执行。独立草稿PR #109：https://github.com/forfreek/tgbox/pull/109 。最新远端CI按PR头提交检查核验。
