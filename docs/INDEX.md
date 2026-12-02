@@ -187,3 +187,7 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 2026-12-01 只让 Google 收录已确认的核心页，其他搜索引擎不受这条新限制。恢复 [状态](google-seo/STATE.md)、[计划](google-seo/PLAN.md)、[记忆](google-seo/MEMORY.md)。工作树 `/workspace/tgbox-google-seo`，分支 `codex/google-core-index`，基线 `main`。草稿 PR #101 https://github.com/forfreek/tgbox/pull/101 。2026-12-01 范围变更为目录页仍给 Google 收录，各条详情页先不对 Google 收录；随后确认赞助页和隐私政策也给 Google 收录。不合并、不部署；本次不向 Search Console 提交 sitemap。
 
 2026-12-02 页面标题与浏览器语言自动选择：[状态](title-language/STATE.md)、[计划](title-language/PLAN.md)、[记忆](title-language/MEMORY.md)。
+
+## 搜索增强（2026-12-03）
+
+恢复先读 [STATE](search-enhancement/STATE.md)，实施与评测见 [PLAN](search-enhancement/PLAN.md)，决策见 [MEMORY](search-enhancement/MEMORY.md)。独立工作树 C:/Users/123/tgbox-search-enhancement；本节点为计划与100条合成Bot SQL基线，未改运行时或生产。

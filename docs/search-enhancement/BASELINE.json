@@ -1,0 +1,851 @@
+{
+  "scope": "Synthetic single-target Bot SQL reproduction; not production accuracy or Pagefind coverage",
+  "node": "v24.14.0",
+  "sqlite": "3.51.2",
+  "count": 100,
+  "hitAt3": 47,
+  "categories": {
+    "title": {
+      "cases": 10,
+      "hitAt3": 10
+    },
+    "username": {
+      "cases": 10,
+      "hitAt3": 10
+    },
+    "handle": {
+      "cases": 10,
+      "hitAt3": 0
+    },
+    "url": {
+      "cases": 10,
+      "hitAt3": 0
+    },
+    "traditional": {
+      "cases": 10,
+      "hitAt3": 0
+    },
+    "multiword": {
+      "cases": 10,
+      "hitAt3": 0
+    },
+    "english": {
+      "cases": 10,
+      "hitAt3": 7
+    },
+    "intent": {
+      "cases": 10,
+      "hitAt3": 0
+    },
+    "short": {
+      "cases": 10,
+      "hitAt3": 10
+    },
+    "case": {
+      "cases": 10,
+      "hitAt3": 10
+    }
+  },
+  "results": [
+    {
+      "id": 1,
+      "category": "title",
+      "query": "软件资源分享频道",
+      "expected": 1,
+      "returned": [1],
+      "rank": 1
+    },
+    {
+      "id": 2,
+      "category": "username",
+      "query": "software_demo",
+      "expected": 1,
+      "returned": [1],
+      "rank": 1
+    },
+    {
+      "id": 3,
+      "category": "handle",
+      "query": "@software_demo",
+      "expected": 1,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 4,
+      "category": "url",
+      "query": "https://t.me/software_demo",
+      "expected": 1,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 5,
+      "category": "traditional",
+      "query": "軟體資源分享頻道",
+      "expected": 1,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 6,
+      "category": "multiword",
+      "query": "软件 频道",
+      "expected": 1,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 7,
+      "category": "english",
+      "query": "software",
+      "expected": 1,
+      "returned": [1],
+      "rank": 1
+    },
+    {
+      "id": 8,
+      "category": "intent",
+      "query": "找免费电脑工具",
+      "expected": 1,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 9,
+      "category": "short",
+      "query": "软件",
+      "expected": 1,
+      "returned": [1],
+      "rank": 1
+    },
+    {
+      "id": 10,
+      "category": "case",
+      "query": "SOFTWARE_DEMO",
+      "expected": 1,
+      "returned": [1],
+      "rank": 1
+    },
+    {
+      "id": 11,
+      "category": "title",
+      "query": "人工智能资讯频道",
+      "expected": 2,
+      "returned": [2],
+      "rank": 1
+    },
+    {
+      "id": 12,
+      "category": "username",
+      "query": "ainews_demo",
+      "expected": 2,
+      "returned": [2],
+      "rank": 1
+    },
+    {
+      "id": 13,
+      "category": "handle",
+      "query": "@ainews_demo",
+      "expected": 2,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 14,
+      "category": "url",
+      "query": "https://t.me/ainews_demo",
+      "expected": 2,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 15,
+      "category": "traditional",
+      "query": "人工智能資訊頻道",
+      "expected": 2,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 16,
+      "category": "multiword",
+      "query": "人工智能 频道",
+      "expected": 2,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 17,
+      "category": "english",
+      "query": "AI news",
+      "expected": 2,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 18,
+      "category": "intent",
+      "query": "每天看大模型行业动态",
+      "expected": 2,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 19,
+      "category": "short",
+      "query": "人工",
+      "expected": 2,
+      "returned": [2],
+      "rank": 1
+    },
+    {
+      "id": 20,
+      "category": "case",
+      "query": "AINEWS_DEMO",
+      "expected": 2,
+      "returned": [2],
+      "rank": 1
+    },
+    {
+      "id": 21,
+      "category": "title",
+      "query": "Python编程学习群",
+      "expected": 3,
+      "returned": [3],
+      "rank": 1
+    },
+    {
+      "id": 22,
+      "category": "username",
+      "query": "python_demo",
+      "expected": 3,
+      "returned": [3],
+      "rank": 1
+    },
+    {
+      "id": 23,
+      "category": "handle",
+      "query": "@python_demo",
+      "expected": 3,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 24,
+      "category": "url",
+      "query": "https://t.me/python_demo",
+      "expected": 3,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 25,
+      "category": "traditional",
+      "query": "Python編程學習群",
+      "expected": 3,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 26,
+      "category": "multiword",
+      "query": "Python 学习",
+      "expected": 3,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 27,
+      "category": "english",
+      "query": "Python",
+      "expected": 3,
+      "returned": [3],
+      "rank": 1
+    },
+    {
+      "id": 28,
+      "category": "intent",
+      "query": "想学蟒蛇语言开发",
+      "expected": 3,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 29,
+      "category": "short",
+      "query": "Py",
+      "expected": 3,
+      "returned": [3],
+      "rank": 1
+    },
+    {
+      "id": 30,
+      "category": "case",
+      "query": "PYTHON_DEMO",
+      "expected": 3,
+      "returned": [3],
+      "rank": 1
+    },
+    {
+      "id": 31,
+      "category": "title",
+      "query": "电子书阅读频道",
+      "expected": 4,
+      "returned": [4],
+      "rank": 1
+    },
+    {
+      "id": 32,
+      "category": "username",
+      "query": "ebooks_demo",
+      "expected": 4,
+      "returned": [4],
+      "rank": 1
+    },
+    {
+      "id": 33,
+      "category": "handle",
+      "query": "@ebooks_demo",
+      "expected": 4,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 34,
+      "category": "url",
+      "query": "https://t.me/ebooks_demo",
+      "expected": 4,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 35,
+      "category": "traditional",
+      "query": "電子書閱讀頻道",
+      "expected": 4,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 36,
+      "category": "multiword",
+      "query": "电子书 频道",
+      "expected": 4,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 37,
+      "category": "english",
+      "query": "ebooks",
+      "expected": 4,
+      "returned": [4],
+      "rank": 1
+    },
+    {
+      "id": 38,
+      "category": "intent",
+      "query": "寻找数字图书资源",
+      "expected": 4,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 39,
+      "category": "short",
+      "query": "电子",
+      "expected": 4,
+      "returned": [4],
+      "rank": 1
+    },
+    {
+      "id": 40,
+      "category": "case",
+      "query": "EBOOKS_DEMO",
+      "expected": 4,
+      "returned": [4],
+      "rank": 1
+    },
+    {
+      "id": 41,
+      "category": "title",
+      "query": "PDF文件处理机器人",
+      "expected": 5,
+      "returned": [5],
+      "rank": 1
+    },
+    {
+      "id": 42,
+      "category": "username",
+      "query": "pdf_demo",
+      "expected": 5,
+      "returned": [5],
+      "rank": 1
+    },
+    {
+      "id": 43,
+      "category": "handle",
+      "query": "@pdf_demo",
+      "expected": 5,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 44,
+      "category": "url",
+      "query": "https://t.me/pdf_demo",
+      "expected": 5,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 45,
+      "category": "traditional",
+      "query": "PDF文件處理機器人",
+      "expected": 5,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 46,
+      "category": "multiword",
+      "query": "PDF 机器人",
+      "expected": 5,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 47,
+      "category": "english",
+      "query": "PDF",
+      "expected": 5,
+      "returned": [5],
+      "rank": 1
+    },
+    {
+      "id": 48,
+      "category": "intent",
+      "query": "合并拆分文档工具",
+      "expected": 5,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 49,
+      "category": "short",
+      "query": "PD",
+      "expected": 5,
+      "returned": [5],
+      "rank": 1
+    },
+    {
+      "id": 50,
+      "category": "case",
+      "query": "PDF_DEMO",
+      "expected": 5,
+      "returned": [5],
+      "rank": 1
+    },
+    {
+      "id": 51,
+      "category": "title",
+      "query": "英语口语学习群",
+      "expected": 6,
+      "returned": [6],
+      "rank": 1
+    },
+    {
+      "id": 52,
+      "category": "username",
+      "query": "english_demo",
+      "expected": 6,
+      "returned": [6],
+      "rank": 1
+    },
+    {
+      "id": 53,
+      "category": "handle",
+      "query": "@english_demo",
+      "expected": 6,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 54,
+      "category": "url",
+      "query": "https://t.me/english_demo",
+      "expected": 6,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 55,
+      "category": "traditional",
+      "query": "英語口語學習群",
+      "expected": 6,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 56,
+      "category": "multiword",
+      "query": "英语 学习",
+      "expected": 6,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 57,
+      "category": "english",
+      "query": "English",
+      "expected": 6,
+      "returned": [6],
+      "rank": 1
+    },
+    {
+      "id": 58,
+      "category": "intent",
+      "query": "练习外语会话",
+      "expected": 6,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 59,
+      "category": "short",
+      "query": "英语",
+      "expected": 6,
+      "returned": [6],
+      "rank": 1
+    },
+    {
+      "id": 60,
+      "category": "case",
+      "query": "ENGLISH_DEMO",
+      "expected": 6,
+      "returned": [6],
+      "rank": 1
+    },
+    {
+      "id": 61,
+      "category": "title",
+      "query": "开源项目分享频道",
+      "expected": 7,
+      "returned": [7],
+      "rank": 1
+    },
+    {
+      "id": 62,
+      "category": "username",
+      "query": "opensource_demo",
+      "expected": 7,
+      "returned": [7],
+      "rank": 1
+    },
+    {
+      "id": 63,
+      "category": "handle",
+      "query": "@opensource_demo",
+      "expected": 7,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 64,
+      "category": "url",
+      "query": "https://t.me/opensource_demo",
+      "expected": 7,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 65,
+      "category": "traditional",
+      "query": "開源項目分享頻道",
+      "expected": 7,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 66,
+      "category": "multiword",
+      "query": "开源 频道",
+      "expected": 7,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 67,
+      "category": "english",
+      "query": "open source",
+      "expected": 7,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 68,
+      "category": "intent",
+      "query": "发现代码仓库",
+      "expected": 7,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 69,
+      "category": "short",
+      "query": "开源",
+      "expected": 7,
+      "returned": [7],
+      "rank": 1
+    },
+    {
+      "id": 70,
+      "category": "case",
+      "query": "OPENSOURCE_DEMO",
+      "expected": 7,
+      "returned": [7],
+      "rank": 1
+    },
+    {
+      "id": 71,
+      "category": "title",
+      "query": "摄影作品交流群",
+      "expected": 8,
+      "returned": [8],
+      "rank": 1
+    },
+    {
+      "id": 72,
+      "category": "username",
+      "query": "photo_demo",
+      "expected": 8,
+      "returned": [8],
+      "rank": 1
+    },
+    {
+      "id": 73,
+      "category": "handle",
+      "query": "@photo_demo",
+      "expected": 8,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 74,
+      "category": "url",
+      "query": "https://t.me/photo_demo",
+      "expected": 8,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 75,
+      "category": "traditional",
+      "query": "攝影作品交流群",
+      "expected": 8,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 76,
+      "category": "multiword",
+      "query": "摄影 群",
+      "expected": 8,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 77,
+      "category": "english",
+      "query": "photography",
+      "expected": 8,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 78,
+      "category": "intent",
+      "query": "交流拍照技巧",
+      "expected": 8,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 79,
+      "category": "short",
+      "query": "摄影",
+      "expected": 8,
+      "returned": [8],
+      "rank": 1
+    },
+    {
+      "id": 80,
+      "category": "case",
+      "query": "PHOTO_DEMO",
+      "expected": 8,
+      "returned": [8],
+      "rank": 1
+    },
+    {
+      "id": 81,
+      "category": "title",
+      "query": "电影资讯频道",
+      "expected": 9,
+      "returned": [9],
+      "rank": 1
+    },
+    {
+      "id": 82,
+      "category": "username",
+      "query": "movies_demo",
+      "expected": 9,
+      "returned": [9],
+      "rank": 1
+    },
+    {
+      "id": 83,
+      "category": "handle",
+      "query": "@movies_demo",
+      "expected": 9,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 84,
+      "category": "url",
+      "query": "https://t.me/movies_demo",
+      "expected": 9,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 85,
+      "category": "traditional",
+      "query": "電影資訊頻道",
+      "expected": 9,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 86,
+      "category": "multiword",
+      "query": "电影 频道",
+      "expected": 9,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 87,
+      "category": "english",
+      "query": "movies",
+      "expected": 9,
+      "returned": [9],
+      "rank": 1
+    },
+    {
+      "id": 88,
+      "category": "intent",
+      "query": "关注新片上映消息",
+      "expected": 9,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 89,
+      "category": "short",
+      "query": "电影",
+      "expected": 9,
+      "returned": [9],
+      "rank": 1
+    },
+    {
+      "id": 90,
+      "category": "case",
+      "query": "MOVIES_DEMO",
+      "expected": 9,
+      "returned": [9],
+      "rank": 1
+    },
+    {
+      "id": 91,
+      "category": "title",
+      "query": "音乐欣赏交流群",
+      "expected": 10,
+      "returned": [10],
+      "rank": 1
+    },
+    {
+      "id": 92,
+      "category": "username",
+      "query": "music_demo",
+      "expected": 10,
+      "returned": [10],
+      "rank": 1
+    },
+    {
+      "id": 93,
+      "category": "handle",
+      "query": "@music_demo",
+      "expected": 10,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 94,
+      "category": "url",
+      "query": "https://t.me/music_demo",
+      "expected": 10,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 95,
+      "category": "traditional",
+      "query": "音樂欣賞交流群",
+      "expected": 10,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 96,
+      "category": "multiword",
+      "query": "音乐 群",
+      "expected": 10,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 97,
+      "category": "english",
+      "query": "music",
+      "expected": 10,
+      "returned": [10],
+      "rank": 1
+    },
+    {
+      "id": 98,
+      "category": "intent",
+      "query": "分享好听的曲子",
+      "expected": 10,
+      "returned": [],
+      "rank": null
+    },
+    {
+      "id": 99,
+      "category": "short",
+      "query": "音乐",
+      "expected": 10,
+      "returned": [10],
+      "rank": 1
+    },
+    {
+      "id": 100,
+      "category": "case",
+      "query": "MUSIC_DEMO",
+      "expected": 10,
+      "returned": [10],
+      "rank": 1
+    }
+  ]
+}
