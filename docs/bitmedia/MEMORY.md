@@ -8,4 +8,4 @@
 - 因此本次无法在 git 可改路径中删除一条实际注入的 Bitmedia 标签，也不把空操作写成「站点已移除该广告」。本专题新建文档记录移除请求与检索范围；构建测试断言公共页与 Mini App 产物不含上述 Bitmedia 域名，避免日后误植。
 - 若线上仍能看到 Bitmedia 广告，剩余可疑路径需用浏览器跟进：首屏之后的客户端注入、未出现在已发布 `gtm.js` 中的 GTM 工作区/预览、或 Bitmedia 后台投放。本次不改这些控制台，不合并、不部署。
 - 同一独立 PR 还处理 Adsterra Native Banner 的移除请求，互不改动 Social Bar、首页横幅、#104、TinyAdz、AADS、AdSense、GTM、Mini App、HTTP→HTTPS 重定向。
-- 正式 PR 待填。
+- 正式 PR #107 https://github.com/forfreek/tgbox/pull/107。

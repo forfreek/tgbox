@@ -34,4 +34,4 @@
 - 只读检查 GTM-5VXM285L 已发布容器（约 553KB）未见 `bauval.org`、adsterra 或该 key。Cloudflare（账号只读）：`tgsearch.app` 的 Zaraz `tools` 为空；Zone Snippets 数量为 0；无 HTML 改写/响应转换规则；动态重定向仅 `www.tgsearch.app` → `https://tgsearch.app`；`tgbox-web` 工人脚本与设置中无该 key、无 `bauval.org`、无 `HTMLRewriter`；Workers 路由由自定义域绑定到 `tgbox-web`，页面资源不经 `run_worker_first`（仅 `/api/*`、`/r/*`）；无相关 Pages 项目。公共页无 Service Worker / `noscript` GTM 注入该单元。
 - 因此本次无法在 git 可改路径中删除一条实际注入的标签，也不把「仓库文档里删掉记录」或空操作写成「站点已移除该广告」。构建测试补充断言公共页与 Mini App 产物不含该 key / `bauval.org/21/` / `container-{key}`，避免日后误植第二份；不改 Social Bar 与 `/22/` 横幅既有断言。
 - 若线上仍能看到该 Native Banner，剩余可疑路径需用浏览器跟进：首屏之后的客户端注入、未出现在已发布 `gtm.js` 中的 GTM 工作区/预览、Adsterra 后台对该单元的投放或其它仓库外控制台。本次不改 Cloudflare 控制台，不暂停广告后台单元，不合并、不部署。
-- 独立 PR 待填。不改首页横幅、Social Bar、未合并的 #104、TinyAdz、AADS、AdSense、GTM、Mini App、HTTP→HTTPS 重定向。
+- 正式 PR #107：https://github.com/forfreek/tgbox/pull/107 ，提交 `99327a1`。2026-12-02 交付，不合并、不部署。不改首页横幅、Social Bar、未合并的 #104、TinyAdz、AADS、AdSense、GTM、Mini App、HTTP→HTTPS 重定向。

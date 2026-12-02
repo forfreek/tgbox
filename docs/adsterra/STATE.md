@@ -5,7 +5,7 @@
 - 工作树：`/workspace/tgbox-remove-adsterra-native`
 - 分支：`codex/remove-adsterra-native-banner`
 - 基线：`origin/main`（`165746c`，已包含已合并的 #102 首页横幅、#103 TinyAdz、#105 移除 Adcash、#106 Social Bar 与 Native Banner 记录；不含未合并的 #104 详情侧栏 300×250）
-- PR：待填
+- PR：https://github.com/forfreek/tgbox/pull/107
 - 生产：首页横幅与 Social Bar 已在线上。Native Banner 按用户确认视为仍在线上；本次在仓库与可改 git 路径中未找到可删除的注入代码，故本 PR 不宣称站点已移除该单元。
 
 ## 已完成

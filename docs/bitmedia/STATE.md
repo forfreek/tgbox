@@ -5,7 +5,7 @@
 - 工作树：`/workspace/tgbox-remove-adsterra-native`
 - 分支：`codex/remove-adsterra-native-banner`
 - 基线：`origin/main`（`165746c`）
-- PR：待填
+- PR：https://github.com/forfreek/tgbox/pull/107
 - 生产：在仓库与线上首屏 HTML、已发布 GTM、Cloudflare Zaraz/Snippets/`tgbox-web` 中未见 Bitmedia 广告标签。本 PR 不宣称站点已移除一笔未能定位的注入。
 
 ## 已完成
