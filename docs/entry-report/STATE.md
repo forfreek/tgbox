@@ -2,7 +2,7 @@
 
 核验日期：2026-12-02（Asia/Shanghai）。
 
-- 工作树：C:/Users/123/tgbox-entry-report-admin；分支 codex/entry-report-admin；基线节点3文档头a5b2a98。独立草稿PR待创建，base=codex/entry-report-ui，依赖 #111 → #112 → #113 → #114（本轮核验仍OPEN/DRAFT）。origin/main本轮核验e281b1a。
+- 工作树：C:/Users/123/tgbox-entry-report-admin；分支 codex/entry-report-admin；基线节点3文档头a5b2a98。节点4实现b401861已提交独立草稿[PR #115](https://github.com/forfreek/tgbox/pull/115)，base=codex/entry-report-ui，依赖 #111 → #112 → #113 → #114（本轮核验仍OPEN/DRAFT）。origin/main本轮核验e281b1a。
 - 节点0—3已交付；用户“下一步”授权节点4。节点4后台入口、独立开关/限额、条目汇总/详情分页、原子处理/审计、合并通知与机器人权限回调已实现，说明/源码/QA/重试边界见 [ADMIN](ADMIN.md)。节点5/6未开始。
 - 复用后台组件/认证、settings独立键、管理员接收通道和Bot现有cron。每次通知最多2个接收人、最多9个子请求，先扣预算再refresh；每条目/接收人1小时冷却，明确429最多3次。模糊发送/崩溃不自动重复，后台可见uncertain或sending，请人工核查。不宣称Telegram与D1跨系统exactly-once。
 - 新增0031迁移：单调事件序号、报告处理审计触发器、通知状态表。处理限定打开时水位/最多100条，只改报告状态；并发新报告保留，审计与处理同事务。配置公开版本防旧页覆盖，数据库expectedRaw守卫及审计同事务；密钥及原始存储串不回传浏览器。
