@@ -3,7 +3,7 @@
 核验日期：2026-12-02（Asia/Shanghai）。
 
 - 工作树：C:/Users/123/tgbox-entry-report-ui；分支 codex/entry-report-ui。
-- 基线：节点2文档头7562753，依赖 #111 → #112 → #113；origin/main核验e281b1a。节点3独立堆叠PR待创建，base=codex/entry-report-api。
+- 基线：节点2文档头7562753，依赖 #111 → #112 → #113；origin/main核验e281b1a。节点3独立草稿 [PR #114](https://github.com/forfreek/tgbox/pull/114)，base=codex/entry-report-api。
 - 节点0—2已交付；节点3已完成三语详情入口、Mini App列表/搜索小旗、共用原生弹层、原因/说明、按需验证码、错误/成功/重试与规则切换、模拟BackButton关闭。详细说明和截图见 [UI](UI.md)。节点4—6未开始。
 - 新增可选reportEntryId静态契约及Pagefind meta，不泄露内部id/categoryId；旧快照缺ID不猜测。提交expectedUsername，经预检及原子写入绑定，防止旧快照ID指向别的条目。
 - 最终Edge/Playwright端到端14/14通过，fixture构建、页面身份、正常流程运行时、无框架覆盖层和截图已检查；Browser插件不存在，原Chromium缺revision，改用已有Edge，无安装依赖。

@@ -196,3 +196,4 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 2026-12-02 节点2实现9292f2b通过Linux全仓CI46867558312（https://github.com/forfreek/tgbox/actions/runs/46867558312）；下一步节点3待指示，后续文档头检查另核验。
 
 2026-12-02 内容失效反馈节点3前台：C:/Users/123/tgbox-entry-report-ui，分支codex/entry-report-ui，依赖#113。恢复 [STATE](entry-report/STATE.md)、[UI及截图](entry-report/UI.md)、[MEMORY](entry-report/MEMORY.md)。Edge E2E14项及专项代码通过，默认关闭，未生产部署。
+节点3草稿PR #114 https://github.com/forfreek/tgbox/pull/114 ，依赖#113，截图及QA见entry-report/UI.md；本地代码/Edge验证通过，Linux CI另核验。

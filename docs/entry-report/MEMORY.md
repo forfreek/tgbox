@@ -64,3 +64,4 @@
 - Edge/Playwright最终14项通过，客户端3/API31/core反馈17/snapshot56通过，Biome19文件和lint通过；全仓类型及Linux结果补STATE。原Chromium未装匹配revision，使用已有Edge；原生Tab到浏览器工具栏不是背景控件泄漏，不加手动焦点陷阱。
 - 已查看桌面入口/表单、移动深色截图；验证及SDK是本地stub，无真实Telegram/供应商/CSP通过结论。当前生产关闭、无资源/密钥/部署操作。
 2026-12-02 全仓类型11/11通过；文档本地相对链接21项、diff检查通过。启动串行检查避免重现前节点并行内存不足；Linux CI待核验。读取Mini App launch时优先URL/已加载SDK，避免sessionStorage写入异常丢失可用的签名串。
+2026-12-02 节点3实现2af8034已交付独立草稿PR #114 https://github.com/forfreek/tgbox/pull/114 ，base=codex/entry-report-api，按#111→#112→#113→#114合并。Linux CI待核验；当前仅开发，不将后台界面或真实验证码写为完成。
