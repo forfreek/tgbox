@@ -183,3 +183,5 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 2026-12-01 只让 Google 收录已确认的核心页，其他搜索引擎不受这条新限制。恢复 [状态](google-seo/STATE.md)、[计划](google-seo/PLAN.md)、[记忆](google-seo/MEMORY.md)。工作树 `/workspace/tgbox-google-seo`，分支 `codex/google-core-index`，基线 `main`。草稿 PR #101 https://github.com/forfreek/tgbox/pull/101 。2026-12-01 范围变更为目录页仍给 Google 收录，各条详情页先不对 Google 收录；随后确认赞助页和隐私政策也给 Google 收录。不合并、不部署；本次不向 Search Console 提交 sitemap。
 
 2026-12-02 页面标题与浏览器语言自动选择：[状态](title-language/STATE.md)、[计划](title-language/PLAN.md)、[记忆](title-language/MEMORY.md)。
+
+2026-12-02 内容失效反馈与可切换 Turnstile 实施计划：独立工作树 C:/Users/123/tgbox-entry-report，分支 codex/entry-report-plan。恢复先读 [STATE](entry-report/STATE.md)，再按需读 [PLAN](entry-report/PLAN.md)、[MEMORY](entry-report/MEMORY.md)、[CAPACITY](entry-report/CAPACITY.md)。本节点仅计划，功能未实现、生产未变更；后续各节点独立 PR。
