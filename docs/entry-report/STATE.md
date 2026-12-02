@@ -2,7 +2,7 @@
 
 核验日期2026-12-03（Asia/Shanghai）。
 
-- 当前工作树C:/Users/123/tgbox-entry-report-verification，分支codex/entry-report-verification，基线6965f66，依赖#111→#112→#113→#114→#115。节点5独立草稿PR待创建。origin/main已刷新至7504dda，未把其变更混入堆叠分支。
+- 当前工作树C:/Users/123/tgbox-entry-report-verification，分支codex/entry-report-verification，基线6965f66，依赖#111→#112→#113→#114→#115。节点5独立草稿[PR #118](https://github.com/forfreek/tgbox/pull/118)，base=codex/entry-report-admin，实现885134c。origin/main已刷新至7504dda，未把其变更混入堆叠分支。
 - 用户授权节点5，开发已完成清理调度、事务汇总、隔离性能测试与发布操作单。新增0032/0033；实现/口径见[PERFORMANCE](PERFORMANCE.md)，放行门槛及回滚见[RELEASE](RELEASE.md)。前置0—4历史见原工作树，未更改它们的STATE。
 - 本地core26、Web API31、Bot21通过；最终全仓串行类型11/11与Admin本地生产构建通过，lint通过（3条既有警告）。首轮开发类型检查发现测试代理结果类型及无D1环境的隐式any，已修复后通过。代码审查检查原子计数/审计、删除/通知屏障、SQL白名单和cron预留，不自动改条目状态或配额。
 - 隔离100/1000/10000旧报告，每档20成功及幂等/重复受限样本；优化后通知读取4、汇总2行（仅两个subject样本），core写入16读/15写等具体值及一次wall-time分位见PERFORMANCE。CPU、互联网端到端和供应商耗时未测，不承诺最大访问量。
@@ -15,3 +15,4 @@
 完成独立草稿PR与Linux CI记录。生产尚未放行：真实CPU/网络/持续峰值清理、widget/CSP、Telegram三端、实际备份与迁移窗口未验证。节点6须按RELEASE另获明确授权，不能自动开启。
 
 恢复先读本文件；[PLAN](PLAN.md)、[MEMORY](MEMORY.md)、[PERFORMANCE](PERFORMANCE.md)、[RELEASE](RELEASE.md)。
+
