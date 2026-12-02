@@ -70,12 +70,15 @@ export async function ensureEntryReportSecrets(db: Db, binding: string, now: num
 
 export async function findEntryReportRetry(db: Db, input: EntryReportInput, identityKey: string) {
   const row = await db.$client
-    .prepare(`SELECT id,entry_id,reason,note FROM entry_reports
+    .prepare(`SELECT id,entry_id,reason,note,username FROM entry_reports
  WHERE identity_key=? AND request_id=?`)
     .bind(identityKey, input.requestId)
-    .first<{ id: string; entry_id: number; reason: string; note: string }>();
+    .first<{ id: string; entry_id: number; reason: string; note: string; username: string }>();
   if (!row) return null;
-  return row.entry_id === input.entryId && row.reason === input.reason && row.note === input.note
+  return row.entry_id === input.entryId &&
+    row.reason === input.reason &&
+    row.note === input.note &&
+    (!input.expectedUsername || row.username === input.expectedUsername)
     ? { ok: true as const, id: row.id, duplicate: true }
     : { ok: false as const, error: "request_conflict" as const };
 }
@@ -88,11 +91,13 @@ export async function preflightEntryReport(
   identityKind: "telegram" | "anonymous",
   policy: EntryReportPolicy,
   now: number,
+  expectedUsername?: string,
 ) {
   const day = now - 86400000,
     daily = identityKind === "telegram" ? policy.telegramDaily : policy.anonymousDaily;
   const row = await db.$client
     .prepare(`SELECT e.id FROM entries e WHERE e.id=? AND e.status='approved'
+ AND (? IS NULL OR e.username=?)
  AND NOT EXISTS(SELECT 1 FROM entry_reports r JOIN entry_report_subjects s ON s.subject_key=r.subject_key
  WHERE s.entry_id=e.id AND r.identity_key=? AND r.created_at>?)
  AND NOT EXISTS(SELECT 1 FROM entry_reports WHERE identity_key=? AND created_at>?)
@@ -101,6 +106,8 @@ export async function preflightEntryReport(
  AND (SELECT count(*) FROM (SELECT 1 FROM entry_reports WHERE created_at>? LIMIT ?))<?`)
     .bind(
       entryId,
+      expectedUsername ?? null,
+      expectedUsername ?? null,
       identityKey,
       day,
       identityKey,

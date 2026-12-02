@@ -165,6 +165,7 @@ export async function entryReportApi(
         principal.kind,
         { ...s.limits, enabled: true },
         now,
+        input.expectedUsername,
       ))
     )
       return error("unavailable_or_limited", 429);

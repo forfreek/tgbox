@@ -1770,6 +1770,7 @@ describe("site build from snapshot data", () => {
     });
     const browse = read("app-browse.json") as { entries: unknown[] };
     expect(browse.entries[0]).toMatchObject({ username: "aiwatch", kind: "channel", promo: "pin" });
+    expect(browse.entries[0]).toMatchObject({ id: expect.any(Number) });
     const taxonomy = read("app-taxonomy.json");
     expect(taxonomy).toMatchObject({
       categories: expect.arrayContaining([

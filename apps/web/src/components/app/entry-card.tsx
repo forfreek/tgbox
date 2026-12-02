@@ -5,14 +5,16 @@ import {
   type TelegramTarget,
   telegramLinks,
 } from "@tgbox/shared";
-import { ExternalLinkIcon, Share2Icon } from "lucide-react";
+import { ExternalLinkIcon, FlagIcon, Share2Icon } from "lucide-react";
 import { Button } from "@/components/coss/ui/button";
 import { appUi } from "@/i18n/ui-app.ts";
+import { reportUi } from "@/i18n/ui-report.ts";
 import { cn } from "@/lib/cn.ts";
 import { formatNumber } from "@/lib/format.ts";
 import { shareEntry, type TelegramWebApp } from "./telegram.ts";
 
 export type BrowseItem = {
+  id?: number;
   username: string;
   startPayload?: string | null;
   kind: EntryKind;
@@ -36,12 +38,14 @@ export function EntryCard({
   webApp,
   siteUrl,
   onOpen,
+  onReport,
 }: {
   entry: BrowseItem;
   locale: Locale;
   webApp: TelegramWebApp | null;
   siteUrl: string;
   onOpen?: () => void;
+  onReport?: () => void;
 }) {
   const strings = appUi(locale);
   const detailUrl = `${siteUrl}${locale === "en" ? "/en" : ""}/detail/${entry.username}/`;
@@ -83,6 +87,19 @@ export function EntryCard({
         </p>
       </div>
       <div className="flex shrink-0 gap-1">
+        {onReport && (
+          <Button
+            type="button"
+            size="icon-sm"
+            variant="ghost"
+            className="text-warning-foreground"
+            aria-label={`${reportUi(locale).trigger} · ${entry.title}`}
+            aria-haspopup="dialog"
+            onClick={onReport}
+          >
+            <FlagIcon aria-hidden />
+          </Button>
+        )}
         <Button
           size="icon-sm"
           variant="ghost"

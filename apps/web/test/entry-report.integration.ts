@@ -462,3 +462,9 @@ test("write-time settings guard rejects a stale snapshot even after preflight", 
     /^[a-f0-9]{64}$/,
   );
 });
+
+test("stale static username binding cannot report a reused or renamed ID", async () => {
+  expect((await call({ ...input(), expectedUsername: "old_username" })).status).toBe(429);
+  expect(await count()).toEqual({ n: 0 });
+  expect((await call({ ...input(), expectedUsername: "report_target" })).status).toBe(200);
+});

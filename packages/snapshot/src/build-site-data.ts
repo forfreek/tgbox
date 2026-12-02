@@ -356,9 +356,10 @@ export async function buildSiteData(options: BuildSiteDataOptions): Promise<Site
         nameEn: text(row.name_en),
         count: int(row.count),
       })),
-      // zod strips the internal id/categoryId fields.
+      // zod strips internal id/categoryId; the explicit public report target is allowlisted.
       entries: entries.map((entry) => ({
         ...entry,
+        reportEntryId: entry.id,
         aiSummary: summaries.get(entry.id) ?? null,
         posts: visiblePosts(entry),
         memberHistory: media.get(entry.username)?.memberHistory ?? [],

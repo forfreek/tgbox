@@ -98,3 +98,7 @@
 
 用户已授权继续节点2。最新工作树 C:/Users/123/tgbox-entry-report-api，契约见 [API](API.md)，状态见 [STATE](STATE.md)。独立设置与默认关闭、匿名会话/Mini App身份、API与验证码切换、原子请求预算及设置竞争守卫已开发；新增0030请求/proof台账。管理员开关界面按原计划留节点4，不将后端存取完成称为界面完成。节点3—6尚未获本轮推进授权。当前是后端模拟验证，不冒充真机或生产验证。
 节点2开发验收完成：实现头9292f2b的Linux全仓CI46867558312全部通过（https://github.com/forfreek/tgbox/actions/runs/46867558312），草稿PR #113依赖#112/#111。下一步节点3等待指示，当前无前台或后台开关界面，生产保持。
+
+## 2026-12-02 节点3实施记录
+
+用户授权继续节点3；当前工作树 C:/Users/123/tgbox-entry-report-ui，分支codex/entry-report-ui，依赖#113。三语详情及Mini App列表/搜索入口、共用表单和按需验证码已开发，截图/行为/验收见 [UI](UI.md)。必要衔接：公开快照新增可选reportEntryId，经静态JSON及Pagefind传递；API新增可选expectedUsername并原子检查，避免ID复用导致误报，无新增migration。旧快照兼容，缺ID时提供详情/机器人帮助。发现原有英文320px顶部操作组溢出，仅增加换行。节点4—6仍等待指示，不接后台界面或生产发布。

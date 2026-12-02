@@ -4,6 +4,11 @@ export const EntryReportInput = z
   .object({
     requestId: z.uuid(),
     entryId: z.number().int().positive(),
+    /** Static callers bind the visible username so a stale ID cannot report a different entry. */
+    expectedUsername: z
+      .string()
+      .regex(/^[A-Za-z0-9_]{1,64}$/)
+      .optional(),
     reason: z.enum(["unreachable", "gone", "changed", "other"]),
     note: z.string().trim().max(500).default(""),
   })
