@@ -1,6 +1,5 @@
-import { readEntryReportSettings, writeEntryReportSettings } from "@tgbox/db";
+import { readEntryReportSettings, saveEntryReportSettingsAudited } from "@tgbox/db";
 import { disabledEntryReportSettings, EntryReportSettings } from "@tgbox/shared";
-import { audit } from "./audit.ts";
 import type { Actor, CoreContext } from "./context.ts";
 
 /** No process cache: every API operation reads the primary D1 row. Invalid storage fails closed. */
@@ -16,12 +15,13 @@ export async function loadEntryReportSettings(ctx: Pick<CoreContext, "db">) {
   }
 }
 
-/** Server-only operation, like updateSettings: the future admin adapter must authenticate first. */
+/** Server-only operation, like updateSettings: the admin adapter must authenticate first. */
 export async function saveEntryReportSettings(
   ctx: CoreContext,
   input: unknown,
   actor: Actor,
   readiness: { identitySecret?: string; sessionSecret?: string; turnstileSecret?: string },
+  expectedRaw?: string | null,
 ) {
   const result = EntryReportSettings.safeParse(input);
   if (!result.success) return { ok: false as const, error: "invalid" as const };
@@ -35,7 +35,15 @@ export async function saveEntryReportSettings(
   ) {
     return { ok: false as const, error: "not_configured" as const };
   }
-  await writeEntryReportSettings(ctx.db, JSON.stringify(s), ctx.now());
-  await audit(ctx, actor, "settings.update", "settings:entry_report", s);
+  if (
+    !(await saveEntryReportSettingsAudited(
+      ctx.db,
+      JSON.stringify(s),
+      actor,
+      ctx.now(),
+      expectedRaw,
+    ))
+  )
+    return { ok: false as const, error: "conflict" as const };
   return { ok: true as const };
 }
