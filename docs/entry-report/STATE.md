@@ -15,3 +15,4 @@
 
 步骤[PLAN](PLAN.md)，决策[MEMORY](MEMORY.md)，发布操作单[RELEASE](RELEASE.md)。
 
+2026-12-03最终交付复核：移除STATE多余EOF空行，diff检查再次通过；当前仅文档审查，不宣称新文档头已通过全仓CI。
