@@ -4,17 +4,17 @@
 
 ## 发布前核验
 
-- PR头00db80f的Linux CI46835685953成功，合并main CI46840295095成功。现有Bot为597e5ec7-811e-4ae2-93f3-0bf32dda1380。
-- Wrangler4.132.0 whoami核验现有账号152fd11a0e36927bf20f6fc9ab2bc4fa，OAuth具workers_scripts/write、d1/write及workers_tail/read。未读取Secret值。
+- PR头00db80f的Linux CI46835685953成功，合并main CI46840295095成功。已核对发布前Bot版本，原始标识保存在本机私有证据中。
+- Wrangler4.132.0完成账号与所需发布、迁移权限核验，结果通过。未读取Secret值；账号标识与具体权限清单仅保存在本机私有证据中。
 - 线上绑定与代码一致；plain_text逐项一致，包括REFRESH_BATCH_SIZE=6、现有搜索开关、媒体与后台URL。Cron保留五分钟及每小时。
-- 生产迁移仅缺0028。发布前健康/证据及site_state已导出至本机 C:/Users/123/.codex/backups/tgbox/2026-12-02-health-notices/before.sql（2528999 bytes），保护基线另存baseline.json。备份不入Git、不公开下载签名链接或Secret。
+- 生产迁移仅缺0028。发布前健康/证据及site_state已导出至本机 私有备份（2528999 bytes），保护基线另存baseline.json。备份不入Git、不公开下载签名链接或Secret。
 - 保护基线：AI enabled=0、auto_scan=0、100 calls/6000每日预留预算/100单次预留/1次上限；人工摘要reviews 2069条。仅作为本次读回基线，不把历史数值恢复到生产。
 
 ## 迁移与发布
 
 16:20:41（北京时间）应用0028成功，D1迁移记录id28。初始1条identity_review事件与5条uncertain初始状态；其他来源写入按正常运行发生，不伪造历史异常或成功通知。没有更改条目status。
 
-Bot发布工作流 [46840452408](https://github.com/forfreek/tgbox/actions/runs/46840452408)（target=bot，main e281b1a）成功；现有自动Web工作流46840295123成功。16:23:30部署Bot版本95b2330a-fe54-4cf9-9010-a978cd7a645b，100%流量。Admin不涉及代码变更，未重新部署。
+Bot发布工作流 [46840452408](https://github.com/forfreek/tgbox/actions/runs/46840452408)（target=bot，main e281b1a）成功；现有自动Web工作流46840295123成功。16:23:30部署Bot新版本，100%流量。Admin不涉及代码变更，未重新部署。
 
 发布后逐项比较：绑定（含Secret名称和plain_text值）、兼容日期/flags、Cron、全部业务settings、AI设置/配额、人工摘要数量及各发布状态计数均与发布前一致。不将供应商接受通知等同管理员已阅读。
 

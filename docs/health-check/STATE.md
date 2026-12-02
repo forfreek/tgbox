@@ -2,11 +2,13 @@
 
 ## 2026-12-02 通知链生产发布
 
-最新工作树 C:/Users/123/tgbox-health-notifications-release，分支 codex/health-notifications-release，基线main e281b1a。用户已明确授权“pr推送部署”；PR #109已合并，0028生产迁移已完成，Bot95b2330a于16:23:30接100%流量，原Web自动发布成功。发布记录见NOTIFICATIONS-RELEASE.md。以下开发节保留上线前历史边界。
+最新工作树 C:/Users/123/tgbox-health-notifications-release，分支 codex/health-notifications-release，基线main e281b1a。用户已明确授权“pr推送部署”；PR #109已合并，0028生产迁移已完成，Bot新版本于16:23:30接100%流量，原Web自动发布成功。发布记录见NOTIFICATIONS-RELEASE.md。以下开发节保留上线前历史边界。
 
 发布前备份、本地dry-run、main CI46840295095及runtime发布46840452408成功；保护读回全部保持。16:25常规tick成功（32子请求），16:30真实通知sent=1/failed=0（通知7次、共享总计42<=45）；D1首次投递成功、无错误。Telegram已接受，不冒充管理员已阅读。发布记录独立草稿 [PR #110](https://github.com/forfreek/tgbox/pull/110)，文档检查通过，远端CI按PR最新头核验。未改AI设置/配额、人工稿或条目发布状态，未人工伪造异常。
 
 记录PR初轮CI46842366968的既有AI摘要admin测试超时5000ms，未改配置本地单worker复跑该文件22项通过；详见发布报告。此记录节点只改文档，最后远端状态按PR头核验，不能把初轮超时当通过或生产发布失败。
+
+已处理PR #110审查评论4766740271：移除本节点公开文档新增的账号标识、具体OAuth权限清单及部署版本标识，包括STATE/MEMORY中的版本副本；保留Git提交、工作流和核验结论。邮件及评论报告的是运维元数据披露，未报告凭据正文；原始证据保留在本机私有备份。定向内容检查及git diff --check通过，未改运行代码/配置或再次部署；最终CI按PR头核验。
 
 ## 2026-12-02 健康异常通知链
 
