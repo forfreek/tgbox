@@ -78,9 +78,10 @@ describe("AI category resources", () => {
     expect(Object.keys(hant)).toEqual(Object.keys(zh));
     expect(Object.keys(en)).toEqual(Object.keys(zh));
     expect(hant).not.toBe(zh);
-    expect(hant.title).toContain("人工智慧");
+    expect(hant.title).toContain("模型與工具");
     for (const strings of [zh, hant, en]) {
-      expect(strings.description).toContain("{n}");
+      expect(strings.description).not.toContain("{n}");
+      expect(strings.description).toContain("OpenClaw");
       expect(strings.missingDescription).toContain("{username}");
       expect(strings.sorts.members).not.toEqual(strings.sorts.latest);
     }
