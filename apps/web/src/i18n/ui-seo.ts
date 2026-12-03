@@ -1,4 +1,5 @@
 import type { EntryKind, SiteLocale } from "@tgbox/shared";
+import { botDirectoryUi } from "./ui-bot-directory.ts";
 
 /**
  * Search-facing copy: titles, meta descriptions, keyword sets, the auto-written entry summary
@@ -27,9 +28,8 @@ const zh = {
         "按分类搜索 Telegram 群组，共收录 {n} 个电报群{examples}，按成员数排列，含简介、成员数、在线人数和活跃度，失效群组自动下架。",
     },
     bot: {
-      title: "电报机器人索引 · Telegram Bot 目录",
-      description:
-        "Telegram 机器人索引，共收录 {n} 个电报机器人{examples}，按分类和月活用户排列，含功能简介和直达入口，失效机器人自动下架。",
+      title: botDirectoryUi("zh").directory.title,
+      description: botDirectoryUi("zh").directory.description,
     },
   } satisfies Record<EntryKind, { title: string; description: string }>,
   category: {
@@ -141,9 +141,8 @@ const en: typeof zh = {
         "Search {n} public Telegram groups{examples} by category, sorted by members, with descriptions, online counts and activity levels. Dead groups are removed automatically.",
     },
     bot: {
-      title: "Telegram Bots List — Useful Bots by Category",
-      description:
-        "Browse {n} Telegram bots{examples} sorted by monthly users, with what each bot does and a direct link to start it. Dead bots are removed automatically.",
+      title: botDirectoryUi("en").directory.title,
+      description: botDirectoryUi("en").directory.description,
     },
   },
   category: {
@@ -255,6 +254,13 @@ const en: typeof zh = {
 
 const zhHant: typeof zh = {
   ...zh,
+  kind: {
+    ...zh.kind,
+    bot: {
+      title: botDirectoryUi("zh-hant").directory.title,
+      description: botDirectoryUi("zh-hant").directory.description,
+    },
+  },
   home: {
     title: "TG搜尋 · Telegram 電報頻道、群組與機器人導覽",
     description:

@@ -13,6 +13,7 @@ import SubmitButton from "@/components/SubmitButton.astro";
 import { localizePath } from "@/i18n/locale.ts";
 import { kindTitles, ui } from "@/i18n/ui.ts";
 import { aiCategoryUi } from "@/i18n/ui-ai-category.ts";
+import { botCategoryUi } from "@/i18n/ui-bot-directory.ts";
 import { kindUi } from "@/i18n/ui-kind.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { aiCategoryResources } from "@/lib/ai-category.ts";
@@ -43,6 +44,7 @@ const name = localName(category, locale);
 const data = getSiteData();
 const isAiGroup = category.kind === "group" && category.slug === "ai";
 const aiStrings = aiCategoryUi(locale);
+const botCopy = category.kind === "bot" ? botCategoryUi(locale, category.slug) : undefined;
 const entries = sortEntries(
   data.entries.filter((entry) => entry.kind === category.kind && entry.category === category.slug),
   sort,
@@ -58,6 +60,7 @@ const seo = categorySeo(locale, {
   kind: category.kind,
   kindWord: kindTitle,
   category: name,
+  categorySlug: category.slug,
   count: entries.length,
   page,
   examples: visible.map((entry) => entry.title),
@@ -100,8 +103,8 @@ const jsonLd = [
   <KindListingShell locale={locale} kind={category.kind} current={category.slug}>
     <KindPageHeader
       locale={locale}
-      title={`${name}${pageSuffix}`}
-      description={isAiGroup ? aiStrings.introduction : description}
+      title={`${botCopy?.title.split(" · ")[0] ?? name}${pageSuffix}`}
+      description={isAiGroup ? aiStrings.introduction : botCopy?.introduction ?? description}
       count={{ n: entries.length, template: kindStrings.entries }}
       breadcrumbs={[
           { label: t(locale, "site.home"), href: localizePath("/", locale) },

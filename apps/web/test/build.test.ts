@@ -12,7 +12,8 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { gzipSync } from "node:zlib";
-import { RankingsData } from "@tgbox/shared";
+import { toHant } from "@tgbox/hant";
+import { categoriesOf, RankingsData } from "@tgbox/shared";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { buildSiteData } from "../../../packages/snapshot/src/index.ts";
 import {
@@ -22,6 +23,7 @@ import {
   fixtureNow,
   writeFixtureMedia,
 } from "../../../packages/snapshot/test/fixtures/build-fixture.ts";
+import { botDirectoryUi } from "../src/i18n/ui-bot-directory.ts";
 
 // Seam B: fixture SQLite → snapshot → `astro build` → assert on the generated files.
 const webRoot = path.resolve(import.meta.dirname, "..");
@@ -43,6 +45,23 @@ const gameChannels: FixtureEntry[] = Array.from({ length: 61 }, (_, index) => ({
   members: 1000 - index,
   listedDaysAgo: 60,
 }));
+
+const botCopyEntries = categoriesOf("bot").flatMap((category) =>
+  Array.from(
+    { length: category.slug === "group-admin" ? 3 : 1 },
+    (_, i): FixtureEntry => ({
+      username: `copy_${category.slug.replaceAll("-", "_")}_${i}`,
+      kind: "bot",
+      category: category.slug,
+      tags: [],
+      title: `Bot ${category.slug} ${i}`,
+      description: "Fixture bot",
+      lang: i === 0 ? "en" : "zh",
+      members: 100 - i,
+      listedDaysAgo: 45,
+    }),
+  ),
+);
 
 const announcement = {
   zh: "春季推广位开放预订",
@@ -165,6 +184,7 @@ beforeAll(async () => {
     ...fixtureEntries,
     ...guideEntries,
     ...gameChannels,
+    ...botCopyEntries,
   ]);
   mediaDir = writeFixtureMedia(path.join(work, "media"));
   // devnotes (3,000 members now) grew over the last week and month; techdaily is flat week over week.
@@ -1144,6 +1164,63 @@ describe("site build from snapshot data", () => {
     }
   });
 
+  test("all bot categories have localized introductions, separate metadata and language links", () => {
+    const escaped = (value: string) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;");
+    for (const [locale, prefix] of [
+      ["zh", ""],
+      ["zh-hant", "zh-hant/"],
+      ["en", "en/"],
+    ] as const) {
+      const copy = botDirectoryUi(locale);
+      for (const [slug, text] of [
+        ["", copy.directory],
+        ...Object.entries(copy.categories),
+      ] as const) {
+        for (const order of slug === "" ? [""] : ["", "latest/"]) {
+          const route = `bot/${slug ? `${slug}/` : ""}${order}`;
+          const page = html(`${prefix}${route}`);
+          const expected =
+            locale === "zh-hant"
+              ? { introduction: toHant(text.introduction), description: toHant(text.description) }
+              : text;
+          expect(page.replaceAll("&#39;", "'"), route).toContain(expected.introduction);
+          expect(page, route).toContain(
+            `<meta name="description" content="${escaped(expected.description)}">`,
+          );
+          expect(page, route).toContain(
+            `<meta property="og:description" content="${escaped(expected.description)}">`,
+          );
+          expect(page, route).toContain(
+            `<meta name="twitter:description" content="${escaped(expected.description)}">`,
+          );
+          expect(page.match(/<h1\b/g), route).toHaveLength(1);
+          if (order === "latest/" || (slug !== "" && slug !== "group-admin")) {
+            expect(page, route).toContain('<meta name="robots" content="noindex, follow">');
+          } else {
+            expect(page, route).not.toContain('<meta name="robots"');
+            expect(page, route).toContain(
+              `<link rel="canonical" href="${siteUrl}/${prefix}${route}">`,
+            );
+            for (const [lang, langPrefix] of [
+              ["zh-CN", ""],
+              ["zh-Hant", "zh-hant/"],
+              ["en", "en/"],
+              ["x-default", ""],
+            ]) {
+              expect(page, route).toContain(
+                `<link rel="alternate" hreflang="${lang}" href="${siteUrl}/${langPrefix}${route}">`,
+              );
+            }
+          }
+          if (slug)
+            expect(page, route).toContain(
+              { zh: "月活用户", "zh-hant": "每月活躍使用者", en: "Monthly users" }[locale],
+            );
+        }
+      }
+    }
+  });
+
   test("every directory page offers a way into the bot's submit flow", () => {
     // The deep link existed in the bot all along; nothing on the site ever produced it, so the
     // pages with the most traffic had no way in at all.
@@ -1199,7 +1276,7 @@ describe("site build from snapshot data", () => {
     expect(data.site).toBe(siteUrl);
     const usernames = data.entries.map((entry: { username: string }) => entry.username);
     expect(new Set(usernames)).toEqual(
-      new Set([...approved, ...gameChannels].map((entry) => entry.username)),
+      new Set([...approved, ...gameChannels, ...botCopyEntries].map((entry) => entry.username)),
     );
     const members = data.entries.map((entry: { members: number | null }) => entry.members ?? -1);
     expect(members).toEqual([...members].sort((a, b) => b - a));
