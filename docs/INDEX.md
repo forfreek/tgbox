@@ -280,3 +280,5 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 首页三语 SEO 草稿 PR #132 https://github.com/forfreek/tgbox/pull/132 ，本地172项/类型/格式检查通过；恢复 tgbox-home-seo/docs/seo-titles/STATE.md，生产未部署。
 
 2026-12-03 机器人目录三语优化恢复：C:/Users/123/tgbox-bot-directory-copy，分支codex/bot-directory-copy；先读docs/seo-titles/STATE.md，证据与范围见BOT-DIRECTORY.md，计划/记忆同专题。覆盖/bot/及全部17子类三语，未部署。
+
+机器人目录三语优化草稿PR #133 https://github.com/forfreek/tgbox/pull/133 ，恢复C:/Users/123/tgbox-bot-directory-copy/docs/seo-titles/STATE.md、BOT-DIRECTORY.md。本地180测试/69浏览器场景及类型格式检查通过，未部署。

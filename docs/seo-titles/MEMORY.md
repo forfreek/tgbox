@@ -53,3 +53,5 @@
 - 浏览器69项通过：54个三语页面桌面检查、12个移动场景（每语言总目录/翻译/贴图/群管）、3个交互流程（语言筛选en→all→同分类切换界面语言）。检查标题、单个H1、介绍、Meta、非空、无错误覆盖层、无水平溢出。errors=[]，2条既有ViewTransition opt-in disabled提示。独立语言场景显式设置localStorage.locale，避免前一个切换操作留下的偏好触发既有自动跳转。
 - 截图与qa.json在C:/Users/123/.codex/visualizations/2026/12/03/01a23bf1-9b17-7a32-bd0f-a76cec2d9aac/bot-directory，共6张截图（各语言目录桌面、翻译移动）。临时脚本/数据/截图不入库。
 - 源码自审：词典按稳定slug匹配、不靠本地化名称；原始机器人简介/数据不变；非bot共用分支保持，原AI群组专题保留；latest/薄类目索引门槛及推广排序未调整。无生产操作。真实设备/社交抓取/生产数据/Google新版展示及排名未验收。
+
+2026-12-03 已交付草稿PR #133 https://github.com/forfreek/tgbox/pull/133 ，源码f12868b，base=main。54组三语文案；180测试、351文件类型、8文件Biome与69浏览器场景通过。CI按最新头另核验，未合并、未部署。
