@@ -12,6 +12,13 @@ allowBuilds:
 # https://pnpm.io/settings#minimumreleaseage
 minimumReleaseAge: 1440
 
+# Keep the security fix inside the existing TanStack dependency ranges.
+overrides:
+  '@tanstack/router-core>seroval': 1.6.11
+  '@tanstack/start-client-core>seroval': 1.6.11
+  '@tanstack/start-plugin-core>seroval': 1.6.11
+  '@tanstack/start-server-core>seroval': 1.6.11
+
 # Save exact versions to package.json instead of broad ranges
 savePrefix: ""
 
@@ -57,8 +64,8 @@ catalog:
   vitest: 4.1.11
   wrangler: 4.132.0
   zod: 4.6.5
-  '@tanstack/react-start': 1.168.54
-  '@tanstack/react-router': 1.170.36
+  '@tanstack/react-start': 1.168.60
+  '@tanstack/react-router': 1.170.41
   '@tanstack/react-query': 5.102.8
   '@tanstack/react-table': 9.2.4
   jose: 6.2.12
