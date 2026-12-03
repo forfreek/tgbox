@@ -31,6 +31,7 @@ export default defineConfig(async () => {
       }),
     ],
     test: {
+      fileParallelism: process.env.CI ? false : undefined,
       setupFiles: ["./test/apply-migrations.ts"],
     },
   };

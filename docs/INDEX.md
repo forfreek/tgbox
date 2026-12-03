@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-03失效反馈节点5恢复 C:/Users/123/tgbox-entry-report-verification，分支codex/entry-report-verification，依赖#115。先读[STATE](entry-report/STATE.md)，隔离SQL/耗时与清理约束见[PERFORMANCE](entry-report/PERFORMANCE.md)，待授权发布操作与未放行门槛见[RELEASE](entry-report/RELEASE.md)。未生产操作，PR/测试以STATE为准。
+
 2026-12-02失效反馈节点4独立草稿[PR #115](https://github.com/forfreek/tgbox/pull/115)，工作树C:/Users/123/tgbox-entry-report-admin，分支codex/entry-report-admin，依赖节点3草稿#114。先读[STATE](entry-report/STATE.md)，后台开关/分页/原子审计/通知重试与权限验收见[ADMIN](entry-report/ADMIN.md)，步骤见[PLAN](entry-report/PLAN.md)。f38427b的Linux全仓CI46887301705通过，随后仅补记录；节点5待指示，生产未变更。
 
 2026-12-02 健康异常通知链修复草稿 [PR #109](https://github.com/forfreek/tgbox/pull/109)，工作树 C:/Users/123/tgbox-health-notifications，分支 codex/health-notifications。恢复先读 [健康检查STATE](health-check/STATE.md#2026-12-02-健康异常通知链)，阈值与上线操作单见 [NOTIFICATIONS](health-check/NOTIFICATIONS.md)。实现80e877d的Linux全仓CI46835156588通过。本节点仅开发交付，未生产迁移、合并、部署或发送真实消息。
@@ -204,3 +206,9 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 2026-12-02 内容失效反馈节点3前台：C:/Users/123/tgbox-entry-report-ui，分支codex/entry-report-ui，依赖#113。恢复 [STATE](entry-report/STATE.md)、[UI及截图](entry-report/UI.md)、[MEMORY](entry-report/MEMORY.md)。Edge E2E14项及专项代码通过，默认关闭，未生产部署。
 节点3草稿PR #114 https://github.com/forfreek/tgbox/pull/114 ，依赖#113，截图及QA见entry-report/UI.md；本地代码/Edge验证通过，Linux CI另核验。
 2026-12-02 节点3实现a290ef5已通过Linux全仓CI46877659792 attempt2（https://github.com/forfreek/tgbox/actions/runs/46877659792/attempts/2），Edge15项通过；下一步节点4待指示，后续文档头CI另核验。
+
+2026-12-03节点5草稿PR #118 https://github.com/forfreek/tgbox/pull/118 ，恢复tgbox-entry-report-verification的STATE/PERFORMANCE/RELEASE，依赖#115；Linux CI待核验。
+
+2026-12-03反馈项目CI排查及并行度修补见[CI](entry-report/CI.md)，追加草稿#118；本地快照56/Bot刷新36通过，GitHub当前故障下Linux待补验。
+
+2026-12-03最新：反馈节点5/CI修补6135b44已通过Linux全仓CI46931322084，恢复tgbox-entry-report-verification的STATE及CI.md；#118仍草稿，生产门槛见RELEASE，尚未生产操作。

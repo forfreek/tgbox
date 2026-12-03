@@ -11,6 +11,7 @@ export * from "./ai-summary-publish.ts";
 export * from "./app.ts";
 export * from "./clicks.ts";
 export * from "./entry-report-admin.ts";
+export * from "./entry-report-maintenance.ts";
 export * from "./entry-report-requests.ts";
 export * from "./entry-reports.ts";
 export * from "./friend-links.ts";

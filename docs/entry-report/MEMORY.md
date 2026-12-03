@@ -1,5 +1,11 @@
 # 内容失效反馈项目记忆
 
+## 2026-12-03 节点5集成与发布准备
+
+工作树C:/Users/123/tgbox-entry-report-verification，基于6965f66，依赖#115；当前进度查STATE。新增0032清理时间索引、0033事务汇总，通知/后台不再每次GROUP BY原始报告。两个subject、10,000旧报告的隔离样本：通知rows_read 30065→4，后台60124→2；正常core写入多3行左右，成本口径见PERFORMANCE。没有把少subject样本外推成所有负载的固定成本。
+
+Bot5分钟tick在预算内加入4个清理语句，每表1000条，上限1000/5分钟不是实际保证。请求限额schema上限远超清理吞吐，发布须先选定并验证配置和积压，不能自行改限额或自动开启。通知只在无保留报告且旧于30天时清理，防止抹掉去重屏障；events随reports FK清理，totals触发器同步。CPU尚未取得，wall time不可替代；真实三端/供应商/持续峰值/备份与迁移窗口仍阻止放行。详见PERFORMANCE/RELEASE。
+
 ## 2026-12-02 节点4后台与管理员通知
 
 当前入口C:/Users/123/tgbox-entry-report-admin / codex/entry-report-admin，基线a5b2a98、依赖#114。完整契约及验证限制见[ADMIN](ADMIN.md)，易变进度以STATE为准。
@@ -82,3 +88,21 @@
 2026-12-02 节点3实现2af8034已交付独立草稿PR #114 https://github.com/forfreek/tgbox/pull/114 ，base=codex/entry-report-api，按#111→#112→#113→#114合并。Linux CI待核验；当前仅开发，不将后台界面或真实验证码写为完成。
 2026-12-02 首轮Linux CI46875972113只有Web构建断言失败：原约束详情仅一个SearchDialog岛，新ReportEntry成第二个。修复不放弃性能边界：新增client:report按hover/focus/press加载，保留未就绪的首次点击；没有交互时不加载React。构建契约精确允许SearchDialog/ReportEntry两岛且分别client:search/client:report，仍保留2个首屏外部模块、非React和原体积门槛。修复后原14项Edge及Web类型再次通过，新增冷点击专项和Linux复核待补。
 2026-12-02 最终实现a290ef5的Linux全仓CI46877659792 attempt2全部通过：https://github.com/forfreek/tgbox/actions/runs/46877659792/attempts/2 。attempt1既有快照支付方式测试5000ms超时，保持超时/CI原配置复跑成功；未抹去首轮岛数量失败。Edge最终15项（含冷点击）及定向Mini App2项通过，英文320px弹层交互console error/warn为空。节点3完成，节点4待指示，生产不变。
+
+2026-12-03节点5本地core26/API31/Bot21、最终类型11/11、Admin本地生产构建、lint通过，源码审查完成；独立PR及Linux CI待登记。开发期类型失败已修复，未改变超时或跳过检查。
+
+2026-12-03实现885134c已提交独立草稿PR #118 https://github.com/forfreek/tgbox/pull/118 ，base=codex/entry-report-admin，Linux CI待核验；不放行生产。
+
+2026-12-03当前main迁移最高0028，0032/0033须跟随本专题0029—0031。PR #118初始Actions事件尚无run，先记录并通过本次文档同步再触发，不伪造Linux验证结果。相对文档链接23项通过。
+
+2026-12-03核验CI外部异常：本PR创建/同步/重开均无run，repo Actions开启、CI active、PR clean。官方状态事件121bhnw0ptrb报告Actions/Webhooks异常（UTC12-02 16:34），只记可能相关，不臆断PR根因；保留Linux补验门禁，禁止称全仓CI通过。
+
+2026-12-03最终本地回归：core187（含反馈26）、db115、shared205、Admin142、Bot专项21、反馈API31通过；全仓类型11/11、Admin生产构建及修改文件Biome/lint通过（3条既有警告）。最终Actions查询仍为空，不改写为Linux通过。
+
+2026-12-03CI排查记录见CI.md：不同Bot/snapshot用例5秒超时提示资源竞争，但尚未证明唯一根因；按包及相关文件串行作为修补，保留超时/断言，不自动重试。Cloudflare503属于旧部署API失败，后续main成功；#118无run不是测试失败。GitHub实时状态Actions major_outage、Webhooks延迟，生产未操作。
+
+2026-12-03本次修补本地验收：CI=true下snapshot全量56/56、Bot刷新36/36通过，Bot/snapshot类型检查及修改文件Biome/diff检查通过；原超时保持。GitHub Linux执行仍待恢复，不能称已验证CI稳定。
+
+## 2026-12-03 最新Linux验收（覆盖此前无run门禁）
+
+修补SHA6135b44的Linux全仓CI46931322084已成功：https://github.com/forfreek/tgbox/actions/runs/46931322084 。北京时间01:05:09—01:09:00，job约3分51秒，测试步骤2分35秒；check、全仓测试与脚本类型/测试均通过，无修改超时、断言或自动重试。仅说明此SHA本次通过，不能据一次成功保证长期无波动。先前无run记录保留为历史，不再是当前阻塞；随后只同步文档，最新头CI另核验。节点5开发与Linux验收完成，真实CPU/持续清理/客户端/生产备份与迁移仍按RELEASE门槛执行，未合并、部署或调整额度。

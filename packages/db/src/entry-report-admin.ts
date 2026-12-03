@@ -31,18 +31,14 @@ export type ReportDetail = {
 
 /** Admin-only DTOs deliberately omit identity, IP, and idempotency keys. */
 export async function listEntryReportGroups(db: Db, status: ReportStatus, before?: number) {
+  if (!["pending", "resolved", "dismissed"].includes(status))
+    throw new Error("Invalid report status");
   const rows = (
     await db.$client
-      .prepare(`SELECT r.subject_key,
- (SELECT username FROM entry_reports WHERE subject_key=r.subject_key ORDER BY created_at DESC,rowid DESC LIMIT 1) username,
- (SELECT title FROM entry_reports WHERE subject_key=r.subject_key ORDER BY created_at DESC,rowid DESC LIMIT 1) title,
- count(*) reports,sum(r.status='pending') pending,sum(r.status='resolved') resolved,
- sum(r.status='dismissed') dismissed,sum(r.source='web') web,sum(r.source='miniapp') miniapp,
- max(r.created_at) latest_at,max(e.seq) through_seq
- FROM entry_reports r JOIN entry_report_events e ON e.report_id=r.id
- GROUP BY r.subject_key HAVING sum(r.status=?)>0 AND max(e.seq)<?
- ORDER BY through_seq DESC LIMIT 26`)
-      .bind(status, before ?? Number.MAX_SAFE_INTEGER)
+      .prepare(
+        `SELECT * FROM entry_report_totals WHERE ${status}>0 AND through_seq<? ORDER BY through_seq DESC LIMIT 26`,
+      )
+      .bind(before ?? Number.MAX_SAFE_INTEGER)
       .all<ReportGroup>()
   ).results;
   return {
@@ -123,9 +119,9 @@ export type ReportNotice = {
 
 export function entryReportNoticeSummary(db: Db, subject: string) {
   return db.$client
-    .prepare(`SELECT max(username) username,max(title) title,count(*) reports,
- sum(status='pending') pending,sum(source='web') web,sum(source='miniapp') miniapp
- FROM entry_reports WHERE subject_key=? HAVING count(*)>0`)
+    .prepare(
+      `SELECT username,title,reports,pending,web,miniapp FROM entry_report_totals WHERE subject_key=? AND reports>0`,
+    )
     .bind(subject)
     .first<{
       username: string;
@@ -163,16 +159,16 @@ export async function claimEntryReportNotice(db: Db, chat: string, now: number) 
   const row = await db.$client
     .prepare(`INSERT INTO entry_report_notices
  (subject_key,chat_id,token,through_seq,status,attempts,next_at,updated_at)
- SELECT e.subject_key,?,?,max(e.seq),'sending',
+ SELECT e.subject_key,?,?,e.through_seq,'sending',
  CASE WHEN n.status='retry' THEN n.attempts+1 ELSE 1 END,?,?
- FROM entry_report_events e JOIN entry_reports r ON r.id=e.report_id
+ FROM entry_report_totals e
  LEFT JOIN entry_report_notices n ON n.subject_key=e.subject_key AND n.chat_id=?
- WHERE r.status='pending' AND (n.subject_key IS NULL OR
- (n.next_at<=? AND ((n.status='sent' AND e.seq>n.through_seq) OR (n.status='retry' AND n.attempts<3)
- OR (e.seq>n.through_seq AND NOT EXISTS(SELECT 1 FROM entry_report_events old
+ WHERE e.pending>0 AND (n.subject_key IS NULL OR
+ (n.next_at<=? AND ((n.status='sent' AND e.through_seq>n.through_seq) OR (n.status='retry' AND n.attempts<3)
+ OR (e.through_seq>n.through_seq AND NOT EXISTS(SELECT 1 FROM entry_report_events old
  JOIN entry_reports pending ON pending.id=old.report_id
  WHERE old.subject_key=e.subject_key AND old.seq<=n.through_seq AND pending.status='pending')))))
- GROUP BY e.subject_key ORDER BY min(e.seq) LIMIT 1
+ ORDER BY e.through_seq LIMIT 1
  ON CONFLICT(subject_key,chat_id) DO UPDATE SET token=excluded.token,through_seq=excluded.through_seq,
  status='sending',attempts=excluded.attempts,next_at=excluded.next_at,updated_at=excluded.updated_at
  WHERE entry_report_notices.next_at<=?

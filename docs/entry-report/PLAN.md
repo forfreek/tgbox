@@ -70,6 +70,8 @@
 
 ### 5：集成、性能与发布准备
 
+2026-12-03用户授权进入节点5，独立工作树C:/Users/123/tgbox-entry-report-verification，base=#115。新增清理调度、0032/0033及事务汇总、隔离容量回归；结果与限制见[PERFORMANCE](PERFORMANCE.md)，发布/回滚/未放行门槛见[RELEASE](RELEASE.md)。线上CPU与真实客户端等门槛保留，不把开发验收写成生产放行。
+
 2026-12-02节点4开发验收已完成：独立草稿[PR #115](https://github.com/forfreek/tgbox/pull/115)，实现/文档头f38427b的Linux全仓CI46887301705通过。本地core25/Bot21/Admin20/API31、类型11/11、Admin构建、Edge六组及无绕过鉴权验证通过，证据见ADMIN/STATE。节点5等待用户后续指示；节点6仍须单独授权。
 
 - 运行相关 db/core/shared/Web/Bot/Admin 测试、类型检查、lint、构建和 Linux CI；对状态机、身份、并发限额和开关做交叉审查。
@@ -107,3 +109,9 @@
 
 用户授权继续节点3；当前工作树 C:/Users/123/tgbox-entry-report-ui，分支codex/entry-report-ui，依赖#113。三语详情及Mini App列表/搜索入口、共用表单和按需验证码已开发，截图/行为/验收见 [UI](UI.md)。必要衔接：公开快照新增可选reportEntryId，经静态JSON及Pagefind传递；API新增可选expectedUsername并原子检查，避免ID复用导致误报，无新增migration。旧快照兼容，缺ID时提供详情/机器人帮助。发现原有英文320px顶部操作组溢出，仅增加换行。节点4—6仍等待指示，不接后台界面或生产发布。
 节点3开发验收完成：Edge最终15项、客户端3/API31/core反馈17/snapshot56、全仓类型11/11及Linux全仓CI46877659792 attempt2通过。首轮岛数量约束失败已通过按交互加载修补；随后快照既有5秒超时保持配置复跑通过，详细记录见STATE/UI。下一步节点4后台/管理员闭环等待指示，未生产部署。
+
+2026-12-03节点5代码及本地发布准备交付草稿PR #118；完整本地回归结果见STATE。Linux全仓验收受GitHub同期故障影响尚无run，CPU及真实客户端等生产门槛仍未通过；不得自动进入节点6。
+
+2026-12-03节点5追加CI稳定性修补与历史失败分类，见[CI](CI.md)。恢复后必须验证修补SHA的Linux全仓及实际耗时，不以取消检查或扩大超时作为验收。
+
+2026-12-03节点5实现及CI修补6135b44已通过Linux全仓CI46931322084（约3分51秒）。此前无run门禁已解除；接下来审查依赖PR及准备关闭态发布，不把Linux通过当作真实CPU/客户端/积压验收。生产操作仍需明确授权。
