@@ -263,4 +263,8 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 
 2026-12-03：独立工作树 C:/Users/123/tgbox-detail-new-tab，分支 codex/detail-open-new-tab。先读 [STATE](detail-navigation/STATE.md)，按需读 [PLAN](detail-navigation/PLAN.md) 和 [MEMORY](detail-navigation/MEMORY.md)。
 
+2026-12-03 11:45：直达新标签页 #127 已合并部署；PR/main CI 及 Web 发布成功，三语六处线上属性通过。记录分支 codex/detail-new-tab-release，工作树 C:/Users/123/tgbox-detail-new-tab，先读 [STATE](detail-navigation/STATE.md)。
+
 2026-12-03 #104 已获合并授权，冲突整合见 [Adsterra 状态](adsterra/STATE.md)；保留 main 的 TinyAdz/Social Bar 删除，历史入口保留。
+
+2026-12-03：#104、#107、#110 已通过更新后全仓 CI 并按顺序合并；#128 整合记录，之前开放 PR 保持不动。最新结果见各专题 STATE/MEMORY。
