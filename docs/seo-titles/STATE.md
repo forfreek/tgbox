@@ -39,3 +39,13 @@
 - 使用本地开发/fixture 数据，外部广告、统计和头像占位。真实设备、生产页面和本次文案的 Google 展示待验收。证据目录沿用上文，文件前缀 seo-taiwan。
 - 源码自审仅改动独立 zhHant 文案和现有构建回归，无统计数据和查询逻辑变更。独立 PR 对应分支 codex/seo-home-taiwan，CI 状态以 GitHub 最新提交为准。
 - 后续分类、标签及详情节点按用户指示推进。本补充节点回滚使用提交 revert，再按授权发布恢复上一版繁体文案。
+
+## 2026-12-03 首页三语文案调整
+
+用户确认简体标题「TG搜索 · Telegram 电报频道、群组与机器人导航」及精选内容描述，授权繁体本地用语、英文 TGsearch 和 hreflang 关联。当前节点工作树 C:/Users/123/tgbox-home-seo，分支 codex/home-seo-localization，基线 main 3933d18。此前状态为历史快照。
+
+首页字典维护完整品牌标题，通过 BaseLayout.seoTitle 传入，避免 Seo.astro 再追加 TGsearch；其他页面沿用既有后缀。繁体独立使用「TG搜尋」「資源整合平台」「透過站內搜尋」；英文使用 TGsearch。仅调整首页 metadata，不扩展全站品牌或首屏改版。动态数量仍来自快照 stats.total，Meta/OG/Twitter 与 JSON-LD 共用描述。
+
+既有 Seo.astro 为三语首页各输出自身 canonical、zh-CN/zh-Hant/en 双向 alternate 及指向简体的 x-default，沿用实现，由真实构建回归验证。生产合并、部署及 Google 重新抓取不在本节点授权内。验证结果与 PR 见后续记录。
+
+本节点验证（2026-12-03）：SEO/locale 单元与 SQLite fixture → snapshot → Astro/Pagefind 真实构建回归共 3 文件 172 项通过（串行复跑，111.13s），覆盖三语最终标题、动态数量、描述共用、canonical 和四组 hreflang。Web 类型检查 349 文件：0 errors、0 warnings、1 既有 keyCode 弃用 hint；5 个源码/测试文件 Biome 与 git diff --check 通过。初次安装未完成时类型检查缺 Astro，安装完成后复测通过；初次构建与 Astro check 并行造成 .astro 临时文件重命名冲突，改串行后全部通过。源码自审确认范围仅首页字典、完整标题传递及既有测试，无数据/索引策略变更。未另做浏览器视觉与生产验收，未验证 Google 实际展示。

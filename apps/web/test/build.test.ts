@@ -891,26 +891,27 @@ describe("site build from snapshot data", () => {
     for (const [prefix, title, heading, preview] of [
       [
         "",
-        "搜索 Telegram 频道、群组与机器人",
+        "TG搜索 · Telegram 电报频道、群组与机器人导航",
         "查找 Telegram 频道、群组和机器人",
-        "部分频道的消息预览",
+        "通过站内搜索、分类和标签",
       ],
       [
         "zh-hant/",
-        "搜尋 Telegram 頻道、群組與機器人",
+        "TG搜尋 · Telegram 電報頻道、群組與機器人導覽",
         "尋找 Telegram 頻道、群組與機器人",
-        "部分頻道的貼文預覽",
+        "透過站內搜尋、分類與標籤",
       ],
       [
         "en/",
-        "Telegram Directory: Channels, Groups &amp; Bots",
+        "TGsearch · Telegram Channels, Groups &amp; Bots Directory",
         "Find public Telegram channels, groups and bots",
-        "selected channels",
+        "curated Telegram content",
       ],
     ] as const) {
       const page = html(prefix);
-      expect(page).toContain(`<title>${title} | TGsearch</title>`);
-      expect(page).toContain(`<meta property="og:title" content="${title} | TGsearch">`);
+      expect(page).toContain(`<title>${title}</title>`);
+      expect(page).toContain(`<meta property="og:title" content="${title}">`);
+      expect(page).toContain(`<meta name="twitter:title" content="${title}">`);
       expect(page.match(/<h1\b/g)).toHaveLength(1);
       const h1 = page.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? "";
       expect(h1.trim()).toBe(heading);
@@ -926,7 +927,7 @@ describe("site build from snapshot data", () => {
         expect(page).toContain("輸入關鍵字搜尋");
         expect(page).toContain('aria-label="搜尋頻道、群組或機器人…"');
         expect(page).toContain("最新收錄");
-        expect(description).toContain("依主題和標籤尋找感興趣的內容");
+        expect(description).toContain("輕鬆探索電報精選內容");
       }
       for (const [lang, route] of [
         ["zh-CN", ""],

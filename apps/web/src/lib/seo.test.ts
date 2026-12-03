@@ -18,7 +18,7 @@ import {
   truncate,
 } from "./seo.ts";
 
-/** Google renders roughly 60 latin characters of a title; " | TGbox" is added on top. */
+/** Listing titles reserve space for the site suffix; home titles already include the brand. */
 const TITLE_BUDGET = 60 - " | TGbox".length;
 
 const facts: EntryFacts = {
@@ -57,8 +57,8 @@ describe("page titles", () => {
     { locale, name: "about", seo: aboutSeo(locale) },
   ]);
 
-  test.each(pages)("$locale $name fits the title budget", ({ seo }) => {
-    expect(seo.title.length).toBeLessThanOrEqual(TITLE_BUDGET);
+  test.each(pages)("$locale $name fits the title budget", ({ name, seo }) => {
+    expect(seo.title.length).toBeLessThanOrEqual(name === "home" ? 60 : TITLE_BUDGET);
     expect(seo.title.trim()).toBe(seo.title);
   });
 
@@ -97,7 +97,7 @@ describe("page titles", () => {
     );
     expect(kindSeo("en", "group", { count: 1, examples: [] }).title).toMatch(/Telegram Groups/);
     expect(homeSeo("en", { total: 3 }).title).toMatch(
-      /Telegram Directory: Channels, Groups & Bots/,
+      /TGsearch · Telegram Channels, Groups & Bots Directory/,
     );
   });
 
@@ -110,7 +110,7 @@ describe("page titles", () => {
       }
     }
     expect(homeSeo("zh-hant", { total: 28 }).title).toContain("搜尋");
-    expect(homeSeo("zh-hant", { total: 28 }).description).toContain("部分頻道的貼文預覽");
+    expect(homeSeo("zh-hant", { total: 28 }).description).toContain("透過站內搜尋、分類與標籤");
   });
 });
 

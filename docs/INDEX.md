@@ -274,3 +274,5 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 2026-12-03安全依赖阶段2：C:/Users/123/tgbox-security-admin-critical，codex/security-admin-critical，依赖#129。恢复[STATE](security-dependencies/STATE.md)，修复/验收/发布门槛见[ADMIN-CRITICAL](security-dependencies/ADMIN-CRITICAL.md)。最新授权仅阶段2验收后上线观察，后续阶段等待指示。
 
 2026-12-03安全依赖阶段2已上线观察：#129/#130已合并main fed82e7，CI/Web发布及Admin重建部署成功。恢复C:/Users/123/tgbox-security-admin-critical（codex/security-admin-critical-release）[STATE](security-dependencies/STATE.md)及[RELEASE](security-dependencies/RELEASE.md)。仅阶段2，阶段3/4等待指示，真实登录/缓存/长时观察保留限制。
+
+2026-12-03 首页三语 SEO 文案节点恢复入口：C:/Users/123/tgbox-home-seo，分支 codex/home-seo-localization；先读 docs/seo-titles/STATE.md，计划与记忆见同专题。用户确认简体文案，繁体本地化、英文 TGsearch，核对 hreflang/canonical；生产未部署。

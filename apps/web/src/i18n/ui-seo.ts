@@ -11,9 +11,9 @@ const zh = {
   /** Entry names injected into listing descriptions so no two listings read alike. */
   examples: { wrap: "（如{list}）", separator: "、" },
   home: {
-    title: "搜索 Telegram 频道、群组与机器人",
+    title: "TG搜索 · Telegram 电报频道、群组与机器人导航",
     description:
-      "搜索本站收录的 {total} 个公开 Telegram 频道、群组和机器人，按分类与标签筛选。查看简介、可用成员资料及部分频道的消息预览，再前往 Telegram。",
+      "TG搜索是一个 Telegram 综合资源导航，已收录 {total} 个频道、群组和机器人，通过站内搜索、分类和标签，轻松查找与发现电报精选内容。",
   },
   kind: {
     channel: {
@@ -125,9 +125,9 @@ const en: typeof zh = {
   pageSuffix: " · Page {n}",
   examples: { wrap: " such as {list}", separator: ", " },
   home: {
-    title: "Telegram Directory: Channels, Groups & Bots",
+    title: "TGsearch · Telegram Channels, Groups & Bots Directory",
     description:
-      "Search {total} public Telegram channels, groups and bots by topic or tag. Check profiles and member data, and preview posts from selected channels.",
+      "TGsearch is a Telegram directory with {total} channels, groups and bots. Use search, categories and tags to explore and discover curated Telegram content.",
   },
   kind: {
     channel: {
@@ -256,9 +256,9 @@ const en: typeof zh = {
 const zhHant: typeof zh = {
   ...zh,
   home: {
-    title: "搜尋 Telegram 頻道、群組與機器人",
+    title: "TG搜尋 · Telegram 電報頻道、群組與機器人導覽",
     description:
-      "探索本站收錄的 {total} 個公開 Telegram 頻道、群組與機器人，依主題和標籤尋找感興趣的內容。查看簡介、成員資料與部分頻道的貼文預覽，再前往 Telegram。",
+      "TG搜尋是 Telegram 資源整合平台，已收錄 {total} 個頻道、群組與機器人，透過站內搜尋、分類與標籤，輕鬆探索電報精選內容，找到感興趣的主題。",
   },
 };
 
