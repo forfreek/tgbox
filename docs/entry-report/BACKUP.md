@@ -31,3 +31,5 @@
 ## 交付
 
 工作树 `C:/Users/123/tgbox-entry-report-backup`，分支 `codex/entry-report-backup`，base为#120的 `d0f728c`；本节点仅提交脱敏文档，不提交SQL、SQLite、凭证或私有业务内容。文档相对链接与git diff检查另行记录，运行时代码未变更。
+
+独立草稿[PR #121](https://github.com/forfreek/tgbox/pull/121)，首提交ab9f818；193条相对链接及git diff检查通过。原工作树与#120仅追加恢复入口，不提交其已有改动。仅文档交付，没有重复全仓运行时测试，也不沿用其他SHA的CI结果。

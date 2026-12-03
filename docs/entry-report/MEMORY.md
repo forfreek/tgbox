@@ -2,6 +2,8 @@
 
 ## 2026-12-03 主库备份节点
 
+交付独立草稿[PR #121](https://github.com/forfreek/tgbox/pull/121)，首提交ab9f818，base为#120分支。193条文档相对链接与git diff检查通过，备份恢复验证见本机证据；仅Markdown入库，未重跑运行时全仓测试。原入口/集成工作树只追加未提交恢复指针，没有提交其用户修改或追加原#120 PR。
+
 用户授权“补齐”备份，独立工作树tgbox-entry-report-backup/分支codex/entry-report-backup基于#120的d0f728c。官方已于2026-11-12新增sqlite3_cli_only导出支持，不能继续沿用“含FTS无法完整导出”的旧判断；该格式不能直接导回D1。保留Time Travel书签和离线全量SQL两种恢复依据，详见[BACKUP](BACKUP.md)。所有私有行数据、SQL/SQLite及本机验证脚本保存在仓库外，不提交到PR。
 
 09:04快照包含44导出表/71应用结构，另含sqlite_sequence；官方排除内部_cf_KV。两次独立本地恢复45表摘要一致，integrity_check、外键与FTS通过；线上结构逐项SQL一致。09:07读回时两个健康表已增长，当前行数差异不等于快照损坏；comparison退出1如实保留。仅有本机副本，未做异地或隔离D1恢复演练；发布前刷新备份书签，不用过期快照覆盖新业务写入。没有生产恢复/迁移/合并/部署或新增云资源。
