@@ -190,3 +190,7 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 
 2026-12-02 内容失效反馈与可切换 Turnstile 实施计划：独立工作树 C:/Users/123/tgbox-entry-report，分支 codex/entry-report-plan。恢复先读 [STATE](entry-report/STATE.md)，再按需读 [PLAN](entry-report/PLAN.md)、[MEMORY](entry-report/MEMORY.md)、[CAPACITY](entry-report/CAPACITY.md)。本节点仅计划，功能未实现、生产未变更；后续各节点独立 PR。
 草稿 PR #111：https://github.com/forfreek/tgbox/pull/111 ，base=main，未合并；本专题仍仅计划。
+
+2026-12-02 内容失效反馈节点 1 数据与防滥用服务：工作树 C:/Users/123/tgbox-entry-report-data，分支 codex/entry-report-data，依赖计划 PR #111。恢复 [STATE](entry-report/STATE.md)、[DATA](entry-report/DATA.md)；本地验证以 STATE 为准，未生产迁移或部署。
+节点1草稿 PR #112 https://github.com/forfreek/tgbox/pull/112 ，依赖 #111；实现 dacf40f，本地测试通过，CI以STATE最新核验为准。
+2026-12-02 节点1实现头8e4beb6通过Linux全仓CI46861478341（https://github.com/forfreek/tgbox/actions/runs/46861478341）；节点2待指示，最新文档头检查另核验。

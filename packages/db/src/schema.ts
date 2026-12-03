@@ -655,3 +655,50 @@ export const entryHealthEvidence = sqliteTable(
     check("entry_health_evidence_json", sql`json_valid(${t.evidence})`),
   ],
 );
+// Migration 0029 preserves report snapshots independently of the live subject mapping.
+export const entryReportSubjects = sqliteTable("entry_report_subjects", {
+  entryId: integer("entry_id")
+    .primaryKey()
+    .references(() => entries.id, { onDelete: "cascade" }),
+  subjectKey: text("subject_key").notNull().unique(),
+});
+export const entryReports = sqliteTable(
+  "entry_reports",
+  {
+    id: text().primaryKey(),
+    requestId: text("request_id").notNull(),
+    entryId: integer("entry_id").notNull(),
+    subjectKey: text("subject_key").notNull(),
+    username: text().notNull(),
+    title: text().notNull(),
+    kind: text().notNull(),
+    reason: text().notNull(),
+    note: text().notNull(),
+    source: text().notNull(),
+    identityKind: text("identity_kind").notNull(),
+    identityKey: text("identity_key").notNull(),
+    ipKey: text("ip_key").notNull(),
+    createdAt: integer("created_at").notNull(),
+    status: text().notNull().default("pending"),
+    handledBy: text("handled_by"),
+    handledAt: integer("handled_at"),
+    resolution: text(),
+  },
+  (t) => [
+    uniqueIndex("entry_reports_identity_request").on(t.identityKey, t.requestId),
+    index("entry_reports_identity_time").on(t.identityKey, t.createdAt),
+    index("entry_reports_identity_entry_time").on(t.identityKey, t.subjectKey, t.createdAt),
+    index("entry_reports_ip_time").on(t.ipKey, t.createdAt),
+    index("entry_reports_time").on(t.createdAt),
+    index("entry_reports_entry_status").on(t.subjectKey, t.status, t.createdAt),
+    check("entry_reports_reason", sql`${t.reason} IN ('unreachable','gone','changed','other')`),
+    check("entry_reports_note", sql`length(${t.note}) <= 500`),
+    check("entry_reports_source", sql`${t.source} IN ('web','miniapp')`),
+    check("entry_reports_identity_kind", sql`${t.identityKind} IN ('telegram','anonymous')`),
+    check("entry_reports_status", sql`${t.status} IN ('pending','resolved','dismissed')`),
+    check(
+      "entry_reports_resolution",
+      sql`(${t.status}='pending' AND ${t.handledBy} IS NULL AND ${t.handledAt} IS NULL AND ${t.resolution} IS NULL) OR (${t.status}!='pending' AND ${t.handledBy} IS NOT NULL AND ${t.handledAt} IS NOT NULL AND ${t.resolution} IS NOT NULL)`,
+    ),
+  ],
+);

@@ -88,3 +88,8 @@
 - [Workers 静态资产](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/)
 
 实施前重新查当前官方规范及所用技能；本计划不等于创建任何 Cloudflare 资源的授权。
+
+## 2026-12-02 节点 1 实施记录
+
+最新实施入口 C:/Users/123/tgbox-entry-report-data/docs/entry-report/STATE.md；节点 0 文档仍属计划分支历史边界。节点 1 契约/实现与限制见 [DATA](DATA.md)。daily 选用滑动 24 小时；subject UUID 防止整数 ID 删除复用；保留目标 30 天、清理单次 100 条但调度留至后续集成。初始限额、Secret 及生产开关未设置。节点 2—6 仍待后续指示，未据本节点授权推进。
+节点1开发验收已完成：core178/db114、最终专项17、类型11/11及Linux全仓CI46861478341通过。独立草稿PR #112依赖#111，下一步节点2等待指示。
