@@ -34,3 +34,22 @@
 
 本次验证（2026-12-03）：3文件172项通过，含SQLite→snapshot→Astro/Pagefind真实构建；三语图片URL、PNG1200×630、OG/Twitter同步、alt及hreflang/canonical均过。Astro349文件0errors/0warnings/1既有hint；2文件Biome及diff检查通过。三张成品逐张目视检查，未进行真实社交平台抓取或生产部署。源码自审确认仅首页在无显式image时选本地化图片，不改变其他页或详情头像策略。
 
+
+## 2026-12-03 机器人目录全部三语文案（当前节点）
+
+用户先要求抽三类拟写，经查看线上群管、AI、翻译页面及实际简介后确认风格；随后明确范围是 /bot/ 总目录及全部17子类，三语言全部更新，Meta按页独立写。不是仅三个子类。独立工作树C:/Users/123/tgbox-bot-directory-copy，分支codex/bot-directory-copy，基线main 3c551d1（#132已合并）。原工作树用户修改保持。
+
+新词典ui-bot-directory.ts分别维护54组标题、首屏介绍、Meta。首屏用具体需求与功能范围，Meta紧凑概括该类用途，OG/Twitter复用Meta；不再用数量与随机示例堆句，不承诺全免费/官方/稳定/自动下架。繁体独立使用貼圖、雲端硬碟、私訊、排程等台湾用语。修正抽奖/交易等标题重复「机器人机器人」。数量保留独立统计位置。机器人排序标签改为月活用户（shared/site-data.ts说明members对bot储存月活用户），不改变排序算法与推广优先逻辑。
+
+数据/布局/路由架构沿用原实现；categorySeo新增可选categorySlug以稳定标识定位文案，未知分类回退总目录描述。非bot分类、AI群组专题、原始条目简介保持原路径。分页标题、latest与薄类目的noindex、hreflang/canonical策略保留。
+
+验证与证据见BOT-DIRECTORY.md及后续结果；未合并、未部署、未操作生产资源。
+
+## 最终本地验证（2026-12-03）
+
+- SEO/词典/locale与SQLite→snapshot→Astro/Pagefind真实构建，4文件180项通过（106.53s）；覆盖54组文案以及默认/latest三语HTML、Meta/OG/Twitter分离、数量保留、薄类目noindex、canonical/hreflang。新增fixture后更新open-data预期集，按最终繁体转换及英文撇号HTML实体核对，最终复测全过。
+- 最终Astro类型检查351文件：0errors、0warnings、1既有SearchDialog.keyCode弃用hint。8源码/测试文件Biome及git diff --check通过。
+- Browser plugin not available，Playwright+Edge，http://127.0.0.1:4357，1440×1000与390×844。本地51条合成bot预览数据，仅为界面验收，不代表生产数量。Astro dev在30秒内未启动，改用额外Astro构建的静态输出，第三方广告/统计/头像以本地占位避免外部干扰。
+- 浏览器69项通过：54个三语页面桌面检查、12个移动场景（每语言总目录/翻译/贴图/群管）、3个交互流程（语言筛选en→all→同分类切换界面语言）。检查标题、单个H1、介绍、Meta、非空、无错误覆盖层、无水平溢出。errors=[]，2条既有ViewTransition opt-in disabled提示。独立语言场景显式设置localStorage.locale，避免前一个切换操作留下的偏好触发既有自动跳转。
+- 截图与qa.json在C:/Users/123/.codex/visualizations/2026/12/03/01a23bf1-9b17-7a32-bd0f-a76cec2d9aac/bot-directory，共6张截图（各语言目录桌面、翻译移动）。临时脚本/数据/截图不入库。
+- 源码自审：词典按稳定slug匹配、不靠本地化名称；原始机器人简介/数据不变；非bot共用分支保持，原AI群组专题保留；latest/薄类目索引门槛及推广排序未调整。无生产操作。真实设备/社交抓取/生产数据/Google新版展示及排名未验收。

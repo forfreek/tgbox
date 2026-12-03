@@ -1,4 +1,5 @@
 import type { EntryKind, SiteLocale } from "@tgbox/shared";
+import { botCategoryUi, botDirectoryUi } from "../i18n/ui-bot-directory.ts";
 import { seoUi } from "../i18n/ui-seo.ts";
 import { fill } from "./format.ts";
 
@@ -87,12 +88,14 @@ export function categorySeo(
     kind: EntryKind;
     kindWord: string;
     category: string;
+    categorySlug?: string;
     count: number;
     page: number;
     examples: string[];
   },
 ): PageSeo {
   const strings = seoUi(locale);
+  const botCopy = input.kind === "bot" ? botCategoryUi(locale, input.categorySlug) : undefined;
   const values = {
     category: input.category,
     kind: input.kindWord,
@@ -100,8 +103,11 @@ export function categorySeo(
     examples: formatExamples(locale, input.examples),
   };
   return {
-    title: fill(strings.category.title, values) + suffix(locale, input.page),
-    description: fill(strings.category.description, values),
+    title: (botCopy?.title ?? fill(strings.category.title, values)) + suffix(locale, input.page),
+    description:
+      input.kind === "bot"
+        ? (botCopy ?? botDirectoryUi(locale).directory).description
+        : fill(strings.category.description, values),
     keywords: keywords(
       [fill(strings.keywords.categoryKind, values), input.category],
       strings.keywords.kind[input.kind],
