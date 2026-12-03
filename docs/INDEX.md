@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-02 健康通知PR #109已合并，0028/Bot已生产发布，16:30真实Cron通知首次投递成功；最新本地发布工作树（路径已脱敏），分支 codex/health-notifications-release。恢复 [STATE](health-check/STATE.md#2026-12-02-通知链生产发布) 与 [发布记录](health-check/NOTIFICATIONS-RELEASE.md)；下方开发记录为历史。
+
 验证码ready上线记录草稿[PR #125](https://github.com/forfreek/tgbox/pull/125)，仅文档；代码#124已合并发布，真实挑战/三端验收仍保留。
 
 2026-12-03 10:47验证码ready修补#124已上线，最新记录分支codex/report-turnstile-ready-release复用C:/Users/123/tgbox-report-turnstile-ready。先读[STATE](entry-report/STATE.md)及[修补发布记录](entry-report/TURNSTILE-READY-RELEASE.md)：修补/main CI及Web部署通过，线上新资产无.ready调用，用户开关/密钥绑定/额度保持，真实验证码及三端点验仍待进行。
