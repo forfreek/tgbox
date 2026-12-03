@@ -2,6 +2,8 @@
 
 ## 2026-12-03 异步Turnstile ready契约
 
+交付独立草稿[PR #124](https://github.com/forfreek/tgbox/pull/124)，base=main，首提交bc3f003，共8文件。只改前端loader/回归及专题记录，当前没有生产合并部署；原入口/发布工作树仅追加未提交恢复指针，不提交其已有变更或混入#123。
+
 本地最终7项加载器/客户端、15项Edge报告E2E、Web类型（0错误/0警告/1原有hint）及修改文件Biome/diff通过；类型首轮发现测试数组可空访问，显式守卫后复查通过。E2E严格模拟ready抛错，不代表真实供应商token/提交验收。LinuxCI需按修补头另核验。
 
 用户报告弹窗验证码不显示并提供真实ready/async错误。按需async api.js的load之后不能再调用turnstile.ready；确认API已存在后直接交给组件render。保留共享脚本、缓存/超时/重试及服务端验证，不能用换Secret或关闭验证码解决代码错误。旧模拟ready永远成功遗漏了供应商约束；本次统一改为ready抛错，另补4项加载器单测。修补前定向回归复现，修补后加载器/客户端7项及Biome/diff通过，其他结果查STATE和[TURNSTILE-READY](TURNSTILE-READY.md)。

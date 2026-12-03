@@ -23,6 +23,8 @@ apps/web/src/lib/report-turnstile.ts按需创建async脚本，却在load事件�
 
 ## 状态与边界
 
+交付独立草稿[PR #124](https://github.com/forfreek/tgbox/pull/124)，首提交bc3f003，base=main；最新LinuxCI另行核验。
+
 独立工作树C:/Users/123/tgbox-report-turnstile-ready，分支codex/report-turnstile-ready，基于main cd1c108。发布记录#123仍属独立文档节点，不混入本修补的代码范围。
 
 本轮只读核验已看到用户自行配置三项REPORT密钥，settings中enabled/turnstileEnabled均true、sitekey属于“tgsearch失效报告”widget，允许来源为两个网站origin。此前“生产仍关闭”是09:34发布时的历史事实，不是当前设置。没有自动关闭/开启、覆盖用户额度或轮换密钥。
