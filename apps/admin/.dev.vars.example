@@ -9,3 +9,8 @@ ADMIN_EMAILS=
 SETTINGS_KEY=
 # Local only: skips auth for requests to localhost / 127.0.0.1.
 ADMIN_DEV_BYPASS=1
+# Optional: same secret values as the Web worker, for server-only readiness validation.
+# Leave empty until explicitly configured; values are never returned to the browser.
+REPORT_IDENTITY_SECRET=
+REPORT_SESSION_SECRET=
+REPORT_TURNSTILE_SECRET=

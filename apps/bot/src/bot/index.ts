@@ -2,6 +2,7 @@ import { Bot } from "grammy";
 import { admin } from "./admin.ts";
 import { type BotDeps, type BotEnv, createApp } from "./app.ts";
 import { chatMembers } from "./chat-members.ts";
+import { entryReports } from "./entry-reports.ts";
 import { friendLinks } from "./friend-links.ts";
 import { guard } from "./guard.ts";
 import { inlineSearch } from "./inline-search.ts";
@@ -57,6 +58,7 @@ export function createBot(
     users(app),
     supportGroup(app),
     review(app),
+    entryReports(app),
     admin(app),
     guard(app),
     startHelp(app),

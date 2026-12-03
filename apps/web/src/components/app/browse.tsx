@@ -1,15 +1,17 @@
 import { type EntryKind, entryKinds, type Locale, promoClickUrl } from "@tgbox/shared";
 import { SearchIcon, XIcon } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Spinner } from "@/components/coss/ui/spinner";
+import { ReportDialog, type ReportSubject } from "@/components/report/ReportEntry.tsx";
 import { appUi } from "@/i18n/ui-app.ts";
 import { APP_BROWSE_LIMIT, type AppBrowse } from "@/lib/app-data.ts";
 import { cn } from "@/lib/cn.ts";
 import { loadPagefind, resetPagefind } from "@/lib/pagefind.ts";
+import { botUrl } from "@/lib/site.ts";
 import { useSearchAnalytics } from "@/lib/use-search-analytics.ts";
 import { BannerCard } from "./banner-card.tsx";
 import { type BrowseItem, EntryCard } from "./entry-card.tsx";
-import { useWebApp } from "./shell.tsx";
+import { useBackHandler, useWebApp } from "./shell.tsx";
 import { useStaticJson } from "./use-static.ts";
 
 const DEBOUNCE_MS = 200;
@@ -40,6 +42,9 @@ function toItem(data: {
   return [
     {
       username,
+      ...(Number.isSafeInteger(Number(data.meta.entryId)) && Number(data.meta.entryId) > 0
+        ? { id: Number(data.meta.entryId) }
+        : {}),
       startPayload: kind === "bot" ? (data.meta.startPayload ?? null) : null,
       kind,
       title: data.meta.title ?? username,
@@ -65,6 +70,9 @@ export function BrowseScreen({
   analyticsEnabled?: boolean;
 }) {
   const strings = appUi(locale);
+  const [report, setReport] = useState<ReportSubject | null>(null);
+  const closeReport = useCallback(() => setReport(null), []);
+  useBackHandler(report ? closeReport : null);
   const webApp = useWebApp();
   const browse = useStaticJson<AppBrowse>("/data/app-browse.json");
   const entries =
@@ -130,6 +138,16 @@ export function BrowseScreen({
 
   return (
     <div className="flex flex-col gap-3 px-4 pt-4">
+      {report && (
+        <ReportDialog
+          key={report.username}
+          subject={report}
+          locale={locale}
+          botUrl={botUrl}
+          source="miniapp"
+          onClose={closeReport}
+        />
+      )}
       <h1 className="sr-only">{strings.browse.title}</h1>
       <div className="relative">
         <SearchIcon
@@ -210,6 +228,9 @@ export function BrowseScreen({
       <ul className="flex flex-col gap-2">
         {items.map((entry) => (
           <EntryCard
+            onReport={() =>
+              setReport({ id: entry.id, username: entry.username, title: entry.title })
+            }
             onOpen={searching && search.status === "done" ? () => collector.select() : undefined}
             key={entry.username}
             entry={entry}

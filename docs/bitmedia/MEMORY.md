@@ -9,3 +9,5 @@
 - 若线上仍能看到 Bitmedia 广告，剩余可疑路径需用浏览器跟进：首屏之后的客户端注入、未出现在已发布 `gtm.js` 中的 GTM 工作区/预览、或 Bitmedia 后台投放。本次不改这些控制台，不合并、不部署。
 - 同一独立 PR 还处理 Adsterra Native Banner 的移除请求，互不改动 Social Bar、首页横幅、#104、TinyAdz、AADS、AdSense、GTM、Mini App、HTTP→HTTPS 重定向。
 - 正式 PR #107 https://github.com/forfreek/tgbox/pull/107。
+
+2026-12-03：已获 #107 合并授权，保留原检索边界并与最新 main 整合；只增加防回归断言，不修改外部广告控制台。

@@ -61,6 +61,10 @@ const searchDirective: AstroIntegration = {
         name: "search",
         entrypoint: fileURLToPath(new URL("./src/lib/search-directive.ts", import.meta.url)),
       });
+      addClientDirective({
+        name: "report",
+        entrypoint: fileURLToPath(new URL("./src/lib/report-directive.ts", import.meta.url)),
+      });
     },
   },
 };

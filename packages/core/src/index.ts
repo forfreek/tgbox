@@ -26,6 +26,8 @@ export {
   setEntryStartPayload,
   setPromoted,
 } from "./entries.ts";
+export * from "./entry-report-settings.ts";
+export * from "./entry-reports.ts";
 export {
   applyForFriendLink,
   approveFriendLink,

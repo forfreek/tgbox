@@ -23,6 +23,10 @@ export default defineConfig(async () => ({
     }),
   ],
   test: {
-    include: ["test/search-analytics.integration.ts", "test/search-capacity.integration.ts"],
+    include: [
+      "test/search-analytics.integration.ts",
+      "test/search-capacity.integration.ts",
+      "test/entry-report.integration.ts",
+    ],
   },
 }));

@@ -6,13 +6,13 @@
 
 # TGsearch
 
-**An open-source Telegram channel, group & bot directory — with a submission bot, admin panel and zero-cost hosting on Cloudflare's free plan.**
+**An open-source Telegram channel, group & bot directory — with a submission bot and admin panel, hosted on Cloudflare.**
 
 [**Live demo → tgsearch.app**](https://tgsearch.app) · [Submission bot @TGeverythingSearchBot](https://t.me/TGeverythingSearchBot) · English · [简体中文](README.zh-CN.md)
 
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
 [![CI](https://github.com/forfreek/tgbox/actions/workflows/ci.yml/badge.svg)](https://github.com/forfreek/tgbox/actions/workflows/ci.yml)
-[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers%20free%20plan-F38020?logo=cloudflare&logoColor=white)](https://workers.cloudflare.com)
+[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare&logoColor=white)](https://workers.cloudflare.com)
 [![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)](https://astro.build)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![grammY](https://img.shields.io/badge/bot-grammY-009DC4?logo=telegram&logoColor=white)](https://grammy.dev)
@@ -24,6 +24,8 @@
 
 TGsearch is based on [TGrpg/tgbox](https://github.com/TGrpg/tgbox) and is distributed under AGPL-3.0. This repository contains the code maintained for [tgsearch.app](https://tgsearch.app).
 
+> **Hosting cost notice (2026-12-03):** The current full project is no longer suitable for deployment on the Cloudflare Free plan. Budget for Workers Paid and check the quotas and billing rules of each enabled service, including D1, R2, Workers AI, Queues and GitHub Actions. Do not assume all usage fits free allowances. See [Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/) and [limits](https://developers.cloudflare.com/workers/platform/limits/).
+
 ## Why TGsearch
 
 Most Telegram directories are either a static list that goes stale, or a server-rendered site that gets expensive once crawlers show up. TGsearch takes a different route:
@@ -31,7 +33,7 @@ Most Telegram directories are either a static list that goes stale, or a server-
 - **Every page is static.** Directory pages are pre-built HTML served as Cloudflare static assets, so visitors and search-engine crawlers never consume Worker requests.
 - **Every entry stays fresh.** A cron worker re-reads public `t.me` pages, tracks member counts, recent posts and activity, and hides channels that were deleted or banned.
 - **Submissions run through Telegram.** Users send a link to the bot, pick a category and tags, and admins approve with one tap. The site rebuilds itself a few minutes later.
-- **It costs nothing to run.** Workers, D1, R2 and GitHub Actions all fit inside free tiers, and every write path is designed to stay far below D1's daily limit.
+- **Plan for hosting costs.** The current full project is no longer suitable for the Cloudflare Free plan. Static delivery and caching do not guarantee zero-cost operation.
 
 ## Features
 
@@ -164,14 +166,9 @@ Checks: `pnpm check` (Biome + typecheck), `pnpm test`, `pnpm --filter @tgbox/web
    - Run **Build & deploy** once by hand. After that: approvals, payments and expiries dispatch a build (live in ~3–5 minutes), plus a daily build at 00:30 UTC for the rankings and a dirty check every 6 hours.
    - The Pagefind index ships with the site. Past roughly 6,000 entries, set `PAGEFIND_R2=1` and move it to R2 with `scripts/sync-pagefind.ts` (that path needs `R2_ACCESS_KEY_ID` / `R2_SECRET_ACCESS_KEY` and `PUBLIC_PAGEFIND_URL`) so it stops counting against the static-file limit.
 
-### Free-plan budget
+### Deployment budget
 
-| Resource | Free limit | How TGsearch stays inside it |
-|---|---|---|
-| Worker requests | 100k / day | Public pages are static assets and never invoke a Worker |
-| Worker CPU | 10 ms / invocation | Regex-based `t.me` parsing (~2 ms), small refresh batches |
-| D1 writes | 100k rows / day | Conditional upserts that write 0 rows when nothing changed, hot/cold table split, few indexes |
-| Static files | 20k / version | About 6,500 entries in all three languages |
+Review Worker CPU and requests, D1 reads/writes and storage, R2 storage and operations, static asset counts, AI inference, queues and build usage before deploying. Costs depend on directory size, refresh frequency and enabled features. Previous free capacity estimates are not a deployment guarantee for the current full project.
 
 ## Roadmap
 
