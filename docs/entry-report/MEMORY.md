@@ -10,6 +10,16 @@
 
 独立tgbox-report-turnstile-ready/codex/report-turnstile-ready，base=main cd1c108，#123仅为另一个发布文档PR。本轮已观察到用户手动配置三项密钥且反馈/验证码开启，不继续把旧“关闭态”当实时状态，不覆盖限额或更换Secret。模拟验证不冒充真实供应商/三端验收，生产合并部署仍须明确授权。
 
+## 2026-12-03 关闭态生产发布
+
+独立脱敏发布记录草稿[PR #123](https://github.com/forfreek/tgbox/pull/123)，base=main，首提交ac59955。仅6份Markdown，207条相对链接及diff检查通过；所有SQL/SQLite/完整元数据证据保留仓库外。冒烟后再读回报告/事件/汇总/通知/请求/proof均零，未开启功能或触发真实测试通知。原入口和演练工作树仅追加未提交恢复指针。
+
+用户明确授权“执行”刷新备份/合并/主库迁移/相关部署且保持关闭。tgbox-entry-report-release/codex/entry-report-release基于最终main cd1c108，按序合并#111—115/118—122，#117保持关闭。新备份在仓库外2026-12-03-release-disabled目录，恢复校验通过后用已认证项目Wrangler4.132.0对DB执行0029—0033，生产读回26新对象、无报告/外键异常。操作证据及版本见[RELEASE-DISABLED](RELEASE-DISABLED.md)。
+
+最终main CI47011316141/Web47011797822/Admin47011705256/Bot47011335779全部成功，三Worker100%新版本，旧绑定及plain_text变量保持。线上AI设置实际为enabled0/calls100/daily预留6000/reservation100/max_attempts1，全程保持，不拿历史设置覆盖。entry_report行不存在按默认关闭，不自行填配额/域名/sitekey或新Secret。11项HTTP检查通过，页面HTML用entryId元数据而非reportEntryId属性名。
+
+GitHub deploy并发组虽cancel-in-progress=false，新的待运行任务仍会替换旧pending；因此Admin初次任务被替换后顺序重发，最后明确调度最终main Web，不将中间成功版本当最终发布。后台实际返回Cloudflare Access302，与配置注释假设不同；没有绕过或修改Access，也未验证Telegram后台和应用层401。反馈关闭态完成不等于可开启：三端/widget/CSP/密钥配额/实际CPU及持续负载/真实消息待后续授权。私有数据和元数据证据不入PR。
+
 ## 2026-12-03 本地真实备份迁移演练
 
 独立草稿[PR #122](https://github.com/forfreek/tgbox/pull/122)，base=#121分支，首提交cf840ef；本节点仅Markdown。两场景实际演练通过，文档链接和diff检查通过；未重跑运行时全仓或沿用别的SHA的CI。同步PREFLIGHT/RELEASE的备份及本地迁移进展；原入口/备份工作树只追加未提交恢复指针，不改其历史边界。
@@ -152,3 +162,5 @@ Bot5分钟tick在预算内加入4个清理语句，每表1000条，上限1000/5�
 #120集成提交0f0e982的Linux全仓CI47006467627全部通过：https://github.com/forfreek/tgbox/actions/runs/47006467627 。check、全仓测试、脚本类型/测试均成功，job约3分55秒。该提交包含main7504dda与反馈全链及链接检查缓存修补b19c879，不是套用前置#118的CI。重新触发PR检查事件后获得该运行；未修改运行时代码、工作流或扩大超时。随后仅同步文档，最新文档头检查另核验；一次成功不代表长期SLO。
 
 已重新fetch确认main仍为7504dda，#117保持关闭。此前无run与首轮本地超时保留为历史；当前本地与Linux集成门槛已通过。未合并GitHub PR、生产迁移、修改资源/Secret/额度、部署或真实发送。下一步按PREFLIGHT/RELEASE准备经明确授权的关闭态发布，真实CPU/三端客户端/供应商/CSP/持续清理积压、备份与迁移窗口仍须实测。
+
+2026-12-03 合并核对：#123 的关闭态仅为 09:34 发布时快照；后续用户自行开启反馈/验证码，#124 已合并，后续上线记录见 #125。此次仅整合文档冲突，保留两个阶段的证据，不修改线上设置。
