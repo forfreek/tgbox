@@ -88,6 +88,8 @@
 
 ## 官方参考
 
+2026-12-03验证码ready修补#124已合并部署，修补及main CI、Web部署成功；线上新资产.ready调用0且配置保持，见[TURNSTILE-READY-RELEASE](TURNSTILE-READY-RELEASE.md)。真实供应商/Telegram点验仍保留；此次未修改用户开关、密钥、额度或创建资源。
+
 2026-12-03新增验证码弹窗修补节点：独立tgbox-report-turnstile-ready，base=main cd1c108。修正async脚本与ready冲突，并用严格provider模拟和加载器回归验证；见[TURNSTILE-READY](TURNSTILE-READY.md)。验收包括修补前复现、单测、Web类型/E2E及修补SHA CI；真实供应商/三端与生产发布单独核验，不修改用户已开启的设置和限额。
 
 2026-12-03备份后的本地迁移节点完成：独立tgbox-entry-report-rehearsal，依赖#121。在真实备份两副本上演练0029—0033，旧数据/结构、0及3条反馈回填、事件/审计/汇总/删除级联、回滚和完整性均通过，见[MIGRATION-REHEARSAL](MIGRATION-REHEARSAL.md)。只验证本地兼容性，不代替生产D1/高峰验证或节点6授权；下一项为关闭态发布授权及操作核对。

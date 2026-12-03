@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-03 10:47验证码ready修补#124已上线，最新记录分支codex/report-turnstile-ready-release复用C:/Users/123/tgbox-report-turnstile-ready。先读[STATE](entry-report/STATE.md)及[修补发布记录](entry-report/TURNSTILE-READY-RELEASE.md)：修补/main CI及Web部署通过，线上新资产无.ready调用，用户开关/密钥绑定/额度保持，真实验证码及三端点验仍待进行。
+
 验证码ready修补草稿[PR #124](https://github.com/forfreek/tgbox/pull/124)，base=main；7项单测、15项Edge E2E、Web类型通过，生产未合并部署。
 
 2026-12-03验证码加载修补最新入口C:/Users/123/tgbox-report-turnstile-ready，分支codex/report-turnstile-ready。先读[STATE](entry-report/STATE.md)及[TURNSTILE-READY](entry-report/TURNSTILE-READY.md)：async脚本错误调用ready导致验证框无法渲染，已本地复现修补，生产合并/部署尚待授权。用户已自行开启反馈/验证码，旧关闭态发布记录不能当当前状态。
