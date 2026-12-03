@@ -45,3 +45,9 @@ Browser插件未提供，按frontend-testing-debugging使用现有Edge/项目Pla
 命令：在apps/web设置TGBOX_E2E_BROWSER_CHANNEL=msedge、TGBOX_E2E_ARTIFACT_DIR后运行`pnpm exec playwright test e2e/entry-report.spec.ts --workers=1`。截图目录C:/Users/123/AppData/Local/Temp/tgbox-report-integration-e2e，含report-entry-desktop.png、report-desktop-light.png、report-mobile-zh.png、report-mobile-zh-hant.png、report-mobile-en.png、report-miniapp.png；未提交截图或测试缓存。真实软键盘和三端WebView仍未验证。
 
 首轮本地全仓类型11/11和Admin构建通过；Web458通过/1项链接遍历超时导致全仓测试中止。测试已缓存同次构建内重复目标的existsSync，原5秒超时、每页链接和缺失列表断言保持；完整回归结果后续追加。
+
+## 2026-12-03 最新Linux集成验收
+
+#120集成提交0f0e982的Linux全仓CI47006467627全部通过：https://github.com/forfreek/tgbox/actions/runs/47006467627 。check、全仓测试、脚本类型/测试均成功，job约3分55秒。该提交包含main7504dda与反馈全链及链接检查缓存修补b19c879，不是套用前置#118的CI。重新触发PR检查事件后获得该运行；未修改运行时代码、工作流或扩大超时。随后仅同步文档，最新文档头检查另核验；一次成功不代表长期SLO。
+
+已重新fetch确认main仍为7504dda，#117保持关闭。此前无run与首轮本地超时保留为历史；当前本地与Linux集成门槛已通过。未合并GitHub PR、生产迁移、修改资源/Secret/额度、部署或真实发送。下一步按PREFLIGHT/RELEASE准备经明确授权的关闭态发布，真实CPU/三端客户端/供应商/CSP/持续清理积压、备份与迁移窗口仍须实测。

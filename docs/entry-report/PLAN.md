@@ -121,3 +121,5 @@
 2026-12-03开始独立隔离集成验证节点，base=#119，本地整合main7504dda；见[INTEGRATION](INTEGRATION.md)。全仓、构建契约、E2E及Linux CI完成后记录，不把本地git merge等同于生产main合并。
 
 2026-12-03集成节点#120本地验证完成，具体包数与初轮失败/修补见STATE和INTEGRATION。Linux集成CI仍无run，前置#118不替代；生产操作门槛保持。
+
+2026-12-03#120集成0f0e982的Linux全仓CI47006467627成功，约3分55秒，覆盖check/全仓测试/脚本检查。集成验证完成，后续仅补文档；生产及真实客户端等验收仍按PREFLIGHT/RELEASE授权执行。

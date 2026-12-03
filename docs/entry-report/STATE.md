@@ -5,15 +5,21 @@
 - 工作树C:/Users/123/tgbox-entry-report-integration，分支codex/entry-report-integration，基线#119的b746447，本地合入main7504dda得到69a9ef8。独立草稿[PR #120](https://github.com/forfreek/tgbox/pull/120)，base=codex/entry-report-preflight，记录首提交49640d0。
 - 用户授权隔离集成验证；没有合并GitHub PR、变更生产main、迁移、设置资源/Secret、部署或发送真实消息。#117仍关闭。
 - main已有广告移除与反馈入口/交互加载契约已同时保留，详情/构建断言/索引自动合并无文本冲突。迁移0029—0033和CI稳定性修补保持；没有调高配额或增加容器。
-- 本地验证已完成：全仓类型11/11、非Web10包全部成功（0缓存命中）、修补后Web构建90、Web analytics/API39、反馈E2E15、脚本21、Admin构建及lint/Biome通过。首次全仓命令因链接检查超时中止，修补b19c879及补跑记录详见INTEGRATION；搜索相关5项原有opt-in基准跳过不计通过。Linux CI另核验，不能用前置6135b44 CI代替本分支。
+- 本地验证已完成：全仓类型11/11、非Web10包全部成功（0缓存命中）、修补后Web构建90、Web analytics/API39、反馈E2E15、脚本21、Admin构建及lint/Biome通过。首次全仓命令因链接检查超时中止，修补b19c879及补跑记录详见INTEGRATION；搜索相关5项原有opt-in基准跳过不计通过。集成0f0e982已通过Linux全仓CI47006467627；后续仅文档头另核验，不套用前置6135b44。
 - 集成范围与验证口径见[INTEGRATION](INTEGRATION.md)，操作边界见[PREFLIGHT](PREFLIGHT.md)和[RELEASE](RELEASE.md)。main合并会自动部署Web，因此本地集成通过仍不等于获得合并/部署授权。
 
 ## 下一步
 
-集成SHA的本地验证及记录已完成，#120当前尚无Linux run，仍需补齐该门槛。生产CPU/持续峰值清理和消息积压、真实widget/CSP、Telegram三端、备份/迁移窗口仍未放行；实际操作须有明确授权。
+集成SHA的本地验证及记录已完成，#120集成0f0e982已通过Linux全仓CI47006467627；本地与Linux集成门槛均通过。生产CPU/持续峰值清理和消息积压、真实widget/CSP、Telegram三端、备份/迁移窗口仍未放行；实际操作须有明确授权。
 
 步骤[PLAN](PLAN.md)，决策[MEMORY](MEMORY.md)。
 
 2026-12-03集成首轮：全仓类型11/11、Admin本地生产构建通过；全仓测试在Web检查阶段因全站内部链接用例5秒超时停止（其余Web458项通过），并非已发现断链。已将不可变构建产物的目标existsSync结果按路径缓存，仍逐页检查全部链接并保留原超时/断言；复跑与E2E进行中，后续包和Linux检查待补。
 
 2026-12-03集成本地最终结果：b19c879的非Web10包（1197项/4原有跳过）、Web原369成功+构建90修补复跑成功、Web analytics/API39/1原有跳过、反馈E2E15、脚本21、全仓类型11/11、Admin构建、lint/修改文件Biome通过；首轮中断与补跑未抹去。#120仍无Linux记录，生产未放行。
+
+## 2026-12-03 最新Linux集成验收
+
+#120集成提交0f0e982的Linux全仓CI47006467627全部通过：https://github.com/forfreek/tgbox/actions/runs/47006467627 。check、全仓测试、脚本类型/测试均成功，job约3分55秒。该提交包含main7504dda与反馈全链及链接检查缓存修补b19c879，不是套用前置#118的CI。重新触发PR检查事件后获得该运行；未修改运行时代码、工作流或扩大超时。随后仅同步文档，最新文档头检查另核验；一次成功不代表长期SLO。
+
+已重新fetch确认main仍为7504dda，#117保持关闭。此前无run与首轮本地超时保留为历史；当前本地与Linux集成门槛已通过。未合并GitHub PR、生产迁移、修改资源/Secret/额度、部署或真实发送。下一步按PREFLIGHT/RELEASE准备经明确授权的关闭态发布，真实CPU/三端客户端/供应商/CSP/持续清理积压、备份与迁移窗口仍须实测。
