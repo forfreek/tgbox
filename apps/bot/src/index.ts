@@ -3,6 +3,7 @@ import { webhookCallback } from "grammy";
 import { createApp, createBot } from "./bot/index.ts";
 import { handleCryptoPayWebhook } from "./cryptopay.ts";
 import { DIGEST_UTC_HOUR, runDailyDigest } from "./digest.ts";
+import { REPORT_NOTICE_BUDGET, runEntryReportNotices } from "./entry-report-notices.ts";
 import { HEALTH_NOTICE_BUDGET, runHealthNotices } from "./health-notices.ts";
 import { runHourlyMaintenance } from "./maintenance.ts";
 import { runUsdtWatch } from "./usdt-watch.ts";
@@ -93,11 +94,22 @@ export default {
             console.error("health notice run failed; durable records retained");
           }
         }
+        let reports = 0;
+        if (spent + broadcast + notices + REPORT_NOTICE_BUDGET <= 45) {
+          reports = REPORT_NOTICE_BUDGET;
+          try {
+            const result = await runEntryReportNotices(app, 45 - spent - broadcast - notices);
+            reports = result.subrequests;
+            console.log("entry_report_notices", JSON.stringify(result));
+          } catch {
+            console.error("report notice run failed; saved reports retained");
+          }
+        }
         const result = await runRefresh(
           env,
           controller.scheduledTime,
           undefined,
-          spent + broadcast + notices,
+          spent + broadcast + notices + reports,
         );
         // One line per run in Workers Logs: the only record of what the cron did.
         console.log("refresh", JSON.stringify(result));
