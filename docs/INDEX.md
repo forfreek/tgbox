@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-03最新：集成草稿#120的0f0e982已通过Linux全仓CI47006467627，工作树C:/Users/123/tgbox-entry-report-integration。先读[STATE](entry-report/STATE.md)和[INTEGRATION](entry-report/INTEGRATION.md)，后续生产操作按PREFLIGHT/RELEASE，未合并部署。
+
 2026-12-03失效反馈节点5恢复 C:/Users/123/tgbox-entry-report-verification，分支codex/entry-report-verification，依赖#115。先读[STATE](entry-report/STATE.md)，隔离SQL/耗时与清理约束见[PERFORMANCE](entry-report/PERFORMANCE.md)，待授权发布操作与未放行门槛见[RELEASE](entry-report/RELEASE.md)。未生产操作，PR/测试以STATE为准。
 
 2026-12-02失效反馈节点4独立草稿[PR #115](https://github.com/forfreek/tgbox/pull/115)，工作树C:/Users/123/tgbox-entry-report-admin，分支codex/entry-report-admin，依赖节点3草稿#114。先读[STATE](entry-report/STATE.md)，后台开关/分页/原子审计/通知重试与权限验收见[ADMIN](entry-report/ADMIN.md)，步骤见[PLAN](entry-report/PLAN.md)。f38427b的Linux全仓CI46887301705通过，随后仅补记录；节点5待指示，生产未变更。
@@ -216,3 +218,9 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 2026-12-03最新依赖审查恢复C:/Users/123/tgbox-entry-report-preflight，先读[STATE](entry-report/STATE.md)及[PREFLIGHT](entry-report/PREFLIGHT.md)。发现main合并自动部署Web的顺序约束，已补操作单；文档节点未生产操作。
 
 依赖预审独立草稿PR #119 https://github.com/forfreek/tgbox/pull/119 ，base=codex/entry-report-verification；先读本工作树STATE/PREFLIGHT。
+
+2026-12-03最新集成验证入口 C:/Users/123/tgbox-entry-report-integration，先读STATE及[INTEGRATION](entry-report/INTEGRATION.md)，本地合入main7504dda但未生产操作，PR/测试结果见状态。
+
+集成验证草稿PR #120 https://github.com/forfreek/tgbox/pull/120 ，依赖#119，当前测试/CI查STATE。
+
+2026-12-03集成#120的b19c879已完成本地10包/类型/构建/E2E/脚本验证，Linux待触发；源代码已整合main7504dda，未生产部署。详见本工作树STATE/INTEGRATION。

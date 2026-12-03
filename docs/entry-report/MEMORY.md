@@ -112,3 +112,17 @@ Bot5分钟tick在预算内加入4个清理语句，每表1000条，上限1000/5�
 2026-12-03依赖预审文档首提交fbf16ad交付草稿PR #119 https://github.com/forfreek/tgbox/pull/119 ，base=#118分支。23项本地相对链接及diff检查通过，无运行时代码修改，无生产操作。
 
 2026-12-03最终交付修正STATE额外EOF空行并重新检查diff；没有代码或生产变更。
+
+2026-12-03隔离集成工作树tgbox-entry-report-integration/分支codex/entry-report-integration，基于#119的b746447，本地合入main7504dda得到69a9ef8。main广告移除与反馈两岛/按交互加载都保留，无GitHub PR合并或生产操作；集成测试及CI见STATE/INTEGRATION，不能沿用前置CI。
+
+2026-12-03集成记录首提交49640d0交付独立草稿PR #120 https://github.com/forfreek/tgbox/pull/120 ，base=#119分支；测试仍按集成SHA核验，生产未操作。
+
+2026-12-03集成Web内部链接检查重复对相同导航目标做磁盘existsSync，在Windows超过5秒。仅对本次不可变构建检查缓存存在性，保留每个来源页面的错误归属和全部链接覆盖，不改变断言或超时。类型11/11/Admin构建已过，复跑及后续验证见STATE。
+
+2026-12-03集成本地最终结果：b19c879的非Web10包（1197项/4原有跳过）、Web原369成功+构建90修补复跑成功、Web analytics/API39/1原有跳过、反馈E2E15、脚本21、全仓类型11/11、Admin构建、lint/修改文件Biome通过；首轮中断与补跑未抹去。#120仍无Linux记录，生产未放行。
+
+## 2026-12-03 最新Linux集成验收
+
+#120集成提交0f0e982的Linux全仓CI47006467627全部通过：https://github.com/forfreek/tgbox/actions/runs/47006467627 。check、全仓测试、脚本类型/测试均成功，job约3分55秒。该提交包含main7504dda与反馈全链及链接检查缓存修补b19c879，不是套用前置#118的CI。重新触发PR检查事件后获得该运行；未修改运行时代码、工作流或扩大超时。随后仅同步文档，最新文档头检查另核验；一次成功不代表长期SLO。
+
+已重新fetch确认main仍为7504dda，#117保持关闭。此前无run与首轮本地超时保留为历史；当前本地与Linux集成门槛已通过。未合并GitHub PR、生产迁移、修改资源/Secret/额度、部署或真实发送。下一步按PREFLIGHT/RELEASE准备经明确授权的关闭态发布，真实CPU/三端客户端/供应商/CSP/持续清理积压、备份与迁移窗口仍须实测。

@@ -117,3 +117,9 @@
 2026-12-03节点5实现及CI修补6135b44已通过Linux全仓CI46931322084（约3分51秒）。此前无run门禁已解除；接下来审查依赖PR及准备关闭态发布，不把Linux通过当作真实CPU/客户端/积压验收。生产操作仍需明确授权。
 
 2026-12-03独立文档节点审查依赖与关闭态发布顺序，工作树tgbox-entry-report-preflight；见[PREFLIGHT](PREFLIGHT.md)。合并会自动部署Web，不能在无生产影响授权时执行；前置CI/merge-tree不替代合并后整体验证。
+
+2026-12-03开始独立隔离集成验证节点，base=#119，本地整合main7504dda；见[INTEGRATION](INTEGRATION.md)。全仓、构建契约、E2E及Linux CI完成后记录，不把本地git merge等同于生产main合并。
+
+2026-12-03集成节点#120本地验证完成，具体包数与初轮失败/修补见STATE和INTEGRATION。Linux集成CI仍无run，前置#118不替代；生产操作门槛保持。
+
+2026-12-03#120集成0f0e982的Linux全仓CI47006467627成功，约3分55秒，覆盖check/全仓测试/脚本检查。集成验证完成，后续仅补文档；生产及真实客户端等验收仍按PREFLIGHT/RELEASE授权执行。
