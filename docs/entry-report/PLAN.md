@@ -88,6 +88,8 @@
 
 ## 官方参考
 
+2026-12-03备份后的本地迁移节点完成：独立tgbox-entry-report-rehearsal，依赖#121。在真实备份两副本上演练0029—0033，旧数据/结构、0及3条反馈回填、事件/审计/汇总/删除级联、回滚和完整性均通过，见[MIGRATION-REHEARSAL](MIGRATION-REHEARSAL.md)。只验证本地兼容性，不代替生产D1/高峰验证或节点6授权；下一项为关闭态发布授权及操作核对。
+
 2026-12-03新增独立备份节点：用户已授权补齐。主D1完整导出、恢复书签、SHA256、两次本地恢复及完整性/外键/FTS/结构核对完成，证据和限制见[BACKUP](BACKUP.md)。SQL/SQLite保留仓库外，文档单独堆叠PR依赖#120。尚无异地副本或隔离D1恢复演练；此快照为09:04时间点，真正迁移前须刷新，不代替节点6发布授权。
 
 - [Turnstile WebView](https://developers.cloudflare.com/turnstile/get-started/mobile-implementation/)
