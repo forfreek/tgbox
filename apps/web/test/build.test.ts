@@ -382,6 +382,26 @@ describe("site build from snapshot data", () => {
     expect(html("app")).not.toContain("bauval.org");
   });
 
+  test("Adsterra Native Banner unit is absent from public pages and the Mini App", () => {
+    const key = "bc093558556970a201ae5249c1d40a5d";
+    for (const route of ["", "en", "zh-hant", "detail/techdaily", "channel", "guides", "app"]) {
+      const page = html(route);
+      expect(page, route).not.toContain(key);
+      expect(page, route).not.toContain("bauval.org/21/");
+      expect(page, route).not.toContain(`container-${key}`);
+    }
+  });
+
+  test("Bitmedia advertising tags are absent from public pages and the Mini App", () => {
+    const markers = ["bitmedia.io", "cdn.bmcdn6.com", "cdn.bmcdn7.com", "bitmediacdn.com"];
+    for (const route of ["", "en", "zh-hant", "detail/techdaily", "channel", "guides", "app"]) {
+      const page = html(route);
+      for (const marker of markers) {
+        expect(page, `${route} ${marker}`).not.toContain(marker);
+      }
+    }
+  });
+
   test("TinyAdz is absent from public pages and the Mini App", () => {
     const scriptSrc = "https://cdn.apitiny.net/scripts/v2.0/main.js";
     const siteId = "6b0ed8466d8c8bff56d2757d";

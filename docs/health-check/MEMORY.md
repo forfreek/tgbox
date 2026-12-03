@@ -1,5 +1,15 @@
 # 决策与证据入口
 
+## 2026-12-02 通知链发布记录
+
+- 用户明确授权合并部署；PR #109合并main e281b1a，0028成功应用（id28，16:20:41），原部署工作流target=bot 46840452408成功，Bot新版本于16:23:30接100%流量。独立记录工作树tgbox-health-notifications-release/分支codex/health-notifications-release；详见NOTIFICATIONS-RELEASE.md。
+- 生产绑定与源码plain_text一致，使用既有keep-vars工作流，未读取Secret值。发布后绑定/兼容日期/Cron、业务settings、AI设置/配额、人工摘要数和发布状态计数逐项一致。本机旧健康/证据/site_state备份保存在受控私有备份目录，精确路径不公开、不入Git。
+- 已有身份复核在16:30:42通过真实Cron投递成功，sent=1/failed=0、attempts=1、last_error=NULL，通知7次/共享总计42<=45且outcome=ok；16:25常规tick32请求通过。接收通道不变，只证明Telegram接受，不声称人工阅读。未改变来源退避、频率、发布状态或制造生产异常。迁移回填不确定记录只记一次观察；记录PR在STATE登记。
+- 发布记录为独立草稿PR #110：https://github.com/forfreek/tgbox/pull/110 ，仅改文档，git diff --check通过；最终CI以PR头检查为准，不将记录PR当再次部署。代码PR #109已合并上线。
+- 记录PR初轮CI46842366968在旧AI摘要admin.test.ts:328触发5000ms超时；保持原配置，单worker完整文件22项本地通过（13秒，tests2.51秒）。最终远端CI另按PR头核验，保留初轮失败证据，不将文档记录导致的全仓重跑超时混同线上异常。
+- PR #110的安全评论4766740271要求最小披露：公开发布记录只保留“账号与权限已核验/未读取Secret”结论，不复制账号标识、权限列表或部署UUID；STATE/MEMORY及PR描述同样遵守，细节查私有备份。已按此范围移除本节点新增副本；仅证实元数据披露，未报告Token正文。保留Git提交/工作流作为公开审计入口，旧提交及审查引用不因普通修补提交消失；未擅自重写Git历史、撤销凭据或修改生产配置。
+- 评论4766792743/4766792819的新增工作站路径一并脱敏：公开文档保留分支与相对恢复链接，本机原任务索引保留准确本地路径。定向检查覆盖本PR新增行，不以此声称清除了主分支既有历史文档或Git历史。
+
 ## 2026-12-02 通知链修复
 
 - 原通知随旧自动隐藏/恢复停用，新通知从entry_health和health_source_v1变化产生；公开网页诊断不修改发布状态。复用reviewRecipients及既有Bot token/管理员配置，不另建外部通知服务。
@@ -66,3 +76,5 @@
 2026-11-27 发布验收补充：17:50 missing_avatar真实tick成功（14子请求、健康0写入），17:55 regular真实tick成功（41<=45子请求，3条新健康/证据，3条预算延期，nextId=131、avatarNextId=1935、无隐藏/恢复、无异常）。D1新证据为health-v1/tme-profile-v2/HTTP200；最终AI/settings及12条历史状态保持。main CI45976512365和最终Web部署45976512454均成功。完整目录巡检和生产人工验证/历史修复/旧字段清理仍未完成，不能标专题关闭。
 
 2026-11-27 最新生产发布记录PR #89 https://github.com/forfreek/tgbox/pull/89 ，工作树C:/Users/123/tgbox-health-release，分支codex/health-check-release，base=main。#84–#88已合并，0027与Bot/Admin/Web已部署；真实头像/常规tick及配置保护读回见RELEASE.md。历史隐藏未恢复，完整巡检/人工功能验证/旧字段清理仍未完成。PR检查与合并状态按远端最新核验。
+
+2026-12-03：用户授权合并 #110，整合最新 main 的索引，保留健康通知发布记录和后续专题入口；本次只改文档，无新增生产迁移或资源操作。原头 Linux CI 已通过，整合后以新头 CI 为准。
