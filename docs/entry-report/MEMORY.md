@@ -1,5 +1,13 @@
 # 内容失效反馈项目记忆
 
+## 2026-12-03 关闭态生产发布
+
+用户明确授权“执行”刷新备份/合并/主库迁移/相关部署且保持关闭。tgbox-entry-report-release/codex/entry-report-release基于最终main cd1c108，按序合并#111—115/118—122，#117保持关闭。新备份在仓库外2026-12-03-release-disabled目录，恢复校验通过后用已认证项目Wrangler4.132.0对DB执行0029—0033，生产读回26新对象、无报告/外键异常。操作证据及版本见[RELEASE-DISABLED](RELEASE-DISABLED.md)。
+
+最终main CI47011316141/Web47011797822/Admin47011705256/Bot47011335779全部成功，三Worker100%新版本，旧绑定及plain_text变量保持。线上AI设置实际为enabled0/calls100/daily预留6000/reservation100/max_attempts1，全程保持，不拿历史设置覆盖。entry_report行不存在按默认关闭，不自行填配额/域名/sitekey或新Secret。11项HTTP检查通过，页面HTML用entryId元数据而非reportEntryId属性名。
+
+GitHub deploy并发组虽cancel-in-progress=false，新的待运行任务仍会替换旧pending；因此Admin初次任务被替换后顺序重发，最后明确调度最终main Web，不将中间成功版本当最终发布。后台实际返回Cloudflare Access302，与配置注释假设不同；没有绕过或修改Access，也未验证Telegram后台和应用层401。反馈关闭态完成不等于可开启：三端/widget/CSP/密钥配额/实际CPU及持续负载/真实消息待后续授权。私有数据和元数据证据不入PR。
+
 ## 2026-12-03 本地真实备份迁移演练
 
 独立草稿[PR #122](https://github.com/forfreek/tgbox/pull/122)，base=#121分支，首提交cf840ef；本节点仅Markdown。两场景实际演练通过，文档链接和diff检查通过；未重跑运行时全仓或沿用别的SHA的CI。同步PREFLIGHT/RELEASE的备份及本地迁移进展；原入口/备份工作树只追加未提交恢复指针，不改其历史边界。

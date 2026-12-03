@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-03生产关闭态发布完成：恢复C:/Users/123/tgbox-entry-report-release，分支codex/entry-report-release。先读[STATE](entry-report/STATE.md)及[RELEASE-DISABLED](entry-report/RELEASE-DISABLED.md)：主库0029—0033、依赖合并、Web/Admin/Bot部署与11项HTTP检查完成；反馈/验证码保持关闭，最终main CI通过。后台实际Access302、三端/验证码/实际CPU等未验收边界明确保留。
+
 迁移演练交付草稿[PR #122](https://github.com/forfreek/tgbox/pull/122)，依赖#121；生产关闭态发布仍按明确授权执行。
 
 2026-12-03最新：本地真实备份迁移演练已完成，工作树C:/Users/123/tgbox-entry-report-rehearsal，分支codex/entry-report-rehearsal，依赖#121。先读[STATE](entry-report/STATE.md)和[MIGRATION-REHEARSAL](entry-report/MIGRATION-REHEARSAL.md)。旧业务数据与结构保持，生产未迁移/恢复/部署，下一节点按关闭态发布边界授权。
