@@ -31,3 +31,8 @@
 1. 按用户要求移除已合并于 #106 的 Adsterra Social Bar：删除组件 `apps/web/src/components/AdsterraSocialBar.astro`，并从公共页 `BaseLayout.astro` 去掉其 import 与 `</body>` 前的渲染。
 2. 将构建测试改为断言公共页与 Mini App 均不含 Social Bar 脚本（`https://bauval.org/14/9b067bd76d3b274abf91bc951fc26e85` / `bauval.org/14/`）。不改首页 `/22/` 横幅断言，不以未合并的 #104、#107 为基线，也不改 AADS、AdSense、GTM、Mini App、HTTP→HTTPS 重定向。
 3. 本节点与 TinyAdz 移除放在同一独立 PR（用户同一条指令要求同时移除）。从当前 `origin/main` 拉出，不合并、不部署。
+
+
+## 2026-12-03 PR #104 冲突整合
+
+用户已授权合并 #104 及之后开放 PR；之前开放 PR 保持不动。最新 main 合入，保留 #116 对 TinyAdz / Social Bar 的删除，仅在 DetailPromos 后、AADS 前加入 300×250 广告。三语构建测试保留移除保护并核验位置、首页及 Mini App 隔离。此前等待授权状态为历史；当前分支 codex/adsterra-detail-sidebar，PR #104。验证结果随后按实际更新，真实广告填充未点验。
