@@ -248,3 +248,7 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 ## 托管费用与基础源码开源
 
 2026-12-03：恢复 C:/Users/123/tgbox-hosting-notice；先读 [STATE](hosting-and-source/STATE.md)，按需读 [PLAN](hosting-and-source/PLAN.md) 和 [MEMORY](hosting-and-source/MEMORY.md)。当前仅修正费用提醒，基础版未拆分。
+
+## 详情页直达新标签页
+
+2026-12-03：独立工作树 C:/Users/123/tgbox-detail-new-tab，分支 codex/detail-open-new-tab。先读 [STATE](detail-navigation/STATE.md)，按需读 [PLAN](detail-navigation/PLAN.md) 和 [MEMORY](detail-navigation/MEMORY.md)。
