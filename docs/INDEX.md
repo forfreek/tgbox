@@ -268,3 +268,5 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 2026-12-03 #104 已获合并授权，冲突整合见 [Adsterra 状态](adsterra/STATE.md)；保留 main 的 TinyAdz/Social Bar 删除，历史入口保留。
 
 2026-12-03：#104、#107、#110 已通过更新后全仓 CI 并按顺序合并；#128 整合记录，之前开放 PR 保持不动。最新结果见各专题 STATE/MEMORY。
+
+2026-12-03 安全依赖阶段1：独立工作树 C:/Users/123/tgbox-security-baseline，分支 codex/security-dependency-baseline。先读 [STATE](security-dependencies/STATE.md)，基线/失败与补验见 [BASELINE](security-dependencies/BASELINE.md)，后续计划及回退门槛见同专题 PLAN/MEMORY/ROLLBACK。仅文档与原版本验证，未升级、合并或部署。
