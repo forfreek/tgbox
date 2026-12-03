@@ -1,5 +1,15 @@
 # 内容失效反馈项目记忆
 
+## 2026-12-03 异步Turnstile ready契约
+
+交付独立草稿[PR #124](https://github.com/forfreek/tgbox/pull/124)，base=main，首提交bc3f003，共8文件。只改前端loader/回归及专题记录，当前没有生产合并部署；原入口/发布工作树仅追加未提交恢复指针，不提交其已有变更或混入#123。
+
+本地最终7项加载器/客户端、15项Edge报告E2E、Web类型（0错误/0警告/1原有hint）及修改文件Biome/diff通过；类型首轮发现测试数组可空访问，显式守卫后复查通过。E2E严格模拟ready抛错，不代表真实供应商token/提交验收。LinuxCI需按修补头另核验。
+
+用户报告弹窗验证码不显示并提供真实ready/async错误。按需async api.js的load之后不能再调用turnstile.ready；确认API已存在后直接交给组件render。保留共享脚本、缓存/超时/重试及服务端验证，不能用换Secret或关闭验证码解决代码错误。旧模拟ready永远成功遗漏了供应商约束；本次统一改为ready抛错，另补4项加载器单测。修补前定向回归复现，修补后加载器/客户端7项及Biome/diff通过，其他结果查STATE和[TURNSTILE-READY](TURNSTILE-READY.md)。
+
+独立tgbox-report-turnstile-ready/codex/report-turnstile-ready，base=main cd1c108，#123仅为另一个发布文档PR。本轮已观察到用户手动配置三项密钥且反馈/验证码开启，不继续把旧“关闭态”当实时状态，不覆盖限额或更换Secret。模拟验证不冒充真实供应商/三端验收，生产合并部署仍须明确授权。
+
 ## 2026-12-03 本地真实备份迁移演练
 
 独立草稿[PR #122](https://github.com/forfreek/tgbox/pull/122)，base=#121分支，首提交cf840ef；本节点仅Markdown。两场景实际演练通过，文档链接和diff检查通过；未重跑运行时全仓或沿用别的SHA的CI。同步PREFLIGHT/RELEASE的备份及本地迁移进展；原入口/备份工作树只追加未提交恢复指针，不改其历史边界。
