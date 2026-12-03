@@ -54,7 +54,12 @@ const jsonLd = [
 ];
 ---
 
-<BaseLayout locale={locale} title={seo.title} description={seo.description} keywords={seo.keywords}>
+<BaseLayout
+  locale={locale}
+  seoTitle={seo.title}
+  description={seo.description}
+  keywords={seo.keywords}
+>
   <JsonLd slot="head" data={jsonLd} />
   <HomeHero locale={locale} />
   <AdsterraBanner locale={locale} />

@@ -2,7 +2,7 @@ import type { EntryKind, SiteLocale } from "@tgbox/shared";
 import { seoUi } from "../i18n/ui-seo.ts";
 import { fill } from "./format.ts";
 
-/** `title` carries no site name — `Seo.astro` appends it. */
+/** Listing titles omit the site name; home titles include it and use `seoTitle`. */
 export type PageSeo = { title: string; description: string; keywords: string };
 
 /**

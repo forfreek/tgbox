@@ -13,3 +13,24 @@
 - 节点一为 PR #58，源码提交 87f6115。推送采用账户既有的 16814512+forfreek@users.noreply.github.com 提交地址，避免 GitHub 邮箱隐私保护拒绝。易变 CI、合并和发布状态行动前复核。
 - 2026-11-21 用户确认将之前讨论的繁体首页几处文字台湾用词化，补充节点从 main b45cdda 开始。仅调整繁体首屏说明、搜索入口、最新收录及动态摘要，沿用独立 zhHant 词条。台湾用语应在文案层维护，避免依赖 OpenCC 字形转换自动完成用词本地化。
 - 补充节点 429 项 web 测试、311 文件 Astro 检查与三语桌面/移动端交互通过，最终 HTML 保留动态摘要数量。证据前缀 seo-taiwan，分支 codex/seo-home-taiwan。PR #58 合并与部署流程成功已核验，网页生产状态与 Google 抓取单独确认。
+
+## 2026-12-03 首页三语文案调整
+
+用户确认简体标题「TG搜索 · Telegram 电报频道、群组与机器人导航」及精选内容描述，授权繁体本地用语、英文 TGsearch 和 hreflang 关联。当前节点工作树 C:/Users/123/tgbox-home-seo，分支 codex/home-seo-localization，基线 main 3933d18。此前状态为历史快照。
+
+首页字典维护完整品牌标题，通过 BaseLayout.seoTitle 传入，避免 Seo.astro 再追加 TGsearch；其他页面沿用既有后缀。繁体独立使用「TG搜尋」「資源整合平台」「透過站內搜尋」；英文使用 TGsearch。仅调整首页 metadata，不扩展全站品牌或首屏改版。动态数量仍来自快照 stats.total，Meta/OG/Twitter 与 JSON-LD 共用描述。
+
+既有 Seo.astro 为三语首页各输出自身 canonical、zh-CN/zh-Hant/en 双向 alternate 及指向简体的 x-default，沿用实现，由真实构建回归验证。生产合并、部署及 Google 重新抓取不在本节点授权内。验证结果与 PR 见后续记录。
+
+本节点验证（2026-12-03）：SEO/locale 单元与 SQLite fixture → snapshot → Astro/Pagefind 真实构建回归共 3 文件 172 项通过（串行复跑，111.13s），覆盖三语最终标题、动态数量、描述共用、canonical 和四组 hreflang。Web 类型检查 349 文件：0 errors、0 warnings、1 既有 keyCode 弃用 hint；5 个源码/测试文件 Biome 与 git diff --check 通过。初次安装未完成时类型检查缺 Astro，安装完成后复测通过；初次构建与 Astro check 并行造成 .astro 临时文件重命名冲突，改串行后全部通过。源码自审确认范围仅首页字典、完整标题传递及既有测试，无数据/索引策略变更。未另做浏览器视觉与生产验收，未验证 Google 实际展示。
+
+2026-12-03 交付草稿 PR #132 https://github.com/forfreek/tgbox/pull/132 ，源码提交 6b9d26d，base=main；本地 172 项与类型/格式检查通过，GitHub CI 按 PR 最新提交另核验。未合并、未部署。
+
+## 2026-12-03 三语分享图接入（追加 PR #132）
+
+用户确认三语关联并推送。使用本聊天生成的三张预览图，统一导出为1200×630 PNG，保存为 apps/web/public/og/home-zh.png、home-zh-hant.png、home-en.png。首页按当前 locale 选择图片与本地化替代描述，OG/Twitter 同图，保持 summary_large_image 和正确尺寸。沿用三语双向 hreflang、自身 canonical、简体 x-default。其他页面默认图与详情头像不变。图片不含动态数量；生成原图留在本机 .codex/generated_images/01a23bf1-9b17-7a32-bd0f-a76cec2d9aac，仓库保存发布成品。三张最终PNG已逐张目视检查。
+
+此前65ff198的GitHub CI47115499625已通过，此结果不代表本次新修改。新增构建断言核对各语言图片URL、实际PNG尺寸、OG/Twitter图片及替代描述；本次验证结果见后续。未授权合并或部署。
+
+本次验证（2026-12-03）：3文件172项通过，含SQLite→snapshot→Astro/Pagefind真实构建；三语图片URL、PNG1200×630、OG/Twitter同步、alt及hreflang/canonical均过。Astro349文件0errors/0warnings/1既有hint；2文件Biome及diff检查通过。三张成品逐张目视检查，未进行真实社交平台抓取或生产部署。源码自审确认仅首页在无显式image时选本地化图片，不改变其他页或详情头像策略。
+
