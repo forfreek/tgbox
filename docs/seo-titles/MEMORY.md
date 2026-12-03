@@ -23,3 +23,5 @@
 既有 Seo.astro 为三语首页各输出自身 canonical、zh-CN/zh-Hant/en 双向 alternate 及指向简体的 x-default，沿用实现，由真实构建回归验证。生产合并、部署及 Google 重新抓取不在本节点授权内。验证结果与 PR 见后续记录。
 
 本节点验证（2026-12-03）：SEO/locale 单元与 SQLite fixture → snapshot → Astro/Pagefind 真实构建回归共 3 文件 172 项通过（串行复跑，111.13s），覆盖三语最终标题、动态数量、描述共用、canonical 和四组 hreflang。Web 类型检查 349 文件：0 errors、0 warnings、1 既有 keyCode 弃用 hint；5 个源码/测试文件 Biome 与 git diff --check 通过。初次安装未完成时类型检查缺 Astro，安装完成后复测通过；初次构建与 Astro check 并行造成 .astro 临时文件重命名冲突，改串行后全部通过。源码自审确认范围仅首页字典、完整标题传递及既有测试，无数据/索引策略变更。未另做浏览器视觉与生产验收，未验证 Google 实际展示。
+
+2026-12-03 交付草稿 PR #132 https://github.com/forfreek/tgbox/pull/132 ，源码提交 6b9d26d，base=main；本地 172 项与类型/格式检查通过，GitHub CI 按 PR 最新提交另核验。未合并、未部署。
