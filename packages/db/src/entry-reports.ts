@@ -17,6 +17,7 @@ export async function insertEntryReport(
   identity: ReportIdentity,
   policy: EntryReportPolicy,
   now: number,
+  settingsValue?: string,
 ): Promise<EntryReportResult> {
   if (!policy.enabled) return { ok: false, error: "closed" };
   const id = crypto.randomUUID();
@@ -32,6 +33,7 @@ export async function insertEntryReport(
  SELECT ?,?,e.id,s.subject_key,e.username,e.title,e.kind,?,?,?,?,?,?,? FROM entries e
  JOIN entry_report_subjects s ON s.entry_id=e.id
  WHERE e.id=? AND e.status='approved'
+ AND (? IS NULL OR EXISTS(SELECT 1 FROM settings WHERE key='entry_report' AND value=?))
  AND NOT EXISTS(SELECT 1 FROM blacklist WHERE type='user' AND value=?)
  AND NOT EXISTS(SELECT 1 FROM entry_reports WHERE identity_key=? AND request_id=?)
  AND NOT EXISTS(SELECT 1 FROM entry_reports WHERE identity_key=? AND subject_key=s.subject_key AND created_at>?)
@@ -51,6 +53,8 @@ export async function insertEntryReport(
       identity.ipKey,
       now,
       input.entryId,
+      settingsValue ?? null,
+      settingsValue ?? null,
       identity.telegramId,
       identity.key,
       input.requestId,

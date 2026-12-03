@@ -662,6 +662,26 @@ export const entryReportSubjects = sqliteTable("entry_report_subjects", {
     .references(() => entries.id, { onDelete: "cascade" }),
   subjectKey: text("subject_key").notNull().unique(),
 });
+export const entryReportAttempts = sqliteTable(
+  "entry_report_attempts",
+  {
+    id: text().primaryKey(),
+    ipKey: text("ip_key").notNull(),
+    createdAt: integer("created_at").notNull(),
+  },
+  (t) => [
+    index("entry_report_attempts_ip_time").on(t.ipKey, t.createdAt),
+    index("entry_report_attempts_time").on(t.createdAt),
+  ],
+);
+export const entryReportProofs = sqliteTable(
+  "entry_report_proofs",
+  {
+    tokenKey: text("token_key").primaryKey(),
+    createdAt: integer("created_at").notNull(),
+  },
+  (t) => [index("entry_report_proofs_time").on(t.createdAt)],
+);
 export const entryReports = sqliteTable(
   "entry_reports",
   {
