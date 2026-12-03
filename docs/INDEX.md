@@ -286,3 +286,5 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 2026-12-03 频道目录三语改写恢复：C:/Users/123/tgbox-channel-directory-copy，codex/channel-directory-copy；先读docs/seo-titles/STATE.md，按需查CHANNEL-DIRECTORY.md及同专题PLAN/MEMORY。/channel/及21子类，先读实际内容后逐类写66组文案，未部署。
 
 频道目录三语改写草稿PR #134 https://github.com/forfreek/tgbox/pull/134 ，恢复C:/Users/123/tgbox-channel-directory-copy/docs/seo-titles/STATE.md、CHANNEL-DIRECTORY.md。实际收录证据、66组文案及188测试/87浏览器验收见专题；未部署。
+
+2026-12-04 群组目录三语改写恢复：C:/Users/123/tgbox-group-directory-copy，codex/group-directory-copy；先读docs/seo-titles/STATE.md，范围与证据见GROUP-DIRECTORY.md，PLAN/MEMORY同专题。覆盖总目录与线上17类三语，未部署。

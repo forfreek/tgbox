@@ -15,6 +15,7 @@ import { kindTitles, ui } from "@/i18n/ui.ts";
 import { aiCategoryUi } from "@/i18n/ui-ai-category.ts";
 import { botCategoryUi } from "@/i18n/ui-bot-directory.ts";
 import { channelCategoryUi } from "@/i18n/ui-channel-directory.ts";
+import { groupCategoryUi } from "@/i18n/ui-group-directory.ts";
 import { kindUi } from "@/i18n/ui-kind.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { aiCategoryResources } from "@/lib/ai-category.ts";
@@ -50,7 +51,7 @@ const categoryCopy =
     ? botCategoryUi(locale, category.slug)
     : category.kind === "channel"
       ? channelCategoryUi(locale, category.slug)
-      : undefined;
+      : groupCategoryUi(locale, category.slug);
 const entries = sortEntries(
   data.entries.filter((entry) => entry.kind === category.kind && entry.category === category.slug),
   sort,
@@ -111,7 +112,7 @@ const jsonLd = [
       locale={locale}
       title={`${categoryCopy?.title.split(" · ")[0] ?? name}${pageSuffix}`}
       description={isAiGroup ? aiStrings.introduction : categoryCopy?.introduction ?? description}
-      wrapAction={category.kind === "channel"}
+      wrapAction={category.kind !== "bot"}
       count={{ n: entries.length, template: kindStrings.entries }}
       breadcrumbs={[
           { label: t(locale, "site.home"), href: localizePath("/", locale) },
@@ -136,7 +137,7 @@ const jsonLd = [
         <KindSortTabs locale={locale} kind={category.kind} slug={category.slug} sort={sort} />
         {langs.length > 1 && (
           <div class:list={[isAiGroup ? "max-w-full overflow-x-auto" : "contents"]}>
-            <LangFilter locale={locale} langs={langs} wrap={category.kind === "channel"} />
+            <LangFilter locale={locale} langs={langs} wrap={category.kind !== "bot"} />
           </div>
         )}
         {tags.length > 0 && <TagFilter locale={locale} tags={tags} />}

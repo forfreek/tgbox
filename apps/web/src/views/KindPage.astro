@@ -10,6 +10,7 @@ import { localizePath } from "@/i18n/locale.ts";
 import { kindTitles, ui } from "@/i18n/ui.ts";
 import { botDirectoryUi } from "@/i18n/ui-bot-directory.ts";
 import { channelDirectoryUi } from "@/i18n/ui-channel-directory.ts";
+import { groupDirectoryUi } from "@/i18n/ui-group-directory.ts";
 import { kindUi } from "@/i18n/ui-kind.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { fill } from "@/lib/format.ts";
@@ -37,7 +38,7 @@ const directoryCopy =
     ? botDirectoryUi(locale).directory
     : kind === "channel"
       ? channelDirectoryUi(locale).directory
-      : undefined;
+      : groupDirectoryUi(locale).directory;
 const description = directoryCopy?.introduction ?? seo.description;
 // Only the entries this page renders, so every chip leaves at least one card visible.
 const rendered = sections.flatMap((section) => section.entries);
@@ -51,14 +52,14 @@ const tags = listingTags(rendered);
       locale={locale}
       title={directoryCopy?.title.split(" · ")[0] ?? fill(kindUi(locale).directory, { kind: title })}
       description={description}
-      wrapAction={kind === "channel"}
+      wrapAction={kind !== "bot"}
       count={directoryCopy ? { n: entries.length, template: kindUi(locale).entries } : undefined}
       breadcrumbs={[{ label: t(locale, "site.home"), href: localizePath("/", locale) }, { label: title }]}
     >
       <SubmitButton slot="action" locale={locale} />
       {(langs.length > 1 || tags.length > 0) && (
           <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-border pt-4">
-            {langs.length > 1 && <LangFilter locale={locale} langs={langs} wrap={kind === "channel"} />}
+            {langs.length > 1 && <LangFilter locale={locale} langs={langs} wrap={kind !== "bot"} />}
             {tags.length > 0 && <TagFilter locale={locale} tags={tags} />}
           </div>
         )}

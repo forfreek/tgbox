@@ -25,6 +25,7 @@ import {
 } from "../../../packages/snapshot/test/fixtures/build-fixture.ts";
 import { botDirectoryUi } from "../src/i18n/ui-bot-directory.ts";
 import { channelDirectoryUi } from "../src/i18n/ui-channel-directory.ts";
+import { groupDirectoryUi } from "../src/i18n/ui-group-directory.ts";
 
 // Seam B: fixture SQLite → snapshot → `astro build` → assert on the generated files.
 const webRoot = path.resolve(import.meta.dirname, "..");
@@ -77,6 +78,33 @@ const channelCopyEntries: FixtureEntry[] = categoriesOf("channel")
     members: 25,
     listedDaysAgo: 50,
   }));
+
+const groupCopyEntries: FixtureEntry[] = [
+  ...categoriesOf("group")
+    .filter((c) => !["ai", "vps", "tech", "chat"].includes(c.slug))
+    .map((c) => ({
+      username: `copy_group_${c.slug.replaceAll("-", "_")}`,
+      kind: "group" as const,
+      category: c.slug,
+      tags: [],
+      title: `Group ${c.slug}`,
+      description: "Fixture group",
+      lang: "en",
+      members: 5,
+      listedDaysAgo: 55,
+    })),
+  {
+    username: "copy_group_vcc",
+    kind: "group",
+    category: "chat",
+    tags: [],
+    title: "Card Group",
+    description: "Card service chat",
+    lang: "en",
+    members: 5,
+    listedDaysAgo: 55,
+  },
+];
 
 const announcement = {
   zh: "春季推广位开放预订",
@@ -201,6 +229,7 @@ beforeAll(async () => {
     ...gameChannels,
     ...botCopyEntries,
     ...channelCopyEntries,
+    ...groupCopyEntries,
   ]);
   mediaDir = writeFixtureMedia(path.join(work, "media"));
   // devnotes (3,000 members now) grew over the last week and month; techdaily is flat week over week.
@@ -214,6 +243,13 @@ beforeAll(async () => {
   );
   writeFileSync(path.join(mediaDir, "posts/devnotes.json"), JSON.stringify(hiddenPosts));
   const db = new DatabaseSync(dbPath);
+  // These are local fixture categories, not seed taxonomy or production resource changes.
+  db.exec(
+    "INSERT INTO categories (kind,slug,name_zh,name_en,sort) VALUES ('group','vcc','虚拟信用卡','Virtual Cards',170), ('group','empty-copy-test','空分类测试','Empty fixture',180)",
+  );
+  db.exec(
+    "UPDATE entries SET category_id=(SELECT id FROM categories WHERE kind='group' AND slug='vcc') WHERE username='copy_group_vcc'",
+  );
   db.exec("UPDATE entries SET start_payload = 'botlist' WHERE username = 'gptbot'");
   db.exec("UPDATE entries SET hide_posts = 1 WHERE username = 'devnotes'");
   db.exec(
@@ -1296,6 +1332,57 @@ describe("site build from snapshot data", () => {
     }
   });
 
+  test("all live group categories use localized copy and preserve index rules", () => {
+    const snapshot = JSON.parse(readFileSync(path.join(work, "site-data.json"), "utf8"));
+    const escaped = (s: string) => s.replaceAll("&", "&amp;").replaceAll('"', "&quot;");
+    for (const [locale, prefix] of [
+      ["zh", ""],
+      ["zh-hant", "zh-hant/"],
+      ["en", "en/"],
+    ] as const) {
+      const copy = groupDirectoryUi(locale);
+      for (const [slug, text] of [
+        ["", copy.directory],
+        ...Object.entries(copy.categories),
+      ] as const) {
+        for (const order of slug ? ["", "latest/"] : [""]) {
+          const route = `group/${slug ? `${slug}/` : ""}${order}`;
+          const page = html(`${prefix}${route}`);
+          const introduction = locale === "zh-hant" ? toHant(text.introduction) : text.introduction;
+          const description = locale === "zh-hant" ? toHant(text.description) : text.description;
+          expect(page.replaceAll("&#39;", "'"), route).toContain(introduction);
+          for (const tag of [
+            `name="description"`,
+            `property="og:description"`,
+            `name="twitter:description"`,
+          ])
+            expect(page, route).toContain(`<meta ${tag} content="${escaped(description)}">`);
+          expect(page.match(/<h1\b/g), route).toHaveLength(1);
+          const n = snapshot.entries.filter(
+            (e: { kind: string; category: string }) =>
+              e.kind === "group" && (!slug || e.category === slug),
+          ).length;
+          if (order || (slug && n < 3))
+            expect(page, route).toContain('<meta name="robots" content="noindex, follow">');
+          else {
+            expect(page, route).toContain(
+              `<link rel="canonical" href="${siteUrl}/${prefix}${route}">`,
+            );
+            for (const [lang, p] of [
+              ["zh-CN", ""],
+              ["zh-Hant", "zh-hant/"],
+              ["en", "en/"],
+              ["x-default", ""],
+            ])
+              expect(page, route).toContain(
+                `<link rel="alternate" hreflang="${lang}" href="${siteUrl}/${p}${route}">`,
+              );
+          }
+        }
+      }
+    }
+  });
+
   test("every directory page offers a way into the bot's submit flow", () => {
     // The deep link existed in the bot all along; nothing on the site ever produced it, so the
     // pages with the most traffic had no way in at all.
@@ -1352,9 +1439,13 @@ describe("site build from snapshot data", () => {
     const usernames = data.entries.map((entry: { username: string }) => entry.username);
     expect(new Set(usernames)).toEqual(
       new Set(
-        [...approved, ...gameChannels, ...botCopyEntries, ...channelCopyEntries].map(
-          (entry) => entry.username,
-        ),
+        [
+          ...approved,
+          ...gameChannels,
+          ...botCopyEntries,
+          ...channelCopyEntries,
+          ...groupCopyEntries,
+        ].map((entry) => entry.username),
       ),
     );
     const members = data.entries.map((entry: { members: number | null }) => entry.members ?? -1);
