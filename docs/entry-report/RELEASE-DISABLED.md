@@ -1,5 +1,7 @@
 # 反馈功能关闭态生产发布
 
+独立脱敏记录草稿[PR #123](https://github.com/forfreek/tgbox/pull/123)，base=main，首提交ac59955，记录工作树tgbox-entry-report-release。207条本地相对链接及git diff检查通过，仅6份Markdown；记录CI与已部署运行时SHA分开核验。11项HTTP检查后再次读回6张反馈台账均零、设置行不存在、AI配置保持。私有证据post-smoke-readback.json不入库。
+
 2026-12-03（Asia/Shanghai）。用户明确回复“执行”，授权范围为刷新备份、依赖合并、主库0029—0033迁移及相关服务部署，反馈保持关闭。未授权开启反馈、创建Turnstile widget、设置新Secret、真实测试通知或扩额，本节点未进行这些操作。
 
 ## 备份与生产迁移

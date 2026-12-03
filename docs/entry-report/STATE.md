@@ -2,6 +2,8 @@
 
 ## 2026-12-03 09:34 生产关闭态发布最新状态
 
+独立发布记录草稿[PR #123](https://github.com/forfreek/tgbox/pull/123)，base=main，首提交ac59955；仅6份Markdown，207条本地相对链接及git diff检查通过。运行时验收对应已部署cd1c108，不将记录PR的CI状态混作生产验收。检查后再读回6张反馈台账仍零，entry_report设置仍不存在，AI设置保持。原入口/演练工作树INDEX只追加未提交恢复指针，不提交其已有改动。
+
 用户明确“执行”授权后已完成刷新备份、0029—0033生产主库迁移、#111—#115/#118—#122按序合并、最终main cd1c108的Web/Admin/Bot部署。工作树C:/Users/123/tgbox-entry-report-release，分支codex/entry-report-release。具体版本、备份哈希、工作流和限制见[RELEASE-DISABLED](RELEASE-DISABLED.md)。#117仍关闭，无其他PR合并。
 
 最终main全仓CI47011316141及Web47011797822/Admin47011705256/Bot47011335779均成功；11项真实HTTP检查通过。反馈与验证码均关闭，无反馈settings/任意配额/新Secret/widget写入，原有绑定/变量及AI设置保持。反馈台账读回为零，无真实测试通知或功能开启。
