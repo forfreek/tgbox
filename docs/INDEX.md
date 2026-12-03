@@ -244,3 +244,7 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 集成验证草稿PR #120 https://github.com/forfreek/tgbox/pull/120 ，依赖#119，当前测试/CI查STATE。
 
 2026-12-03集成#120的b19c879已完成本地10包/类型/构建/E2E/脚本验证，Linux待触发；源代码已整合main7504dda，未生产部署。详见本工作树STATE/INTEGRATION。
+
+## 托管费用与基础源码开源
+
+2026-12-03：恢复 C:/Users/123/tgbox-hosting-notice；先读 [STATE](hosting-and-source/STATE.md)，按需读 [PLAN](hosting-and-source/PLAN.md) 和 [MEMORY](hosting-and-source/MEMORY.md)。当前仅修正费用提醒，基础版未拆分。
