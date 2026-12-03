@@ -14,3 +14,5 @@
 证据入口：[BASELINE](BASELINE.md)、[PLAN](PLAN.md)、[ROLLBACK](ROLLBACK.md)、[STATE](STATE.md)。易变事实按上述核验日期理解，执行后续阶段前重查。
 
 本节点补验最终结果：Web摘要8项及analytics39项通过，analytics另1个原有opt-in跳过；详见BASELINE。未修改依赖/源码/测试/工作流。
+
+阶段1草稿PR：[#129](https://github.com/forfreek/tgbox/pull/129)，base=main；仅6个文档文件。初次push触发GH007邮件隐私保护，改为GitHub noreply提交身份后成功，未改变全局Git配置。PR的CI独立核验，不复用旧SHA结论。
