@@ -589,14 +589,15 @@ export async function compareAndSetSiteState(
   expected: string | undefined,
   value: string,
 ) {
-  const result = await (expected === undefined
+  const rows = await (expected === undefined
     ? db.insert(siteState).values({ key, value }).onConflictDoNothing()
     : db
         .update(siteState)
         .set({ value })
         .where(and(eq(siteState.key, key), eq(siteState.value, expected)))
-  ).run();
-  return result.meta.changes === 1;
+  ).returning();
+  // Trigger side effects contribute to D1 meta.changes; RETURNING only reports the CAS row.
+  return rows.length === 1;
 }
 
 /** Several keys in one query, for callers on a tight subrequest budget (the hourly cron). */

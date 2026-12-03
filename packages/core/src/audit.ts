@@ -15,6 +15,7 @@ export const auditActions = [
   "entry.refresh",
   "entry.function_check",
   "entry.identity_review",
+  "entry_report.handle",
   "build.trigger",
   "blacklist.add",
   "blacklist.remove",

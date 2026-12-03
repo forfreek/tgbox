@@ -65,19 +65,16 @@ const otherLocales = isNotFoundPath(path)
       .filter((other) => other !== locale)
       .map((other) => ({ locale: other, href: alternatePaths(path)[other] }));
 const otherPaths = Object.fromEntries(otherLocales.map((other) => [other.locale, other.href]));
-// A remembered language wins before first paint; otherwise the browser's may earn a suggestion.
+// Follow the stored choice or browser language before first paint.
 const langScript =
   otherLocales.length > 0 &&
   `(() => {
-  const root = document.documentElement;
   let stored = null;
   try { stored = localStorage.getItem("locale"); } catch {}
-  const choice = (${langChoice.toString()})(stored, navigator.languages || [navigator.language], ${JSON.stringify(locale)});
+  const choice = (${langChoice.toString()})(stored, navigator.languages?.length ? navigator.languages : [navigator.language], ${JSON.stringify(locale)});
   const paths = ${JSON.stringify(otherPaths)};
   if (choice && "redirect" in choice) {
     location.replace(paths[choice.redirect] + location.search + location.hash);
-  } else if (choice) {
-    root.dataset.langSuggest = choice.suggest;
   }
 })();`;
 const pagefindBase = (import.meta.env.PUBLIC_PAGEFIND_URL ?? "/pagefind").replace(/\/$/, "");
@@ -90,13 +87,6 @@ const pagefindUrl = locale === "zh-hant" ? `${pagefindBase}/zh-hant` : pagefindB
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <script id="aclib" is:inline type="text/javascript" src="//acscdn.com/script/aclib.js"></script>
-    <script is:inline type="text/javascript">
-    aclib.runInPagePush({
-      zoneId: "12512254",
-      maxAds: 2,
-    });
-    </script>
     <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-5VXM285L"></script>
     <script is:inline>
     window.dataLayer = window.dataLayer || [];
@@ -203,7 +193,5 @@ const pagefindUrl = locale === "zh-hant" ? `${pagefindBase}/zh-hant` : pagefindB
     <script>
     import "@/scripts/motion.ts";
     </script>
-    {/* Page-level scripts that should sit just before </body>, e.g. TinyAdz on pages with a slot. */}
-    <slot name="before-body-end" />
   </body>
 </html>

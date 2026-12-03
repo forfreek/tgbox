@@ -1,8 +1,11 @@
 import { runDueBroadcasts, runRefresh } from "@tgbox/core";
+import { maintainEntryReports } from "@tgbox/db";
 import { webhookCallback } from "grammy";
 import { createApp, createBot } from "./bot/index.ts";
 import { handleCryptoPayWebhook } from "./cryptopay.ts";
 import { DIGEST_UTC_HOUR, runDailyDigest } from "./digest.ts";
+import { REPORT_NOTICE_BUDGET, runEntryReportNotices } from "./entry-report-notices.ts";
+import { HEALTH_NOTICE_BUDGET, runHealthNotices } from "./health-notices.ts";
 import { runHourlyMaintenance } from "./maintenance.ts";
 import { runUsdtWatch } from "./usdt-watch.ts";
 
@@ -56,7 +59,7 @@ export default {
       }
       return;
     }
-    // The 5-minute tick carries three jobs sharing one 50-subrequest budget. USDT first: it is a
+    // The 5-minute tick carries jobs sharing one 50-subrequest budget. USDT first: it is a
     // single D1 read when no order is awaiting a transfer. Then a batch of any broadcast the admin
     // left running (its page drives it faster while open). Whatever both spend is handed to the
     // refresh batch, which processes fewer entries instead of overrunning.
@@ -76,11 +79,54 @@ export default {
             return 0;
           },
         );
+        // Every third tick: bounded diagnostic notifications use the existing recipients.
+        // Charge the full allowance on failure, since partial work may already have spent it.
+        let notices = 0;
+        if (
+          Math.floor(controller.scheduledTime / 300_000) % 3 === 0 &&
+          spent + broadcast + HEALTH_NOTICE_BUDGET <= 45
+        ) {
+          notices = HEALTH_NOTICE_BUDGET;
+          try {
+            const result = await runHealthNotices(app, 45 - spent - broadcast);
+            notices = result.subrequests;
+            console.log("health_notices", JSON.stringify(result));
+          } catch {
+            console.error("health notice run failed; durable records retained");
+          }
+        }
+        // Reserve cleanup before optional notices; even a failed batch may have spent its budget.
+        let cleanup = 0;
+        if (spent + broadcast + notices + 4 <= 45) {
+          cleanup = 4;
+          try {
+            console.log(
+              "entry_report_cleanup",
+              JSON.stringify(await maintainEntryReports(app.db, controller.scheduledTime)),
+            );
+          } catch {
+            console.error("entry report cleanup failed; retry next tick");
+          }
+        }
+        let reports = 0;
+        if (spent + broadcast + notices + cleanup + REPORT_NOTICE_BUDGET <= 45) {
+          reports = REPORT_NOTICE_BUDGET;
+          try {
+            const result = await runEntryReportNotices(
+              app,
+              45 - spent - broadcast - notices - cleanup,
+            );
+            reports = result.subrequests;
+            console.log("entry_report_notices", JSON.stringify(result));
+          } catch {
+            console.error("report notice run failed; saved reports retained");
+          }
+        }
         const result = await runRefresh(
           env,
           controller.scheduledTime,
           undefined,
-          spent + broadcast,
+          spent + broadcast + notices + cleanup + reports,
         );
         // One line per run in Workers Logs: the only record of what the cron did.
         console.log("refresh", JSON.stringify(result));

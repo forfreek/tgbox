@@ -17,23 +17,23 @@ const zh = {
   },
   kind: {
     channel: {
-      title: "电报频道大全 · Telegram 频道搜索与排名",
+      title: "电报频道目录 · Telegram 频道搜索与排名",
       description:
         "按分类搜索 Telegram 频道，共收录 {n} 个电报频道{examples}，按订阅数排列，含简介、成员数、活跃度和最近消息预览，失效频道自动下架。",
     },
     group: {
-      title: "电报群组大全 · TG 群组搜索与分享",
+      title: "电报群组目录 · TG 群组搜索与分享",
       description:
         "按分类搜索 Telegram 群组，共收录 {n} 个电报群{examples}，按成员数排列，含简介、成员数、在线人数和活跃度，失效群组自动下架。",
     },
     bot: {
-      title: "电报机器人索引 · Telegram Bot 大全",
+      title: "电报机器人索引 · Telegram Bot 目录",
       description:
         "Telegram 机器人索引，共收录 {n} 个电报机器人{examples}，按分类和月活用户排列，含功能简介和直达入口，失效机器人自动下架。",
     },
   } satisfies Record<EntryKind, { title: string; description: string }>,
   category: {
-    title: "{category}{kind}大全 · Telegram {category}{kind}推荐",
+    title: "{category}{kind}目录 · Telegram {category}{kind}推荐",
     description:
       "TGsearch 收录的{category}类 Telegram {kind}共 {n} 个{examples}，按成员数排序，含成员数、简介、活跃度和标签，数据定期自动更新。",
   },

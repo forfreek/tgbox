@@ -11,7 +11,6 @@ import UsersGroup from "@tabler/icons/outline/users-group.svg";
 import World from "@tabler/icons/outline/world.svg";
 import { type EntryView, type SiteLocale, t, telegramLinks } from "@tgbox/shared";
 import AadsAd from "@/components/AadsAd.astro";
-import AdsterraRectangle from "@/components/AdsterraRectangle.astro";
 import Avatar from "@/components/Avatar.astro";
 import DetailPosts from "@/components/DetailPosts.astro";
 import DetailPromos from "@/components/DetailPromos.astro";
@@ -19,10 +18,9 @@ import DetailStickyBar from "@/components/DetailStickyBar.astro";
 import DetailTrend from "@/components/DetailTrend.astro";
 import EntryCardCompact from "@/components/EntryCardCompact.astro";
 import JsonLd from "@/components/layout/JsonLd.astro";
+import ReportEntry from "@/components/report/ReportEntry.tsx";
 import ShareButton from "@/components/ShareButton.astro";
 import SubmitButton from "@/components/SubmitButton.astro";
-import TinyAdzScript from "@/components/TinyAdzScript.astro";
-import TinyAdzSlot from "@/components/TinyAdzSlot.astro";
 import { htmlLang, localizePath } from "@/i18n/locale.ts";
 import { kindTitles, ui } from "@/i18n/ui.ts";
 import { detailUi } from "@/i18n/ui-detail.ts";
@@ -33,7 +31,7 @@ import { fill, formatDate, formatNumber } from "@/lib/format.ts";
 import { breadcrumbJsonLd, entryJsonLd } from "@/lib/json-ld.ts";
 import { linkify } from "@/lib/linkify.ts";
 import { detailSeo, entrySummary, localizedDescription } from "@/lib/seo.ts";
-import { absoluteUrl } from "@/lib/site.ts";
+import { absoluteUrl, botUrl } from "@/lib/site.ts";
 import {
   findCategory,
   findEntries,
@@ -41,6 +39,7 @@ import {
   localName,
   relatedWithPromos,
 } from "@/lib/site-data.ts";
+import AdsterraRectangle from "../components/AdsterraRectangle.astro";
 
 interface Props {
   locale: SiteLocale;
@@ -209,6 +208,7 @@ const statCell =
           {entry.kind === "bot" && entry.startPayload && <span hidden data-pagefind-meta={`startPayload:${entry.startPayload}`}></span>}
           <span hidden data-pagefind-filter={`kind:${entry.kind}`}></span>
           <span hidden data-pagefind-meta={`url:/detail/${entry.username}/`}></span>
+          {entry.reportEntryId && <span hidden data-pagefind-meta={`entryId:${entry.reportEntryId}`}></span>}
           <span hidden data-pagefind-meta={`image:${entry.avatarUrl ?? defaultAvatar}`}></span>
 
           <header class="flex flex-col gap-5 sm:flex-row sm:items-center">
@@ -278,10 +278,12 @@ const statCell =
               data-share
               data-detail-actions
               data-pagefind-ignore
-              class="flex items-center gap-2 sm:flex-col sm:items-end md:flex-row md:items-center"
+              class="flex flex-wrap items-center gap-2 sm:flex-col sm:items-end md:flex-row md:items-center"
             >
               <a
                 href={goHref}
+                target="_blank"
+                rel="noopener"
                 data-press
                 class="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-full bg-primary px-5 font-semibold text-primary-foreground shadow-[0_8px_20px_-8px_color-mix(in_oklch,var(--primary)_70%,transparent)] transition-colors outline-none hover:bg-primary-hover focus-visible:ring-3 focus-visible:ring-primary/50 sm:flex-none"
               >
@@ -365,27 +367,38 @@ const statCell =
                 ))}
               </ul>
             )}
-            <p
-              class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-dashed border-border pt-4 text-sm text-muted-foreground"
+            <div
+              class="mt-6 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-dashed border-border pt-4 text-sm text-muted-foreground"
               data-pagefind-ignore
             >
-              <a
-                href={links.native}
-                class="inline-flex items-center gap-1 hover:text-primary-accent"
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <a
+                  href={links.native}
+                  class="inline-flex items-center gap-1 hover:text-primary-accent"
+                >
+                  <BrandTelegram class="size-4" aria-hidden="true" />
+                  {detail.openApp}
+                </a>
+                <a
+                  href={tmeUrl}
+                  rel="noopener nofollow"
+                  target="_blank"
+                  class="inline-flex items-center gap-1 hover:text-primary-accent"
+                >
+                  <World class="size-4" aria-hidden="true" />
+                  {detail.openWeb}
+                </a>
+              </div>
+              <ReportEntry
+                client:report
+                subject={{id:entry.reportEntryId,username:entry.username,title:entry.title}}
+                locale={locale}
+                botUrl={botUrl}
+              />
+              <noscript
+                ><a href={botUrl} rel="noopener" target="_blank">{detail.openApp}</a></noscript
               >
-                <BrandTelegram class="size-4" aria-hidden="true" />
-                {detail.openApp}
-              </a>
-              <a
-                href={tmeUrl}
-                rel="noopener nofollow"
-                target="_blank"
-                class="inline-flex items-center gap-1 hover:text-primary-accent"
-              >
-                <World class="size-4" aria-hidden="true" />
-                {detail.openWeb}
-              </a>
-            </p>
+            </div>
           </section>
         </article>
 
@@ -457,7 +470,6 @@ const statCell =
           </div>
           <DetailPromos locale={locale} />
           <AdsterraRectangle locale={locale} />
-          <TinyAdzSlot locale={locale} placement="detail-sidebar" />
           <AadsAd locale={locale} />
         </div>
 
@@ -499,5 +511,4 @@ const statCell =
   </div>
   {/* Filled and shown by src/scripts/overlays.ts when a [data-copy] button succeeds. */}
   <div data-toast role="status" class="site-toast"></div>
-  <TinyAdzScript slot="before-body-end" />
 </BaseLayout>

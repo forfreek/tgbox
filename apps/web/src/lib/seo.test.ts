@@ -69,6 +69,12 @@ describe("page titles", () => {
     expect(seo.keywords.split(", ").length).toBeGreaterThanOrEqual(4);
   });
 
+  test("Chinese page titles use directory wording", () => {
+    for (const page of pages.filter((page) => page.locale !== "en")) {
+      expect(page.seo.title).not.toMatch(/大全/);
+    }
+  });
+
   test("titles are unique within a locale", () => {
     for (const locale of locales) {
       const titles = pages.filter((page) => page.locale === locale).map((page) => page.seo.title);
