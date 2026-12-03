@@ -2,6 +2,8 @@
 
 ## 2026-12-03 10:47 ready修补生产核验
 
+独立发布记录草稿[PR #125](https://github.com/forfreek/tgbox/pull/125)，base=main9959d63，首提交ecfc9c0，仅5份脱敏Markdown；209条相对链接及diff检查通过。记录CI与已部署运行时分开核验，原入口/发布工作树只追加未提交恢复指针，不混入其用户改动。
+
 #124合并后main9959d63已部署Web，修补CI47021191436/mainCI47021814917/部署47021814853均成功；版本dfff08df-3f4b-4e49-8c24-299da69cb739为100%。真实页面新资产ReportEntry.Dbnlde2w.js无.ready调用，配置200/no-store。发布前后反馈settings原始JSON与AI设置一致，旧绑定无缺失、plain_text变量无变化，报告/通知零。证据见[发布记录](TURNSTILE-READY-RELEASE.md)及仓库外2026-12-03-turnstile-ready-fix目录。
 
 记录节点复用同工作树但另起codex/report-turnstile-ready-release分支、base=main9959d63，独立文档PR。此处仅验证线上资产及配置，不能宣称真实token/防重放或三端通过；不自动操作验证码。用户单IP每分钟请求1会同时预算会话与提交，可能遇429，已提示且不调额。Web实际部署命令未带keep-vars，发布前已核对vars与线上一致、后读回确认保留，不能沿用#123“全部keep-vars”的笼统描述。

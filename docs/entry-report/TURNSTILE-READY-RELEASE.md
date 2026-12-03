@@ -1,5 +1,7 @@
 # 验证码ready修补发布记录
 
+独立记录草稿[PR #125](https://github.com/forfreek/tgbox/pull/125)，base=main9959d63，首提交ecfc9c0；仅5份脱敏Markdown，209条相对链接及diff检查通过。
+
 2026-12-03，Asia/Shanghai。本次沿用此前已授权的反馈功能合并/Web发布范围处理阻断渲染的前端错误；不扩展到更换Secret、修改开关/限额、创建widget、生产迁移或发送测试通知。
 
 ## 代码与验证

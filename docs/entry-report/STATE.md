@@ -2,6 +2,8 @@
 
 ## 2026-12-03 10:47 验证码ready修补已上线
 
+独立发布记录草稿[PR #125](https://github.com/forfreek/tgbox/pull/125)，base=main，首提交ecfc9c0，仅5份脱敏Markdown，209条相对链接及diff检查通过。代码/生产验证对应#124与main9959d63，不混用记录头CI；私有元数据证据不入PR。
+
 #124已合并，修补670f54c的LinuxCI47021191436、main9959d63的CI47021814917及Web部署47021814853均成功。新Web版本dfff08df-3f4b-4e49-8c24-299da69cb739为100%，线上报告新资产.ready调用数0，配置200/no-store。用户反馈/验证码开关均true，完整settings JSON、普通变量、既有绑定及AI设置保持；报告/通知仍零。详见[发布记录](TURNSTILE-READY-RELEASE.md)。
 
 最新记录分支codex/report-turnstile-ready-release复用C:/Users/123/tgbox-report-turnstile-ready，base=main9959d63；旧修补分支保留。只发布Web，未改密钥/额度/资源或迁移，未提交真实报告/发测试通知。真实供应商token/Telegram三端待用户刷新后点验；单IP每分钟1请求的独立限流风险已说明，未自行增加。以下“未合并/待CI”为此前开发快照。
