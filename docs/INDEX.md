@@ -1,5 +1,7 @@
 # 项目资料索引
 
+迁移演练交付草稿[PR #122](https://github.com/forfreek/tgbox/pull/122)，依赖#121；生产关闭态发布仍按明确授权执行。
+
 2026-12-03最新：本地真实备份迁移演练已完成，工作树C:/Users/123/tgbox-entry-report-rehearsal，分支codex/entry-report-rehearsal，依赖#121。先读[STATE](entry-report/STATE.md)和[MIGRATION-REHEARSAL](entry-report/MIGRATION-REHEARSAL.md)。旧业务数据与结构保持，生产未迁移/恢复/部署，下一节点按关闭态发布边界授权。
 
 备份交付草稿[PR #121](https://github.com/forfreek/tgbox/pull/121)，base为#120；恢复入口与验证限制见下文及BACKUP。

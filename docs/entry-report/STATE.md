@@ -2,6 +2,8 @@
 
 ## 2026-12-03 09:14 本地迁移演练最新状态
 
+交付独立草稿[PR #122](https://github.com/forfreek/tgbox/pull/122)，base=codex/entry-report-backup（#121），首提交cf840ef。仅脱敏Markdown，运行时代码/迁移SQL未修改；两场景实际本地演练、文档链接及diff检查通过，不套用#120的LinuxCI。PREFLIGHT/RELEASE补充最新准备状态；原tgbox和备份工作树只追加未提交恢复入口，用户已有改动保留。
+
 最新工作树C:/Users/123/tgbox-entry-report-rehearsal，分支codex/entry-report-rehearsal，base为#121的36fb31f。两份真实备份副本已演练0029—0033，43张旧业务/FTS表摘要、71个旧结构对象不变；新增26结构，台账28→33。无旧反馈/3条合成反馈回填两场景，以及事件、处理审计、汇总、删除级联、回滚、完整性、外键和FTS均通过。备份原件哈希保持，证据见[MIGRATION-REHEARSAL](MIGRATION-REHEARSAL.md)。
 
 仅Windows本地SQLite兼容性检查，34.325/39.418毫秒不是生产D1耗时。未修改运行时代码，私有演练数据不入库。下一步为经明确授权的生产关闭态发布，按PREFLIGHT/RELEASE核对真实配置和部署影响；尚无生产迁移/恢复/合并/部署或真实消息。以下备份/集成记录保留各自历史边界。

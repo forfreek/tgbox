@@ -29,4 +29,6 @@
 
 ## 下一节点
 
+交付独立草稿[PR #122](https://github.com/forfreek/tgbox/pull/122)，base为#121，首提交cf840ef；仅脱敏文档，私有证据不入库。文档本地相对链接和git diff检查通过，未为文档节点重跑全仓运行时测试。
+
 本地迁移兼容性准备完成。生产关闭态发布仍须明确授权：依赖PR合并会触发Web部署；需刷新备份/书签、核对实际迁移编号，迁移后再部署兼容Bot/Admin。生产配置/Secret/widget/CSP、真实CPU、持续峰值及Telegram三端和真实管理员消息均未验收。未创建云测试库、未做D1灾难恢复演练，未新增容器或修改额度。参照[PREFLIGHT](PREFLIGHT.md)及[RELEASE](RELEASE.md)。
