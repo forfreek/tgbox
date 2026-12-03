@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-03备份节点最新入口C:/Users/123/tgbox-entry-report-backup，分支codex/entry-report-backup，依赖#120。先读[STATE](entry-report/STATE.md)及[BACKUP](entry-report/BACKUP.md)：主D1完整导出及两次本地恢复验证完成，私有文件在仓库外；FTS导出不能直接导回D1，发布前刷新书签和备份，未生产迁移/恢复/部署。
+
 2026-12-03最新：集成草稿#120的0f0e982已通过Linux全仓CI47006467627，工作树C:/Users/123/tgbox-entry-report-integration。先读[STATE](entry-report/STATE.md)和[INTEGRATION](entry-report/INTEGRATION.md)，后续生产操作按PREFLIGHT/RELEASE，未合并部署。
 
 2026-12-03失效反馈节点5恢复 C:/Users/123/tgbox-entry-report-verification，分支codex/entry-report-verification，依赖#115。先读[STATE](entry-report/STATE.md)，隔离SQL/耗时与清理约束见[PERFORMANCE](entry-report/PERFORMANCE.md)，待授权发布操作与未放行门槛见[RELEASE](entry-report/RELEASE.md)。未生产操作，PR/测试以STATE为准。

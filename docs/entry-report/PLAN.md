@@ -88,6 +88,8 @@
 
 ## 官方参考
 
+2026-12-03新增独立备份节点：用户已授权补齐。主D1完整导出、恢复书签、SHA256、两次本地恢复及完整性/外键/FTS/结构核对完成，证据和限制见[BACKUP](BACKUP.md)。SQL/SQLite保留仓库外，文档单独堆叠PR依赖#120。尚无异地副本或隔离D1恢复演练；此快照为09:04时间点，真正迁移前须刷新，不代替节点6发布授权。
+
 - [Turnstile WebView](https://developers.cloudflare.com/turnstile/get-started/mobile-implementation/)
 - [Siteverify](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/)
 - [Telegram initData](https://core.telegram.org/bots/webapps#validating-data-received-via-the-mini-app)
