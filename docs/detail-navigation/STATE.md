@@ -10,3 +10,5 @@
 - 线上 HTTP 验证：/detail/telegramtips/、/en/detail/telegramtips/、/zh-hant/detail/telegramtips/ 均 200，每页主按钮与悬浮按钮均有 target="_blank"、rel="noopener"，各语言 /go/?u=telegramtips 不变。
 - 未验证：真实浏览器前台焦点、手机系统偏好与外部 Telegram 打开。截图条目 /detail/androidthemes/ 返回 404，不将其作为此次发布验收样本；本次未改条目数据。
 - 下一步：发布已完成；记录分支仅补文档，不需再次部署。
+
+2026-12-03：用户授权合并 #128，整合 main 索引冲突，保留直达发布记录与 Adsterra 入口；仅文档，无运行时变更。原头 CI 通过，整合后 CI 待核验。

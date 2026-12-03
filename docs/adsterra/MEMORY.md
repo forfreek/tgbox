@@ -33,3 +33,10 @@
 - 不以未合并的 #104、#107 为基线，也不把 Native Banner / Bitmedia 的文档或测试改动带进本分支。不改 AADS、AdSense、GTM、Mini App（`AppLayout` 本就未接入 Social Bar）、HTTP→HTTPS 重定向。
 - 与 TinyAdz 移除同一独立 PR 交付，不合并、不部署。线上标签需在合并并部署后才会从 https://tgsearch.app/ 消失。
 - 正式 PR #116：https://github.com/forfreek/tgbox/pull/116 ，代码提交 `d959f0c`。2026-12-02 交付，不合并、不部署。
+
+
+## 2026-12-03 PR #104 冲突整合
+
+用户已授权合并 #104 及之后开放 PR；之前开放 PR 保持不动。最新 main 合入，保留 #116 对 TinyAdz / Social Bar 的删除，仅在 DetailPromos 后、AADS 前加入 300×250 广告。三语构建测试保留移除保护并核验位置、首页及 Mini App 隔离。此前等待授权状态为历史；当前分支 codex/adsterra-detail-sidebar，PR #104。验证结果随后按实际更新，真实广告填充未点验。
+
+2026-12-03 验证：静态构建测试 91/91 通过，3 个变更源码文件 Biome 通过；相对 main 的 diff 检查通过。Web 类型检查及更新后 Linux CI 仍待完成。

@@ -39,6 +39,7 @@ import {
   localName,
   relatedWithPromos,
 } from "@/lib/site-data.ts";
+import AdsterraRectangle from "../components/AdsterraRectangle.astro";
 
 interface Props {
   locale: SiteLocale;
@@ -468,6 +469,7 @@ const statCell =
             </dl>
           </div>
           <DetailPromos locale={locale} />
+          <AdsterraRectangle locale={locale} />
           <AadsAd locale={locale} />
         </div>
 

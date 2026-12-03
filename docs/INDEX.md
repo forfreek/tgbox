@@ -196,7 +196,9 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 
 ## Adsterra 横幅广告接入
 
-2026-12-01 在三语言首页搜索区与赞助商推广之间接入 Adsterra 桌面 728×90 / 移动 320×50 横幅，按视口只加载一套脚本。恢复 [状态](adsterra/STATE.md)、[计划](adsterra/PLAN.md)、[记忆](adsterra/MEMORY.md)。工作树 `/workspace/tgbox-adsterra`，分支 `codex/adsterra-leaderboard`，基线 `origin/main`。正式 PR #102 https://github.com/forfreek/tgbox/pull/102 ；不合并、不部署。
+2026-12-01 在三语言首页搜索区与赞助商推广之间接入 Adsterra 桌面 728×90 / 移动 320×50 横幅，按视口只加载一套脚本。恢复 [状态](adsterra/STATE.md)、[计划](adsterra/PLAN.md)、[记忆](adsterra/MEMORY.md)。工作树 `/workspace/tgbox-adsterra`，分支 `codex/adsterra-leaderboard`，基线 `origin/main`。正式 PR #102 https://github.com/forfreek/tgbox/pull/102 已合并。
+
+2026-12-01 在三语言详情页右侧「推广」栏、「广告位招租」之后接入 Adsterra 300×250（key `451f53c9cf87dcba1e4126dd49f3b455`），位于既有 TinyAdz 与 AADS 之前；详情页不加载首页横幅，避免 `atOptions` 冲突。恢复 [状态](adsterra/STATE.md)、[计划](adsterra/PLAN.md)、[记忆](adsterra/MEMORY.md)。工作树 `/workspace/tgbox-adsterra-detail`，分支 `codex/adsterra-detail-sidebar`，基线 `origin/main`（已含 #102、#103）。正式 PR #104 https://github.com/forfreek/tgbox/pull/104 ；不合并、不部署。
 
 2026-12-02 先补记已在线上的 Native Banner；随后用户授权把 Social Bar（key `9b067bd76d3b274abf91bc951fc26e85`，`https://bauval.org/14/{key}`，放在公共页 `</body>` 前）加进同一 PR，并合并、触发部署，不等待部署结束。不改首页横幅、#104、TinyAdz、AADS、AdSense、GTM，不进入 Mini App。恢复 [状态](adsterra/STATE.md)、[计划](adsterra/PLAN.md)、[记忆](adsterra/MEMORY.md)。工作树 `/workspace/tgbox-adsterra-native-docs`，分支 `codex/adsterra-native-banner-records`，基线 `origin/main`（`58f81c0`）。正式 PR #106 https://github.com/forfreek/tgbox/pull/106 。
 
@@ -254,3 +256,5 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 2026-12-03：独立工作树 C:/Users/123/tgbox-detail-new-tab，分支 codex/detail-open-new-tab。先读 [STATE](detail-navigation/STATE.md)，按需读 [PLAN](detail-navigation/PLAN.md) 和 [MEMORY](detail-navigation/MEMORY.md)。
 
 2026-12-03 11:45：直达新标签页 #127 已合并部署；PR/main CI 及 Web 发布成功，三语六处线上属性通过。记录分支 codex/detail-new-tab-release，工作树 C:/Users/123/tgbox-detail-new-tab，先读 [STATE](detail-navigation/STATE.md)。
+
+2026-12-03 #104 已获合并授权，冲突整合见 [Adsterra 状态](adsterra/STATE.md)；保留 main 的 TinyAdz/Social Bar 删除，历史入口保留。

@@ -31,3 +31,10 @@
 
 - [PR #116](https://github.com/forfreek/tgbox/pull/116) 已开，等待授权再合并或部署。
 - 未获授权前不合并、不部署。
+
+
+## 2026-12-03 PR #104 冲突整合
+
+用户已授权合并 #104 及之后开放 PR；之前开放 PR 保持不动。最新 main 合入，保留 #116 对 TinyAdz / Social Bar 的删除，仅在 DetailPromos 后、AADS 前加入 300×250 广告。三语构建测试保留移除保护并核验位置、首页及 Mini App 隔离。此前等待授权状态为历史；当前分支 codex/adsterra-detail-sidebar，PR #104。验证结果随后按实际更新，真实广告填充未点验。
+
+2026-12-03 验证：静态构建测试 91/91 通过，3 个变更源码文件 Biome 通过；相对 main 的 diff 检查通过。Web 类型检查及更新后 Linux CI 仍待完成。
