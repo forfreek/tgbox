@@ -1,5 +1,6 @@
 import type { EntryKind, SiteLocale } from "@tgbox/shared";
 import { botDirectoryUi } from "./ui-bot-directory.ts";
+import { channelDirectoryUi } from "./ui-channel-directory.ts";
 
 /**
  * Search-facing copy: titles, meta descriptions, keyword sets, the auto-written entry summary
@@ -18,9 +19,8 @@ const zh = {
   },
   kind: {
     channel: {
-      title: "电报频道目录 · Telegram 频道搜索与排名",
-      description:
-        "按分类搜索 Telegram 频道，共收录 {n} 个电报频道{examples}，按订阅数排列，含简介、成员数、活跃度和最近消息预览，失效频道自动下架。",
+      title: channelDirectoryUi("zh").directory.title,
+      description: channelDirectoryUi("zh").directory.description,
     },
     group: {
       title: "电报群组目录 · TG 群组搜索与分享",
@@ -131,9 +131,8 @@ const en: typeof zh = {
   },
   kind: {
     channel: {
-      title: "Telegram Channels List — Search & Browse",
-      description:
-        "Search {n} public Telegram channels{examples} by category, sorted by subscribers, with descriptions, activity levels and recent posts. Dead channels come down on their own.",
+      title: channelDirectoryUi("en").directory.title,
+      description: channelDirectoryUi("en").directory.description,
     },
     group: {
       title: "Telegram Groups Directory — Find Groups to Join",
@@ -256,6 +255,10 @@ const zhHant: typeof zh = {
   ...zh,
   kind: {
     ...zh.kind,
+    channel: {
+      title: channelDirectoryUi("zh-hant").directory.title,
+      description: channelDirectoryUi("zh-hant").directory.description,
+    },
     bot: {
       title: botDirectoryUi("zh-hant").directory.title,
       description: botDirectoryUi("zh-hant").directory.description,

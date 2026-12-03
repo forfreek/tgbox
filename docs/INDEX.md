@@ -282,3 +282,5 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 2026-12-03 机器人目录三语优化恢复：C:/Users/123/tgbox-bot-directory-copy，分支codex/bot-directory-copy；先读docs/seo-titles/STATE.md，证据与范围见BOT-DIRECTORY.md，计划/记忆同专题。覆盖/bot/及全部17子类三语，未部署。
 
 机器人目录三语优化草稿PR #133 https://github.com/forfreek/tgbox/pull/133 ，恢复C:/Users/123/tgbox-bot-directory-copy/docs/seo-titles/STATE.md、BOT-DIRECTORY.md。本地180测试/69浏览器场景及类型格式检查通过，未部署。
+
+2026-12-03 频道目录三语改写恢复：C:/Users/123/tgbox-channel-directory-copy，codex/channel-directory-copy；先读docs/seo-titles/STATE.md，按需查CHANNEL-DIRECTORY.md及同专题PLAN/MEMORY。/channel/及21子类，先读实际内容后逐类写66组文案，未部署。

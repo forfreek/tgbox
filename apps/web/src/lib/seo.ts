@@ -1,5 +1,6 @@
 import type { EntryKind, SiteLocale } from "@tgbox/shared";
 import { botCategoryUi, botDirectoryUi } from "../i18n/ui-bot-directory.ts";
+import { channelCategoryUi, channelDirectoryUi } from "../i18n/ui-channel-directory.ts";
 import { seoUi } from "../i18n/ui-seo.ts";
 import { fill } from "./format.ts";
 
@@ -95,7 +96,12 @@ export function categorySeo(
   },
 ): PageSeo {
   const strings = seoUi(locale);
-  const botCopy = input.kind === "bot" ? botCategoryUi(locale, input.categorySlug) : undefined;
+  const categoryCopy =
+    input.kind === "bot"
+      ? botCategoryUi(locale, input.categorySlug)
+      : input.kind === "channel"
+        ? channelCategoryUi(locale, input.categorySlug)
+        : undefined;
   const values = {
     category: input.category,
     kind: input.kindWord,
@@ -103,11 +109,14 @@ export function categorySeo(
     examples: formatExamples(locale, input.examples),
   };
   return {
-    title: (botCopy?.title ?? fill(strings.category.title, values)) + suffix(locale, input.page),
+    title:
+      (categoryCopy?.title ?? fill(strings.category.title, values)) + suffix(locale, input.page),
     description:
       input.kind === "bot"
-        ? (botCopy ?? botDirectoryUi(locale).directory).description
-        : fill(strings.category.description, values),
+        ? (categoryCopy ?? botDirectoryUi(locale).directory).description
+        : input.kind === "channel" && input.categorySlug !== undefined
+          ? (categoryCopy ?? channelDirectoryUi(locale).directory).description
+          : fill(strings.category.description, values),
     keywords: keywords(
       [fill(strings.keywords.categoryKind, values), input.category],
       strings.keywords.kind[input.kind],
