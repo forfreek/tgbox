@@ -1,9 +1,7 @@
 # 当前状态
 
-2026-12-03。工作树`C:/Users/123/tgbox-security-baseline`，分支`codex/security-dependency-baseline`，base=main `ad1c54192f81fdb200dfc10e19b7c7cf295195d8`。
+2026-12-03阶段2：C:/Users/123/tgbox-security-admin-critical，codex/security-admin-critical，依赖阶段1草稿PR #129（最终93af383 Linux CI47051535165通过）。用户已授权今天阶段2修复、验收后上线观察，不推进阶段3/4。
 
-阶段1基线与回退方案已整理，独立草稿[PR #129](https://github.com/forfreek/tgbox/pull/129)，base=main；创建头aa6c64c，0ee1f9e的[Linux全仓CI 47051037928](https://github.com/forfreek/tgbox/actions/runs/47051037928)已成功（2026-12-03），此后补记录提交只改文档；不将该结果冒称为其他SHA的执行。仅新增专题文档和总索引，不升级依赖、不改运行时/工作流、未合并或部署。告警62条仍开放。
+TanStack Start配套及seroval最小修复已完成本地检查，修复PR待创建。17项安全/认证专项、Admin145项单测与类型/构建、23项实际RPC请求通过；独立源码复核未发现阻断问题。具体原因、失败与限制见[ADMIN-CRITICAL](ADMIN-CRITICAL.md)。
 
-实际验证及失败见[BASELINE](BASELINE.md)：原锁安装成功；类型11/11（10缓存），lint及脚本类型/21项测试通过，Admin构建及Bot/AI dry-run通过。Windows check有原有CRLF格式失败；全仓测试首轮Web摘要构建180秒超时，458项通过；隔离补跑摘要8项通过，未改门槛。analytics补验39通过/1原有跳过。main原SHA的Linux CI成功。
-
-阶段1已完成；下一步等待用户指示，尚未开始阶段2。后续按[PLAN](PLAN.md)先处理后台Critical；生产放行前按[ROLLBACK](ROLLBACK.md)补齐真实部署版本与资产回退核验。当前代码SHA不代表已确认生产版本。
+当前未合并或部署，告警仍按生产旧版本理解。下一步：修复PR全仓CI→按顺序合并#129及修复PR→最终main CI/Web部署→从最终main构建部署Admin→读回绑定/版本并观察。若门槛失败停止上线。

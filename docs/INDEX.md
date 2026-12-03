@@ -270,3 +270,5 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 2026-12-03：#104、#107、#110 已通过更新后全仓 CI 并按顺序合并；#128 整合记录，之前开放 PR 保持不动。最新结果见各专题 STATE/MEMORY。
 
 2026-12-03 安全依赖阶段1：独立工作树 C:/Users/123/tgbox-security-baseline，分支 codex/security-dependency-baseline。先读 [STATE](security-dependencies/STATE.md)，基线/失败与补验见 [BASELINE](security-dependencies/BASELINE.md)，后续计划及回退门槛见同专题 PLAN/MEMORY/ROLLBACK。仅文档与原版本验证，未升级、合并或部署。
+
+2026-12-03安全依赖阶段2：C:/Users/123/tgbox-security-admin-critical，codex/security-admin-critical，依赖#129。恢复[STATE](security-dependencies/STATE.md)，修复/验收/发布门槛见[ADMIN-CRITICAL](security-dependencies/ADMIN-CRITICAL.md)。最新授权仅阶段2验收后上线观察，后续阶段等待指示。
