@@ -28,3 +28,5 @@
 ## 2026-12-03 阶段2上线
 
 #129→#130已按序合并，最终代码fed82e7的CI47056007791及Web发布47056007846成功。Admin由最终main重建并keep-vars部署82c91cf1，Web4522bd08，均100%；API逐项比较绑定/变量/Secret名称/runtime完全一致，cron保持。回退锚点与失败/观察边界见RELEASE。生产Access登录入口可达不代表已登录UI；空指标不是0错误。GitHub SBOM新版本已识别，告警状态延迟时不手工忽略。阶段3/4没有授权，今天停在观察。
+
+15:20补充：发布记录草稿PR #131 https://github.com/forfreek/tgbox/pull/131 。GraphQL从15:15:52开始观测到Admin7/Web2次调用，status均success，errors均0；这是9次短时小样本，不是长期稳定或真实三端验收。GitHub告警API此时仍62/2Critical，SBOM新版本已确认，未手工关闭。

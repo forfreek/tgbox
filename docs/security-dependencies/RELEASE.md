@@ -29,3 +29,5 @@
 - 本地145项Admin测试、17项安全/认证专项与23项真实RPC已通过；本地Telegram身份、合法POST保存读回及Access JWT单测不冒充生产三端登录。生产Access/Telegram真实正向登录、已打开页面的缓存切换、长时错误率与持续观察仍需后续用户点验/观察。
 
 今天停在阶段2上线观察，不执行阶段3/4。若出现新增登录/保存/查询异常、5xx或资源缺失，按回退操作单处理，并保留旧漏洞风险的说明。
+
+15:20补充：发布记录草稿PR #131 https://github.com/forfreek/tgbox/pull/131 。GraphQL从15:15:52开始观测到Admin7/Web2次调用，status均success，errors均0；这是9次短时小样本，不是长期稳定或真实三端验收。GitHub告警API此时仍62/2Critical，SBOM新版本已确认，未手工关闭。
