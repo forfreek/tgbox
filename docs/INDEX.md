@@ -252,3 +252,5 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 ## 详情页直达新标签页
 
 2026-12-03：独立工作树 C:/Users/123/tgbox-detail-new-tab，分支 codex/detail-open-new-tab。先读 [STATE](detail-navigation/STATE.md)，按需读 [PLAN](detail-navigation/PLAN.md) 和 [MEMORY](detail-navigation/MEMORY.md)。
+
+2026-12-03 11:45：直达新标签页 #127 已合并部署；PR/main CI 及 Web 发布成功，三语六处线上属性通过。记录分支 codex/detail-new-tab-release，工作树 C:/Users/123/tgbox-detail-new-tab，先读 [STATE](detail-navigation/STATE.md)。
