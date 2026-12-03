@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-03验证码加载修补最新入口C:/Users/123/tgbox-report-turnstile-ready，分支codex/report-turnstile-ready。先读[STATE](entry-report/STATE.md)及[TURNSTILE-READY](entry-report/TURNSTILE-READY.md)：async脚本错误调用ready导致验证框无法渲染，已本地复现修补，生产合并/部署尚待授权。用户已自行开启反馈/验证码，旧关闭态发布记录不能当当前状态。
+
 迁移演练交付草稿[PR #122](https://github.com/forfreek/tgbox/pull/122)，依赖#121；生产关闭态发布仍按明确授权执行。
 
 2026-12-03最新：本地真实备份迁移演练已完成，工作树C:/Users/123/tgbox-entry-report-rehearsal，分支codex/entry-report-rehearsal，依赖#121。先读[STATE](entry-report/STATE.md)和[MIGRATION-REHEARSAL](entry-report/MIGRATION-REHEARSAL.md)。旧业务数据与结构保持，生产未迁移/恢复/部署，下一节点按关闭态发布边界授权。

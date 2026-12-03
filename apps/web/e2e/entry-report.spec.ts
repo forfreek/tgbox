@@ -49,7 +49,7 @@ async function provider(page: Page) {
       route.fulfill({
         contentType: "text/javascript",
         body: `
-    window.turnstile={ready:cb=>cb(),render:(container,options)=>{
+    window.turnstile={ready:()=>{throw new Error('Remove async/defer before using turnstile.ready()');},render:(container,options)=>{
       window.reportTestOptions=options;const button=document.createElement('button');button.type='button';button.textContent='Complete verification';
       button.onclick=()=>options.callback('test-proof');container.appendChild(button);return 'test-widget';
     },remove:()=>{const el=document.querySelector('[data-report-verification]');if(el)el.replaceChildren();}};

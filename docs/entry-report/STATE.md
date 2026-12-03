@@ -1,5 +1,13 @@
 # 内容失效反馈集成验证状态
 
+## 2026-12-03 验证码ready报错修补
+
+本地最终验证：加载器/客户端7项通过，Edge报告E2E15项通过（含三语/移动/Mini App/失败重试与过期），Web类型0错误/0警告/1既有hint，修改文件Biome/diff通过。初次测试类型5处可空访问已修正并复查，不掩去失败记录。LinuxCI与PR结果后续追加；真实供应商/线上渲染尚未验收。
+
+当前修补入口C:/Users/123/tgbox-report-turnstile-ready，分支codex/report-turnstile-ready，base=main cd1c108。用户提供async/defer与turnstile.ready冲突错误，已复现并移除异步脚本后的ready调用；只在load/API存在后继续render。新增4项加载器回归、收紧E2E provider模拟，7项单测及修改文件Biome/diff通过，类型/E2E/修补SHA的CI结果后续追加。详见[TURNSTILE-READY](TURNSTILE-READY.md)。
+
+当前只读核验：用户已自行开启反馈/验证码并绑定三项REPORT密钥，旧关闭态记录仅为发布时快照。本轮未修改线上设置/配额/Secret/widget，未合并部署或真实提交报告/发送消息；#123关闭态记录是独立交付，当前修补生产放行按项目授权边界。
+
 ## 2026-12-03 09:14 本地迁移演练最新状态
 
 交付独立草稿[PR #122](https://github.com/forfreek/tgbox/pull/122)，base=codex/entry-report-backup（#121），首提交cf840ef。仅脱敏Markdown，运行时代码/迁移SQL未修改；两场景实际本地演练、文档链接及diff检查通过，不套用#120的LinuxCI。PREFLIGHT/RELEASE补充最新准备状态；原tgbox和备份工作树只追加未提交恢复入口，用户已有改动保留。
