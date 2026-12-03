@@ -51,3 +51,5 @@ Admin本地生成配置与当前生产变量、D1/KV/R2绑定/AI、兼容日期�
 待修复PR与CI/发布实际完成后追加，当前不把本地通过称为生产修复。
 
 独立草稿[PR #130](https://github.com/forfreek/tgbox/pull/130)，实现abbe0d2，依赖#129。生成config keep-vars dry-run成功；当前仍未合并/部署，等待Linux CI。
+
+2026-12-03发布完成：#129/#130依序合并，最终main fed82e7的CI及Web发布成功，Admin从最终main重建发布82c91cf1。具体部署/配置比较/HTTP结果及尚未验证事项以[RELEASE](RELEASE.md)和最新STATE为准；本文件之前未发布文字为发布前历史快照。

@@ -24,3 +24,7 @@
 用户已确认阶段2验收后上线观察；不推进阶段3/4。新工作树和恢复入口见STATE。仅升级TanStack固定配套及四条父边seroval1.6.11；不能全局强制升级其他包。锁文件输入与版本矩阵、RPC23/单测145/类型/构建及旧HTTP对照失败限制见ADMIN-CRITICAL。RPC脚本独立手工执行，不在默认CI。部署应从合并后main重建，Admin使用生成config+keep-vars；发布前后读回配置/绑定/Secret名称，避免覆盖用户生产变量。当前尚未合并/部署，不称生产已修复。
 
 阶段2独立草稿PR #130 https://github.com/forfreek/tgbox/pull/130 ，base=codex/security-dependency-baseline，依赖#129；实现abbe0d2，本地验证见ADMIN-CRITICAL，Linux CI另核验。Admin生成config keep-vars dry-run已通过，CLI身份与API读回同账号。
+
+## 2026-12-03 阶段2上线
+
+#129→#130已按序合并，最终代码fed82e7的CI47056007791及Web发布47056007846成功。Admin由最终main重建并keep-vars部署82c91cf1，Web4522bd08，均100%；API逐项比较绑定/变量/Secret名称/runtime完全一致，cron保持。回退锚点与失败/观察边界见RELEASE。生产Access登录入口可达不代表已登录UI；空指标不是0错误。GitHub SBOM新版本已识别，告警状态延迟时不手工忽略。阶段3/4没有授权，今天停在观察。
