@@ -49,3 +49,5 @@ Admin本地生成配置与当前生产变量、D1/KV/R2绑定/AI、兼容日期�
 ## CI、发布与观察
 
 待修复PR与CI/发布实际完成后追加，当前不把本地通过称为生产修复。
+
+独立草稿[PR #130](https://github.com/forfreek/tgbox/pull/130)，实现abbe0d2，依赖#129。生成config keep-vars dry-run成功；当前仍未合并/部署，等待Linux CI。

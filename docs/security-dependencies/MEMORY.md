@@ -22,3 +22,5 @@
 ## 2026-12-03 阶段2本地修复
 
 用户已确认阶段2验收后上线观察；不推进阶段3/4。新工作树和恢复入口见STATE。仅升级TanStack固定配套及四条父边seroval1.6.11；不能全局强制升级其他包。锁文件输入与版本矩阵、RPC23/单测145/类型/构建及旧HTTP对照失败限制见ADMIN-CRITICAL。RPC脚本独立手工执行，不在默认CI。部署应从合并后main重建，Admin使用生成config+keep-vars；发布前后读回配置/绑定/Secret名称，避免覆盖用户生产变量。当前尚未合并/部署，不称生产已修复。
+
+阶段2独立草稿PR #130 https://github.com/forfreek/tgbox/pull/130 ，base=codex/security-dependency-baseline，依赖#129；实现abbe0d2，本地验证见ADMIN-CRITICAL，Linux CI另核验。Admin生成config keep-vars dry-run已通过，CLI身份与API读回同账号。
