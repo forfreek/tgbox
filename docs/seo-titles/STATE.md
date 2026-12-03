@@ -51,3 +51,12 @@
 本节点验证（2026-12-03）：SEO/locale 单元与 SQLite fixture → snapshot → Astro/Pagefind 真实构建回归共 3 文件 172 项通过（串行复跑，111.13s），覆盖三语最终标题、动态数量、描述共用、canonical 和四组 hreflang。Web 类型检查 349 文件：0 errors、0 warnings、1 既有 keyCode 弃用 hint；5 个源码/测试文件 Biome 与 git diff --check 通过。初次安装未完成时类型检查缺 Astro，安装完成后复测通过；初次构建与 Astro check 并行造成 .astro 临时文件重命名冲突，改串行后全部通过。源码自审确认范围仅首页字典、完整标题传递及既有测试，无数据/索引策略变更。未另做浏览器视觉与生产验收，未验证 Google 实际展示。
 
 2026-12-03 交付草稿 PR #132 https://github.com/forfreek/tgbox/pull/132 ，源码提交 6b9d26d，base=main；本地 172 项与类型/格式检查通过，GitHub CI 按 PR 最新提交另核验。未合并、未部署。
+
+## 2026-12-03 三语分享图接入（追加 PR #132）
+
+用户确认三语关联并推送。使用本聊天生成的三张预览图，统一导出为1200×630 PNG，保存为 apps/web/public/og/home-zh.png、home-zh-hant.png、home-en.png。首页按当前 locale 选择图片与本地化替代描述，OG/Twitter 同图，保持 summary_large_image 和正确尺寸。沿用三语双向 hreflang、自身 canonical、简体 x-default。其他页面默认图与详情头像不变。图片不含动态数量；生成原图留在本机 .codex/generated_images/01a23bf1-9b17-7a32-bd0f-a76cec2d9aac，仓库保存发布成品。三张最终PNG已逐张目视检查。
+
+此前65ff198的GitHub CI47115499625已通过，此结果不代表本次新修改。新增构建断言核对各语言图片URL、实际PNG尺寸、OG/Twitter图片及替代描述；本次验证结果见后续。未授权合并或部署。
+
+本次验证（2026-12-03）：3文件172项通过，含SQLite→snapshot→Astro/Pagefind真实构建；三语图片URL、PNG1200×630、OG/Twitter同步、alt及hreflang/canonical均过。Astro349文件0errors/0warnings/1既有hint；2文件Biome及diff检查通过。三张成品逐张目视检查，未进行真实社交平台抓取或生产部署。源码自审确认仅首页在无显式image时选本地化图片，不改变其他页或详情头像策略。
+

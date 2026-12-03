@@ -43,7 +43,23 @@ const ogLocale: Record<SiteLocale, string> = { zh: "zh_CN", "zh-hant": "zh_TW", 
 // The default card is a 1200×630 PNG (SVG is not rendered by social crawlers), so it gets the
 // wide Twitter card. A per-page `image` is an entry avatar — square, and wrong in a wide card.
 const wideCard = image === undefined;
-const ogImage = absoluteUrl(image ?? "/og-default.png");
+const homeCards: Record<SiteLocale, { path: string; alt: string }> = {
+  zh: {
+    path: "/og/home-zh.png",
+    alt: "TG搜索分享图：Telegram 电报资源导航，支持站内搜索、分类浏览与标签探索",
+  },
+  "zh-hant": {
+    path: "/og/home-zh-hant.png",
+    alt: "TG搜尋分享圖片：Telegram 電報資源導覽，透過站內搜尋、分類與標籤探索精選內容",
+  },
+  en: {
+    path: "/og/home-en.png",
+    alt: "TGsearch: Your Telegram Directory. Discover curated channels, groups and bots through search, categories and tags.",
+  },
+};
+const homeCard = alternates.zh === "/" && wideCard ? homeCards[locale] : undefined;
+const ogImage = absoluteUrl(image ?? homeCard?.path ?? "/og-default.png");
+const imageAlt = homeCard?.alt ?? fullTitle;
 ---
 
 <title>{fullTitle}</title>
@@ -65,7 +81,7 @@ const ogImage = absoluteUrl(image ?? "/og-default.png");
 <meta property="og:description" content={metaDescription}>
 <meta property="og:url" content={canonical}>
 <meta property="og:image" content={ogImage}>
-<meta property="og:image:alt" content={fullTitle}>
+<meta property="og:image:alt" content={imageAlt}>
 {wideCard && (
     <>
       <meta property="og:image:type" content="image/png">
@@ -81,4 +97,4 @@ const ogImage = absoluteUrl(image ?? "/og-default.png");
 <meta name="twitter:title" content={fullTitle}>
 <meta name="twitter:description" content={metaDescription}>
 <meta name="twitter:image" content={ogImage}>
-<meta name="twitter:image:alt" content={fullTitle}>
+<meta name="twitter:image:alt" content={imageAlt}>
