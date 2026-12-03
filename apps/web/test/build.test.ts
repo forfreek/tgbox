@@ -24,6 +24,7 @@ import {
   writeFixtureMedia,
 } from "../../../packages/snapshot/test/fixtures/build-fixture.ts";
 import { botDirectoryUi } from "../src/i18n/ui-bot-directory.ts";
+import { channelDirectoryUi } from "../src/i18n/ui-channel-directory.ts";
 
 // Seam B: fixture SQLite → snapshot → `astro build` → assert on the generated files.
 const webRoot = path.resolve(import.meta.dirname, "..");
@@ -62,6 +63,20 @@ const botCopyEntries = categoriesOf("bot").flatMap((category) =>
     }),
   ),
 );
+
+const channelCopyEntries: FixtureEntry[] = categoriesOf("channel")
+  .filter((c) => !["tech", "news", "games"].includes(c.slug))
+  .map((c) => ({
+    username: `copy_channel_${c.slug.replaceAll("-", "_")}`,
+    kind: "channel",
+    category: c.slug,
+    tags: [],
+    title: `Channel ${c.slug}`,
+    description: "Fixture channel",
+    lang: "en",
+    members: 25,
+    listedDaysAgo: 50,
+  }));
 
 const announcement = {
   zh: "春季推广位开放预订",
@@ -185,6 +200,7 @@ beforeAll(async () => {
     ...guideEntries,
     ...gameChannels,
     ...botCopyEntries,
+    ...channelCopyEntries,
   ]);
   mediaDir = writeFixtureMedia(path.join(work, "media"));
   // devnotes (3,000 members now) grew over the last week and month; techdaily is flat week over week.
@@ -1221,6 +1237,65 @@ describe("site build from snapshot data", () => {
     }
   });
 
+  test("channel category copy survives all locales, sorting and pagination", () => {
+    const snapshot = JSON.parse(readFileSync(path.join(work, "site-data.json"), "utf8"));
+    const escaped = (text: string) => text.replaceAll("&", "&amp;").replaceAll('"', "&quot;");
+    for (const [locale, prefix] of [
+      ["zh", ""],
+      ["zh-hant", "zh-hant/"],
+      ["en", "en/"],
+    ] as const) {
+      const copy = channelDirectoryUi(locale);
+      for (const [slug, text] of [
+        ["", copy.directory],
+        ...Object.entries(copy.categories),
+      ] as const) {
+        for (const order of slug ? ["", "latest/"] : [""]) {
+          const route = `channel/${slug ? `${slug}/` : ""}${order}`;
+          const page = html(`${prefix}${route}`);
+          const description = locale === "zh-hant" ? toHant(text.description) : text.description;
+          const introduction = locale === "zh-hant" ? toHant(text.introduction) : text.introduction;
+          expect(page.replaceAll("&#39;", "'"), route).toContain(introduction);
+          expect(page, route).toContain(
+            `<meta name="description" content="${escaped(description)}">`,
+          );
+          expect(page, route).toContain(
+            `<meta property="og:description" content="${escaped(description)}">`,
+          );
+          expect(page, route).toContain(
+            `<meta name="twitter:description" content="${escaped(description)}">`,
+          );
+          expect(page.match(/<h1\b/g), route).toHaveLength(1);
+          const count = snapshot.entries.filter(
+            (e: { kind: string; category: string }) =>
+              e.kind === "channel" && (!slug || e.category === slug),
+          ).length;
+          if (order || (slug && count < 3))
+            expect(page, route).toContain('<meta name="robots" content="noindex, follow">');
+          else {
+            expect(page, route).toContain(
+              `<link rel="canonical" href="${siteUrl}/${prefix}${route}">`,
+            );
+            for (const [lang, other] of [
+              ["zh-CN", ""],
+              ["zh-Hant", "zh-hant/"],
+              ["en", "en/"],
+              ["x-default", ""],
+            ])
+              expect(page, route).toContain(
+                `<link rel="alternate" hreflang="${lang}" href="${siteUrl}/${other}${route}">`,
+              );
+          }
+        }
+      }
+      const second = html(`${prefix}channel/games/2`);
+      expect(second).toContain(
+        `<link rel="canonical" href="${siteUrl}/${prefix}channel/games/2/">`,
+      );
+      expect(second).toContain(locale === "en" ? "Page 2" : "第 2");
+    }
+  });
+
   test("every directory page offers a way into the bot's submit flow", () => {
     // The deep link existed in the bot all along; nothing on the site ever produced it, so the
     // pages with the most traffic had no way in at all.
@@ -1276,7 +1351,11 @@ describe("site build from snapshot data", () => {
     expect(data.site).toBe(siteUrl);
     const usernames = data.entries.map((entry: { username: string }) => entry.username);
     expect(new Set(usernames)).toEqual(
-      new Set([...approved, ...gameChannels, ...botCopyEntries].map((entry) => entry.username)),
+      new Set(
+        [...approved, ...gameChannels, ...botCopyEntries, ...channelCopyEntries].map(
+          (entry) => entry.username,
+        ),
+      ),
     );
     const members = data.entries.map((entry: { members: number | null }) => entry.members ?? -1);
     expect(members).toEqual([...members].sort((a, b) => b - a));
@@ -1328,18 +1407,26 @@ describe("site build from snapshot data", () => {
     const sidebar = tech.split('class="category-sidebar')[1]?.split("</aside>")[0] ?? "";
     expect(sidebar).toContain('href="/channel/"');
     expect(sidebar).toContain('href="/channel/tech/"');
-    // Five channel categories hold approved entries; the other sixteen are left out, not muted.
-    expect(sidebar.match(/<li[\s>]/g)).toHaveLength(6);
+    // The editorial fixture now covers all 21 channel categories plus the "all" row.
+    expect(sidebar.match(/<li[\s>]/g)).toHaveLength(22);
     expect(sidebar).not.toContain("data-sidebar-empty");
     expect(sidebar).not.toContain("aria-disabled");
-    expect(sidebar).not.toContain("/channel/deals/");
+    expect(sidebar).toContain("/channel/deals/");
     // Counts still ride along with each row.
     expect(sidebar).toMatch(/61\s*<\/span>/);
     // The mobile chip scroller and the tablet icon rail are built from the same list.
     const chips = tech.split('<nav aria-label="分类导航"')[1]?.split("</nav>")[0] ?? "";
     expect(chips).toContain('href="/channel/games/"');
-    expect(chips).not.toContain("/channel/deals/");
-    expect(chips.match(/<li[\s>]/g)).toHaveLength(6);
+    expect(chips).toContain("/channel/deals/");
+    expect(chips.match(/<li[\s>]/g)).toHaveLength(22);
+    // Groups retain empty categories, exercising the omission contract independently.
+    const snapshot = JSON.parse(readFileSync(path.join(work, "site-data.json"), "utf8"));
+    const empty = snapshot.categories.find(
+      (c: { kind: string; count: number }) => c.kind === "group" && c.count === 0,
+    );
+    expect(empty).toBeDefined();
+    const group = html("group").split('class="category-sidebar')[1]?.split("</aside>")[0] ?? "";
+    expect(group).not.toContain(`/group/${empty.slug}/`);
   });
 
   test("category pages filter by tag in the fragment, with no crawlable tag listing", () => {

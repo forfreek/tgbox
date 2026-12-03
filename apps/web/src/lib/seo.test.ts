@@ -93,7 +93,7 @@ describe("page titles", () => {
 
   test("English titles name the kind and the list intent", () => {
     expect(kindSeo("en", "channel", { count: 1, examples: [] }).title).toMatch(
-      /Telegram Channels List/,
+      /Telegram Channels · News, Technology & Reading/,
     );
     expect(kindSeo("en", "group", { count: 1, examples: [] }).title).toMatch(/Telegram Groups/);
     expect(homeSeo("en", { total: 3 }).title).toMatch(

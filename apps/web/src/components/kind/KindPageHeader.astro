@@ -12,17 +12,29 @@ interface Props {
   /** Entry count under the title; `template` contains `{n}`, the number counts up. */
   count?: { n: number; template: string } | undefined;
   class?: string | undefined;
+  wrapAction?: boolean;
 }
 
-const { locale, title, description, breadcrumbs, count, class: className } = Astro.props;
+const {
+  locale,
+  title,
+  description,
+  breadcrumbs,
+  count,
+  class: className,
+  wrapAction = false,
+} = Astro.props;
 const [countBefore = "", countAfter = ""] = count?.template.split("{n}") ?? [];
 const hasIcon = Astro.slots.has("icon");
 const hasAction = Astro.slots.has("action");
 ---
 
-<header class={cn("relative", className)}>
+<header
+  class={cn("relative", wrapAction && "channel-header", className)}
+  style={wrapAction ? `--heading-icon-space: ${hasIcon ? "4.5rem" : "0px"}` : undefined}
+>
   <Breadcrumbs locale={locale} items={breadcrumbs} />
-  <div class="mt-4 flex items-start gap-4">
+  <div class="heading-row mt-4 flex items-start gap-4">
     {hasIcon && (
         <div
           class="kind-icon-tile grid size-14 shrink-0 place-items-center rounded-2xl bg-primary-soft text-primary-soft-foreground shadow-card sm:size-16"
@@ -31,7 +43,7 @@ const hasAction = Astro.slots.has("action");
           <slot name="icon" />
         </div>
       )}
-    <div class="min-w-0 flex-1">
+    <div class="heading-title min-w-0 flex-1">
       <h1
         class="text-[1.85rem] leading-tight font-bold tracking-tight text-balance text-primary-accent sm:text-[2.25rem]"
       >
@@ -54,3 +66,17 @@ const hasAction = Astro.slots.has("action");
   </p>
   <slot />
 </header>
+
+<style>
+.channel-header {
+  container-type: inline-size;
+}
+@container (max-width: 24rem) {
+  .channel-header .heading-row {
+    flex-wrap: wrap;
+  }
+  .channel-header .heading-title {
+    flex-basis: calc(100% - var(--heading-icon-space));
+  }
+}
+</style>

@@ -9,6 +9,7 @@ import SubmitButton from "@/components/SubmitButton.astro";
 import { localizePath } from "@/i18n/locale.ts";
 import { kindTitles, ui } from "@/i18n/ui.ts";
 import { botDirectoryUi } from "@/i18n/ui-bot-directory.ts";
+import { channelDirectoryUi } from "@/i18n/ui-channel-directory.ts";
 import { kindUi } from "@/i18n/ui-kind.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { fill } from "@/lib/format.ts";
@@ -31,8 +32,13 @@ const seo = kindSeo(locale, kind, {
     .slice(0, 3)
     .map((entry) => entry.title),
 });
-const description =
-  kind === "bot" ? botDirectoryUi(locale).directory.introduction : seo.description;
+const directoryCopy =
+  kind === "bot"
+    ? botDirectoryUi(locale).directory
+    : kind === "channel"
+      ? channelDirectoryUi(locale).directory
+      : undefined;
+const description = directoryCopy?.introduction ?? seo.description;
 // Only the entries this page renders, so every chip leaves at least one card visible.
 const rendered = sections.flatMap((section) => section.entries);
 const langs = listingLangs(rendered);
@@ -43,15 +49,16 @@ const tags = listingTags(rendered);
   <KindListingShell locale={locale} kind={kind}>
     <KindPageHeader
       locale={locale}
-      title={kind === "bot" ? botDirectoryUi(locale).directory.title.split(" · ")[0] ?? title : fill(kindUi(locale).directory, { kind: title })}
+      title={directoryCopy?.title.split(" · ")[0] ?? fill(kindUi(locale).directory, { kind: title })}
       description={description}
-      count={kind === "bot" ? { n: entries.length, template: kindUi(locale).entries } : undefined}
+      wrapAction={kind === "channel"}
+      count={directoryCopy ? { n: entries.length, template: kindUi(locale).entries } : undefined}
       breadcrumbs={[{ label: t(locale, "site.home"), href: localizePath("/", locale) }, { label: title }]}
     >
       <SubmitButton slot="action" locale={locale} />
       {(langs.length > 1 || tags.length > 0) && (
           <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-border pt-4">
-            {langs.length > 1 && <LangFilter locale={locale} langs={langs} />}
+            {langs.length > 1 && <LangFilter locale={locale} langs={langs} wrap={kind === "channel"} />}
             {tags.length > 0 && <TagFilter locale={locale} tags={tags} />}
           </div>
         )}
