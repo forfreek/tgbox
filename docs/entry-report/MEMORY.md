@@ -52,3 +52,18 @@
 - 本地API30、旧app-api63、Web集成38通过/容量1跳过，core串行178、db114及0030迁移1通过，全仓类型11/11和lint通过。首次并行运行内存不足及开发期修正保留STATE记录；未将中止的本地完整Web回归写为通过，Linux CI另核验。
 2026-12-02 节点2实现 d913469 已提交独立草稿 PR #113 https://github.com/forfreek/tgbox/pull/113 ，base=codex/entry-report-data，依赖 #111/#112。文档链接15项通过，源码审查复核默认关闭、来源/会话/黑名单、限流、token重放、设置SQL守卫及密钥漂移；Linux CI待核验，生产未变更。
 2026-12-02 实现头9292f2b的Linux全仓CI46867558312全部通过：https://github.com/forfreek/tgbox/actions/runs/46867558312 ，覆盖完整Web/core/db等测试与脚本检查，弥补本地Web全量中止的验证缺口；不抹去本地内存不足记录。后续仅同步文档，最新头检查另核验；节点3等待指示，生产未变更。
+
+## 2026-12-02 节点3页面与Mini App
+
+入口 C:/Users/123/tgbox-entry-report-ui / codex/entry-report-ui，基线7562753，依赖#113/#112/#111。详细实现与QA见 [UI](UI.md)，当前进度以STATE为准。
+
+- 页面/小程序共用ReportDialog，原生showModal负责inert/Esc/焦点；用既有Button、设计token，桌面底部右侧warning色旗标，Mini列表仅挂一份表单。后台开关界面留节点4。
+- 浏览不发反馈API/第三方请求；打开才读取no-store配置，开验证码才加载官方script；模块复用provider避免重复插入，组件卸载仅移除自身widget。失败/规则变化保留草稿，内容未改保持requestId，成功不留重复提交入口。
+- EntryView不含内部ID，新增可选reportEntryId白名单字段、snapshot真实D1来源、app-browse和Pagefind metadata贯通；旧快照缺ID有帮助回退，不能猜列表位置ID。ID不是权限，原始id/categoryId仍剥离。
+- UI始终发送expectedUsername；API预检/INSERT守卫/幂等比对均核对显示目标，减少旧静态数据误报改名或复用ID资源；兼容未传的旧内部调用，不新增migration。
+- Edge/Playwright最终14项通过，客户端3/API31/core反馈17/snapshot56通过，Biome19文件和lint通过；全仓类型及Linux结果补STATE。原Chromium未装匹配revision，使用已有Edge；原生Tab到浏览器工具栏不是背景控件泄漏，不加手动焦点陷阱。
+- 已查看桌面入口/表单、移动深色截图；验证及SDK是本地stub，无真实Telegram/供应商/CSP通过结论。当前生产关闭、无资源/密钥/部署操作。
+2026-12-02 全仓类型11/11通过；文档本地相对链接21项、diff检查通过。启动串行检查避免重现前节点并行内存不足；Linux CI待核验。读取Mini App launch时优先URL/已加载SDK，避免sessionStorage写入异常丢失可用的签名串。
+2026-12-02 节点3实现2af8034已交付独立草稿PR #114 https://github.com/forfreek/tgbox/pull/114 ，base=codex/entry-report-api，按#111→#112→#113→#114合并。Linux CI待核验；当前仅开发，不将后台界面或真实验证码写为完成。
+2026-12-02 首轮Linux CI46875972113只有Web构建断言失败：原约束详情仅一个SearchDialog岛，新ReportEntry成第二个。修复不放弃性能边界：新增client:report按hover/focus/press加载，保留未就绪的首次点击；没有交互时不加载React。构建契约精确允许SearchDialog/ReportEntry两岛且分别client:search/client:report，仍保留2个首屏外部模块、非React和原体积门槛。修复后原14项Edge及Web类型再次通过，新增冷点击专项和Linux复核待补。
+2026-12-02 最终实现a290ef5的Linux全仓CI46877659792 attempt2全部通过：https://github.com/forfreek/tgbox/actions/runs/46877659792/attempts/2 。attempt1既有快照支付方式测试5000ms超时，保持超时/CI原配置复跑成功；未抹去首轮岛数量失败。Edge最终15项（含冷点击）及定向Mini App2项通过，英文320px弹层交互console error/warn为空。节点3完成，节点4待指示，生产不变。

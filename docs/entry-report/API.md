@@ -52,3 +52,5 @@
 `apps/web/test/entry-report.integration.ts` 为真实 D1 仿真及模拟 Siteverify，包含会话、来源、签名、坏正文、限额、验证开关/失败、并发重用和配置竞争；`packages/db/src/entry-report-requests-migration.test.ts` 验证 0030 升级。现有 Web app-api、core 和 db 回归结果及 Linux CI 以 STATE 为准。
 
 参考：[Siteverify](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/)、[Cloudflare 请求头](https://developers.cloudflare.com/fundamentals/reference/http-headers/)、[D1 主库与读副本](https://developers.cloudflare.com/d1/best-practices/read-replication/)。2026-12-02 已核对；实施/发布时再查易变规则。
+
+2026-12-02 节点3补充可选 expectedUsername：前台始终发送，预检、原子插入和幂等重试核对条目用户名，避免旧静态ID指向其他资源；未传的旧内部请求保持兼容。完整数据衔接与QA见 [UI](UI.md)。

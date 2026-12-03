@@ -131,7 +131,8 @@ const devEntries: DevEntry[] = [
 ];
 
 const entries: EntryView[] = devEntries
-  .map((entry) => ({
+  .map((entry, index) => ({
+    reportEntryId: index + 1,
     startPayload: null,
     tgCreatedAt: null,
     descriptionZh: null,

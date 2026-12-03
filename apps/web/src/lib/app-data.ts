@@ -15,6 +15,7 @@ import type { EntryKind, EntryProductKind, ProductView, PromoView, SiteData } fr
 export const APP_BROWSE_LIMIT = 200;
 
 export type AppEntry = {
+  id?: number;
   username: string;
   startPayload?: string | null;
   kind: EntryKind;
@@ -69,6 +70,7 @@ function appEntries(data: SiteData): AppEntry[] {
     perKind.set(entry.kind, taken + 1);
     return [
       {
+        id: entry.reportEntryId,
         username: entry.username,
         startPayload: entry.startPayload,
         kind: entry.kind,

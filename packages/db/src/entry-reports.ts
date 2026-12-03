@@ -33,6 +33,7 @@ export async function insertEntryReport(
  SELECT ?,?,e.id,s.subject_key,e.username,e.title,e.kind,?,?,?,?,?,?,? FROM entries e
  JOIN entry_report_subjects s ON s.entry_id=e.id
  WHERE e.id=? AND e.status='approved'
+ AND (? IS NULL OR e.username=?)
  AND (? IS NULL OR EXISTS(SELECT 1 FROM settings WHERE key='entry_report' AND value=?))
  AND NOT EXISTS(SELECT 1 FROM blacklist WHERE type='user' AND value=?)
  AND NOT EXISTS(SELECT 1 FROM entry_reports WHERE identity_key=? AND request_id=?)
@@ -53,6 +54,8 @@ export async function insertEntryReport(
       identity.ipKey,
       now,
       input.entryId,
+      input.expectedUsername ?? null,
+      input.expectedUsername ?? null,
       settingsValue ?? null,
       settingsValue ?? null,
       identity.telegramId,
@@ -79,13 +82,16 @@ export async function insertEntryReport(
   if (row) return { ok: true, id: row.id, duplicate: false };
   // Idempotent retries return the original report only for an identical logical request.
   const old = await db.$client
-    .prepare(`SELECT id,entry_id,reason,note FROM entry_reports
+    .prepare(`SELECT id,entry_id,reason,note,username FROM entry_reports
  WHERE identity_key=? AND request_id=?
  AND NOT EXISTS(SELECT 1 FROM blacklist WHERE type='user' AND value=?)`)
     .bind(identity.key, input.requestId, identity.telegramId)
-    .first<{ id: string; entry_id: number; reason: string; note: string }>();
+    .first<{ id: string; entry_id: number; reason: string; note: string; username: string }>();
   if (old)
-    return old.entry_id === input.entryId && old.reason === input.reason && old.note === input.note
+    return old.entry_id === input.entryId &&
+      old.reason === input.reason &&
+      old.note === input.note &&
+      (!input.expectedUsername || old.username === input.expectedUsername)
       ? { ok: true, id: old.id, duplicate: true }
       : { ok: false, error: "request_conflict" };
   return { ok: false, error: "unavailable_or_limited" };

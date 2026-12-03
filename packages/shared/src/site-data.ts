@@ -33,6 +33,8 @@ export type RelatedRefs = z.infer<typeof RelatedRefs>;
 
 export const EntryView = z
   .object({
+    /** Public report target only; missing in legacy snapshots. It grants no access capability. */
+    reportEntryId: z.number().int().positive().optional(),
     username: z.string(),
     kind: EntryKind,
     startPayload: z
