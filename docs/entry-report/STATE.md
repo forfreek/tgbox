@@ -1,5 +1,13 @@
 # 内容失效反馈集成验证状态
 
+## 2026-12-03 09:08 备份节点最新状态
+
+独立草稿[PR #121](https://github.com/forfreek/tgbox/pull/121)，base=codex/entry-report-integration（#120），首提交ab9f818。193条本地相对链接、git diff及暂存范围检查通过；只有5份Markdown，无私有备份文件或运行时代码。未为文档节点重跑全仓运行时测试，不将#120的CI算作#121结果。原tgbox及#120工作树INDEX只追加未提交的恢复入口，保留各自历史边界及已有改动。
+
+工作树C:/Users/123/tgbox-entry-report-backup，分支codex/entry-report-backup，基于#120的d0f728c。主D1完整SQL、对应Time Travel书签、SHA256及两次本地恢复验证完成，详见[BACKUP](BACKUP.md)。71个应用结构与线上一致；两次恢复45表内容摘要一致，完整性/外键/FTS通过。导出后两张健康表有新增写入，计数差异保留。
+
+私有文件在仓库外C:/Users/123/tgbox-backups/2026-12-03-entry-report/，不上传GitHub；仅本机单份，未做异地备份。FTS完整导出不能直接导回D1，生产恢复未演练；发布前须刷新备份/书签并协调迁移窗口。没有生产迁移、恢复、合并、部署或资源/Secret/配额修改。后续发布仍按PREFLIGHT/RELEASE另行授权。以下为集成基线历史。
+
 核验日期2026-12-03（Asia/Shanghai）。
 
 - 工作树C:/Users/123/tgbox-entry-report-integration，分支codex/entry-report-integration，基线#119的b746447，本地合入main7504dda得到69a9ef8。独立草稿[PR #120](https://github.com/forfreek/tgbox/pull/120)，base=codex/entry-report-preflight，记录首提交49640d0。
