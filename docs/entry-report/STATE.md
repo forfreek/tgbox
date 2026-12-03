@@ -1,5 +1,15 @@
 # 内容失效反馈集成验证状态
 
+## 2026-12-03 验证码ready报错修补
+
+独立草稿[PR #124](https://github.com/forfreek/tgbox/pull/124)，base=main，首提交bc3f003。修补及回归共8文件，无配额/生产Secret或配置改动；LinuxCI运行状态按修补SHA核验，不套用旧发布记录。原入口及发布工作树只追加未提交恢复指针，不混入#123历史记录。
+
+本地最终验证：加载器/客户端7项通过，Edge报告E2E15项通过（含三语/移动/Mini App/失败重试与过期），Web类型0错误/0警告/1既有hint，修改文件Biome/diff通过。初次测试类型5处可空访问已修正并复查，不掩去失败记录。LinuxCI与PR结果后续追加；真实供应商/线上渲染尚未验收。
+
+当前修补入口C:/Users/123/tgbox-report-turnstile-ready，分支codex/report-turnstile-ready，base=main cd1c108。用户提供async/defer与turnstile.ready冲突错误，已复现并移除异步脚本后的ready调用；只在load/API存在后继续render。新增4项加载器回归、收紧E2E provider模拟，7项单测及修改文件Biome/diff通过，类型/E2E/修补SHA的CI结果后续追加。详见[TURNSTILE-READY](TURNSTILE-READY.md)。
+
+当前只读核验：用户已自行开启反馈/验证码并绑定三项REPORT密钥，旧关闭态记录仅为发布时快照。本轮未修改线上设置/配额/Secret/widget，未合并部署或真实提交报告/发送消息；#123关闭态记录是独立交付，当前修补生产放行按项目授权边界。
+
 ## 2026-12-03 09:34 生产关闭态发布最新状态
 
 独立发布记录草稿[PR #123](https://github.com/forfreek/tgbox/pull/123)，base=main，首提交ac59955；仅6份Markdown，207条本地相对链接及git diff检查通过。运行时验收对应已部署cd1c108，不将记录PR的CI状态混作生产验收。检查后再读回6张反馈台账仍零，entry_report设置仍不存在，AI设置保持。原入口/演练工作树INDEX只追加未提交恢复指针，不提交其已有改动。
@@ -49,3 +59,5 @@
 #120集成提交0f0e982的Linux全仓CI47006467627全部通过：https://github.com/forfreek/tgbox/actions/runs/47006467627 。check、全仓测试、脚本类型/测试均成功，job约3分55秒。该提交包含main7504dda与反馈全链及链接检查缓存修补b19c879，不是套用前置#118的CI。重新触发PR检查事件后获得该运行；未修改运行时代码、工作流或扩大超时。随后仅同步文档，最新文档头检查另核验；一次成功不代表长期SLO。
 
 已重新fetch确认main仍为7504dda，#117保持关闭。此前无run与首轮本地超时保留为历史；当前本地与Linux集成门槛已通过。未合并GitHub PR、生产迁移、修改资源/Secret/额度、部署或真实发送。下一步按PREFLIGHT/RELEASE准备经明确授权的关闭态发布，真实CPU/三端客户端/供应商/CSP/持续清理积压、备份与迁移窗口仍须实测。
+
+2026-12-03 合并核对：#123 的关闭态仅为 09:34 发布时快照；后续用户自行开启反馈/验证码，#124 已合并，后续上线记录见 #125。此次仅整合文档冲突，保留两个阶段的证据，不修改线上设置。

@@ -11,7 +11,6 @@ type Options = {
   "response-field": false;
 };
 export type ReportTurnstile = {
-  ready: (callback: () => void) => void;
   render: (container: HTMLElement, options: Options) => string;
   remove: (id: string) => void;
 };
@@ -42,10 +41,9 @@ export function loadReportTurnstile(): Promise<ReportTurnstile> {
         fail();
         return;
       }
-      api.ready(() => {
-        clean();
-        resolve(api);
-      });
+      // The load event runs after this async script executes. ready() rejects async/defer scripts.
+      clean();
+      resolve(api);
     };
     if (current()) {
       done();
