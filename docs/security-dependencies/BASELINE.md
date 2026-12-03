@@ -50,3 +50,5 @@ Dependabot的[Create security update](https://docs.github.com/en/code-security/h
 - `pnpm.cmd exec vitest run --config vitest.analytics.config.ts --no-file-parallelism`：39项通过/1项原有opt-in容量基准跳过。
 - 首轮458通过与隔离8项共同覆盖默认Web 466项，再加analytics39项通过；这是分次补验，不是全仓首轮通过。
 - 改动仅文档。Admin构建自动改写routeTree.gen.ts只有换行，无内容差异，已恢复该生成文件。
+
+2026-12-03最终Linux验证：PR #129 的0ee1f9e全仓CI [47051037928](https://github.com/forfreek/tgbox/actions/runs/47051037928)成功，原锁安装/check/全仓测试/脚本类型及测试通过。此后提交仅补结果记录，不修改源码、依赖或检查门槛；不以此记录冒称任何其他SHA的CI结果。

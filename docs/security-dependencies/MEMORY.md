@@ -16,3 +16,5 @@
 本节点补验最终结果：Web摘要8项及analytics39项通过，analytics另1个原有opt-in跳过；详见BASELINE。未修改依赖/源码/测试/工作流。
 
 阶段1草稿PR：[#129](https://github.com/forfreek/tgbox/pull/129)，base=main；仅6个文档文件。初次push触发GH007邮件隐私保护，改为GitHub noreply提交身份后成功，未改变全局Git配置。PR的CI独立核验，不复用旧SHA结论。
+
+2026-12-03最终Linux验证：PR #129 的0ee1f9e全仓CI [47051037928](https://github.com/forfreek/tgbox/actions/runs/47051037928)成功，原锁安装/check/全仓测试/脚本类型及测试通过。此后提交仅补结果记录，不修改源码、依赖或检查门槛；不以此记录冒称任何其他SHA的CI结果。
