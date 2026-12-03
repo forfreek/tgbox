@@ -10,3 +10,7 @@ ADMIN_CHAT_ID=-1001234567890
 SEARCH_IDENTITY_SECRET=replace-with-random-secret
 SEARCH_SESSION_SECRET=replace-with-distinct-random-secret
 SEARCH_TURNSTILE_SECRET=replace-with-turnstile-secret
+# Feedback only; keep independent from search analytics and use stable, distinct random secrets.
+REPORT_IDENTITY_SECRET=replace-with-stable-random-identity-secret
+REPORT_SESSION_SECRET=replace-with-distinct-random-session-secret
+REPORT_TURNSTILE_SECRET=replace-with-report-turnstile-secret

@@ -13,3 +13,13 @@
 - 不挂钩原有赞助商占位开关，也不改 Adcash、Adsterra、AADS、AdSense、GTM。构建契约见 `apps/web/test/build.test.ts`。
 - 独立 PR 交付，不合并、不部署。真实填充只有生产部署后才能确认。
 - 正式 PR #103：https://github.com/forfreek/tgbox/pull/103 ，提交 `3b95ac7`。2026-12-01 交付，不合并、不部署。
+
+## 2026-12-02 移除 TinyAdz
+
+核验日期：2026-12-02。
+
+- [PR #103](https://github.com/forfreek/tgbox/pull/103) 随后已合并（merge `fadb936`，2026-12-01）。接入范围：页面脚本 `https://cdn.apitiny.net/scripts/v2.0/main.js`，`data-site-id="6b0ed8466d8c8bff56d2757d"`，生产 `data-test-mode="false"`；三个手动容器 `home-hero-promos`（首页 Adsterra 之后、HomePromos 之前）、`home-rank-latest`（首页 AADS 之后、「新近收录」之前）、`detail-sidebar`（详情侧栏 DetailPromos 之后、AADS 之前）；脚本经 `BaseLayout` 的 `before-body-end` 插槽输出。
+- 2026-12-02 用户要求移除 TinyAdz 相关广告代码（与 Adsterra Social Bar 同一条指令）。本次删除上述两个组件，并从 `HomePage.astro`、`DetailPage.astro` 去掉全部容器、包裹层与脚本引用。`before-body-end` 插槽仅为 TinyAdz 而加，移除后无其他占用方，一并从 `BaseLayout.astro` 删除，不留下 `min-height: 90px` 的空预留盒。
+- 构建测试改为断言公共页与 Mini App 均不含 `cdn.apitiny.net`、site id、`ta-ad-container`、`data-tinyadz-slot`。不改首页 Adsterra `/22/` 横幅、AADS、AdSense、GTM、Mini App（`AppLayout` 本就未接入）、HTTP→HTTPS 重定向，也不以未合并的 #104、#107 为基线。
+- 保留 `docs/tinyadz/` 目录与索引入口，记录接入与移除历史，不假装从未接入。与 Social Bar 移除同一独立 PR 交付，不合并、不部署。线上标签需在合并并部署后才会从 https://tgsearch.app/ 消失。
+- 正式 PR #116：https://github.com/forfreek/tgbox/pull/116 ，代码提交 `d959f0c`。2026-12-02 交付，不合并、不部署。

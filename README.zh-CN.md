@@ -6,13 +6,13 @@
 
 # TGsearch
 
-**开源的 Telegram 频道 / 群组 / 机器人导航站：自带收录机器人和管理后台，完全跑在 Cloudflare 免费版上。**
+**开源的 Telegram 频道 / 群组 / 机器人导航站：自带收录机器人和管理后台，部署于 Cloudflare。**
 
 [**在线演示 → tgsearch.app**](https://tgsearch.app) · [收录机器人 @TGeverythingSearchBot](https://t.me/TGeverythingSearchBot) · [English](README.md) · 简体中文
 
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
 [![CI](https://github.com/forfreek/tgbox/actions/workflows/ci.yml/badge.svg)](https://github.com/forfreek/tgbox/actions/workflows/ci.yml)
-[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers%20免费版-F38020?logo=cloudflare&logoColor=white)](https://workers.cloudflare.com)
+[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare&logoColor=white)](https://workers.cloudflare.com)
 [![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)](https://astro.build)
 [![grammY](https://img.shields.io/badge/bot-grammY-009DC4?logo=telegram&logoColor=white)](https://grammy.dev)
 [![GitHub stars](https://img.shields.io/github/stars/forfreek/tgbox?style=social)](https://github.com/forfreek/tgbox/stargazers)
@@ -23,6 +23,8 @@
 
 TGsearch 基于 [TGrpg/tgbox](https://github.com/TGrpg/tgbox)，遵循 AGPL-3.0 许可证。本仓库维护 [tgsearch.app](https://tgsearch.app) 使用的代码。
 
+> **部署费用提醒（2026-12-03）**：当前完整项目不再适合 Cloudflare 免费方案，请按 Workers Paid 及所启用服务的额度与计费规则规划预算。D1、R2、Workers AI、Queues 和 GitHub Actions 等需分别核对，不能保证全部落在免费额度内。参阅 [Workers 计费](https://developers.cloudflare.com/workers/platform/pricing/)与[限制](https://developers.cloudflare.com/workers/platform/limits/)。
+
 ## 为什么做 TGsearch
 
 常见的 TG 导航站要么是一份很快过时的静态列表，要么是服务端实时渲染，被爬虫一扫就要花钱。TGsearch 的做法：
@@ -30,7 +32,7 @@ TGsearch 基于 [TGrpg/tgbox](https://github.com/TGrpg/tgbox)，遵循 AGPL-3.0 
 - **全部页面静态化**：频道、群组、机器人页面在构建时生成 HTML，作为 Cloudflare 静态资源发布，访客和搜索引擎爬虫都不消耗 Worker 请求额度。
 - **数据自动保持新鲜**：定时任务读取公开的 `t.me` 页面，更新订阅人数、最近消息和活跃度，已注销或被封禁的频道自动下架。
 - **在 Telegram 里完成收录**：用户把链接发给机器人，选分类和标签，管理员在群里一键审核，几分钟后网站自动更新。
-- **零成本运行**：Workers、D1、R2、GitHub Actions 全部在免费额度内，所有写入路径都按 D1 每日限额做了优化。
+- **部署需预留费用**：当前完整项目不再适合按 Cloudflare 免费方案部署，静态分发与缓存不保证零成本。
 
 ## 功能
 
@@ -150,14 +152,9 @@ pnpm --filter @tgbox/admin dev         # 后台 → http://localhost:8789（本�
    - 手动运行一次 **Build & deploy**。之后审核通过、支付成功、推广到期都会触发构建（约 3–5 分钟上线），另有每天 00:30 UTC 的定时构建（刷新排行榜）和每 6 小时一次的变更检查。
    - Pagefind 索引随网站一起发布；条目超过约 6,000 个时设 `PAGEFIND_R2=1`，改用 `scripts/sync-pagefind.ts` 放到 R2（那条路径需要 `R2_ACCESS_KEY_ID`、`R2_SECRET_ACCESS_KEY` 和 `PUBLIC_PAGEFIND_URL`），避免占用静态文件配额。
 
-### 免费额度
+### 部署预算
 
-| 资源 | 免费上限 | TGsearch 的做法 |
-|---|---|---|
-| Worker 请求 | 每天 10 万 | 公开页面是静态资源，不经过 Worker |
-| Worker CPU | 每次 10ms | 正则解析 `t.me`（约 2ms），小批量刷新 |
-| D1 写入 | 每天 10 万行 | 条件 upsert（没变化就写 0 行）、冷热分表、尽量少的索引 |
-| 静态文件 | 每版本 2 万个 | 简繁英三语约可容纳 6,500 个条目 |
+部署前核对 Worker CPU / 请求、D1 读写与存储、R2 存储与操作、静态文件数量、AI 推理、队列及构建用量。费用随数据规模、刷新频率和启用功能变化；旧免费容量估算不再作为当前完整项目的部署承诺。
 
 ## 路线图
 

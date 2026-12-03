@@ -2,6 +2,32 @@
 
 2026-12-02 健康通知PR #109已合并，0028/Bot已生产发布，16:30真实Cron通知首次投递成功；最新本地发布工作树（路径已脱敏），分支 codex/health-notifications-release。恢复 [STATE](health-check/STATE.md#2026-12-02-通知链生产发布) 与 [发布记录](health-check/NOTIFICATIONS-RELEASE.md)；下方开发记录为历史。
 
+验证码ready上线记录草稿[PR #125](https://github.com/forfreek/tgbox/pull/125)，仅文档；代码#124已合并发布，真实挑战/三端验收仍保留。
+
+2026-12-03 10:47验证码ready修补#124已上线，最新记录分支codex/report-turnstile-ready-release复用C:/Users/123/tgbox-report-turnstile-ready。先读[STATE](entry-report/STATE.md)及[修补发布记录](entry-report/TURNSTILE-READY-RELEASE.md)：修补/main CI及Web部署通过，线上新资产无.ready调用，用户开关/密钥绑定/额度保持，真实验证码及三端点验仍待进行。
+
+验证码ready修补草稿[PR #124](https://github.com/forfreek/tgbox/pull/124)，base=main；7项单测、15项Edge E2E、Web类型通过，生产未合并部署。
+
+2026-12-03验证码加载修补最新入口C:/Users/123/tgbox-report-turnstile-ready，分支codex/report-turnstile-ready。先读[STATE](entry-report/STATE.md)及[TURNSTILE-READY](entry-report/TURNSTILE-READY.md)：async脚本错误调用ready导致验证框无法渲染，已本地复现修补，生产合并/部署尚待授权。用户已自行开启反馈/验证码，旧关闭态发布记录不能当当前状态。
+
+生产关闭态发布脱敏记录草稿[PR #123](https://github.com/forfreek/tgbox/pull/123)，仅文档；部署及线上检查已完成，反馈仍关闭。
+
+2026-12-03生产关闭态发布完成：恢复C:/Users/123/tgbox-entry-report-release，分支codex/entry-report-release。先读[STATE](entry-report/STATE.md)及[RELEASE-DISABLED](entry-report/RELEASE-DISABLED.md)：主库0029—0033、依赖合并、Web/Admin/Bot部署与11项HTTP检查完成；反馈/验证码保持关闭，最终main CI通过。后台实际Access302、三端/验证码/实际CPU等未验收边界明确保留。
+
+迁移演练交付草稿[PR #122](https://github.com/forfreek/tgbox/pull/122)，依赖#121；生产关闭态发布仍按明确授权执行。
+
+2026-12-03最新：本地真实备份迁移演练已完成，工作树C:/Users/123/tgbox-entry-report-rehearsal，分支codex/entry-report-rehearsal，依赖#121。先读[STATE](entry-report/STATE.md)和[MIGRATION-REHEARSAL](entry-report/MIGRATION-REHEARSAL.md)。旧业务数据与结构保持，生产未迁移/恢复/部署，下一节点按关闭态发布边界授权。
+
+备份交付草稿[PR #121](https://github.com/forfreek/tgbox/pull/121)，base为#120；恢复入口与验证限制见下文及BACKUP。
+
+2026-12-03备份节点最新入口C:/Users/123/tgbox-entry-report-backup，分支codex/entry-report-backup，依赖#120。先读[STATE](entry-report/STATE.md)及[BACKUP](entry-report/BACKUP.md)：主D1完整导出及两次本地恢复验证完成，私有文件在仓库外；FTS导出不能直接导回D1，发布前刷新书签和备份，未生产迁移/恢复/部署。
+
+2026-12-03最新：集成草稿#120的0f0e982已通过Linux全仓CI47006467627，工作树C:/Users/123/tgbox-entry-report-integration。先读[STATE](entry-report/STATE.md)和[INTEGRATION](entry-report/INTEGRATION.md)，后续生产操作按PREFLIGHT/RELEASE，未合并部署。
+
+2026-12-03失效反馈节点5恢复 C:/Users/123/tgbox-entry-report-verification，分支codex/entry-report-verification，依赖#115。先读[STATE](entry-report/STATE.md)，隔离SQL/耗时与清理约束见[PERFORMANCE](entry-report/PERFORMANCE.md)，待授权发布操作与未放行门槛见[RELEASE](entry-report/RELEASE.md)。未生产操作，PR/测试以STATE为准。
+
+2026-12-02失效反馈节点4独立草稿[PR #115](https://github.com/forfreek/tgbox/pull/115)，工作树C:/Users/123/tgbox-entry-report-admin，分支codex/entry-report-admin，依赖节点3草稿#114。先读[STATE](entry-report/STATE.md)，后台开关/分页/原子审计/通知重试与权限验收见[ADMIN](entry-report/ADMIN.md)，步骤见[PLAN](entry-report/PLAN.md)。f38427b的Linux全仓CI46887301705通过，随后仅补记录；节点5待指示，生产未变更。
+
 2026-12-02 健康异常通知链修复草稿 [PR #109](https://github.com/forfreek/tgbox/pull/109)，工作树 C:/Users/123/tgbox-health-notifications，分支 codex/health-notifications。恢复先读 [健康检查STATE](health-check/STATE.md#2026-12-02-健康异常通知链)，阈值与上线操作单见 [NOTIFICATIONS](health-check/NOTIFICATIONS.md)。实现80e877d的Linux全仓CI46835156588通过。本节点仅开发交付，未生产迁移、合并、部署或发送真实消息。
 
 2026-11-28搜索分析最终验收工作树C:/Users/123/tgbox-search-analytics-verification；恢复[STATE](search-analytics/STATE.md)，报告[VERIFICATION](search-analytics/VERIFICATION.md)、待确认[发布操作单](search-analytics/RELEASE.md)、当前[技术债](search-analytics/DEBT.md)。生产未修改；工具扫描ACL限制和真实站点验收门槛明确保留。
@@ -176,12 +202,55 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 
 2026-12-02 先补记已在线上的 Native Banner；随后用户授权把 Social Bar（key `9b067bd76d3b274abf91bc951fc26e85`，`https://bauval.org/14/{key}`，放在公共页 `</body>` 前）加进同一 PR，并合并、触发部署，不等待部署结束。不改首页横幅、#104、TinyAdz、AADS、AdSense、GTM，不进入 Mini App。恢复 [状态](adsterra/STATE.md)、[计划](adsterra/PLAN.md)、[记忆](adsterra/MEMORY.md)。工作树 `/workspace/tgbox-adsterra-native-docs`，分支 `codex/adsterra-native-banner-records`，基线 `origin/main`（`58f81c0`）。正式 PR #106 https://github.com/forfreek/tgbox/pull/106 。
 
+2026-12-02 用户要求移除 Adsterra Social Bar（key `9b067bd76d3b274abf91bc951fc26e85`，`https://bauval.org/14/{key}`）。删除组件并从公共页 BaseLayout 去掉渲染；构建测试改为断言公共页与 Mini App 均不含该标签。不改首页 `/22/` 横幅、未合并的 #104 与 #107、AADS、AdSense、GTM、Mini App。恢复 [状态](adsterra/STATE.md)、[计划](adsterra/PLAN.md)、[记忆](adsterra/MEMORY.md)。工作树 `/workspace/tgbox-remove-socialbar-tinyadz`，分支 `codex/remove-adsterra-socialbar-tinyadz`，基线 `origin/main`（`e281b1a`）。正式 PR #116 https://github.com/forfreek/tgbox/pull/116 ；与 TinyAdz 移除同一独立 PR；不合并、不部署。
+
 ## TinyAdz 广告接入
 
 2026-12-01 按用户指定的三个位置接入 TinyAdz 手动广告位，页面脚本 site id `6b0ed8466d8c8bff56d2757d`，生产 `data-test-mode="false"`，容器宽度自适应、不另放移动端标签。恢复 [状态](tinyadz/STATE.md)、[计划](tinyadz/PLAN.md)、[记忆](tinyadz/MEMORY.md)。工作树 `/workspace/tgbox-tinyadz`，分支 `codex/tinyadz-placements`，基线 `origin/main`。正式 PR #103 https://github.com/forfreek/tgbox/pull/103 ；不合并、不部署。
+
+2026-12-02 用户要求移除 TinyAdz 相关广告代码。删除页面脚本（site id `6b0ed8466d8c8bff56d2757d`）、三处手动容器及仅为该脚本而加的 `before-body-end` 插槽，不留下空预留盒。构建测试改为断言公共页与 Mini App 均不含这些标签。恢复 [状态](tinyadz/STATE.md)、[计划](tinyadz/PLAN.md)、[记忆](tinyadz/MEMORY.md)。工作树 `/workspace/tgbox-remove-socialbar-tinyadz`，分支 `codex/remove-adsterra-socialbar-tinyadz`，基线 `origin/main`（`e281b1a`）。正式 PR #116 https://github.com/forfreek/tgbox/pull/116 ；与 Social Bar 移除同一独立 PR；不合并、不部署。
 
 ## Google 核心收录
 
 2026-12-01 只让 Google 收录已确认的核心页，其他搜索引擎不受这条新限制。恢复 [状态](google-seo/STATE.md)、[计划](google-seo/PLAN.md)、[记忆](google-seo/MEMORY.md)。工作树 `/workspace/tgbox-google-seo`，分支 `codex/google-core-index`，基线 `main`。草稿 PR #101 https://github.com/forfreek/tgbox/pull/101 。2026-12-01 范围变更为目录页仍给 Google 收录，各条详情页先不对 Google 收录；随后确认赞助页和隐私政策也给 Google 收录。不合并、不部署；本次不向 Search Console 提交 sitemap。
 
 2026-12-02 页面标题与浏览器语言自动选择：[状态](title-language/STATE.md)、[计划](title-language/PLAN.md)、[记忆](title-language/MEMORY.md)。
+
+2026-12-02 内容失效反馈与可切换 Turnstile 实施计划：独立工作树 C:/Users/123/tgbox-entry-report，分支 codex/entry-report-plan。恢复先读 [STATE](entry-report/STATE.md)，再按需读 [PLAN](entry-report/PLAN.md)、[MEMORY](entry-report/MEMORY.md)、[CAPACITY](entry-report/CAPACITY.md)。本节点仅计划，功能未实现、生产未变更；后续各节点独立 PR。
+草稿 PR #111：https://github.com/forfreek/tgbox/pull/111 ，base=main，未合并；本专题仍仅计划。
+
+2026-12-02 内容失效反馈节点 1 数据与防滥用服务：工作树 C:/Users/123/tgbox-entry-report-data，分支 codex/entry-report-data，依赖计划 PR #111。恢复 [STATE](entry-report/STATE.md)、[DATA](entry-report/DATA.md)；本地验证以 STATE 为准，未生产迁移或部署。
+节点1草稿 PR #112 https://github.com/forfreek/tgbox/pull/112 ，依赖 #111；实现 dacf40f，本地测试通过，CI以STATE最新核验为准。
+2026-12-02 节点1实现头8e4beb6通过Linux全仓CI46861478341（https://github.com/forfreek/tgbox/actions/runs/46861478341）；节点2待指示，最新文档头检查另核验。
+
+2026-12-02 内容失效反馈节点2：C:/Users/123/tgbox-entry-report-api，分支codex/entry-report-api，依赖节点1 PR #112。恢复 [STATE](entry-report/STATE.md)、[API](entry-report/API.md)、[MEMORY](entry-report/MEMORY.md)。本节点仅后端接入，默认关闭，未生产迁移或部署。
+节点2草稿 PR #113 https://github.com/forfreek/tgbox/pull/113 ，依赖 #112；实现d913469，本地结果见STATE，Linux CI另核验。
+2026-12-02 节点2实现9292f2b通过Linux全仓CI46867558312（https://github.com/forfreek/tgbox/actions/runs/46867558312）；下一步节点3待指示，后续文档头检查另核验。
+
+2026-12-02 内容失效反馈节点3前台：C:/Users/123/tgbox-entry-report-ui，分支codex/entry-report-ui，依赖#113。恢复 [STATE](entry-report/STATE.md)、[UI及截图](entry-report/UI.md)、[MEMORY](entry-report/MEMORY.md)。Edge E2E14项及专项代码通过，默认关闭，未生产部署。
+节点3草稿PR #114 https://github.com/forfreek/tgbox/pull/114 ，依赖#113，截图及QA见entry-report/UI.md；本地代码/Edge验证通过，Linux CI另核验。
+2026-12-02 节点3实现a290ef5已通过Linux全仓CI46877659792 attempt2（https://github.com/forfreek/tgbox/actions/runs/46877659792/attempts/2），Edge15项通过；下一步节点4待指示，后续文档头CI另核验。
+
+2026-12-03节点5草稿PR #118 https://github.com/forfreek/tgbox/pull/118 ，恢复tgbox-entry-report-verification的STATE/PERFORMANCE/RELEASE，依赖#115；Linux CI待核验。
+
+2026-12-03反馈项目CI排查及并行度修补见[CI](entry-report/CI.md)，追加草稿#118；本地快照56/Bot刷新36通过，GitHub当前故障下Linux待补验。
+
+2026-12-03最新：反馈节点5/CI修补6135b44已通过Linux全仓CI46931322084，恢复tgbox-entry-report-verification的STATE及CI.md；#118仍草稿，生产门槛见RELEASE，尚未生产操作。
+
+2026-12-03最新依赖审查恢复C:/Users/123/tgbox-entry-report-preflight，先读[STATE](entry-report/STATE.md)及[PREFLIGHT](entry-report/PREFLIGHT.md)。发现main合并自动部署Web的顺序约束，已补操作单；文档节点未生产操作。
+
+依赖预审独立草稿PR #119 https://github.com/forfreek/tgbox/pull/119 ，base=codex/entry-report-verification；先读本工作树STATE/PREFLIGHT。
+
+2026-12-03最新集成验证入口 C:/Users/123/tgbox-entry-report-integration，先读STATE及[INTEGRATION](entry-report/INTEGRATION.md)，本地合入main7504dda但未生产操作，PR/测试结果见状态。
+
+集成验证草稿PR #120 https://github.com/forfreek/tgbox/pull/120 ，依赖#119，当前测试/CI查STATE。
+
+2026-12-03集成#120的b19c879已完成本地10包/类型/构建/E2E/脚本验证，Linux待触发；源代码已整合main7504dda，未生产部署。详见本工作树STATE/INTEGRATION。
+
+## 托管费用与基础源码开源
+
+2026-12-03：恢复 C:/Users/123/tgbox-hosting-notice；先读 [STATE](hosting-and-source/STATE.md)，按需读 [PLAN](hosting-and-source/PLAN.md) 和 [MEMORY](hosting-and-source/MEMORY.md)。当前仅修正费用提醒，基础版未拆分。
+
+## 详情页直达新标签页
+
+2026-12-03：独立工作树 C:/Users/123/tgbox-detail-new-tab，分支 codex/detail-open-new-tab。先读 [STATE](detail-navigation/STATE.md)，按需读 [PLAN](detail-navigation/PLAN.md) 和 [MEMORY](detail-navigation/MEMORY.md)。

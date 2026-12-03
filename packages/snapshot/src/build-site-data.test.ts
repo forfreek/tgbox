@@ -29,6 +29,22 @@ function entry(data: SiteData, username: string) {
   return found;
 }
 
+test("published report targets preserve D1 IDs without leaking other internal fields", async () => {
+  const dbPath = fixtureDb();
+  const data = await buildSiteData({ dbPath, mediaDir: tempDir(), now: fixtureNow });
+  const source = new DatabaseSync(dbPath);
+  try {
+    for (const view of data.entries) {
+      const stored = source.prepare("SELECT id FROM entries WHERE username=?").get(view.username);
+      expect(view.reportEntryId).toBe(stored?.id);
+      expect(view).not.toHaveProperty("id");
+      expect(view).not.toHaveProperty("categoryId");
+    }
+  } finally {
+    source.close();
+  }
+});
+
 describe("buildSiteData", () => {
   test("publishes only approved entries, with stats and counts ignoring hidden ones", async () => {
     const data = await buildSiteData({ dbPath: fixtureDb(), mediaDir: tempDir(), now: fixtureNow });

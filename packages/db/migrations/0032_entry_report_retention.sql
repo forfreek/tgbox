@@ -1,0 +1,1 @@
+CREATE INDEX entry_report_notices_updated ON entry_report_notices(updated_at);

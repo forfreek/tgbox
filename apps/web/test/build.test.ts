@@ -340,70 +340,37 @@ describe("site build from snapshot data", () => {
     expect(app).not.toContain("bauval.org");
   });
 
-  test("Adsterra Social Bar sits immediately before </body> on public pages, not in the Mini App", () => {
+  test("Adsterra Social Bar is absent on public pages and the Mini App", () => {
     const src = "https://bauval.org/14/9b067bd76d3b274abf91bc951fc26e85";
-    const tag = `<script data-cfasync="false" src="${src}"></script>`;
-    for (const route of ["", "en", "zh-hant", "detail/techdaily", "channel", "guides"]) {
+    const key = "9b067bd76d3b274abf91bc951fc26e85";
+    for (const route of ["", "en", "zh-hant", "detail/techdaily", "channel", "guides", "app"]) {
       const page = html(route);
-      expect(page.match(new RegExp(src.replaceAll("/", "\\/"), "g")), route).toHaveLength(1);
-      expect(page, route).toContain(tag);
-      const scriptAt = page.indexOf(tag);
-      const tinyAt = page.lastIndexOf("cdn.apitiny.net");
-      const bodyAt = page.lastIndexOf("</body>");
-      expect(scriptAt, route).toBeGreaterThan(-1);
-      expect(bodyAt, route).toBeGreaterThan(scriptAt);
-      if (tinyAt !== -1) expect(scriptAt, route).toBeGreaterThan(tinyAt);
+      expect(page, route).not.toContain(src);
+      expect(page, route).not.toContain("bauval.org/14/");
+      expect(page, route).not.toContain(key);
     }
-    expect(html("app")).not.toContain(src);
     expect(html("app")).not.toContain("bauval.org");
   });
 
-  test("TinyAdz is on home and detail pages only, beside existing ad units", () => {
+  test("TinyAdz is absent from public pages and the Mini App", () => {
     const scriptSrc = "https://cdn.apitiny.net/scripts/v2.0/main.js";
     const siteId = "6b0ed8466d8c8bff56d2757d";
-    for (const route of ["", "en", "zh-hant"]) {
+    for (const route of [
+      "",
+      "en",
+      "zh-hant",
+      "detail/techdaily",
+      "en/detail/techdaily",
+      "zh-hant/detail/techdaily",
+      "channel",
+      "guides",
+      "app",
+    ]) {
       const page = html(route);
-      expect(page.match(/ta-ad-container/g), route).toHaveLength(2);
-      expect(page.match(/cdn\.apitiny\.net\/scripts\/v2\.0\/main\.js/g), route).toHaveLength(1);
-      expect(page, route).toContain(`src="${scriptSrc}"`);
-      expect(page, route).toContain(`data-site-id="${siteId}"`);
-      expect(page, route).toContain('data-test-mode="false"');
-      const start = page.search(/data-search-trigger/);
-      const adsterra = page.search(/data-adsterra-leaderboard/);
-      const tinyTop = page.search(/data-tinyadz-slot="home-hero-promos"/);
-      const promo = page.search(/data-home-promos/);
-      expect(adsterra, route).toBeGreaterThan(start);
-      expect(tinyTop, route).toBeGreaterThan(adsterra);
-      expect(promo, route).toBeGreaterThan(tinyTop);
-      const rank = page.search(/data-home-rankings/);
-      const aads = page.search(/data-aa="2463850"/);
-      const tinyLower = page.search(/data-tinyadz-slot="home-rank-latest"/);
-      const latest = Math.max(
-        page.indexOf("新近收录"),
-        page.indexOf("Recently listed"),
-        page.indexOf("最新收錄"),
-      );
-      expect(aads, route).toBeGreaterThan(rank);
-      expect(tinyLower, route).toBeGreaterThan(aads);
-      expect(latest, route).toBeGreaterThan(tinyLower);
-    }
-    for (const route of ["detail/techdaily", "en/detail/techdaily", "zh-hant/detail/techdaily"]) {
-      const page = html(route);
-      expect(page.match(/ta-ad-container/g), route).toHaveLength(1);
-      expect(page, route).toContain('data-tinyadz-slot="detail-sidebar"');
-      expect(page.match(/cdn\.apitiny\.net\/scripts\/v2\.0\/main\.js/g), route).toHaveLength(1);
-      expect(page, route).toContain(`src="${scriptSrc}"`);
-      expect(page, route).toContain(`data-site-id="${siteId}"`);
-      expect(page, route).toContain('data-test-mode="false"');
-      expect(page, route).toContain('data-aa="2463850"');
-      const tinySide = page.search(/data-tinyadz-slot="detail-sidebar"/);
-      const aads = page.search(/data-aa="2463850"/);
-      expect(aads, route).toBeGreaterThan(tinySide);
-    }
-    for (const route of ["channel", "guides", "app"]) {
-      const page = html(route);
-      expect(page, route).not.toContain("ta-ad-container");
+      expect(page, route).not.toContain(scriptSrc);
       expect(page, route).not.toContain("cdn.apitiny.net");
+      expect(page, route).not.toContain(siteId);
+      expect(page, route).not.toContain("ta-ad-container");
       expect(page, route).not.toContain("data-tinyadz-slot");
     }
   });
@@ -821,7 +788,7 @@ describe("site build from snapshot data", () => {
     }
   });
 
-  test("detail pages load only the shared motion module, the sticky bar module and no page-specific islands", () => {
+  test("detail pages eagerly load only motion/sticky modules; search and report hydrate on interaction", () => {
     const modulesSeen = new Set<string>();
     for (const entry of approved) {
       const page = html(`detail/${entry.username}`);
@@ -831,14 +798,17 @@ describe("site build from snapshot data", () => {
       expect(modules).toHaveLength(2);
       expect(page.match(/<script[^>]*type="module"/g)).toHaveLength(2);
       for (const module of modules) modulesSeen.add(module);
-      // The header search dialog is the only React island allowed on detail pages.
+      // Exactly two intentional islands, both interaction-triggered; no React on visibility/idle.
       const islands = [...page.matchAll(/<astro-island[^>]*component-url="([^"]+)"/g)].map(
         (match) => match[1] ?? "",
       );
-      expect(islands).toHaveLength(1);
-      expect(islands[0]).toMatch(/SearchDialog/);
+      expect(islands).toHaveLength(2);
+      expect(islands.some((island) => /SearchDialog/.test(island))).toBe(true);
+      expect(islands.some((island) => /ReportEntry/.test(island))).toBe(true);
       // React loads when the visitor reaches for search, not on every page view.
       expect(page).toMatch(/<astro-island[^>]*SearchDialog[^>]*client="search"/);
+      expect(page).toMatch(/<astro-island[^>]*ReportEntry[^>]*client="report"/);
+      expect(page).not.toMatch(/<astro-island[^>]*ReportEntry[^>]*client="(?:visible|idle|load)"/);
     }
     expect(modulesSeen.size).toBe(2);
     // Each entry module plus the chunks it statically imports (Motion is shared between them).
@@ -1195,6 +1165,8 @@ describe("site build from snapshot data", () => {
   test("every internal link on every page points to a built file", () => {
     const pages = allFiles(client).filter((file) => file.endsWith(".html"));
     const missing = new Set<string>();
+    // Build output is immutable during this check; shared navigation repeats the same targets.
+    const targets = new Map<string, boolean>();
     for (const file of pages) {
       // <template> rows are filled in by scripts, so their placeholder links are not real targets.
       const page = readFileSync(file, "utf8").replace(/<template[\s\S]*?<\/template>/g, "");
@@ -1203,7 +1175,8 @@ describe("site build from snapshot data", () => {
         // /go/ query links, the Pagefind bundle, JSON pools and the promo counter aren't pages.
         if (/^\/(go|pagefind|data|r)\//.test(target)) continue;
         const resolved = path.join(client, target.endsWith("/") ? `${target}index.html` : target);
-        if (!existsSync(resolved)) missing.add(`${path.relative(client, file)} → ${href}`);
+        if (!targets.has(resolved)) targets.set(resolved, existsSync(resolved));
+        if (!targets.get(resolved)) missing.add(`${path.relative(client, file)} → ${href}`);
       }
     }
     expect([...missing]).toEqual([]);
@@ -1770,6 +1743,7 @@ describe("site build from snapshot data", () => {
     });
     const browse = read("app-browse.json") as { entries: unknown[] };
     expect(browse.entries[0]).toMatchObject({ username: "aiwatch", kind: "channel", promo: "pin" });
+    expect(browse.entries[0]).toMatchObject({ id: expect.any(Number) });
     const taxonomy = read("app-taxonomy.json");
     expect(taxonomy).toMatchObject({
       categories: expect.arrayContaining([

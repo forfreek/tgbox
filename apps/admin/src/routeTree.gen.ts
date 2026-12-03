@@ -15,6 +15,7 @@ import { Route as AiSummaryRouteImport } from './routes/ai-summary'
 import { Route as AuditRouteImport } from './routes/audit'
 import { Route as BlacklistRouteImport } from './routes/blacklist'
 import { Route as EntriesRouteImport } from './routes/entries'
+import { Route as EntryReportsRouteImport } from './routes/entry-reports'
 import { Route as FriendLinksRouteImport } from './routes/friend-links'
 import { Route as PromotionsRouteImport } from './routes/promotions'
 import { Route as ReviewRouteImport } from './routes/review'
@@ -51,6 +52,11 @@ const BlacklistRoute = BlacklistRouteImport.update({
 const EntriesRoute = EntriesRouteImport.update({
   id: '/entries',
   path: '/entries',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EntryReportsRoute = EntryReportsRouteImport.update({
+  id: '/entry-reports',
+  path: '/entry-reports',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FriendLinksRoute = FriendLinksRouteImport.update({
@@ -96,6 +102,7 @@ export interface FileRoutesByFullPath {
   '/audit': typeof AuditRoute
   '/blacklist': typeof BlacklistRoute
   '/entries': typeof EntriesRoute
+  '/entry-reports': typeof EntryReportsRoute
   '/friend-links': typeof FriendLinksRoute
   '/promotions': typeof PromotionsRoute
   '/review': typeof ReviewRoute
@@ -111,6 +118,7 @@ export interface FileRoutesByTo {
   '/audit': typeof AuditRoute
   '/blacklist': typeof BlacklistRoute
   '/entries': typeof EntriesRoute
+  '/entry-reports': typeof EntryReportsRoute
   '/friend-links': typeof FriendLinksRoute
   '/promotions': typeof PromotionsRoute
   '/review': typeof ReviewRoute
@@ -127,6 +135,7 @@ export interface FileRoutesById {
   '/audit': typeof AuditRoute
   '/blacklist': typeof BlacklistRoute
   '/entries': typeof EntriesRoute
+  '/entry-reports': typeof EntryReportsRoute
   '/friend-links': typeof FriendLinksRoute
   '/promotions': typeof PromotionsRoute
   '/review': typeof ReviewRoute
@@ -144,6 +153,7 @@ export interface FileRouteTypes {
     | '/audit'
     | '/blacklist'
     | '/entries'
+    | '/entry-reports'
     | '/friend-links'
     | '/promotions'
     | '/review'
@@ -159,6 +169,7 @@ export interface FileRouteTypes {
     | '/audit'
     | '/blacklist'
     | '/entries'
+    | '/entry-reports'
     | '/friend-links'
     | '/promotions'
     | '/review'
@@ -174,6 +185,7 @@ export interface FileRouteTypes {
     | '/audit'
     | '/blacklist'
     | '/entries'
+    | '/entry-reports'
     | '/friend-links'
     | '/promotions'
     | '/review'
@@ -190,6 +202,7 @@ export interface RootRouteChildren {
   AuditRoute: typeof AuditRoute
   BlacklistRoute: typeof BlacklistRoute
   EntriesRoute: typeof EntriesRoute
+  EntryReportsRoute: typeof EntryReportsRoute
   FriendLinksRoute: typeof FriendLinksRoute
   PromotionsRoute: typeof PromotionsRoute
   ReviewRoute: typeof ReviewRoute
@@ -241,6 +254,13 @@ declare module '@tanstack/react-router' {
       path: '/entries'
       fullPath: '/entries'
       preLoaderRoute: typeof EntriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/entry-reports': {
+      id: '/entry-reports'
+      path: '/entry-reports'
+      fullPath: '/entry-reports'
+      preLoaderRoute: typeof EntryReportsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/friend-links': {
@@ -302,6 +322,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuditRoute: AuditRoute,
   BlacklistRoute: BlacklistRoute,
   EntriesRoute: EntriesRoute,
+  EntryReportsRoute: EntryReportsRoute,
   FriendLinksRoute: FriendLinksRoute,
   PromotionsRoute: PromotionsRoute,
   ReviewRoute: ReviewRoute,

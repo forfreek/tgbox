@@ -23,3 +23,11 @@
 1. 在公共页 `BaseLayout` 的 `</body>` 前接入用户提供的 Social Bar 官方标签（key `9b067bd76d3b274abf91bc951fc26e85`），放在页面级 `before-body-end` 插槽之后，保证紧挨 `</body>`。
 2. 不接入 Mini App，不改动首页横幅、#104、TinyAdz、AADS、AdSense、GTM。补充构建契约测试。
 3. 同步本专题文档与 `docs/INDEX.md`，提交到已有 PR #106，随后按授权合并并触发自动部署；不等待部署跑完。
+
+## 2026-12-02 移除 Social Bar
+
+核验日期：2026-12-02。
+
+1. 按用户要求移除已合并于 #106 的 Adsterra Social Bar：删除组件 `apps/web/src/components/AdsterraSocialBar.astro`，并从公共页 `BaseLayout.astro` 去掉其 import 与 `</body>` 前的渲染。
+2. 将构建测试改为断言公共页与 Mini App 均不含 Social Bar 脚本（`https://bauval.org/14/9b067bd76d3b274abf91bc951fc26e85` / `bauval.org/14/`）。不改首页 `/22/` 横幅断言，不以未合并的 #104、#107 为基线，也不改 AADS、AdSense、GTM、Mini App、HTTP→HTTPS 重定向。
+3. 本节点与 TinyAdz 移除放在同一独立 PR（用户同一条指令要求同时移除）。从当前 `origin/main` 拉出，不合并、不部署。
