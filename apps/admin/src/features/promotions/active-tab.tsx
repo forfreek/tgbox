@@ -51,6 +51,7 @@ import {
   type PromotionRow,
 } from "@/functions/promotions.ts";
 import { invalidate } from "@/lib/query-keys.ts";
+import { BannerImageDialog } from "./banner-image-dialog.tsx";
 import { BannerTranslationDialog } from "./banner-translation-dialog.tsx";
 import { ClickBadge, ClickCount, ClickHistory } from "./clicks.tsx";
 import { PromotionContent } from "./content.tsx";
@@ -60,6 +61,7 @@ const ease = [0.16, 1, 0.3, 1] as const;
 
 export function ActiveTab() {
   const list = useQuery(activePromotionsQueryOptions());
+  const [imageEditing, setImageEditing] = useState<PromotionRow | null>(null);
   const [editing, setEditing] = useState<PromotionRow | null>(null);
   const [extending, setExtending] = useState<PromotionRow | null>(null);
   const [detail, setDetail] = useState<PromotionRow | null>(null);
@@ -99,6 +101,11 @@ export function ActiveTab() {
     : list.data.rows;
   const actions = (promotion: PromotionRow, wide?: boolean) => (
     <div className={wide ? "flex flex-wrap gap-2 *:flex-1" : "flex justify-end gap-2"}>
+      {promotion.kind === "banner" && (
+        <Button variant="outline" size="sm" onClick={() => setImageEditing(promotion)}>
+          图片
+        </Button>
+      )}
       {promotion.kind === "banner" && (
         <Button variant="outline" size="sm" onClick={() => setEditing(promotion)}>
           三语文案
@@ -268,6 +275,13 @@ export function ActiveTab() {
         </AnimatePresence>
       </ul>
 
+      {imageEditing && (
+        <BannerImageDialog
+          key={imageEditing.id}
+          promotion={imageEditing}
+          onClose={() => setImageEditing(null)}
+        />
+      )}
       <BannerTranslationDialog
         key={editing?.id ?? "closed"}
         promotion={editing}

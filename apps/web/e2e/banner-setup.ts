@@ -15,7 +15,12 @@ export default async function bannerSetup() {
       },
     },
     href: "https://example.com/",
-    imageUrl: null,
+    imageUrl:
+      index === 0
+        ? "https://banner.test/image.webp"
+        : index === 1
+          ? "https://banner.test/missing.webp"
+          : null,
     sponsored: true,
   }));
   return setup();

@@ -20,6 +20,7 @@ import {
   type Promotion,
   setOrderStatus,
   setProductSlots,
+  setPromotionBannerImage,
   setPromotionBannerTranslations,
   upsertProductRow,
 } from "@tgbox/db";
@@ -438,6 +439,18 @@ export async function runPromotionMaintenance(ctx: CoreContext, now: number) {
     await audit(ctx, "system", "order.cleanup", "orders", { deleted: deletedPending });
   }
   return { expired: ended.orders, expiringSoon, deletedPending };
+}
+
+export async function updateBannerImage(
+  ctx: CoreContext,
+  input: { promotionId: number; imageUrl: string | null; actor: Actor },
+) {
+  if (!BannerContent.shape.imageUrl.safeParse(input.imageUrl).success) return false;
+  if (!(await setPromotionBannerImage(ctx.db, input.promotionId, input.imageUrl, ctx.now())))
+    return false;
+  await audit(ctx, input.actor, "promotion.image", promotionTarget(input.promotionId), {});
+  await markDirtyAndDispatch(ctx);
+  return true;
 }
 
 export async function updateBannerTranslations(

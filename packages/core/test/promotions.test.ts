@@ -12,6 +12,7 @@ import {
   rejectOrder,
   runPromotionMaintenance,
   setPlacementSlots,
+  updateBannerImage,
   updateBannerTranslations,
   upsertProduct,
 } from "@tgbox/core";
@@ -430,5 +431,51 @@ test("translations can be cleared but cannot change an expired banner", async ()
         actor,
       },
     ),
+  ).toBe(false);
+});
+
+test("banner image replacement and removal preserve translations, link and expiry", async () => {
+  const { ctx } = await setup();
+  const translations = { en: { title: "English", subtitle: "Details" } };
+  const result = await createManualPromotion(ctx, {
+    kind: "banner",
+    days: 1,
+    banner: { ...banner, translations },
+    actor,
+  });
+  if (!result.ok) throw new Error(result.error);
+  const promotionId = result.promotion.id;
+  for (const imageUrl of [
+    "https://media.example.com/first.webp",
+    "https://media.example.com/second.webp",
+    null,
+  ]) {
+    expect(await updateBannerImage(ctx, { promotionId, imageUrl, actor })).toBe(true);
+    expect((await listActivePromotions(db, NOW))[0]).toMatchObject({
+      banner: { ...banner, translations, imageUrl },
+      endsAt: result.promotion.endsAt,
+    });
+  }
+  expect(await getSiteState(db, "dirty_since")).toBeDefined();
+  expect((await auditRows()).filter((r) => r.action === "promotion.image")).toHaveLength(3);
+  expect(
+    await updateBannerImage(ctx, { promotionId, imageUrl: "http://unsafe.example/a.jpg", actor }),
+  ).toBe(false);
+  expect(
+    await updateBannerImage(
+      { ...ctx, now: () => NOW + 2 * DAY },
+      { promotionId, imageUrl: null, actor },
+    ),
+  ).toBe(false);
+  expect(await updateBannerImage(ctx, { promotionId: 999999, imageUrl: null, actor })).toBe(false);
+  const announcement = await createManualPromotion(ctx, {
+    kind: "announcement",
+    days: 1,
+    banner,
+    actor,
+  });
+  if (!announcement.ok) throw new Error(announcement.error);
+  expect(
+    await updateBannerImage(ctx, { promotionId: announcement.promotion.id, imageUrl: null, actor }),
   ).toBe(false);
 });

@@ -76,6 +76,7 @@ export {
   rejectOrder,
   runPromotionMaintenance,
   setPlacementSlots,
+  updateBannerImage,
   updateBannerTranslations,
   upsertProduct,
 } from "./promotions.ts";

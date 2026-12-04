@@ -325,3 +325,5 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 2026-12-04 搜索相关性修复：C:/Users/123/tgbox-search-relevance（codex/search-relevance），先读[STATE](search-relevance/STATE.md)、[PLAN](search-relevance/PLAN.md)、[MEMORY](search-relevance/MEMORY.md)。英文完整词验证防gohome缩成go，保留中文分词与组合；未合并部署。
 
 2026-12-04 零结果推荐视觉调整草稿PR #148：C:/Users/123/tgbox-search-empty-bots（codex/search-empty-bots-style），恢复docs/search-empty-bots/STATE.md。隐藏用户名，复用目录卡片上浮/阴影/按压。Web9/Edge6/类型通过，未合并部署，仅Web。
+
+2026-12-04 广告可选图片：C:/Users/123/tgbox-promotion-images（codex/promotion-images），先读[STATE](promotion-images/STATE.md)、[PLAN](promotion-images/PLAN.md)、[MEMORY](promotion-images/MEMORY.md)。投放中上传/替换/移除，三语共图和移动端预览，空置位保持；未合并部署。
