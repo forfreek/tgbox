@@ -298,3 +298,5 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 2026-12-04 首页横幅三语与设备适配：C:/Users/123/tgbox-promotion-i18n，codex/promotion-i18n。恢复 [STATE](promotion-i18n/STATE.md)、[PLAN](promotion-i18n/PLAN.md)、[MEMORY](promotion-i18n/MEMORY.md)。未合并部署。
 
 首页横幅三语草稿 PR #137：https://github.com/forfreek/tgbox/pull/137 。197单元/构建及24 Edge场景通过，未合并部署。
+
+2026-12-04 首页移动端广告紧凑还原：C:/Users/123/tgbox-home-ads-compact，codex/home-ads-compact，恢复 docs/promotion-i18n/STATE.md。仅首页窄屏恢复两列，详情优化和三语保留；未合并部署。
