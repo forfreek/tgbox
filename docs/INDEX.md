@@ -296,3 +296,5 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 移除广告草稿 PR #136 https://github.com/forfreek/tgbox/pull/136；本地94项构建回归及类型检查通过，未合并部署。
 
 2026-12-04 首页横幅三语与设备适配：C:/Users/123/tgbox-promotion-i18n，codex/promotion-i18n。恢复 [STATE](promotion-i18n/STATE.md)、[PLAN](promotion-i18n/PLAN.md)、[MEMORY](promotion-i18n/MEMORY.md)。未合并部署。
+
+首页横幅三语草稿 PR #137：https://github.com/forfreek/tgbox/pull/137 。197单元/构建及24 Edge场景通过，未合并部署。

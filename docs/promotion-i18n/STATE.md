@@ -4,7 +4,7 @@
 
 工作树 C:/Users/123/tgbox-promotion-i18n；分支 codex/promotion-i18n；基于 origin/main b33f306。
 
-实现和验证已完成，独立草稿 PR 正在创建。未合并、未部署、未改生产广告。
+实现和验证已完成，独立草稿 PR #137：https://github.com/forfreek/tgbox/pull/137 。代码提交88fbba0；远端CI待完成。未合并、未部署、未改生产广告。
 
 已通过：广告选择/回退17测试；核心推广21测试（含清空翻译及过期保护）；快照29测试（含翻译穿透；并行运行曾有既有支付测试5秒超时，以20秒上限串行复跑通过）；真实构建94测试；Web类型355文件0错误（既有 keyCode hint）；Admin及DB/Core类型；后台输入6测试，共享设置30测试。
 
