@@ -994,7 +994,7 @@ describe("site build from snapshot data", () => {
       }
       expect(page).toContain(`<link rel="canonical" href="${siteUrl}/${prefix}">`);
       if (prefix === "zh-hant/") {
-        expect(page).toContain("輸入關鍵字搜尋");
+        expect(page).toContain(toHant("TG搜尋是專為 Telegram 打造的資源搜尋與導覽平台"));
         expect(page).toContain('aria-label="搜尋頻道、群組或機器人…"');
         expect(page).toContain("最新收錄");
         expect(description).toContain("輕鬆探索電報精選內容");
