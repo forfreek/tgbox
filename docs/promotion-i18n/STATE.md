@@ -18,3 +18,5 @@
 仅修改HomePromos的窄屏布局，三语、详情页及后台保持；验证进行中，未合并部署。
 
 验证完成：17项广告单测、18个Edge场景（三语×首页/详情×360/390/1440）通过，355文件类型0错误（原有keyCode提示），Biome及diff检查通过。390手机截图确认两列和小卡片；桌面截图符合既有布局。DetailPromos/Admin/三语源码与main差异为空。新工作树依赖文件缺失曾阻断构建，补齐后真实构建及浏览器全部通过；依赖清单与锁文件保持。PR创建中，未合并部署。
+
+2026-12-04 首页移动端广告紧凑还原草稿 PR #138 https://github.com/forfreek/tgbox/pull/138 ，C:/Users/123/tgbox-home-ads-compact（codex/home-ads-compact），源码ad736d3。17单测、18 Edge及类型格式通过；详情优化/三语/后台保持，未合并部署。
