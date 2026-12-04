@@ -5,6 +5,28 @@ import { searchWithPromotions } from "./search-promotion.ts";
 const result = (id: string): PagefindResult => ({ id, data: vi.fn() });
 
 describe("search promotion priority", () => {
+  it("rejects shortened Latin matches even when they are promoted", async () => {
+    const search = vi.fn<Pagefind["search"]>().mockImplementation(async (term) => ({
+      results: term === '"gohome"' ? [] : [result("go-only")],
+    }));
+    expect(await searchWithPromotions({ search }, "gohome", 10)).toEqual([]);
+  });
+
+  it("requires each complete Latin word without requiring a contiguous phrase", async () => {
+    const both = result("both"),
+      go = result("go"),
+      home = result("home");
+    const search: Pagefind["search"] = async (term) => ({
+      results: term === '"go"' ? [go, both] : term === '"home"' ? [home, both] : [go, home, both],
+    });
+    expect(await searchWithPromotions({ search }, "go home", 10)).toEqual([both]);
+  });
+
+  it("deduplicates repeated word verification and preserves Chinese segmentation", async () => {
+    const search = vi.fn<Pagefind["search"]>().mockResolvedValue({ results: [result("a")] });
+    await searchWithPromotions({ search }, "中文 go go", 10);
+    expect(search.mock.calls.map((c) => c[0])).toEqual(["中文 go go", "中文 go go", '"go"']);
+  });
   it("promotes matches beyond the first ten, preserving original relevance in each group", async () => {
     const original = Array.from({ length: 20 }, (_, i) => result(String(i)));
     const search = vi.fn<Pagefind["search"]>().mockImplementation(async (_term, options) => ({
