@@ -4,7 +4,7 @@
 
 - 工作树：`C:/Users/123/tgbox-search-promotion`。
 - 实施分支：`codex/search-promotion-order`，堆叠于计划分支 `codex/search-promotion-plan`；原基线 main `341a0e2`。
-- 计划草稿 PR #141：https://github.com/forfreek/tgbox/pull/141。代码节点另建 PR，创建后补编号。
+- 计划草稿 PR #141：https://github.com/forfreek/tgbox/pull/141。代码草稿 PR #142：https://github.com/forfreek/tgbox/pull/142，base 为计划分支。
 - 用户最终确认：以首页排名模块的条目推广类型为来源，频道、群组、机器人均适用；不是只取机器人。命中的有效推广优先，不显示搜索推广标识，不做大改。
 - 已核对首页 `hotEntries` / `hotPool`、`EntryListRow`、共享 `EntryView.promo` / `entryProductKinds`，以及搜索框先截取前 10 条的现状。
 - 已实施：原词命中集合内有效推广优先，组内保持原相关性，去重后截取 10 条；没有新增可见标识、数据库访问或全量结果正文读取。Mini App 搜索未改。

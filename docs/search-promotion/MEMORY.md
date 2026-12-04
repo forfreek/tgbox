@@ -24,3 +24,5 @@
 - 参考 Pagefind 官方 filtering / JS API filtering 文档，实际以安装版 1.5.2 验证；Modern Web Guidance js 用于不修改原数组的排序，React async-parallel 用于独立检索并行。
 
 - 本地默认快照实际索引桌面/手机点验通过，无新增角标、无 pageerror；截图保存在本机临时目录。临时点验服务器须对 Windows 根目录先 path.resolve，否则 serveStatic 的 startsWith 保护会返回 404；修正测试服务器路径后正常。
+
+- 代码草稿 PR #142 https://github.com/forfreek/tgbox/pull/142，base=codex/search-promotion-plan，源码提交5a69e93；计划#141后按顺序处理。
