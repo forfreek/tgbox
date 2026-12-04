@@ -308,3 +308,5 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 2026-12-04 推广条目可读性草稿PR #139 https://github.com/forfreek/tgbox/pull/139 ，C:/Users/123/tgbox-home-ads-compact（codex/promoted-card-readability），代码6cde7d7。94构建回归、18三语六宽度Edge、类型格式通过；网格/排序/横幅/后台保持，未合并部署。
 
 撤回PR #140 https://github.com/forfreek/tgbox/pull/140 ，原组件与7e893c6逐字一致，17单测通过。用户授权撤回，待CI后合并并核验Web部署。
+
+2026-12-04 搜索推广优先需求与计划：恢复 [STATE](search-promotion/STATE.md)、[PLAN](search-promotion/PLAN.md)、[MEMORY](search-promotion/MEMORY.md)。以首页排名模块的条目推广类型为来源，频道/群组/机器人均适用，排除横幅/公告；本节点仅文档，尚未实施或部署。
