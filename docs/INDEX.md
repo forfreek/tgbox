@@ -319,3 +319,5 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 2026-12-04 隐私政策搜索记录与基础设施表述更新：C:/Users/123/tgbox-privacy-policy（codex/privacy-search-records），恢复 [STATE](privacy-policy/STATE.md)，计划及记忆见同专题。未合并部署。
 
 2026-12-04 零结果推荐机器人：C:/Users/123/tgbox-search-empty-bots（codex/search-empty-bots），恢复 [STATE](search-empty-bots/STATE.md)、[PLAN](search-empty-bots/PLAN.md)、[MEMORY](search-empty-bots/MEMORY.md)。4个后台配置位，沿用条目start参数与/go/，未合并部署。
+
+2026-12-04 零结果推荐用户名保存修复：草稿PR #147，C:/Users/123/tgbox-search-empty-bots，codex/search-empty-bots-validation；恢复docs/search-empty-bots/STATE.md。统一站内用户名规则并支持@/链接，未合并部署。

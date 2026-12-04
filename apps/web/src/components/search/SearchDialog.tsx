@@ -120,7 +120,7 @@ export default function SearchDialog({
               b.goQuery.length < 256 &&
               goTelegramTarget(new URLSearchParams(b.goQuery))?.username === b.username &&
               typeof b.username === "string" &&
-              /^[A-Za-z][A-Za-z0-9_]{3,30}[Bb][Oo][Tt]$/.test(b.username),
+              /^[A-Za-z][A-Za-z0-9_]{2,31}$/.test(b.username),
           )
         )
           setEmptyBots(data.items);
