@@ -8,3 +8,5 @@
 交付：独立草稿 PR，链接见下方；下一步等待用户审阅及合并部署授权。
 
 
+
+草稿 PR #145：https://github.com/forfreek/tgbox/pull/145 。本地验证通过，远端CI结果未核验；未合并部署。
