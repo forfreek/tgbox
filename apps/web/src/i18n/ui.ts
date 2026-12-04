@@ -69,14 +69,15 @@ const zh = {
     dismiss: "关闭公告",
   },
   footer: {
+    tagline: "TG搜索 · Telegram（电报）频道、群组与机器人搜索导航",
     sections: "导航分区",
     explore: "探索与提交",
     more: "更多信息",
     enroll: "提交收录说明",
     bot: "收录机器人",
     disclaimer:
-      "本站整理公开的 Telegram 频道、群组和机器人，资料定时获取并随网站构建发布。条目内容由外部发布者提供，付费或合作展示带有“推广”标记。",
-    reportBefore: "如发现违规内容或需要删除条目，请通过",
+      "TG搜索收录公开的 Telegram 频道、群组和机器人，支持关键词搜索、分类导航与标签浏览，帮助你发现感兴趣的电报资源。收录资料定期更新，条目内容由各自发布者提供，付费或合作推广均明确标注。",
+    reportBefore: "如需反馈失效链接、举报违规内容或申请移除条目，请通过",
     reportBot: "收录机器人",
     reportOr: "或",
     reportAfter: "联系我们。",
@@ -257,15 +258,16 @@ const en: typeof zh = {
     dismiss: "Dismiss notice",
   },
   footer: {
+    tagline: "TGSearch · Find Telegram channels, groups and bots",
     sections: "Browse",
     explore: "Explore & submit",
     more: "More",
     enroll: "Submission guide",
     bot: "Submission bot",
     disclaimer:
-      "TGsearch organizes public Telegram channels, groups and bots. Scheduled tasks fetch information, and site builds publish updates. External publishers provide entry content. Paid or partner placements carry a “Promoted” label.",
+      "Search public Telegram channels, groups and bots with TGSearch, or browse categories and tags to find something that interests you. Listing details are refreshed regularly, and content is provided by the respective publishers. Paid and partner placements are clearly labeled.",
     reportBefore:
-      " To report abusive content or request removal of an entry, contact us through the ",
+      " To flag a broken link, report inappropriate content or request a listing removal, reach us via our ",
     reportBot: "submission bot",
     reportOr: " or ",
     reportAfter: ".",
@@ -374,7 +376,21 @@ const en: typeof zh = {
   },
 };
 
-const dictionaries: Record<SiteLocale, typeof zh> = { zh, "zh-hant": zh, en };
+const zhHant: typeof zh = {
+  ...zh,
+  footer: {
+    ...zh.footer,
+    tagline: "TG搜尋 · Telegram 電報頻道、群組與機器人搜尋指南",
+    disclaimer:
+      "TG搜尋彙整公開的 Telegram 頻道、群組與機器人，透過關鍵字搜尋、主題分類與標籤瀏覽，輕鬆找到感興趣的電報資源。收錄資訊定期更新，內容由各頻道、群組或機器人的經營者提供，付費推廣與合作刊登皆清楚標示。",
+    reportBefore: "若發現連結失效、違規內容，或希望移除收錄項目，歡迎透過",
+    reportBot: "收錄機器人",
+    reportOr: "或",
+    reportAfter: "與我們聯絡。",
+  },
+};
+
+const dictionaries: Record<SiteLocale, typeof zh> = { zh, "zh-hant": zhHant, en };
 
 export function ui(locale: SiteLocale) {
   return dictionaries[locale];

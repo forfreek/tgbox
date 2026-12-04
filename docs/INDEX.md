@@ -328,3 +328,5 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 
 2026-12-04 广告可选图片：C:/Users/123/tgbox-promotion-images（codex/promotion-images），先读[STATE](promotion-images/STATE.md)、[PLAN](promotion-images/PLAN.md)、[MEMORY](promotion-images/MEMORY.md)。投放中上传/替换/移除，三语共图和移动端预览，空置位保持；未合并部署。
 2026-12-04 首页三语介绍更新：独立工作树 C:/Users/123/tgbox-home-intro，分支 codex/home-intro；恢复 docs/content-review/STATE.md「首页三语介绍更新」段，文案入口 apps/web/src/i18n/ui-home.ts。
+
+2026-12-04 页脚三语文案本地化：C:/Users/123/tgbox-home-intro当前分支codex/footer-copy，恢复docs/content-review/STATE.md「页脚三语文案本地化」段。首页#151保留原分支边界。
