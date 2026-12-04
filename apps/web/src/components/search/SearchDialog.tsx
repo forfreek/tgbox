@@ -1,5 +1,5 @@
 import { CLIENT_POLICY } from "@tgbox/search-analytics/client";
-import type { SiteLocale } from "@tgbox/shared";
+import { goTelegramTarget, type SiteLocale } from "@tgbox/shared";
 import { CornerDownLeftIcon, SearchXIcon, TriangleAlertIcon } from "lucide-react";
 import { AnimatePresence, MotionConfig, motion, type Transition } from "motion/react";
 import { useEffect, useRef, useState } from "react";
@@ -93,6 +93,41 @@ export default function SearchDialog({
   strings,
 }: Props) {
   const [open, setOpen] = useState(false);
+  const [emptyBots, setEmptyBots] = useState<{ name: string; username: string; goQuery: string }[]>(
+    [],
+  );
+  useEffect(() => {
+    setEmptyBots([]);
+    if (!open) return;
+    const controller = new AbortController();
+    void fetch("/api/search-bots", { signal: controller.signal })
+      .then(async (response) => {
+        if (!response.ok) return;
+        const data = await response.json();
+        if (
+          !controller.signal.aborted &&
+          typeof data === "object" &&
+          data !== null &&
+          "items" in data &&
+          Array.isArray(data.items) &&
+          data.items.length <= 4 &&
+          data.items.every(
+            (b: { name?: unknown; username?: unknown; goQuery?: unknown }) =>
+              b &&
+              typeof b.name === "string" &&
+              b.name.length <= 40 &&
+              typeof b.goQuery === "string" &&
+              b.goQuery.length < 256 &&
+              goTelegramTarget(new URLSearchParams(b.goQuery))?.username === b.username &&
+              typeof b.username === "string" &&
+              /^[A-Za-z][A-Za-z0-9_]{3,30}[Bb][Oo][Tt]$/.test(b.username),
+          )
+        )
+          setEmptyBots(data.items);
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, [open]);
   const [query, setQuery] = useState("");
   const [state, setState] = useState<SearchState>({ status: "idle", results: [] });
   const [highlighted, setHighlighted] = useState<string | undefined>();
@@ -394,6 +429,35 @@ export default function SearchDialog({
                             <span className="text-sm text-muted-foreground">
                               {state.status === "error" ? strings.error : strings.empty}
                             </span>
+                            {state.status === "done" && query.trim() && emptyBots.length > 0 && (
+                              <>
+                                <p className="text-center text-sm text-muted-foreground">
+                                  {locale === "en"
+                                    ? "No matches on this site. Try these Telegram search bots:"
+                                    : locale === "zh-hant"
+                                      ? "本站暫時找不到相關內容，可以試試以下搜尋機器人："
+                                      : "本站暂未找到相关内容，可以试试以下搜索机器人："}
+                                </p>
+                                <div className="grid w-full grid-cols-1 gap-2 sm:grid-cols-2">
+                                  {emptyBots.map((bot) => (
+                                    <a
+                                      key={bot.username}
+                                      href={`${localizePath("/go/", locale)}?${bot.goQuery}`}
+                                      target="_blank"
+                                      rel="noopener noreferrer nofollow"
+                                      className="min-w-0 rounded-xl border p-3 text-sm hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
+                                    >
+                                      <span className="block break-words font-medium">
+                                        {bot.name}
+                                      </span>
+                                      <span className="block break-all text-muted-foreground">
+                                        @{bot.username}
+                                      </span>
+                                    </a>
+                                  ))}
+                                </div>
+                              </>
+                            )}
                           </motion.div>
                         ) : null}
                       </CommandEmpty>

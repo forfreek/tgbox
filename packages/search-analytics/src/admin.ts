@@ -213,6 +213,8 @@ export async function readSearchAdmin(
     );
     const ranked = ranks.flatMap((result) => result.results);
     return {
+      emptyBotsSettings:
+        q.view === "zero" ? { version: settings.version, value: settings.value } : null,
       kind: "keywords" as const,
       rankingWindow: previousCompleteWindow(now, settings.value.windowDays),
       total: count(rowsAt<{ total: number }>(results, 0)[0] ?? null),

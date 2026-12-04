@@ -2,6 +2,7 @@ import { Button } from "@/components/coss/ui/button.tsx";
 import { Card } from "@/components/coss/ui/card.tsx";
 import type { SearchAdminView } from "@/functions/search-analytics.ts";
 import { AnalyticsTable } from "./analytics-table.tsx";
+import { EmptyBotsForm } from "./empty-bots-form.tsx";
 import { sourceLabels, statusLabels, time } from "./presentation.ts";
 import { RuleForm } from "./rule-form.tsx";
 import { SettingsForm } from "./settings-form.tsx";
@@ -85,6 +86,9 @@ export function AnalyticsView({
   if (data.kind === "keywords")
     return (
       <>
+        {data.emptyBotsSettings && (
+          <EmptyBotsForm settings={data.emptyBotsSettings} busy={busy} save={save} />
+        )}
         <p className="text-sm text-muted-foreground">
           聚合起点 {data.retainedFrom}；超出身份留存范围（{data.identityStart}起）显示
           —。每日榜单贡献合计不等于7天独立身份。榜单资格得分使用全球 {data.rankingWindow.from} 至{" "}

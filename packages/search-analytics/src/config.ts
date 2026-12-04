@@ -52,8 +52,21 @@ export function minimumCleanupBatch(s: {
     )
   );
 }
+export const EmptySearchBots = z
+  .array(
+    z.strictObject({
+      name: z.string().trim().min(1).max(40),
+      username: z.string().regex(/^[A-Za-z][A-Za-z0-9_]{3,30}[Bb][Oo][Tt]$/),
+    }),
+  )
+  .max(4)
+  .refine(
+    (bots) => new Set(bots.map((b) => b.username.toLowerCase())).size === bots.length,
+    "机器人不可重复",
+  );
 export const SearchSettings = z
   .strictObject({
+    emptySearchBots: EmptySearchBots.default([]),
     enabled: z.boolean().default(false),
     website: z.boolean().default(false),
     miniapp: z.boolean().default(false),
