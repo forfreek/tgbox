@@ -24,9 +24,10 @@ test.beforeAll(async () => {
 for (const locale of ["", "en", "zh-hant"]) {
   test(`complete Latin terms and split words ${locale || "zh"}`, async ({ page }) => {
     await page.route("**/pagefind/**", async (route) => {
-      const name = new URL(route.request().url()).pathname
-        .split("/pagefind/")[1]
-        .replace(/^zh-hant\//, "");
+      const name = (new URL(route.request().url()).pathname.split("/pagefind/")[1] ?? "").replace(
+        /^zh-hant\//,
+        "",
+      );
       const body = files.get(name);
       if (!body) return route.abort();
       await route.fulfill({
