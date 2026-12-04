@@ -1,8 +1,8 @@
 import type { SiteLocale } from "@tgbox/shared";
 
-export type LangChoice = { redirect: SiteLocale } | null;
+export type LangChoice = { suggest: SiteLocale } | null;
 
-/** Stored choices win; otherwise match browser preferences, falling back to English.
+/** Offer the stored choice or browser preference without navigating. The URL controls the page language.
  * Self-contained because BaseLayout inlines this function via toString().
  */
 export function langChoice(
@@ -22,5 +22,5 @@ export function langChoice(
       if (/^en(?:-|$)/i.test(tag)) break;
     }
   }
-  return wanted === current ? null : { redirect: wanted };
+  return wanted === current ? null : { suggest: wanted };
 }
