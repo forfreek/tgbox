@@ -7,3 +7,5 @@
 API返回公开机器人字段，不公开统计配置；60秒HTTP缓存减少重复读取。每次缓存未命中最多一次统计配置查询及一次4用户名有界主库查询，故障安全空列表；隐藏/修改最长约60秒生效。无新资源或迁移。
 
 Browser plugin not available：本会话无Browser插件技能，使用仓库Playwright及本机Edge。三语390/1440共6项通过，覆盖推荐顺序、三语文案、start参数、正常搜索和清空后隐藏。API单测覆盖默认、重复/非法/超额、故障、start保留；真实D1配置保存/冲突/审计通过。真实Access后台人工保存、Telegram客户端启动、生产缓存未验证。
+
+交付证据：草稿PR #146 https://github.com/forfreek/tgbox/pull/146 ，实现a56acc2。Web/Admin/统计类型通过，Biome检查10文件通过；本地验证不等于生产验证。

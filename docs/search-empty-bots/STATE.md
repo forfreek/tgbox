@@ -11,3 +11,5 @@
 
 恢复先读本STATE，方案见PLAN，可复用决定与证据入口见MEMORY。下一步提交独立草稿PR，合并部署等待用户授权。
 
+
+2026-12-04 交付：实现a56acc2，独立草稿PR #146 https://github.com/forfreek/tgbox/pull/146 直接面向main。全部上述类型检查通过，未合并部署；CI状态以PR当前检查为准。
