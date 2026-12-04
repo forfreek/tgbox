@@ -15,3 +15,5 @@ Browser plugin not available：本会话无Browser插件技能，使用仓库Pla
 2026-12-04保存错误根因：初版自定义正则错误要求7–34字符且bot结尾，偏离packages/shared/src/username.ts既有3–32规则。修复采用相同用户名字符边界，后台通过parseTelegramRef归一化；不能用后缀判定真实bot，公开接口继续依赖主库kind/status。Web运行时响应校验必须同步，避免后台可保存但前端拒绝展示。
 
 修复验证：Web9/共享41/真实D1管理15/Edge6项通过；Web/Admin类型通过。浏览器使用abc0等短且无bot后缀用户名模拟响应，验证三语/go/与start。真实生产保存仍待新版本发布后验证。
+
+修复证据：PR #147 https://github.com/forfreek/tgbox/pull/147 ，实现6d54cdc；后续需Admin部署，Web合并后自动部署。

@@ -19,3 +19,5 @@
 2026-12-04后续修复分支codex/search-empty-bots-validation，基于main39287b8。用户反馈保存用户名正则报错，已修正同站内规则，并支持Telegram链接/@输入。Web9项通过，最终类型、D1与三语浏览器回归进行中；修复未上线。
 
 修复验收：Web9、共享用户名/链接41、真实D1管理15、Edge三语双宽度6项通过；Web361文件/Admin类型通过，Biome通过。短用户名/无bot后缀展示及start保留已回归。新PR待创建，尚未合并部署。
+
+修复交付：实现6d54cdc，草稿PR #147 https://github.com/forfreek/tgbox/pull/147 ，直接面向main；所有上述本地检查通过。未合并部署。
