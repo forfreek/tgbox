@@ -2,7 +2,7 @@
 
 核验日期：2026-12-04。工作树 C:/Users/123/tgbox-language-suggest，分支 codex/browser-language-suggest，基线 origin/main e6737a7。
 
-浏览器语言与已保存偏好已改为切换提示，点击链接才导航。三语URL保持语言，复用原提示栏及关闭记忆；404不提示。独立PR待创建，未合并部署。
+浏览器语言与已保存偏好已改为切换提示，点击链接才导航。三语URL保持语言，复用原提示栏及关闭记忆；404不提示。独立草稿PR #143 https://github.com/forfreek/tgbox/pull/143，代码9f2d3a3，远端CI待核验，未合并部署。
 
 验证：Web类型检查355文件0错误0警告1条既存keyCode提示；语言/路径/真实构建回归3文件119项通过，含60组内联脚本无导航验证。Biome无错误，两条提示为既存gtag arguments和测试非空断言。真实浏览器点验及搜索引擎重新抓取未验证，不能据此确认Bing结果原因。
 
