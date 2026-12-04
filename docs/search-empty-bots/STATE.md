@@ -27,3 +27,5 @@
 2026-12-04视觉调整分支codex/search-empty-bots-style，基于main a6baef4。隐藏推荐用户名并接目录卡片样式/上浮/阴影/按压回弹。Web9项通过，三语浏览器与类型检查进行中；待独立草稿PR，未合并部署。本次仅Web改动，无需Admin部署。
 
 视觉节点验收：Web9项、Edge三语390/1440共6项通过，验证名称显示/用户名隐藏、共享hover-lift状态、键盘焦点及原start链接；Web361文件类型通过（1既有提示），Biome与diff检查通过。
+
+视觉交付：实现3a464b7，草稿PR #148 https://github.com/forfreek/tgbox/pull/148 ，分支codex/search-empty-bots-style直接面向main；未合并部署。

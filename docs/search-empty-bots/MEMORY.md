@@ -23,3 +23,5 @@ Browser plugin not available：本会话无Browser插件技能，使用仓库Pla
 视觉复用依据：apps/web/src/components/EntryCardCompact.astro、scripts/motion.ts hoverLift/pressScale委托、styles/starwind.css data-hover-lift。动态插入的React推荐卡片可直接复用事件委托，无新增动画系统；跟随现有减少动态效果偏好。用户名仅从显示中移除，仍用于键、跳转及服务端条目识别。
 
 视觉回归证据：e2e/search-empty-bots.spec.ts新增仅名称、无@用户名、data-lifted与键盘焦点断言，三语双宽度6项通过；保留原start链接断言。Web9/类型361文件通过。
+
+视觉交付证据：PR #148 https://github.com/forfreek/tgbox/pull/148 ，源码3a464b7，测试按上述记录；仅Web。
