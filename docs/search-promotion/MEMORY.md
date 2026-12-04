@@ -9,3 +9,5 @@
 - banner/announcement 是独立广告产品，排除于本专题数据源。类型来源与候选名单分离，不能把首页可见排名或截断热门池当作完整名单。
 - `apps/web/src/components/search/SearchDialog.tsx` 当前先 slice 前 10 条再读取结果；仅重排这 10 条会漏掉后面的匹配推广。应在截取展示条数前处理候选。
 - 本节点仅核对源码并记录计划；没有运行时变更，未验证真实线上状态、到期传播延迟或最终实现方案。实施前须重新核验易变事实。
+
+- 本节点草稿 PR #141：https://github.com/forfreek/tgbox/pull/141；文档 diff 检查通过，未运行功能测试。
