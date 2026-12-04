@@ -309,6 +309,30 @@ export async function extendPromotionRow(db: Db, id: number, ms: number) {
   return result.meta.changes > 0;
 }
 
+/** Only patch the image so simultaneous translation edits are preserved. */
+export async function setPromotionBannerImage(
+  db: Db,
+  id: number,
+  imageUrl: string | null,
+  now: number,
+) {
+  const result = await db
+    .update(promotions)
+    .set({
+      banner: sql`json_set(${promotions.banner}, '$.imageUrl', ${imageUrl})`,
+    })
+    .where(
+      and(
+        eq(promotions.id, id),
+        eq(promotions.kind, "banner"),
+        gt(promotions.endsAt, now),
+        sql`${promotions.banner} IS NOT NULL`,
+      ),
+    )
+    .run();
+  return result.meta.changes > 0;
+}
+
 export async function setPromotionBannerTranslations(
   db: Db,
   id: number,
