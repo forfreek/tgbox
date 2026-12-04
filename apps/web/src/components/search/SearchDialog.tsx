@@ -20,6 +20,7 @@ import { localizePath } from "@/i18n/locale.ts";
 import { springs } from "@/lib/motion-presets.ts";
 import { loadPagefind, resetPagefind } from "@/lib/pagefind.ts";
 import { externalSearchUrls, safeExcerpt } from "@/lib/search.ts";
+import { searchWithPromotions } from "@/lib/search-promotion.ts";
 import { useSearchAnalytics } from "@/lib/use-search-analytics.ts";
 import { SearchChallenge } from "./SearchChallenge.tsx";
 
@@ -208,12 +209,10 @@ export default function SearchDialog({
     const timer = setTimeout(async () => {
       try {
         const pagefind = await loadPagefind(pagefindUrl);
-        const search = await pagefind.search(term);
-        const data = await Promise.all(
-          search.results.slice(0, MAX_RESULTS).map((result) => result.data()),
-        );
+        const results = await searchWithPromotions(pagefind, term, MAX_RESULTS);
+        const data = await Promise.all(results.map((result) => result.data()));
         if (cancelled) return;
-        collector.settled(searchGeneration, search.results.length > 0);
+        collector.settled(searchGeneration, results.length > 0);
         setState({
           status: "done",
           results: data.map((item) => ({
