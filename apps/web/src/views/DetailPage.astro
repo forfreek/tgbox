@@ -205,6 +205,7 @@ const statCell =
         >
           {entry.kind === "bot" && entry.startPayload && <span hidden data-pagefind-meta={`startPayload:${entry.startPayload}`}></span>}
           <span hidden data-pagefind-filter={`kind:${entry.kind}`}></span>
+          {entry.promo !== null && <span hidden data-pagefind-filter="entryPromotion:active"></span>}
           <span hidden data-pagefind-meta={`url:/detail/${entry.username}/`}></span>
           {entry.reportEntryId && <span hidden data-pagefind-meta={`entryId:${entry.reportEntryId}`}></span>}
           <span hidden data-pagefind-meta={`image:${entry.avatarUrl ?? defaultAvatar}`}></span>

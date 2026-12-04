@@ -12,8 +12,16 @@ export interface PagefindData {
 }
 
 /** The subset of the Pagefind browser API used here. */
+export interface PagefindResult {
+  id: string;
+  data(): Promise<PagefindData>;
+}
+
 export interface Pagefind {
-  search(term: string): Promise<{ results: { data(): Promise<PagefindData> }[] }>;
+  search(
+    term: string,
+    options?: { filters: Record<string, string> },
+  ): Promise<{ results: PagefindResult[] }>;
 }
 
 let pagefindModule: Promise<Pagefind> | undefined;
