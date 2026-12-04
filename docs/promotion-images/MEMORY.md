@@ -11,3 +11,5 @@
 - 本地测试配置仅loopback、remoteBindings:false与独立.data/promotion-image-admin-test，未操作生产。
 
 - 实际验证：核心22、上传/标签4、Web广告17；Admin/DB/Core类型及Admin构建通过；前台24个Edge场景通过；隔离Admin上传/替换/移除及1440/390截图通过。Wrangler准备退出慢及fixture回退详见STATE。
+
+- 独立草稿PR #150：https://github.com/forfreek/tgbox/pull/150，代码2056c16，快照29项补验通过。远端CI见PR；未合并部署。
