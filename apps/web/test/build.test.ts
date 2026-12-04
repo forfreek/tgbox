@@ -11,6 +11,7 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
+import { runInNewContext } from "node:vm";
 import { gzipSync } from "node:zlib";
 import { toHant } from "@tgbox/hant";
 import { categoriesOf, RankingsData } from "@tgbox/shared";
@@ -716,8 +717,32 @@ describe("site build from snapshot data", () => {
       ["zh-hant/rank", { zh: "/rank/", en: "/en/rank/" }],
     ] as const) {
       const page = html(route);
-      // The head script redirects to whichever of these the reader chose before.
-      expect(page, route).toContain(`const paths = ${JSON.stringify(others)};`);
+      // Preferences only reveal a suggestion; the requested URL must remain stable.
+      expect(page, route).toContain(
+        "document.documentElement.dataset.langSuggest = choice.suggest",
+      );
+      expect(page, route).not.toContain("location.replace(");
+      const script = [...page.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)]
+        .map((match) => match[1] ?? "")
+        .find((source) => source.includes("function langChoice"));
+      expect(script).toBeDefined();
+      for (const stored of [null, "zh", "zh-hant", "en"]) {
+        for (const languages of [["en-US"], ["zh-CN"], ["zh-TW"], [], ["ja-JP"]]) {
+          const root = { dataset: {} as Record<string, string> };
+          // No location object: any attempted navigation fails the test.
+          runInNewContext(script!, {
+            document: { documentElement: root },
+            localStorage: { getItem: () => stored },
+            navigator: { languages, language: languages[0] },
+          });
+          const current = route.startsWith("en/")
+            ? "en"
+            : route.startsWith("zh-hant/")
+              ? "zh-hant"
+              : "zh";
+          expect(root.dataset.langSuggest).not.toBe(current);
+        }
+      }
       for (const [target, href] of Object.entries(others)) {
         const bar =
           page.split(`data-lang-suggest-bar="${target}"`)[1]?.split("</div>\n</div>")[0] ?? "";

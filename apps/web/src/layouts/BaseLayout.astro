@@ -64,18 +64,14 @@ const otherLocales = isNotFoundPath(path)
   : siteLocales
       .filter((other) => other !== locale)
       .map((other) => ({ locale: other, href: alternatePaths(path)[other] }));
-const otherPaths = Object.fromEntries(otherLocales.map((other) => [other.locale, other.href]));
-// Follow the stored choice or browser language before first paint.
+// Offer the preferred language before first paint; every URL keeps its own language.
 const langScript =
   otherLocales.length > 0 &&
   `(() => {
   let stored = null;
   try { stored = localStorage.getItem("locale"); } catch {}
   const choice = (${langChoice.toString()})(stored, navigator.languages?.length ? navigator.languages : [navigator.language], ${JSON.stringify(locale)});
-  const paths = ${JSON.stringify(otherPaths)};
-  if (choice && "redirect" in choice) {
-    location.replace(paths[choice.redirect] + location.search + location.hash);
-  }
+  if (choice) document.documentElement.dataset.langSuggest = choice.suggest;
 })();`;
 const pagefindBase = (import.meta.env.PUBLIC_PAGEFIND_URL ?? "/pagefind").replace(/\/$/, "");
 // Traditional pages search their own index (see scripts/pagefind.ts).

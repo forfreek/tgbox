@@ -310,3 +310,5 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 撤回PR #140 https://github.com/forfreek/tgbox/pull/140 ，原组件与7e893c6逐字一致，17单测通过。用户授权撤回，待CI后合并并核验Web部署。
 
 2026-12-04 搜索推广优先需求与计划：恢复 [STATE](search-promotion/STATE.md)、[PLAN](search-promotion/PLAN.md)、[MEMORY](search-promotion/MEMORY.md)。以首页排名模块的条目推广类型为来源，频道/群组/机器人均适用，排除横幅/公告；本节点仅文档，尚未实施或部署。
+
+2026-12-04 浏览器语言改为提示恢复入口：C:/Users/123/tgbox-language-suggest，分支codex/browser-language-suggest；见[STATE](title-language/STATE.md)、[PLAN](title-language/PLAN.md)、[MEMORY](title-language/MEMORY.md)。浏览器及存储偏好均只提示，不自动切换URL。
