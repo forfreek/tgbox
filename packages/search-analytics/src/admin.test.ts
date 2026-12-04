@@ -51,6 +51,23 @@ beforeEach(async () => {
   values.clear();
 });
 
+test("zero-result bot settings persist with version conflict protection and audit", async () => {
+  const bots = [{ name: "Search bot", username: "example_bot" }];
+  await changeSearchAdmin(db, settings({ emptySearchBots: bots }), actor, now);
+  const view = await readSearchAdmin(db, cache, query("zero"), now);
+  expect(view.kind).toBe("keywords");
+  if (view.kind !== "keywords") throw new Error("Unexpected view");
+  expect(view.emptyBotsSettings?.value.emptySearchBots).toEqual(bots);
+  expect(view.emptyBotsSettings?.version).toBe(2);
+  await expect(
+    changeSearchAdmin(db, settings({ emptySearchBots: [] }), actor, now),
+  ).rejects.toThrow();
+  const audit = await db
+    .prepare("SELECT action FROM search_admin_audit WHERE action='settings'")
+    .all();
+  expect(audit.results).toHaveLength(1);
+});
+
 async function seed() {
   await db.batch([
     db.prepare(

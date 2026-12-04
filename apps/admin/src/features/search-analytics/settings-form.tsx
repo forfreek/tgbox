@@ -7,6 +7,7 @@ import type { SearchAdminView } from "@/functions/search-analytics.ts";
 import { control } from "./presentation.ts";
 
 const settingLabels: Record<keyof SearchSettings, string> = {
+  emptySearchBots: "零结果推荐机器人",
   enabled: "全局统计",
   website: "网站采集",
   miniapp: "Mini App采集",
@@ -78,7 +79,9 @@ export function SettingsForm({
                   ? Number(f.get(key))
                   : key === "weights"
                     ? [0, 1, 2].map((i) => Number(f.get(`weight-${i}`)))
-                    : f.get(key);
+                    : key === "emptySearchBots"
+                      ? value
+                      : f.get(key);
           const parsed = SearchSettings.safeParse(raw);
           if (!parsed.success) {
             report(parsed.error.issues.map((i) => `${i.path.join(".")}：${i.message}`).join("；"));
@@ -95,6 +98,7 @@ export function SettingsForm({
         <fieldset disabled={busy} className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           <legend className="mb-3 font-medium">功能与资源参数（服务端统一校验安全范围）</legend>
           {Object.entries(settings.value).map(([key, value]) => {
+            if (key === "emptySearchBots") return null;
             const label = settingLabels[key as keyof SearchSettings];
             if (typeof value === "boolean")
               return (
