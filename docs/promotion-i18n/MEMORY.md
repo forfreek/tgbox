@@ -39,3 +39,5 @@
 ## 2026-12-04 撤回推广条目可读性改动
 
 用户明确要求“别改了，撤回”。恢复EntryCardCompact至#139之前的7e893c6版本，删除该节点专用夹具/测试/配置；不实施后续混排方案。保留#137三语功能、详情广告及#138首页移动端还原。新分支codex/revert-promoted-card-readability，当前工作树C:/Users/123/tgbox-home-ads-compact。此前#139验收未覆盖推广/普通混排高度差，视觉结论不充分，该布局已撤回。独立撤回PR及发布结果待记录。
+
+撤回PR #140 https://github.com/forfreek/tgbox/pull/140 ，原组件与7e893c6逐字一致，17单测通过。用户授权撤回，待CI后合并并核验Web部署。

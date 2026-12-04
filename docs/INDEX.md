@@ -306,3 +306,5 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 2026-12-04 推广条目英文可读性优化入口：C:/Users/123/tgbox-home-ads-compact，codex/promoted-card-readability，先读docs/promotion-i18n/STATE.md。仅推广条目卡片布局，横幅/后台保持；未合并部署。
 
 2026-12-04 推广条目可读性草稿PR #139 https://github.com/forfreek/tgbox/pull/139 ，C:/Users/123/tgbox-home-ads-compact（codex/promoted-card-readability），代码6cde7d7。94构建回归、18三语六宽度Edge、类型格式通过；网格/排序/横幅/后台保持，未合并部署。
+
+撤回PR #140 https://github.com/forfreek/tgbox/pull/140 ，原组件与7e893c6逐字一致，17单测通过。用户授权撤回，待CI后合并并核验Web部署。
