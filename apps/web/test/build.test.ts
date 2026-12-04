@@ -695,9 +695,9 @@ describe("site build from snapshot data", () => {
       expect(footer, route).toContain(`© ${new Date().getUTCFullYear()} TGsearch`);
     }
     for (const [route, sentence] of [
-      ["", "如发现违规内容或需要删除条目，请通过"],
-      ["zh-hant/", "如發現違規內容或需要刪除條目，請通過"],
-      ["en/", "contact us through the"],
+      ["", "如需反馈失效链接、举报违规内容或申请移除条目，请通过"],
+      ["zh-hant/", "若發現連結失效、違規內容，或希望移除收錄項目，歡迎透過"],
+      ["en/", "reach us via our"],
     ] as const) {
       const footer = html(route).split("<footer")[1]?.split("</footer>")[0] ?? "";
       expect(footer, route).toContain(sentence);
