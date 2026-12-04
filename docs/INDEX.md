@@ -315,3 +315,5 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 2026-12-04 搜索推广优先代码节点恢复 [STATE](search-promotion/STATE.md)、[PLAN](search-promotion/PLAN.md)、[MEMORY](search-promotion/MEMORY.md)，分支 codex/search-promotion-order，依赖计划 #141。只重排原关键词命中的首页列表推广，三类条目均适用，不增加搜索推广标识；专项验证及限制见 STATE，未合并部署。
 
 2026-12-04 搜索推广优先 main 补入修复：当前恢复分支 codex/search-promotion-main，工作树 C:/Users/123/tgbox-search-promotion，见 [STATE](search-promotion/STATE.md) 最新段。#142合入计划分支而非main，导致成功重部署仍缺实现；新修复基于main9f283e8并直接面向main，保留#143语言提示，未发布。
+
+2026-12-04 隐私政策搜索记录与基础设施表述更新：C:/Users/123/tgbox-privacy-policy（codex/privacy-search-records），恢复 [STATE](privacy-policy/STATE.md)，计划及记忆见同专题。未合并部署。
