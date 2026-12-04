@@ -35,3 +35,5 @@
 - 代码草稿 PR #142 https://github.com/forfreek/tgbox/pull/142，base=codex/search-promotion-plan，源码提交5a69e93；计划#141后按顺序处理。
 
 - main补入分支复核：13单测、8专项Edge、358文件类型及6文件Biome通过；与原#142对应的搜索源码和新增E2E逐字相同。旧快照29项不在本轮重复运行，没有修改快照代码。
+
+- 恢复PR #144 https://github.com/forfreek/tgbox/pull/144，base=main，分支codex/search-promotion-main。代码及记录已推送，CI按当前头核验，合并和生产发布尚待明确授权。
