@@ -1,5 +1,12 @@
 # 搜索推广优先项目记忆
 
+## 2026-12-04 堆叠合并收口修正
+
+- #141 先合入 main，随后 #142 仍以计划分支为 base 合并，导致代码只在计划分支，main 不含实现。检查 PR 的 MERGED 状态不够；应核对 baseRefName、mergeCommit 祖先关系及最终 main 的源码文件。
+- 用户重新部署后无变化的根因已由 main 9f283e8 和线上 SearchDialog.MV0XFZYu.js 无 entryPromotion 双重验证。部署 47286922815 本身成功，但构建输入缺少代码。
+- 补入分支 `codex/search-promotion-main` 基于当前 main，只移植原实现及专题记录；索引冲突保留两个入口，不撤销 #143 语言提示。
+- 后续堆叠交付：父 PR 合并后，先核对/调整子 PR base 为 main，再合并；交付必须核验代码进入 main，不能只按 PR 编号顺序操作或用旧分支结果代替部署结果。
+
 ## 2026-12-04 决策与证据
 
 - 用户从适度加权进一步明确为：命中的有效推广排在普通条目前。无需固定推广位或新增搜索标识。
@@ -26,3 +33,5 @@
 - 本地默认快照实际索引桌面/手机点验通过，无新增角标、无 pageerror；截图保存在本机临时目录。临时点验服务器须对 Windows 根目录先 path.resolve，否则 serveStatic 的 startsWith 保护会返回 404；修正测试服务器路径后正常。
 
 - 代码草稿 PR #142 https://github.com/forfreek/tgbox/pull/142，base=codex/search-promotion-plan，源码提交5a69e93；计划#141后按顺序处理。
+
+- main补入分支复核：13单测、8专项Edge、358文件类型及6文件Biome通过；与原#142对应的搜索源码和新增E2E逐字相同。旧快照29项不在本轮重复运行，没有修改快照代码。

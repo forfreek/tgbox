@@ -2,6 +2,18 @@
 
 核验日期：2026-12-04（Asia/Shanghai）。
 
+## 最新：main 补入修复（2026-12-04）
+
+- 当前工作树仍为 `C:/Users/123/tgbox-search-promotion`，当前分支为 `codex/search-promotion-main`，基线为 main `9f283e8`。下方原堆叠分支记录为历史。
+- 根因已核验：计划 #141 于 14:45:02 合入 main，代码 #142 于 14:46:45 才合入计划分支 `codex/search-promotion-plan`（合并提交 a028383）。#142 虽显示 MERGED，代码并未进入 main。原堆叠 PR 的最终目标核验遗漏，不能把 #142 已合并当作生产已具备功能。
+- 最新生产构建部署 47286922815 成功，源码为 main 9f283e8，确实未含 `src/lib/search-promotion.ts`。线上 `/_astro/SearchDialog.MV0XFZYu.js` 不含 entryPromotion，用户重新部署没有变化符合实际；不是用户关键词条件问题。
+- 已将原实现提交移植到当前 main；仅 docs/INDEX.md 追加入口有冲突，保留两侧入口后解决。语言提示 #143 的源码和其他 main 变更保持，不整分支覆盖 main。
+- 用户再次明确所有符合原搜索条件的有效推广均提前；匹配逻辑和已确认的类型范围不变。
+- 本分支 13 项 Web 专项单测、8 项专项 Edge E2E、358 文件 Web 类型检查（0错误/0警告，原keyCode提示保留）、6文件Biome及diff检查通过。原代码 CI 47283132853 已成功，不代表本分支 CI 或部署结果。
+- 修复将以独立 PR 直接指向 main，编号创建后补充；未合并、部署或改生产资源。必须核验代码真正进入 main 后，再核验 Web 和 Pagefind 同步发布。
+
+## 历史：原代码节点
+
 - 工作树：`C:/Users/123/tgbox-search-promotion`。
 - 实施分支：`codex/search-promotion-order`，堆叠于计划分支 `codex/search-promotion-plan`；原基线 main `341a0e2`。
 - 计划草稿 PR #141：https://github.com/forfreek/tgbox/pull/141。代码草稿 PR #142：https://github.com/forfreek/tgbox/pull/142，base 为计划分支。
