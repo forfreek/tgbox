@@ -373,75 +373,35 @@ describe("sponsor block with ad slots off", () => {
 });
 
 describe("site build from snapshot data", () => {
-  test("AADS verification iframe is emitted once in static HTML in all locales", () => {
-    for (const route of ["", "en", "zh-hant", "detail/techdaily"]) {
-      const page = html(route);
-      expect(page.match(/data-aa="2463850"/g)).toHaveLength(1);
-      expect(page).toContain('src="//acceptable.a-ads.com/2463850/?size=Adaptive"');
-      expect(page).not.toContain("aadsstickymx4dn0rp");
+  test("AADS and Adsterra embeds are absent from all generated HTML", () => {
+    const markers = [
+      "a-ads.com",
+      "2463850",
+      "data-adsterra-",
+      "bauval.org",
+      "atOptions",
+      "84f7ed9b2c8e21c839f4b197e911b17e",
+      "e2ecf0a441f8438e8587961af523ffa1",
+      "451f53c9cf87dcba1e4126dd49f3b455",
+    ];
+    function checkDirectory(dir: string) {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const file = path.join(dir, entry.name);
+        if (entry.isDirectory()) checkDirectory(file);
+        else if (entry.name.endsWith(".html")) {
+          const page = readFileSync(file, "utf8");
+          for (const marker of markers) expect(page, `${file}: ${marker}`).not.toContain(marker);
+        }
+      }
     }
-  });
-
-  test("Adsterra leaderboard is only on the home page, between search and sponsored promos", () => {
-    const desktopKey = "84f7ed9b2c8e21c839f4b197e911b17e";
-    const mobileKey = "e2ecf0a441f8438e8587961af523ffa1";
+    checkDirectory(client);
     for (const route of ["", "en", "zh-hant"]) {
-      const page = html(route);
-      expect(page.match(/data-adsterra-leaderboard/g)).toHaveLength(1);
-      const start = page.search(/data-search-trigger/);
-      const promo = page.search(/data-home-promos/);
-      const ad = page.search(/data-adsterra-leaderboard/);
-      expect(ad, route).toBeGreaterThan(start);
-      expect(promo, route).toBeGreaterThan(ad);
-      // Loader HTML contains both keys, but does not emit both official tags up front.
-      expect(page).toContain(desktopKey);
-      expect(page).toContain(mobileKey);
-      expect(page).toContain("https://bauval.org/22/");
-      expect(page).toContain('matchMedia("(min-width: 800px)")');
-      expect(page).toContain('data-cfasync", "false"');
-      expect(page).not.toMatch(new RegExp(`<script[^>]+src="https://bauval.org/22/${desktopKey}"`));
-      expect(page).not.toMatch(new RegExp(`<script[^>]+src="https://bauval.org/22/${mobileKey}"`));
-    }
-    for (const route of ["channel", "guides"]) {
-      const page = html(route);
-      expect(page, route).not.toContain("data-adsterra-leaderboard");
-      expect(page, route).not.toContain("bauval.org/22/");
-    }
-    const app = html("app");
-    expect(app).not.toContain("data-adsterra-leaderboard");
-    expect(app).not.toContain("bauval.org");
-  });
-
-  test("Adsterra 300×250 is only on detail pages, after the house promo card", () => {
-    const rectangleKey = "451f53c9cf87dcba1e4126dd49f3b455";
-    const desktopKey = "84f7ed9b2c8e21c839f4b197e911b17e";
-    const mobileKey = "e2ecf0a441f8438e8587961af523ffa1";
-    for (const route of ["detail/techdaily", "en/detail/techdaily", "zh-hant/detail/techdaily"]) {
-      const page = html(route);
-      expect(page.match(/data-adsterra-rectangle/g), route).toHaveLength(1);
-      expect(page, route).not.toContain("data-adsterra-leaderboard");
-      expect(page, route).toContain(rectangleKey);
-      expect(page, route).toContain("https://bauval.org/22/");
-      expect(page, route).toContain('data-cfasync", "false"');
-      expect(page, route).not.toContain(desktopKey);
-      expect(page, route).not.toContain(mobileKey);
-      expect(page, route).not.toMatch(
-        new RegExp(`<script[^>]+src="https://bauval.org/22/${rectangleKey}"`),
+      expect(html(route)).toContain("data-home-promos");
+      expect(html(`${route ? `${route}/` : ""}detail/techdaily`)).toMatch(
+        /data-promo-slot|data-promo-sponsored/,
       );
-      const promo = Math.max(page.search(/data-promo-slot/), page.search(/data-promo-sponsored/));
-      const adsterra = page.search(/data-adsterra-rectangle/);
-      const aads = page.search(/data-aa="2463850"/);
-      expect(promo, route).toBeGreaterThanOrEqual(0);
-      expect(adsterra, route).toBeGreaterThan(promo);
-      expect(aads, route).toBeGreaterThan(adsterra);
-    }
-    for (const route of ["", "en", "zh-hant", "channel", "guides", "app"]) {
-      const page = html(route);
-      expect(page, route).not.toContain("data-adsterra-rectangle");
-      expect(page, route).not.toContain(rectangleKey);
     }
   });
-
   test("Adsterra Social Bar is absent on public pages and the Mini App", () => {
     const src = "https://bauval.org/14/9b067bd76d3b274abf91bc951fc26e85";
     const key = "9b067bd76d3b274abf91bc951fc26e85";

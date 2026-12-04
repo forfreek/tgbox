@@ -1,11 +1,16 @@
-# AADS 接入状态
+# AADS / Adsterra 移除状态
 
-核验日期：2026-12-01。
+核验日期：2026-12-04。
 
-- 工作树 C:/Users/123/tgbox-aads；当前分支 codex/aads-inline-ad；基线 main d09d395（#98 已合并，07:45 UTC）。
-- 最新用户要求替换顶部悬浮：删除共享布局 AadsSticky；普通 AadsAd 仅放首页热门榜/排行榜入口之后、新近收录之前，以及详情侧栏 DetailPromos 之后。三语言共用。
-- 广告位 2463850 与 iframe 地址保留，按最新代码 display:block、70% 宽度；不再固定定位或包含关闭控件。
-- 本节点草稿 PR #99 https://github.com/forfreek/tgbox/pull/99 ，代码 c5d903e；不自动合并部署，当前生产是否更新未核验。
-- 实际验证：Biome 五文件通过（1 条原有 gtag arguments warning），git diff --check 通过；源码核对插入位置。按用户要求本次不跑完整构建/类型/浏览器流程。原静态构建断言已移除旧悬浮结构要求，本次未执行。
-- 历史 #98 的 86/86 构建结果属于旧悬浮版本，不能当本次验收。广告填充和后台验证待上线后确认。
+- 工作树 C:/Users/123/tgbox-remove-ads；分支 codex/remove-aads-adsterra；基线 origin/main 207307a。
+- 按用户授权删除 AadsAd、AdsterraBanner、AdsterraRectangle：首页和详情页三语均移除，并删除首页广告专用留白。
+- 站内 HomePromos / DetailPromos 及运营推广配置保持。
+- 静态构建测试改为扫描全部生成 HTML，检查两家广告域名、ID、脚本配置不存在，并确认三语站内推广仍输出。
+- Biome 三文件检查通过；git diff --check 通过；源码审查及 src/public 广告残留搜索通过。
+- Astro 类型检查：352 文件，0 errors / 0 warnings，1 个既有 keyCode hint。
+- 构建回归 94/94 通过（174.56 秒），含全 HTML 残留断言与三语推广保留检查。浏览器视觉与生产未验证。
+- 独立草稿 PR 交付后等待合并/发布授权；未合并、未部署、未修改广告商账户。
 
+历史接入方案见 MEMORY.md；此前工作树和 PR 状态属于旧记录。
+
+独立草稿 PR #136：https://github.com/forfreek/tgbox/pull/136 ，代码7a12767。GitHub CI 状态待核验，本地结果如上。
