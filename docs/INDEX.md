@@ -302,3 +302,7 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 2026-12-04 首页移动端广告紧凑还原：C:/Users/123/tgbox-home-ads-compact，codex/home-ads-compact，恢复 docs/promotion-i18n/STATE.md。仅首页窄屏恢复两列，详情优化和三语保留；未合并部署。
 
 2026-12-04 首页移动端广告紧凑还原草稿 PR #138 https://github.com/forfreek/tgbox/pull/138 ，C:/Users/123/tgbox-home-ads-compact（codex/home-ads-compact），源码ad736d3。17单测、18 Edge及类型格式通过；详情优化/三语/后台保持，未合并部署。
+
+2026-12-04 推广条目英文可读性优化入口：C:/Users/123/tgbox-home-ads-compact，codex/promoted-card-readability，先读docs/promotion-i18n/STATE.md。仅推广条目卡片布局，横幅/后台保持；未合并部署。
+
+2026-12-04 推广条目可读性草稿PR #139 https://github.com/forfreek/tgbox/pull/139 ，C:/Users/123/tgbox-home-ads-compact（codex/promoted-card-readability），代码6cde7d7。94构建回归、18三语六宽度Edge、类型格式通过；网格/排序/横幅/后台保持，未合并部署。

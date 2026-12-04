@@ -20,3 +20,12 @@
 验证完成：17项广告单测、18个Edge场景（三语×首页/详情×360/390/1440）通过，355文件类型0错误（原有keyCode提示），Biome及diff检查通过。390手机截图确认两列和小卡片；桌面截图符合既有布局。DetailPromos/Admin/三语源码与main差异为空。新工作树依赖文件缺失曾阻断构建，补齐后真实构建及浏览器全部通过；依赖清单与锁文件保持。PR创建中，未合并部署。
 
 2026-12-04 首页移动端广告紧凑还原草稿 PR #138 https://github.com/forfreek/tgbox/pull/138 ，C:/Users/123/tgbox-home-ads-compact（codex/home-ads-compact），源码ad736d3。17单测、18 Edge及类型格式通过；详情优化/三语/后台保持，未合并部署。
+
+
+## 2026-12-04 推广条目英文可读性
+
+当前 C:/Users/123/tgbox-home-ads-compact，分支codex/promoted-card-readability，基于main 7e893c6（#138已合并）。仅EntryCardCompact推广态布局变化，横幅/后台/排序/数据保持。标题及简介两行，推广标签独立底行。验证进行中，未合并部署。
+
+验证：94项真实构建回归通过（最后的容器窄卡样式另经最终浏览器构建验证），Web类型358文件0错误/0警告/既有keyCode提示1项；18个Edge浏览器场景（三语×360/390/768/1024/1440/1920）全部通过。断言标题可用宽度>卡宽一半、标记独立且不截断、标题简介两行、边界正常及点击进入详情；390/1440英文截图已核对。Browser plugin not available，沿用Playwright。Edge跨文档导航会发出精确的原生“Transition was aborted because of invalid state. ViewTransition opt-in disabled”提示，URL导航正确，测试仅排除此条，其他pageerror仍失败。不修改站点过渡实现。
+
+2026-12-04 推广条目可读性草稿PR #139 https://github.com/forfreek/tgbox/pull/139 ，C:/Users/123/tgbox-home-ads-compact（codex/promoted-card-readability），代码6cde7d7。94构建回归、18三语六宽度Edge、类型格式通过；网格/排序/横幅/后台保持，未合并部署。
