@@ -47,6 +47,8 @@ const en: typeof zh = {
 
 const zhHant: typeof zh = {
   ...zh,
+  sponsored: "贊助商推廣",
+  dismissPromos: "隱藏推廣",
   heading: "尋找 Telegram 頻道、群組與機器人",
   lead: "輸入關鍵字搜尋，或依主題和標籤探索。先查看公開簡介、可用的成員資料及部分頻道的貼文預覽，再前往 Telegram 了解內容與使用規範。",
   searchPlaceholder: "搜尋頻道、群組或機器人…",

@@ -20,6 +20,7 @@ const items = promoSlots(
   Math.min(bannerSlots(data), data.promos.length + 1),
   1,
   data.showAdSlots,
+  locale,
 );
 const onlyPlaceholder = items.length === 1 && items[0]?.type === "placeholder";
 const advertiseHref = localizePath("/advertise/", locale);
@@ -32,7 +33,7 @@ const slotLine = adSlotLine(data, "banner", adSlot);
         <Ad class="size-4" aria-hidden="true" />
         {detailUi(locale).promo}
       </p>
-      <ul class:list={["mt-2.5 grid gap-2.5", onlyPlaceholder ? "grid-cols-1" : "grid-cols-3 lg:grid-cols-1"]}>
+      <ul class:list={["mt-2.5 grid gap-2.5", onlyPlaceholder ? "grid-cols-1" : "grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-1"]}>
         {items.map((promo) => (
           <li class="min-w-0">
             {promo.type === "paid" ? (
@@ -43,7 +44,7 @@ const slotLine = adSlotLine(data, "banner", adSlot);
                 rel="sponsored noopener"
                 target="_blank"
                 data-promo-image={promo.imageUrl ?? undefined}
-                class="detail-promo group relative flex h-20 flex-col justify-end overflow-hidden rounded-xl p-2.5 text-white outline-none focus-visible:ring-3 focus-visible:ring-outline/50 sm:h-24 sm:p-3"
+                class="detail-promo group relative flex min-h-28 flex-col justify-end overflow-hidden rounded-xl p-2.5 text-white outline-none focus-visible:ring-3 focus-visible:ring-outline/50 sm:p-3"
                 style={`background:${promo.background}`}
               >
                 {!promo.imageUrl && (
@@ -55,8 +56,8 @@ const slotLine = adSlotLine(data, "banner", adSlot);
                 <span class="absolute top-2 left-2 rounded-md bg-black/25 px-1.5 text-[0.65rem] font-medium backdrop-blur-sm">
                   {entry.ad}
                 </span>
-                <span class="relative truncate text-sm leading-tight font-semibold" dir="auto">{promo.title}</span>
-                <span class="relative hidden truncate text-[0.7rem] opacity-85 sm:block" dir="auto">
+                <span class="relative line-clamp-2 [overflow-wrap:anywhere] text-sm leading-tight font-semibold" dir="auto">{promo.title}</span>
+                <span class="relative line-clamp-2 [overflow-wrap:anywhere] text-[0.7rem] opacity-85" dir="auto">
                   {promo.subtitle}
                 </span>
               </a>

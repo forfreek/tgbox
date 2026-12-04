@@ -12,6 +12,7 @@ import {
   rejectOrder,
   runPromotionMaintenance,
   setPlacementSlots,
+  updateBannerTranslations,
   upsertProduct,
 } from "@tgbox/core";
 import {
@@ -376,4 +377,58 @@ describe("running promotions", () => {
       { actor: "system", action: "promotion.expire", target: "promotions" },
     ]);
   });
+});
+
+test("live banner translations persist without replacing original copy or delivery dates", async () => {
+  const { ctx } = await setup();
+  const created = await createManualPromotion(ctx, { kind: "banner", days: 7, banner, actor });
+  if (!created.ok) throw new Error(created.error);
+  const translations = { en: { title: "English banner", subtitle: "English description" } };
+  expect(
+    await updateBannerTranslations(ctx, { promotionId: created.promotion.id, translations, actor }),
+  ).toBe(true);
+  const rows = await listActivePromotions(db, NOW);
+  expect(rows.find((row) => row.id === created.promotion.id)).toMatchObject({
+    banner: { ...banner, translations },
+    endsAt: created.promotion.endsAt,
+  });
+  expect(await updateBannerTranslations(ctx, { promotionId: 999999, translations, actor })).toBe(
+    false,
+  );
+  expect(
+    await updateBannerTranslations(ctx, {
+      promotionId: created.promotion.id,
+      translations: { en: { title: "", subtitle: "invalid" } },
+      actor,
+    }),
+  ).toBe(false);
+});
+
+test("translations can be cleared but cannot change an expired banner", async () => {
+  const { ctx } = await setup();
+  const result = await createManualPromotion(ctx, {
+    kind: "banner",
+    days: 1,
+    banner: { ...banner, translations: { en: { title: "English", subtitle: "Details" } } },
+    actor,
+  });
+  if (!result.ok) throw new Error(result.error);
+  expect(
+    await updateBannerTranslations(ctx, {
+      promotionId: result.promotion.id,
+      translations: {},
+      actor,
+    }),
+  ).toBe(true);
+  expect((await listActivePromotions(db, NOW))[0]?.banner?.translations).toEqual({});
+  expect(
+    await updateBannerTranslations(
+      { ...ctx, now: () => NOW + 2 * DAY },
+      {
+        promotionId: result.promotion.id,
+        translations: { en: { title: "No", subtitle: "No" } },
+        actor,
+      },
+    ),
+  ).toBe(false);
 });

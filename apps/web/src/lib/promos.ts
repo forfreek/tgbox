@@ -1,4 +1,10 @@
-import { ProductKind, type ProductView, type PromoView, type SiteData } from "@tgbox/shared";
+import {
+  ProductKind,
+  type ProductView,
+  type PromoView,
+  type SiteData,
+  type SiteLocale,
+} from "@tgbox/shared";
 import { hashText } from "./announcement.ts";
 import { fill } from "./format.ts";
 
@@ -51,6 +57,7 @@ export function promoSlots(
   slots: number,
   emptySlots: number,
   showAdSlots: boolean,
+  locale: SiteLocale = "zh",
 ): PromoSlot[] {
   const paidSlots = paid
     .filter((promo) => /^https?:\/\//i.test(promo.href))
@@ -62,8 +69,8 @@ export function promoSlots(
       return {
         type: "paid",
         id: promo.id,
-        title: promo.title,
-        subtitle: promo.subtitle,
+        title: (locale !== "zh" && promo.translations?.[locale]?.title) || promo.title,
+        subtitle: (locale !== "zh" && promo.translations?.[locale]?.subtitle) || promo.subtitle,
         href: promo.href,
         imageUrl,
         // The gradient stays behind the image, so a broken or transparent image still reads.

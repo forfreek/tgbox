@@ -141,3 +141,24 @@ describe("adOffers", () => {
     expect(offers[2]?.products.map((item) => item.days)).toEqual([7, 30]);
   });
 });
+
+test("banner copy follows the site locale and falls back for legacy ads", () => {
+  const ad = {
+    ...paid("1"),
+    translations: {
+      "zh-hant": { title: "繁體廣告", subtitle: "介紹" },
+      en: { title: "English ad", subtitle: "Details" },
+    },
+  };
+  for (const [locale, title] of [
+    ["zh", ad.title],
+    ["zh-hant", "繁體廣告"],
+    ["en", "English ad"],
+  ] as const)
+    expect(promoSlots([ad], 1, 0, false, locale)[0]).toMatchObject({
+      title,
+      id: ad.id,
+      href: ad.href,
+    });
+  expect(promoSlots([paid("2")], 1, 0, false, "en")[0]).toMatchObject({ title: "Sponsor 2" });
+});
