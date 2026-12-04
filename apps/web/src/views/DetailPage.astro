@@ -10,7 +10,6 @@ import Speakerphone from "@tabler/icons/outline/speakerphone.svg";
 import UsersGroup from "@tabler/icons/outline/users-group.svg";
 import World from "@tabler/icons/outline/world.svg";
 import { type EntryView, type SiteLocale, t, telegramLinks } from "@tgbox/shared";
-import AadsAd from "@/components/AadsAd.astro";
 import Avatar from "@/components/Avatar.astro";
 import DetailPosts from "@/components/DetailPosts.astro";
 import DetailPromos from "@/components/DetailPromos.astro";
@@ -39,7 +38,6 @@ import {
   localName,
   relatedWithPromos,
 } from "@/lib/site-data.ts";
-import AdsterraRectangle from "../components/AdsterraRectangle.astro";
 
 interface Props {
   locale: SiteLocale;
@@ -469,8 +467,6 @@ const statCell =
             </dl>
           </div>
           <DetailPromos locale={locale} />
-          <AdsterraRectangle locale={locale} />
-          <AadsAd locale={locale} />
         </div>
 
         <div data-pagefind-ignore class="min-w-0 lg:col-start-1">

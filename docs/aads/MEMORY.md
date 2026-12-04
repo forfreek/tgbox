@@ -24,3 +24,12 @@
 
 
 - 本节点独立草稿 PR #99 https://github.com/forfreek/tgbox/pull/99 ，代码 c5d903e，2026-12-01 交付。
+
+## 2026-12-04 AADS / Adsterra 移除
+
+最新用户授权移除两家广告代码。本节点基于 main 207307a，独立工作树 C:/Users/123/tgbox-remove-ads，分支 codex/remove-aads-adsterra，取代此前接入方案。
+删除 AadsAd、AdsterraBanner、AdsterraRectangle 及首页/详情页引用；删除首页专用留白。HomePromos、DetailPromos 和运营推广设置保留。
+构建契约改为遍历全部产出 HTML，禁止广告域名、位 ID 和 atOptions 残留，并核对三语站内推广仍存在。源码 src/public 搜索无两家运行时代码残留，git diff 已审查。验证结果见 STATE.md。
+仅代码交付，不合并、不部署、不操作广告商账户。历史接入记录保留，不能当作当前实现。
+
+2026-12-04 最终验证：静态构建回归94/94通过（174.56秒）；Astro352文件0错误0警告、1既有hint；Biome三文件通过、git diff --check通过。未做浏览器视觉或生产验证。
