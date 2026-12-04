@@ -27,3 +27,5 @@
 当前 C:/Users/123/tgbox-home-ads-compact，分支codex/promoted-card-readability，基于main 7e893c6（#138已合并）。仅EntryCardCompact推广态布局变化，横幅/后台/排序/数据保持。标题及简介两行，推广标签独立底行。验证进行中，未合并部署。
 
 验证：94项真实构建回归通过（最后的容器窄卡样式另经最终浏览器构建验证），Web类型358文件0错误/0警告/既有keyCode提示1项；18个Edge浏览器场景（三语×360/390/768/1024/1440/1920）全部通过。断言标题可用宽度>卡宽一半、标记独立且不截断、标题简介两行、边界正常及点击进入详情；390/1440英文截图已核对。Browser plugin not available，沿用Playwright。Edge跨文档导航会发出精确的原生“Transition was aborted because of invalid state. ViewTransition opt-in disabled”提示，URL导航正确，测试仅排除此条，其他pageerror仍失败。不修改站点过渡实现。
+
+2026-12-04 推广条目可读性草稿PR #139 https://github.com/forfreek/tgbox/pull/139 ，C:/Users/123/tgbox-home-ads-compact（codex/promoted-card-readability），代码6cde7d7。94构建回归、18三语六宽度Edge、类型格式通过；网格/排序/横幅/后台保持，未合并部署。
