@@ -20,6 +20,12 @@ for (const locale of ["", "en", "zh-hant"]) {
       const links = dialog.locator('a[href*="start=ref_"]');
       await expect(links).toHaveCount(4);
       await expect(links.first()).toBeVisible();
+      await expect(links.first()).toHaveText("Search bot 0");
+      await expect(dialog.getByText("@abc0", { exact: true })).toHaveCount(0);
+      await links.first().hover();
+      await expect(links.first()).toHaveAttribute("data-lifted", "");
+      await links.first().focus();
+      await expect(links.first()).toBeFocused();
       await expect(links.first()).toHaveAttribute(
         "href",
         `${locale ? `/${locale}` : ""}/go/?u=abc0&kind=bot&start=ref_0`,
