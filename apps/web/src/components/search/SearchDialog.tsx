@@ -445,13 +445,13 @@ export default function SearchDialog({
                                       href={`${localizePath("/go/", locale)}?${bot.goQuery}`}
                                       target="_blank"
                                       rel="noopener noreferrer nofollow"
-                                      className="min-w-0 rounded-xl border p-3 text-sm hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
+                                      data-hover-lift
+                                      data-press
+                                      data-search-bot
+                                      className="group relative min-w-0 rounded-2xl border border-border bg-card p-3.5 text-sm shadow-card outline-none hover:border-primary/30 focus-visible:ring-3 focus-visible:ring-outline/40"
                                     >
-                                      <span className="block break-words font-medium">
+                                      <span className="block break-words font-semibold group-hover:text-primary-accent">
                                         {bot.name}
-                                      </span>
-                                      <span className="block break-all text-muted-foreground">
-                                        @{bot.username}
                                       </span>
                                     </a>
                                   ))}

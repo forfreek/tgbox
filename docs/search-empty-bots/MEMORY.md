@@ -17,3 +17,9 @@ Browser plugin not available：本会话无Browser插件技能，使用仓库Pla
 修复验证：Web9/共享41/真实D1管理15/Edge6项通过；Web/Admin类型通过。浏览器使用abc0等短且无bot后缀用户名模拟响应，验证三语/go/与start。真实生产保存仍待新版本发布后验证。
 
 修复证据：PR #147 https://github.com/forfreek/tgbox/pull/147 ，实现6d54cdc；后续需Admin部署，Web合并后自动部署。
+
+用户名修复发布证据：https://github.com/forfreek/tgbox/actions/runs/47336903487 Admin成功，源码main a6baef4，用户明确授权。配置和start参数保持，真实已登录后台保存未代用户执行。
+
+视觉复用依据：apps/web/src/components/EntryCardCompact.astro、scripts/motion.ts hoverLift/pressScale委托、styles/starwind.css data-hover-lift。动态插入的React推荐卡片可直接复用事件委托，无新增动画系统；跟随现有减少动态效果偏好。用户名仅从显示中移除，仍用于键、跳转及服务端条目识别。
+
+视觉回归证据：e2e/search-empty-bots.spec.ts新增仅名称、无@用户名、data-lifted与键盘焦点断言，三语双宽度6项通过；保留原start链接断言。Web9/类型361文件通过。
