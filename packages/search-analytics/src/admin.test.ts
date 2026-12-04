@@ -52,7 +52,10 @@ beforeEach(async () => {
 });
 
 test("zero-result bot settings persist with version conflict protection and audit", async () => {
-  const bots = [{ name: "Search bot", username: "example_bot" }];
+  const bots = [
+    { name: "Search bot", username: "Abot" },
+    { name: "Legacy", username: "gif" },
+  ];
   await changeSearchAdmin(db, settings({ emptySearchBots: bots }), actor, now);
   const view = await readSearchAdmin(db, cache, query("zero"), now);
   expect(view.kind).toBe("keywords");

@@ -56,7 +56,12 @@ export const EmptySearchBots = z
   .array(
     z.strictObject({
       name: z.string().trim().min(1).max(40),
-      username: z.string().regex(/^[A-Za-z][A-Za-z0-9_]{3,30}[Bb][Oo][Tt]$/),
+      username: z
+        .string()
+        .regex(
+          /^[A-Za-z][A-Za-z0-9_]{2,31}$/,
+          "请输入有效的 Telegram 用户名（3–32位字母、数字或下划线）",
+        ),
     }),
   )
   .max(4)

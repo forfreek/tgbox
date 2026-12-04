@@ -18,9 +18,14 @@ describe("empty search bots", () => {
       [bot, { ...bot, username: "EXAMPLE_BOT" }],
       [{ ...bot, username: "javascript:alert(1)" }],
       [{ ...bot, name: "" }],
-      [{ ...bot, username: "example" }],
+      [{ ...bot, username: "ab" }],
+      [{ ...bot, username: "a".repeat(33) }],
     ])
       expect(EmptySearchBots.safeParse(value).success).toBe(false);
+  });
+  it("accepts legacy, short bot and 32-character usernames using the site rules", () => {
+    for (const username of ["gif", "vid", "Abot", "abcde", "a".repeat(32)])
+      expect(EmptySearchBots.parse([{ ...bot, username }])[0]?.username).toBe(username);
   });
   it("returns empty without bindings", async () =>
     expect(await (await searchBotsResponse({})).json()).toEqual({ items: [] }));

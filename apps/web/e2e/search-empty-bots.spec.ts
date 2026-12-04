@@ -9,8 +9,8 @@ for (const locale of ["", "en", "zh-hant"]) {
           json: {
             items: Array.from({ length: 4 }, (_, i) => ({
               name: `Search bot ${i}`,
-              username: `example${i}bot`,
-              goQuery: `u=example${i}bot&kind=bot&start=ref_${i}`,
+              username: `abc${i}`,
+              goQuery: `u=abc${i}&kind=bot&start=ref_${i}`,
             })),
           },
         }),
@@ -22,7 +22,7 @@ for (const locale of ["", "en", "zh-hant"]) {
       await expect(links.first()).toBeVisible();
       await expect(links.first()).toHaveAttribute(
         "href",
-        `${locale ? `/${locale}` : ""}/go/?u=example0bot&kind=bot&start=ref_0`,
+        `${locale ? `/${locale}` : ""}/go/?u=abc0&kind=bot&start=ref_0`,
       );
       await expect(
         dialog.getByText(
