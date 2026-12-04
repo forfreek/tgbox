@@ -292,3 +292,5 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 群组目录三语改写草稿PR #135 https://github.com/forfreek/tgbox/pull/135 ，恢复C:/Users/123/tgbox-group-directory-copy/docs/seo-titles/STATE.md、GROUP-DIRECTORY.md。54组文案，199测试/75浏览器与类型格式检查通过，未部署。
 
 2026-12-04 AADS / Adsterra 移除恢复入口：C:/Users/123/tgbox-remove-ads，分支 codex/remove-aads-adsterra；先读 docs/aads/STATE.md。首页与详情第三方组件及专用留白移除，站内推广保留；本节点未合并部署。
+
+移除广告草稿 PR #136 https://github.com/forfreek/tgbox/pull/136；本地94项构建回归及类型检查通过，未合并部署。

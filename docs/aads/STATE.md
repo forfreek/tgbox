@@ -12,3 +12,5 @@
 - 独立草稿 PR 交付后等待合并/发布授权；未合并、未部署、未修改广告商账户。
 
 历史接入方案见 MEMORY.md；此前工作树和 PR 状态属于旧记录。
+
+独立草稿 PR #136：https://github.com/forfreek/tgbox/pull/136 ，代码7a12767。GitHub CI 状态待核验，本地结果如上。
