@@ -8,3 +8,5 @@
 
 
 最终验收：真实Pagefind相关性三语3项+既有推广4项共7项Edge通过；Web13项单测、361文件类型、Biome及diff检查通过。未生产部署、未合并。
+
+交付：源码8f0d64e，草稿PR #149 https://github.com/forfreek/tgbox/pull/149 直接面向main；未合并部署，下一步审阅CI与用户授权。

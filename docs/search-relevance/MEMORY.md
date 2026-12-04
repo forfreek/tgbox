@@ -9,3 +9,5 @@
 Browser插件技能不可用，使用仓库Playwright和本机Edge。真实线上对照使用独立只读浏览器API调用；本地回归用真实索引及控制语料，不能当成语义相关性打分系统或线上发布验证。
 
 本地验证：13项单测，Web361文件类型0错误，真实Pagefind相关性3项（每项gohome/go home/无词/中文），推广回归4项，Edge共7项通过。相关性与推广均通过原夹具构建及实际浏览器执行，不靠mock推断Pagefind完整词语义。
+
+交付证据：PR #149 https://github.com/forfreek/tgbox/pull/149 ，源码8f0d64e。独立工作树保留原视觉#148边界。
