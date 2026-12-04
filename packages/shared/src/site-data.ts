@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { ActivityTier, EntryKind } from "./domain.ts";
-import { entryProductKinds, FriendLink, ProductKind } from "./settings.ts";
+import { BannerTranslations, entryProductKinds, FriendLink, ProductKind } from "./settings.ts";
 
 /**
  * Snapshot contract: produced by @tgbox/snapshot at build time, consumed by apps/web.
@@ -132,6 +132,7 @@ export type AnnouncementView = z.infer<typeof AnnouncementView>;
 
 /** A paid home banner that is live at build time. */
 export const PromoView = z.object({
+  translations: BannerTranslations.optional(),
   id: z.string(),
   title: z.string(),
   subtitle: z.string(),

@@ -76,6 +76,7 @@ export {
   rejectOrder,
   runPromotionMaintenance,
   setPlacementSlots,
+  updateBannerTranslations,
   upsertProduct,
 } from "./promotions.ts";
 export { publishEntryToChannel } from "./publish.ts";

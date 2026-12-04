@@ -308,3 +308,21 @@ export async function extendPromotionRow(db: Db, id: number, ms: number) {
     .run();
   return result.meta.changes > 0;
 }
+
+export async function setPromotionBannerTranslations(
+  db: Db,
+  id: number,
+  translations: BannerContent["translations"],
+  now: number,
+) {
+  const current = await getPromotion(db, id);
+  if (current?.kind !== "banner" || !current.banner) return false;
+  const result = await db
+    .update(promotions)
+    .set({
+      banner: sql`json_set(${promotions.banner}, '$.translations', json(${JSON.stringify(translations ?? {})}))`,
+    })
+    .where(and(eq(promotions.id, id), gt(promotions.endsAt, now)))
+    .run();
+  return result.meta.changes > 0;
+}

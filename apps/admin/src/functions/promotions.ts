@@ -5,10 +5,12 @@ import {
   endPromotion,
   extendPromotion,
   setPlacementSlots,
+  updateBannerTranslations,
   upsertProduct,
 } from "@tgbox/core";
 import { countActivePromotions, countPaidOrders, listProducts } from "@tgbox/db";
-import { isEntryProduct, type OrderStatus, ProductKind } from "@tgbox/shared";
+import { BannerTranslations, isEntryProduct, type OrderStatus, ProductKind } from "@tgbox/shared";
+import { z } from "zod";
 import { queryKeys } from "@/lib/query-keys.ts";
 import { ClickHistoryInput, loadActivePromotions, loadClickHistory } from "@/server/clicks.ts";
 import { adminMiddleware } from "@/server/middleware.ts";
@@ -169,4 +171,13 @@ export const $setPlacementSlots = createServerFn({ method: "POST" })
   .inputValidator(PlacementSlotsInput)
   .handler(({ data, context }) =>
     setPlacementSlots(context.core, { ...data, actor: context.auth.actor }),
+  );
+
+export const $updateBannerTranslations = createServerFn({ method: "POST" })
+  .middleware([adminMiddleware])
+  .inputValidator(
+    z.object({ promotionId: z.number().int().positive(), translations: BannerTranslations }),
+  )
+  .handler(({ data, context }) =>
+    updateBannerTranslations(context.core, { ...data, actor: context.auth.actor }),
   );

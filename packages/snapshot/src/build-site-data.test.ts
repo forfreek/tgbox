@@ -299,7 +299,15 @@ describe("buildSiteData", () => {
     const now = fixtureNow.getTime();
     const db = new DatabaseSync(dbPath);
     const banner = (title: string, imageUrl?: string) =>
-      JSON.stringify({ title, subtitle: "副标题", href: "https://t.me/techdaily", imageUrl });
+      JSON.stringify({
+        title,
+        subtitle: "副标题",
+        href: "https://t.me/techdaily",
+        imageUrl,
+        ...(title === "后开始"
+          ? { translations: { en: { title: "English sponsor", subtitle: "English description" } } }
+          : {}),
+      });
     db.prepare("INSERT INTO settings (key, value, updated_at) VALUES ('site', ?, 0)").run(
       JSON.stringify({
         announcement: { enabled: true, zh: "公告", en: "Notice", href: null },
@@ -352,6 +360,7 @@ describe("buildSiteData", () => {
       {
         id: "1",
         title: "后开始",
+        translations: { en: { title: "English sponsor", subtitle: "English description" } },
         subtitle: "副标题",
         href: "https://t.me/techdaily",
         imageUrl: "https://media.example.com/promos/1.jpg",

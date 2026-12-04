@@ -37,6 +37,7 @@ export const auditActionLabels: Record<AuditAction, string> = {
   "promotion.start": "推广上线",
   "promotion.end": "结束推广",
   "promotion.extend": "延长推广",
+  "promotion.translations": "修改横幅三语文案",
   "promotion.expire": "推广到期",
   "user.message": "私信用户",
   "broadcast.create": "发起群发",

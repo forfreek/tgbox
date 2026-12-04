@@ -102,3 +102,33 @@ test("loadOrders names products, counts clicks and keeps provider ids on the ser
     total: 2,
   });
 });
+
+test("manual banner input preserves translations and rejects incomplete or oversized copy", async () => {
+  const { ManualPromotionInput } = await import("./promotions.ts");
+  const input = {
+    kind: "banner",
+    days: 7,
+    banner: {
+      title: "简体",
+      subtitle: "原文",
+      href: "https://example.com",
+      translations: { en: { title: "English", subtitle: "Details" } },
+    },
+  };
+  expect(ManualPromotionInput.parse(input)).toEqual(input);
+  expect(
+    ManualPromotionInput.safeParse({
+      ...input,
+      banner: { ...input.banner, translations: { en: { title: "Incomplete", subtitle: "" } } },
+    }).success,
+  ).toBe(false);
+  expect(
+    ManualPromotionInput.safeParse({
+      ...input,
+      banner: {
+        ...input.banner,
+        translations: { en: { title: "x".repeat(61), subtitle: "Details" } },
+      },
+    }).success,
+  ).toBe(false);
+});

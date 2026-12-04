@@ -16,7 +16,7 @@ const { locale } = Astro.props;
 const strings = homeUi(locale);
 const { entry, adSlot } = ui(locale);
 const data = getSiteData();
-const items = promoSlots(data.promos, bannerSlots(data), 2, data.showAdSlots);
+const items = promoSlots(data.promos, bannerSlots(data), 2, data.showAdSlots, locale);
 // A lineup with real banners uses the dense card grid, while an all-placeholder lineup stays in
 // the calmer 2-up row so unsold space never outshines paid space.
 const hasPaid = items.some((promo) => promo.type === "paid");
@@ -62,7 +62,7 @@ const slotLine = adSlotLine(data, "banner", adSlot);
       <ul
         class:list={[
           "grid gap-3 sm:gap-4",
-          hasPaid ? "grid-cols-2 lg:grid-cols-5" : "grid-cols-1 sm:grid-cols-2",
+          hasPaid ? "grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-5" : "grid-cols-1 sm:grid-cols-2",
         ]}
       >
         {items.map((promo, index) => (
@@ -70,7 +70,7 @@ const slotLine = adSlotLine(data, "banner", adSlot);
             data-reveal
             class:list={[
               "min-w-0",
-              hasPaid && index === items.length - 1 && items.length % 2 === 1 && "home-promo-wide col-span-2 lg:col-span-1",
+              hasPaid && index === items.length - 1 && items.length % 2 === 1 && "home-promo-wide min-[480px]:col-span-2 lg:col-span-1",
             ]}
           >
             {promo.type === "paid" ? (
@@ -82,7 +82,7 @@ const slotLine = adSlotLine(data, "banner", adSlot);
                 rel="sponsored noopener"
                 target="_blank"
                 data-promo-image={promo.imageUrl ?? undefined}
-                class="home-promo group relative flex aspect-[16/10] flex-col justify-end overflow-hidden rounded-2xl p-3 text-white shadow-card outline-none focus-visible:ring-4 focus-visible:ring-outline/50 sm:p-4"
+                class="home-promo group relative flex min-w-0 min-h-40 min-[480px]:min-h-0 min-[480px]:aspect-[16/10] flex-col justify-end overflow-hidden rounded-2xl p-3 text-white shadow-card outline-none focus-visible:ring-4 focus-visible:ring-outline/50 sm:p-4"
                 style={`background:${promo.background}`}
               >
                 {/* The decorative megaphone is for gradient-only cards; an image fills the card itself. */}
@@ -98,7 +98,7 @@ const slotLine = adSlotLine(data, "banner", adSlot);
                 <span class="relative line-clamp-2 text-[0.95rem] leading-tight font-bold [overflow-wrap:anywhere] drop-shadow-sm sm:text-lg" dir="auto">
                   {promo.title}
                 </span>
-                <span class="relative mt-0.5 truncate text-xs text-white/85 sm:text-[0.8rem]" dir="auto">
+                <span class="relative mt-0.5 line-clamp-2 [overflow-wrap:anywhere] text-xs text-white/85 sm:text-[0.8rem]" dir="auto">
                   {promo.subtitle}
                 </span>
               </a>
@@ -133,7 +133,7 @@ const slotLine = adSlotLine(data, "banner", adSlot);
 
 <style>
 /* The odd last card spans both mobile columns; keep it banner-height instead of doubling. */
-@media (width < 64rem) {
+@media (480px <= width < 64rem) {
   .home-promo-wide :is(.home-promo, .ad-slot) {
     aspect-ratio: 32 / 9;
   }

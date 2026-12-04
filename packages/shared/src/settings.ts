@@ -204,9 +204,21 @@ export type PaymentCurrency = z.infer<typeof PaymentCurrency>;
 
 /**
  * Brand-ad content: a home banner card, or the announcement bar (title + subtitle, no image). Users
- * write one language; both locales show the same content.
+ * may add translations; missing translations fall back to the original copy.
  */
+export const BannerTranslations = z.object({
+  "zh-hant": z
+    .object({ title: z.string().trim().min(1).max(20), subtitle: z.string().trim().min(1).max(40) })
+    .optional(),
+  en: z
+    .object({
+      title: z.string().trim().min(1).max(60),
+      subtitle: z.string().trim().min(1).max(120),
+    })
+    .optional(),
+});
 export const BannerContent = z.object({
+  translations: BannerTranslations.optional(),
   title: z.string().trim().min(1).max(20),
   subtitle: z.string().trim().min(1).max(40),
   /** https:// URL (t.me links included). */

@@ -1,6 +1,6 @@
 import { type Actor, approveAdOrder, type CoreContext, rejectOrder } from "@tgbox/core";
 import { listOrders, listProducts } from "@tgbox/db";
-import { entryProductKinds, OrderStatus, ProductKind } from "@tgbox/shared";
+import { BannerContent, entryProductKinds, OrderStatus, ProductKind } from "@tgbox/shared";
 import { z } from "zod";
 import { clicksByOrder } from "./clicks.ts";
 
@@ -73,11 +73,7 @@ export const ManualPromotionInput = z.discriminatedUnion("kind", [
   z.object({
     kind: z.enum(["banner", "announcement"]),
     days: z.number().int().min(1).max(365),
-    banner: z.object({
-      title: z.string().max(100),
-      subtitle: z.string().max(100),
-      href: z.string().max(300),
-    }),
+    banner: BannerContent,
   }),
 ]);
 

@@ -38,6 +38,7 @@ export const auditActions = [
   "promotion.start",
   "promotion.end",
   "promotion.extend",
+  "promotion.translations",
   "promotion.expire",
   "user.message",
   "broadcast.create",

@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import type { BannerContent } from "@tgbox/shared";
 import { isEntryProduct, type ProductKind } from "@tgbox/shared";
 import { PlusIcon } from "lucide-react";
 import { motion } from "motion/react";
@@ -18,6 +19,7 @@ import { toastManager } from "@/components/coss/ui/toast.tsx";
 import { Field } from "@/features/settings/fields.tsx";
 import { $createManualPromotion } from "@/functions/promotions.ts";
 import { invalidate } from "@/lib/query-keys.ts";
+import { BannerTranslationsFields } from "./banner-translations.tsx";
 import { BannerPreview } from "./content.tsx";
 import { productKindOptions, promotionErrorText } from "./labels.ts";
 
@@ -25,7 +27,7 @@ type ManualForm = {
   kind: ProductKind;
   days: number;
   username: string;
-  banner: { title: string; subtitle: string; href: string };
+  banner: BannerContent;
 };
 
 const empty: ManualForm = {
@@ -81,7 +83,10 @@ export function ManualTab({ onCreated }: { onCreated: () => void }) {
     banner.title.trim().length <= 20 &&
     banner.subtitle.trim().length > 0 &&
     banner.subtitle.trim().length <= 40 &&
-    banner.href.trim().startsWith("https://");
+    banner.href.trim().startsWith("https://") &&
+    Object.values(banner.translations ?? {}).every(
+      (copy) => !copy || (copy.title.trim() && copy.subtitle.trim()),
+    );
   const daysValid = Number.isInteger(form.days) && form.days >= 1 && form.days <= 365;
   const forEntry = isEntryProduct(form.kind);
   const valid = daysValid && (forEntry ? form.username.trim() !== "" : bannerValid);
@@ -141,7 +146,7 @@ export function ManualTab({ onCreated }: { onCreated: () => void }) {
             <>
               <div className="grid gap-5 sm:grid-cols-2">
                 <Field
-                  label="标题"
+                  label="简体标题"
                   htmlFor="manual-title"
                   hint={`${banner.title.trim().length} / 20`}
                 >
@@ -153,7 +158,7 @@ export function ManualTab({ onCreated }: { onCreated: () => void }) {
                   />
                 </Field>
                 <Field
-                  label="副标题"
+                  label="简体副标题"
                   htmlFor="manual-subtitle"
                   hint={`${banner.subtitle.trim().length} / 40`}
                 >
@@ -165,6 +170,12 @@ export function ManualTab({ onCreated }: { onCreated: () => void }) {
                   />
                 </Field>
               </div>
+              {form.kind === "banner" && (
+                <BannerTranslationsFields
+                  value={banner.translations}
+                  onChange={(translations) => setBanner({ translations })}
+                />
+              )}
               <Field label="链接" htmlFor="manual-href" hint="https:// 地址，t.me 链接也可以。">
                 <Input
                   id="manual-href"
