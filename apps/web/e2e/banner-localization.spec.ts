@@ -31,6 +31,10 @@ for (const width of [360, 390, 768, 1440]) {
           expect(bounds?.x).toBeGreaterThanOrEqual(0);
           expect((bounds?.x ?? 0) + (bounds?.width ?? 0)).toBeLessThanOrEqual(width);
         }
+        if (route === "/" && width < 480) {
+          expect(boxes[0]?.y).toBe(boxes[1]?.y);
+          expect(boxes[0]?.height).toBeLessThan(140);
+        }
         for (let i = 1; i < boxes.length; i++) {
           const prev = boxes[i - 1],
             next = boxes[i];
