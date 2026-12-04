@@ -3,3 +3,10 @@
 ## 详情页三语开场
 
 2026-11-25 确认开场由 `apps/web/src/lib/seo.ts` 的 `entrySummary` 和 `apps/web/src/i18n/ui-seo.ts` 拼装，详情页正文及 meta description 共用，和收录时保存的 Telegram 原简介、人工稿与 AI 摘要分开。变更在 Web 构建时对既有条目生效。英文用句号连接标识和事实，繁中继续由现有构建转换。检查入口为 `apps/web/src/lib/seo.test.ts` 与 `apps/web/test/build.test.ts`，AI 摘要显示兼容由 `apps/web/test/ai-summary-build.test.ts` 覆盖。
+
+
+## 首页三语介绍更新（2026-12-04）
+
+文案来源为本次用户提供的简中、英文和繁中原文；「搜寻」按用户要求改成「搜尋」。入口 apps/web/src/i18n/ui-home.ts，HomeHero.astro 读取 homeUi(locale).lead。仅为用户确认文案替换，不将本次工作视为运营机制或质量承诺的独立审计。
+
+验证进展：Web类型检查362文件0错误0警告、1条既存keyCode提示；三语构建HTML完整文案核对通过（繁体现有转换将平台转为平臺）。首次构建93/94通过，旧繁体文案断言已同步；第二次93/94通过，补齐toHant转换预期后正在最终重跑。Biome无错误，构建测试文件有既存非空断言提示。未进行浏览器视觉点验或生产部署。

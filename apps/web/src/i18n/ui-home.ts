@@ -2,7 +2,7 @@ import type { EntryKind, SiteLocale } from "@tgbox/shared";
 
 const zh = {
   heading: "查找 Telegram 频道、群组和机器人",
-  lead: "按关键词搜索，或按分类和标签浏览。查看公开简介、可用的成员资料及部分频道的消息预览，再前往 Telegram 核对内容与使用条件。",
+  lead: "TG搜索是一个中文 Telegram（电报）资源搜索与导航平台，提供精选的群组、频道和机器人目录。通过高效的搜索引擎与分类导航，帮助用户快速发现优质资源。结合自动化检测与人工审核机制，持续清理失效资源，确保收录内容的质量与可用性。",
   searchPlaceholder: "搜索 Telegram 频道、群组、机器人…",
   hotCategories: "按分类浏览",
   sponsored: "赞助商推广",
@@ -24,7 +24,7 @@ const zh = {
 
 const en: typeof zh = {
   heading: "Find public Telegram channels, groups and bots",
-  lead: "Search by keyword or browse by topic and tag. Check public profiles, available member data and posts from selected channels, then open Telegram to review the content and usage conditions.",
+  lead: "TGSearch is a Telegram search engine and resource directory featuring curated groups, channels, and bots. Discover relevant Telegram resources through efficient search and organized categories. Automated availability checks and human moderation help maintain a reliable, high-quality directory.",
   searchPlaceholder: "Search Telegram channels, groups and bots…",
   hotCategories: "Browse by category",
   sponsored: "Sponsored",
@@ -50,7 +50,7 @@ const zhHant: typeof zh = {
   sponsored: "贊助商推廣",
   dismissPromos: "隱藏推廣",
   heading: "尋找 Telegram 頻道、群組與機器人",
-  lead: "輸入關鍵字搜尋，或依主題和標籤探索。先查看公開簡介、可用的成員資料及部分頻道的貼文預覽，再前往 Telegram 了解內容與使用規範。",
+  lead: "TG搜尋是專為 Telegram 打造的資源搜尋與導覽平台，提供精選群組、頻道及機器人目錄。透過快速搜尋與分類瀏覽，輕鬆探索各類優質資源。結合自動化檢測與人工審核機制，定期清除失效連結，維護收錄資源的品質與可用性。",
   searchPlaceholder: "搜尋頻道、群組或機器人…",
   hotCategories: "依分類瀏覽",
   latest: "最新收錄",
