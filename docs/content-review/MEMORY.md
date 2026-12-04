@@ -19,3 +19,5 @@
 短介绍新增Web专用footer.tagline，避免改动shared site.tagline影响SEO标题回退。繁体使用专属zhHant.footer覆盖，采用彙整、關鍵字、經營者、合作刊登、與我們聯絡等自然表达；英文按Find/Search/Browse任务表达，不逐词翻译中文。原收录机器人动态链接及邮箱保持。源码入口ui.ts及Footer.astro。
 
 本地验证：Web类型362文件0错误0警告、1条既存keyCode提示；三语生成HTML页脚文案及机器人/邮箱链接核对通过。Biome无错误，既存非空断言提示1条。完整94项构建回归仍运行中，浏览器视觉未点验。
+
+最终交付（2026-12-04）：草稿PR #152 https://github.com/forfreek/tgbox/pull/152 ，代码633c7da；94/94完整构建回归通过，类型及三语HTML/联系链接核对通过。源码差异复核完成，未合并部署、未浏览器视觉点验。下一步按用户授权处理发布。
