@@ -96,3 +96,8 @@ liveness/snapshot移除预览重定向判死路径；已有资源占位页unknow
 
 
 2026-12-05 已提交独立草稿 [PR #153](https://github.com/forfreek/tgbox/pull/153)，base=main 8e3fe7e，源码 c4f85e8；分支 codex/health-source-logs。上述待登记由本段取代。本地验证结果见 STATE/SOURCE-DIAGNOSTICS；Linux CI 按最新 PR 头核验。尚未合并部署，原始两次抓取失败根因仍待新诊断观察。
+
+
+## 2026-12-05 发布核对补齐 Web 持久日志
+
+用户已授权触发部署，#153 合入 main7357ac0。发布前 Cloudflare settings 读回发现 Bot/Admin observability 已启用且100%采样，Web 无 observability 配置；原文“复用现有日志且配置保持”不适用于 Web。为确保网站提交路径的诊断可查询，补 apps/web/wrangler.jsonc observability.enabled=true，使用默认全量采样；不启用 traces，不新增资源，不改绑定/变量/配额/退避。单独配置修补PR待登记。原#153实现和验证保持，发布流程和版本在 SOURCE-DIAGNOSTICS-RELEASE.md 收尾。

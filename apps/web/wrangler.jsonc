@@ -4,6 +4,7 @@
   "main": "@astrojs/cloudflare/entrypoints/server",
   "compatibility_date": "2026-09-15",
   "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
   // Public site. workers.dev stays off; both hostnames reach this Worker.
   "workers_dev": false,
   "routes": [
