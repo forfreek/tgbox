@@ -6,7 +6,7 @@ import { type SiteLocale, t } from "@tgbox/shared";
 import { localizePath } from "@/i18n/locale.ts";
 import { ui } from "@/i18n/ui.ts";
 import { fill } from "@/lib/format.ts";
-import { botLinksUrl, botUrl, botUsername, licence, repoUrl } from "@/lib/site.ts";
+import { botLinksUrl, botUrl, botUsername, licence, upstreamRepoUrl } from "@/lib/site.ts";
 import { getSiteData } from "@/lib/site-data.ts";
 import LangSwitch from "./LangSwitch.astro";
 import Logo from "./Logo.astro";
@@ -170,7 +170,7 @@ const chip =
       <p class="flex flex-wrap items-center gap-x-3 gap-y-1">
         <span>© {year} {t(locale, "site.title")}. {strings.footer.rights}</span>
         <a
-          href={repoUrl}
+          href={upstreamRepoUrl}
           rel="noopener"
           target="_blank"
           class="inline-flex items-center gap-1 transition-colors hover:text-primary"

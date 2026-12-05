@@ -342,3 +342,5 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 2026-12-05 来源诊断日志#153/#154已合并发布，main3c0bc94；Bot/Admin/Web100%切换且绑定/变量/AI配额保持，Web持久日志补启用并真实读回成功。最新恢复 C:/Users/123/.codex/worktrees/health-source-logs/tgbox（codex/health-source-logs-release-records）docs/health-check/STATE.md、SOURCE-DIAGNOSTICS-RELEASE.md。6项HTTP检查和最终main CI/三端发布通过；自然失败及恢复字段仍待事件验证。
 
 2026-12-05 来源诊断日志发布记录草稿PR #155 https://github.com/forfreek/tgbox/pull/155 ，恢复上述工作树SOURCE-DIAGNOSTICS-RELEASE.md。#153/#154已发布，记录PR仅文档不部署。
+
+2026-12-05 导航维护：见 [状态](source-link/STATE.md) 与 [记录](source-link/MEMORY.md)。
