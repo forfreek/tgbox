@@ -102,3 +102,10 @@
 ## 2026-12-05 发布核对补齐 Web 持久日志
 
 用户已授权触发部署，#153 合入 main7357ac0。发布前 Cloudflare settings 读回发现 Bot/Admin observability 已启用且100%采样，Web 无 observability 配置；原文“复用现有日志且配置保持”不适用于 Web。为确保网站提交路径的诊断可查询，补 apps/web/wrangler.jsonc observability.enabled=true，使用默认全量采样；不启用 traces，不新增资源，不改绑定/变量/配额/退避。单独配置修补PR待登记。原#153实现和验证保持，发布流程和版本在 SOURCE-DIAGNOSTICS-RELEASE.md 收尾。
+
+
+## 2026-12-05 来源诊断日志发布完成
+
+用户授权触发部署后，#153/#154已合入main3c0bc94；Bot38fe88ed/Admin5341d02f/Web80d3e768均100%流量，最终main CI47503301602与Web47503301657、Admin47502857006、Bot47503134777均成功。三端代码含故障/恢复日志，6项HTTP检查通过，Web真实health请求持久日志可查；绑定/变量、Bot调度和AI设置配额保持。新Bot真实Cron在既有来源冷却下正常延期，没有提前解除退避。
+
+恢复 C:/Users/123/.codex/worktrees/health-source-logs/tgbox，记录分支codex/health-source-logs-release-records；详见 [SOURCE-DIAGNOSTICS-RELEASE](SOURCE-DIAGNOSTICS-RELEASE.md)。原未部署和Web配置保持描述由本次发布核对取代。完整自然失败/恢复日志字段待真实事件观察，历史抓取故障具体原因仍未确认。记录PR待登记，仅文档不部署。
