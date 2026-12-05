@@ -122,6 +122,7 @@ const paidPromo = {
   sponsored: true as const,
 };
 const repoUrl = "https://github.com/forfreek/tgbox";
+const upstreamRepoUrl = "https://github.com/TGrpg/tgbox";
 // techdaily's own content was last edited well after it was listed, so its sitemap lastmod
 // has to differ from both its listing date and the snapshot's build time.
 const techdailyUpdatedAt = "2026-08-28T00:00:00.000Z";
@@ -686,8 +687,10 @@ describe("site build from snapshot data", () => {
     ] as const) {
       const footer = html(route).split("<footer")[1]?.split("</footer>")[0] ?? "";
       expect(footer, route).toMatch(
-        new RegExp(`<a[^>]*href="${repoUrl}"[^>]*rel="noopener"[^>]*>[\\s\\S]*?${label}`),
+        new RegExp(`<a[^>]*href="${upstreamRepoUrl}"[^>]*rel="noopener"[^>]*>[\\s\\S]*?${label}`),
       );
+      const header = html(route).split("<header")[1]?.split("</header>")[0] ?? "";
+      expect(header, route).toContain(`href="${upstreamRepoUrl}"`);
       expect(footer, route).toContain(licence);
       expect(footer, route).not.toContain("awesome-telegram");
       expect(footer, route).not.toContain("GitHub 资源合集");
@@ -787,7 +790,7 @@ describe("site build from snapshot data", () => {
     expect(page).not.toMatch(/href="\/channel\//);
     expect(page).toContain("/pagefind/zh-hant");
     // External links keep their exact bytes.
-    expect(page).toContain(`href="${repoUrl}"`);
+    expect(page).toContain(`href="${upstreamRepoUrl}"`);
     // Every zh page has a Traditional copy; guides read the zh articles.
     for (const route of ["zh-hant", "zh-hant/channel", "zh-hant/tags", "zh-hant/links"]) {
       expect(existsSync(path.join(client, route, "index.html")), route).toBe(true);
