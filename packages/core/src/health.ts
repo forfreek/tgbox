@@ -10,8 +10,13 @@ import {
   recordIdentityReview,
   unverifiedHealth,
 } from "@tgbox/db";
-import { FunctionCheck, type HealthSourceResult, IdentityReview } from "@tgbox/shared";
-import { type EntrySnapshot, fetchEntrySnapshot, type SnapshotOptions } from "@tgbox/telegram";
+import { FunctionCheck, IdentityReview, nextHealthSource } from "@tgbox/shared";
+import {
+  type EntrySnapshot,
+  fetchEntrySnapshot,
+  type SnapshotOptions,
+  type SnapshotSourceResult,
+} from "@tgbox/telegram";
 import type { Actor, CoreContext } from "./context.ts";
 
 export const healthResultRank = {
@@ -21,7 +26,7 @@ export const healthResultRank = {
   server_error: 1,
   rate_limited: 2,
 };
-export type SourceResults = Partial<Record<HealthSource, HealthSourceResult>>;
+export type SourceResults = Partial<Record<HealthSource, SnapshotSourceResult>>;
 export function mergeSourceResults(target: SourceResults, observed: SourceResults) {
   for (const source of ["tme_profile", "tme_preview"] as const) {
     const next = observed[source],
@@ -36,10 +41,40 @@ export function mergeSourceResults(target: SourceResults, observed: SourceResult
       target[source] = next;
   }
 }
+export type HealthTrigger =
+  | "bot_submit"
+  | "submission"
+  | "submission_approve"
+  | "admin_preview"
+  | "admin_add"
+  | "admin_refresh"
+  | "review_preview"
+  | "cron_refresh"
+  | "cron_avatar"
+  | "interactive";
+export function sourceFailureLogger(
+  trigger: HealthTrigger,
+): NonNullable<SnapshotOptions["onSourceResult"]> {
+  return (source, result) => {
+    if (result.outcome === "parsed") return;
+    console.warn({
+      event: "health_source_failure",
+      subject: `health_source_v1:${source}`,
+      source,
+      trigger,
+      observedAt: result.at,
+      outcome: result.outcome,
+      retryAfterMs: result.retryAfterMs ?? null,
+      parserVersion: "tme-profile-v2",
+      ...result.diagnostic,
+    });
+  };
+}
 export async function saveSourceResults(
   ctx: Pick<CoreContext, "db">,
   controls: Awaited<ReturnType<typeof readHealthSources>>,
   results: SourceResults,
+  trigger: HealthTrigger = "interactive",
 ) {
   let subrequests = 0;
   for (const source of ["tme_profile", "tme_preview"] as const) {
@@ -47,6 +82,34 @@ export async function saveSourceResults(
     if (result) {
       const saved = await recordHealthSource(ctx.db, source, controls[source], result);
       subrequests += saved.subrequests;
+      if (saved.accepted && result.outcome === "parsed" && controls[source].state.failures > 0) {
+        console.info({
+          event: "health_source_recovered",
+          subject: `health_source_v1:${source}`,
+          eventId: `health_source_v1:${source}:${result.at}:accessible`,
+          source,
+          trigger,
+          observedAt: result.at,
+          previousFailures: controls[source].state.failures,
+          previousFailureAt: controls[source].state.lastObservedAt,
+          notBefore: 0,
+          ...result.diagnostic,
+        });
+      }
+      if (result.outcome !== "parsed") {
+        const next = nextHealthSource(controls[source].state, result);
+        console.info({
+          event: "health_source_backoff",
+          subject: `health_source_v1:${source}`,
+          source,
+          trigger,
+          observedAt: result.at,
+          checkId: result.diagnostic?.checkId,
+          accepted: saved.accepted,
+          proposedFailures: next.failures,
+          proposedNotBefore: next.notBefore,
+        });
+      }
     }
   }
   return subrequests;
@@ -55,11 +118,14 @@ export async function saveSourceResults(
 export async function fetchResourceSnapshot(
   ctx: CoreContext,
   username: string,
-  options: Omit<SnapshotOptions, "fetch" | "now" | "cooldowns">,
+  options: Omit<SnapshotOptions, "fetch" | "now" | "cooldowns" | "onSourceResult"> & {
+    trigger?: HealthTrigger;
+  },
 ) {
   const controls = await readHealthSources(ctx.db);
   const snapshot = await fetchEntrySnapshot(username, {
     ...options,
+    onSourceResult: sourceFailureLogger(options.trigger ?? "interactive"),
     fetch: ctx.fetch,
     now: new Date(ctx.now()),
     cooldowns: {
@@ -67,7 +133,7 @@ export async function fetchResourceSnapshot(
       tme_preview: controls.tme_preview.state.notBefore,
     },
   });
-  await saveSourceResults(ctx, controls, snapshot.sourceResults);
+  await saveSourceResults(ctx, controls, snapshot.sourceResults, options.trigger);
   return snapshot;
 }
 export async function saveEntryObservation(

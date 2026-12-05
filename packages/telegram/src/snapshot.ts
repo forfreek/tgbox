@@ -20,12 +20,25 @@ const USER_AGENT =
 const TIMEOUT_MS = 8_000;
 type Fetch = (input: string, init?: RequestInit) => Promise<Response>;
 type Source = "tme_profile" | "tme_preview";
+export type SourceDiagnostic = {
+  checkId: string;
+  requestStartedAt: number;
+  target: string;
+  requestKind: "profile" | "preview" | "first_post";
+  httpStatus: number | null;
+  phase: "fetch" | "body";
+  durationMs: number;
+  errorName: "TimeoutError" | "AbortError" | "TypeError" | "Error" | null;
+  errorCode: string | null;
+};
+export type SnapshotSourceResult = HealthSourceResult & { diagnostic?: SourceDiagnostic };
 export type SnapshotOptions = {
   fetch: Fetch;
   now: Date;
   knownKind: EntryKind | null;
   needCreatedAt: boolean;
   purpose?: "full" | "avatar";
+  onSourceResult?: (source: Source, result: SnapshotSourceResult) => void;
   cooldowns?: Partial<Record<Source, number>>;
 };
 export type EntrySnapshot = {
@@ -39,7 +52,7 @@ export type EntrySnapshot = {
   subrequests: number;
   rateLimited: boolean;
   health: HealthObservation | null;
-  sourceResults: Partial<Record<Source, HealthSourceResult>>;
+  sourceResults: Partial<Record<Source, SnapshotSourceResult>>;
   deferredUntil: number | null;
 };
 type Page = {
@@ -56,7 +69,20 @@ export async function fetchEntrySnapshot(
   const at = options.now.getTime();
   let subrequests = 0;
   let rateLimited = false;
-  async function get(path: string): Promise<Page> {
+  let diagnostic: SourceDiagnostic;
+  async function get(path: string, requestKind: SourceDiagnostic["requestKind"]): Promise<Page> {
+    const started = Date.now();
+    diagnostic = {
+      checkId: crypto.randomUUID(),
+      requestStartedAt: started,
+      target: username.toLowerCase(),
+      requestKind,
+      httpStatus: null,
+      phase: "fetch",
+      durationMs: 0,
+      errorName: null,
+      errorCode: null,
+    };
     subrequests++;
     try {
       const res = await options.fetch(`https://t.me${path}`, {
@@ -64,6 +90,7 @@ export async function fetchEntrySnapshot(
         redirect: "manual",
         signal: AbortSignal.timeout(TIMEOUT_MS),
       });
+      diagnostic.httpStatus = res.status;
       if (res.status === 429) rateLimited = true;
       const redirected = res.status >= 300 && res.status < 400;
       const header = res.headers.get("retry-after");
@@ -75,6 +102,7 @@ export async function fetchEntrySnapshot(
             : Math.max(0, Date.parse(header) - at);
       const retryAfterMs =
         delay !== undefined && Number.isSafeInteger(delay) && delay >= 0 ? delay : undefined;
+      if (!redirected) diagnostic.phase = "body";
       return {
         status: res.status,
         html: redirected ? "" : await res.text(),
@@ -85,8 +113,34 @@ export async function fetchEntrySnapshot(
             : undefined,
         retryAfterMs,
       };
-    } catch {
+    } catch (error) {
+      // No arbitrary messages, stacks, URLs, response bodies or headers enter diagnostics.
+      const name = error instanceof Error || error instanceof DOMException ? error.name : "Error";
+      diagnostic.errorName =
+        name === "TimeoutError" || name === "AbortError" || name === "TypeError" ? name : "Error";
+      const cause = error instanceof Error ? error.cause : null;
+      const code =
+        error && typeof error === "object" && "code" in error
+          ? error.code
+          : cause && typeof cause === "object" && "code" in cause
+            ? cause.code
+            : null;
+      diagnostic.errorCode =
+        typeof code === "string" &&
+        [
+          "ECONNRESET",
+          "ECONNREFUSED",
+          "ETIMEDOUT",
+          "ENOTFOUND",
+          "EAI_AGAIN",
+          "UND_ERR_CONNECT_TIMEOUT",
+          "UND_ERR_SOCKET",
+        ].includes(code)
+          ? code
+          : null;
       return null;
+    } finally {
+      diagnostic.durationMs = Math.max(0, Date.now() - started);
     }
   }
   const snapshot: EntrySnapshot = {
@@ -107,7 +161,7 @@ export async function fetchEntrySnapshot(
     snapshot.deferredUntil = options.cooldowns?.tme_profile ?? null;
     return snapshot;
   }
-  const profilePage = await get(`/${username}`);
+  const profilePage = await get(`/${username}`, "profile");
   if (profilePage?.status === 200 && !profilePage.redirected)
     snapshot.profile = parseProfile(profilePage.html, username);
   const verdict = classifyLiveness({
@@ -115,20 +169,26 @@ export async function fetchEntrySnapshot(
     previousKind: options.knownKind,
   });
   const shape = snapshot.profile?.pageShape ?? null;
-  const sourceResult = (page: Page, malformed = false): HealthSourceResult => ({
-    at,
-    outcome: !page
-      ? "transport_error"
-      : page.status === 429
-        ? "rate_limited"
-        : page.status >= 500 || page.status === 403 || page.status === 401
-          ? "server_error"
-          : malformed
-            ? "parse_error"
-            : "parsed",
-    retryAfterMs: page?.retryAfterMs,
-  });
+  const sourceResult = (source: Source, page: Page, malformed = false): SnapshotSourceResult => {
+    const result: SnapshotSourceResult = {
+      at,
+      outcome: !page
+        ? "transport_error"
+        : page.status === 429
+          ? "rate_limited"
+          : page.status >= 500 || page.status === 403 || page.status === 401
+            ? "server_error"
+            : malformed
+              ? "parse_error"
+              : "parsed",
+      retryAfterMs: page?.retryAfterMs,
+      diagnostic: { ...diagnostic },
+    };
+    options.onSourceResult?.(source, result);
+    return result;
+  };
   snapshot.sourceResults.tme_profile = sourceResult(
+    "tme_profile",
     profilePage,
     profilePage?.status === 200 && shape === "malformed",
   );
@@ -136,12 +196,13 @@ export async function fetchEntrySnapshot(
   if (options.purpose !== "avatar" && verdict.liveness === "active" && verdict.kind === "channel") {
     if ((options.cooldowns?.tme_preview ?? 0) > at) previewUnavailable = true;
     else {
-      const preview = await get(`/s/${username}`);
+      const preview = await get(`/s/${username}`, "preview");
       const page = preview?.status === 200 ? parseChannelPage(preview.html) : null;
       const structured =
         page?.hasPreview ||
         (preview?.status === 200 && parseProfile(preview.html, username).pageShape !== "malformed");
       snapshot.sourceResults.tme_preview = sourceResult(
+        "tme_preview",
         preview,
         preview?.status === 200 && !structured,
       );
@@ -150,8 +211,8 @@ export async function fetchEntrySnapshot(
         snapshot.posts = page.posts;
         snapshot.activityTier = activityTier(page.posts, options.now);
         if (options.needCreatedAt) {
-          const first = await get(`/s/${username}/1`);
-          const firstResult = sourceResult(first);
+          const first = await get(`/s/${username}/1`, "first_post");
+          const firstResult = sourceResult("tme_preview", first);
           if (firstResult.outcome !== "parsed") snapshot.sourceResults.tme_preview = firstResult;
           if (first?.status === 200) snapshot.createdAt = parseCreatedAt(first.html);
         }
@@ -165,8 +226,8 @@ export async function fetchEntrySnapshot(
     options.needCreatedAt &&
     (options.cooldowns?.tme_preview ?? 0) <= at
   ) {
-    const first = await get(`/${username}/1?embed=1&mode=tme`);
-    snapshot.sourceResults.tme_preview = sourceResult(first);
+    const first = await get(`/${username}/1?embed=1&mode=tme`, "first_post");
+    snapshot.sourceResults.tme_preview = sourceResult("tme_preview", first);
     if (first?.status === 200) snapshot.createdAt = parseCreatedAt(first.html);
   }
   snapshot.liveness = verdict.liveness;
