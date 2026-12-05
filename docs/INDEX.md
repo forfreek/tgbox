@@ -333,3 +333,5 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 
 
 2026-12-05 来源故障诊断日志恢复入口 C:/Users/123/.codex/worktrees/health-source-logs/tgbox（codex/health-source-logs），先读 docs/health-check/STATE.md 与 SOURCE-DIAGNOSTICS.md。复用 Workers Logs 保留真实失败及恢复原因，无新增日志表/清理 Cron，原退避规则保持；独立草稿 PR 与实际验证结果在专题 STATE 登记，尚未部署。
+
+2026-12-05 来源故障诊断日志独立草稿 PR #153 https://github.com/forfreek/tgbox/pull/153 ，恢复 C:/Users/123/.codex/worktrees/health-source-logs/tgbox/docs/health-check/STATE.md、SOURCE-DIAGNOSTICS.md。Telegram108/core192/Bot196及刷新专项38、全仓类型11任务通过；远端CI按PR最新头核验，未合并部署。

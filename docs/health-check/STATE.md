@@ -120,3 +120,6 @@
 
 
 2026-12-05 最终本地检查：全仓 turbo typecheck 11/11任务通过，Web 362文件0错误/0警告（既有 keyCode 弃用提示1项）；最终 Telegram 108项、core诊断专项2项、Bot刷新专项38项通过。前述“类型检查正在收尾”由本段完成结果取代。
+
+
+2026-12-05 已提交独立草稿 [PR #153](https://github.com/forfreek/tgbox/pull/153)，base=main 8e3fe7e，源码 c4f85e8；分支 codex/health-source-logs。上述待登记由本段取代。本地验证结果见 STATE/SOURCE-DIAGNOSTICS；Linux CI 按最新 PR 头核验。尚未合并部署，原始两次抓取失败根因仍待新诊断观察。

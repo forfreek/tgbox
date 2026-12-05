@@ -93,3 +93,6 @@ liveness/snapshot移除预览重定向判死路径；已有资源占位页unknow
 ## 2026-12-05 来源故障诊断日志
 
 恢复入口 C:/Users/123/.codex/worktrees/health-source-logs/tgbox，codex/health-source-logs，独立草稿 PR 待登记。实现与查询说明见 [SOURCE-DIAGNOSTICS](SOURCE-DIAGNOSTICS.md)。复用 Workers Logs，记录每次失败、写入结果及成功恢复；无新增 D1 查询/表/迁移/清理任务，退避/预算/发布保护保持。既往两次异常具体错误未留存，不声称已查明或修复原始抓取原因。验证结果完成后追加；尚未合并部署。
+
+
+2026-12-05 已提交独立草稿 [PR #153](https://github.com/forfreek/tgbox/pull/153)，base=main 8e3fe7e，源码 c4f85e8；分支 codex/health-source-logs。上述待登记由本段取代。本地验证结果见 STATE/SOURCE-DIAGNOSTICS；Linux CI 按最新 PR 头核验。尚未合并部署，原始两次抓取失败根因仍待新诊断观察。
