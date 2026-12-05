@@ -343,4 +343,4 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 
 2026-12-05 来源诊断日志发布记录草稿PR #155 https://github.com/forfreek/tgbox/pull/155 ，恢复上述工作树SOURCE-DIAGNOSTICS-RELEASE.md。#153/#154已发布，记录PR仅文档不部署。
 
-2026-12-05 网站开源入口改为原始项目：见 [状态](source-link/STATE.md) 与 [变更依据及验证](source-link/MEMORY.md)。
+2026-12-05 导航维护：见 [状态](source-link/STATE.md) 与 [记录](source-link/MEMORY.md)。
