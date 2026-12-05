@@ -40,3 +40,6 @@ Workers 控制台 Query Builder 可按 event、subject、trigger、outcome、htt
 
 
 2026-12-05 最终本地检查：全仓 turbo typecheck 11/11任务通过，Web 362文件0错误/0警告（既有 keyCode 弃用提示1项）；最终 Telegram 108项、core诊断专项2项、Bot刷新专项38项通过。前述“类型检查正在收尾”由本段完成结果取代。
+
+
+2026-12-05 已授权发布，#153/#154已合并；Web原先无持久日志，已补启用。前述未部署和全部配置保持仅为实施快照，最终部署、配置保护和真实日志读回见 [SOURCE-DIAGNOSTICS-RELEASE](SOURCE-DIAGNOSTICS-RELEASE.md)。
