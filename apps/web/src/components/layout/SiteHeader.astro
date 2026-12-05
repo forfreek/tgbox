@@ -4,7 +4,7 @@ import BrandGithub from "@tabler/icons/outline/brand-github.svg";
 import { type SiteLocale, t } from "@tgbox/shared";
 import { localizePath } from "@/i18n/locale.ts";
 import { ui } from "@/i18n/ui.ts";
-import { repoUrl } from "@/lib/site.ts";
+import { upstreamRepoUrl } from "@/lib/site.ts";
 import LangSwitch from "./LangSwitch.astro";
 import Logo from "./Logo.astro";
 import { navItems } from "./nav-items.ts";
@@ -70,7 +70,7 @@ const sourceLabel = t(locale, "site.source");
         <span role="tooltip" class="tip">{randomLabel}</span>
       </a>
       <a
-        href={repoUrl}
+        href={upstreamRepoUrl}
         rel="noopener"
         target="_blank"
         aria-label={sourceLabel}
