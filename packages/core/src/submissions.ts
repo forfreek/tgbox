@@ -65,6 +65,7 @@ export async function submitEntry(
   const { username } = allowed;
 
   const snap = await fetchResourceSnapshot(ctx, username, {
+    trigger: "submission",
     knownKind: null,
     needCreatedAt: false,
   });
@@ -155,6 +156,7 @@ export async function approveSubmission(ctx: CoreContext, input: { id: number; a
 export async function listApprovedSubmission(ctx: CoreContext, submission: Submission) {
   const now = ctx.now();
   const snap = await fetchResourceSnapshot(ctx, submission.username, {
+    trigger: "submission_approve",
     knownKind: submission.kind,
     needCreatedAt: true,
   });

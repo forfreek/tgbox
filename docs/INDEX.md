@@ -330,3 +330,6 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 2026-12-04 首页三语介绍更新：独立工作树 C:/Users/123/tgbox-home-intro，分支 codex/home-intro；恢复 docs/content-review/STATE.md「首页三语介绍更新」段，文案入口 apps/web/src/i18n/ui-home.ts。
 
 2026-12-04 页脚三语文案本地化：C:/Users/123/tgbox-home-intro当前分支codex/footer-copy，恢复docs/content-review/STATE.md「页脚三语文案本地化」段。首页#151保留原分支边界。
+
+
+2026-12-05 来源故障诊断日志恢复入口 C:/Users/123/.codex/worktrees/health-source-logs/tgbox（codex/health-source-logs），先读 docs/health-check/STATE.md 与 SOURCE-DIAGNOSTICS.md。复用 Workers Logs 保留真实失败及恢复原因，无新增日志表/清理 Cron，原退避规则保持；独立草稿 PR 与实际验证结果在专题 STATE 登记，尚未部署。

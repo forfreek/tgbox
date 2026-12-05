@@ -129,6 +129,7 @@ export function createApp(env: BotEnv, deps: BotDeps): App {
       // Super admins skip the settings read.
       return superAdminIds.has(id) || (await settings()).bot.extraAdminIds.includes(id);
     },
-    snapshot: (username, options) => fetchResourceSnapshot(core, username, options),
+    snapshot: (username, options) =>
+      fetchResourceSnapshot(core, username, { ...options, trigger: "bot_submit" }),
   };
 }

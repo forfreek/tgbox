@@ -137,6 +137,7 @@ export async function listEntryManually(
 
   const now = ctx.now();
   const snap = await fetchResourceSnapshot(ctx, username, {
+    trigger: "admin_add",
     knownKind: null,
     needCreatedAt: true,
   });
@@ -197,6 +198,7 @@ export async function refreshEntryNow(
   const { entry } = row;
   const now = ctx.now();
   const snapshot = await fetchResourceSnapshot(ctx, entry.username, {
+    trigger: "admin_refresh",
     knownKind: entry.kind,
     needCreatedAt: entry.tgCreatedAt === null,
   });

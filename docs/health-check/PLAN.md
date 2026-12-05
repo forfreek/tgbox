@@ -88,3 +88,8 @@ liveness/snapshot移除预览重定向判死路径；已有资源占位页unknow
 ## 合并部署实际进度（2026-11-27）
 
 用户已授权并完成#84–#88合并与0027/Bot/Admin/Web生产发布，见RELEASE.md。阶段四开始生产验收，不把初始双通道点验等同完整扫描通过；阶段三历史修复/功能人工核验及阶段四旧列/枚举/函数清理保持未完成。
+
+
+## 2026-12-05 来源故障诊断日志
+
+恢复入口 C:/Users/123/.codex/worktrees/health-source-logs/tgbox，codex/health-source-logs，独立草稿 PR 待登记。实现与查询说明见 [SOURCE-DIAGNOSTICS](SOURCE-DIAGNOSTICS.md)。复用 Workers Logs，记录每次失败、写入结果及成功恢复；无新增 D1 查询/表/迁移/清理任务，退避/预算/发布保护保持。既往两次异常具体错误未留存，不声称已查明或修复原始抓取原因。验证结果完成后追加；尚未合并部署。

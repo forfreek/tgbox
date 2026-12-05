@@ -21,6 +21,7 @@ import {
   type SourceResults,
   saveEntryObservation,
   saveSourceResults,
+  sourceFailureLogger,
 } from "./health.ts";
 import { claimRefreshProgress, finishRefreshProgress } from "./refresh-progress.ts";
 
@@ -231,6 +232,9 @@ export async function runRefresh(
       }
 
       const snapshot = await fetchEntrySnapshot(entry.username, {
+        onSourceResult: sourceFailureLogger(
+          result.lane === "missing_avatar" ? "cron_avatar" : "cron_refresh",
+        ),
         fetch: deps.fetch,
         now: new Date(now),
         knownKind: entry.kind,
@@ -283,7 +287,12 @@ export async function runRefresh(
         );
       }
     }
-    result.subrequests += await saveSourceResults({ db }, controls, observedSources);
+    result.subrequests += await saveSourceResults(
+      { db },
+      controls,
+      observedSources,
+      result.lane === "missing_avatar" ? "cron_avatar" : "cron_refresh",
+    );
 
     if (result.dirty) {
       // The whole run already sits in `ctx.waitUntil`, so the dispatch is awaited here.

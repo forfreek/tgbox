@@ -47,6 +47,7 @@ export async function previewSubmission(
   input: { username: string; kind: EntryKind },
 ) {
   const snap = await fetchResourceSnapshot(ctx, input.username, {
+    trigger: "review_preview",
     knownKind: input.kind,
     needCreatedAt: false,
   });

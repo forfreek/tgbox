@@ -793,3 +793,56 @@ test("a full-write tick remains bounded with 2092 directory entries", async () =
     }),
   );
 });
+
+test.each([false, true])(
+  "cron diagnostics retain target, lane, backoff and recovery (avatar=%s)",
+  async (avatar) => {
+    const id = await addEntry("diagnostic_group", { kind: "group" });
+    if (avatar)
+      await setSiteState(
+        db,
+        "refresh_progress_v1",
+        JSON.stringify({
+          nextId: id,
+          avatarNextId: id,
+          cycle: 0,
+          lastScheduledTime: 0,
+          lease: null,
+        }),
+      );
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const info = vi.spyOn(console, "info").mockImplementation(() => {});
+    try {
+      const site: Record<string, Behaviour> = { diagnostic_group: "rate_limited" };
+      const tg = fakeTelegram(site);
+      const failed = await runRefresh(env, T0, tg);
+      expect(failed.subrequests).toBeLessThanOrEqual(45);
+      expect(warn).toHaveBeenCalledExactlyOnceWith(
+        expect.objectContaining({
+          event: "health_source_failure",
+          trigger: avatar ? "cron_avatar" : "cron_refresh",
+          target: "diagnostic_group",
+          httpStatus: 429,
+          requestKind: "profile",
+        }),
+      );
+      expect(info).toHaveBeenCalledWith(
+        expect.objectContaining({ event: "health_source_backoff", accepted: true }),
+      );
+      site.diagnostic_group = "group";
+      await runRefresh(env, T0 + REFRESH_INTERVAL_MS, tg);
+      expect(info).toHaveBeenCalledWith(
+        expect.objectContaining({
+          event: "health_source_recovered",
+          subject: "health_source_v1:tme_profile",
+          target: "diagnostic_group",
+          previousFailures: 1,
+        }),
+      );
+      expect(warn).toHaveBeenCalledTimes(1);
+    } finally {
+      warn.mockRestore();
+      info.mockRestore();
+    }
+  },
+);

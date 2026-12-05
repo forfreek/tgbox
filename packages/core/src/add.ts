@@ -38,6 +38,7 @@ export async function previewEntry(
   if (entry) return { ...base, snapshot: null };
 
   const snap = await fetchResourceSnapshot(ctx, username, {
+    trigger: "admin_preview",
     knownKind: null,
     needCreatedAt: false,
   });
