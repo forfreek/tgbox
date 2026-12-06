@@ -7,6 +7,7 @@ import {
   readSummaryEntry,
   summarySourceGuardQuery,
 } from "./ai-summary.ts";
+import { listManualIntroVersions, readManualIntroVersion } from "./manual-intro.ts";
 
 export type SummaryReview = {
   entry_id: number;
@@ -34,12 +35,15 @@ export async function summaryAdminDetail(db: Db, entryId: number) {
       .bind(entryId)
       .first<{ contract_version: number }>(),
   ]);
+  const manualVersions = await listManualIntroVersions(db, entryId);
   return {
     entry,
     source: source ?? null,
     revisions,
     review,
     publicContract: publication?.contract_version ?? null,
+    manualVersions,
+    manualDraft: await readManualIntroVersion(db, entryId, manualVersions[0]?.version ?? 0),
   };
 }
 export type SummaryListRow = {
@@ -150,6 +154,7 @@ export async function changeSummaryReview(
     en?: string;
     fingerprint?: string;
     guard?: string;
+    expectedDraftVersion?: number;
     manualEvidence?: {
       input: AiSummaryModelInput;
       decision: AiSummaryPreflight;
@@ -171,6 +176,7 @@ export async function changeSummaryReview(
       (entry_id,generation,fingerprint,input,decision,source_guard,observation_token,updated_at,locked,edit_version)
       SELECT ?,1,?,?,?,?,?,?,1,1 WHERE (${summarySourceGuardQuery})=?
       AND (? IS NULL OR EXISTS(SELECT 1 FROM ai_summary_sources WHERE entry_id=?))
+      AND (? IS NULL OR coalesce((SELECT max(version) FROM manual_intro_versions WHERE entry_id=?),0)=?)
       ON CONFLICT(entry_id) DO UPDATE SET generation=ai_summary_sources.generation+1,
       edit_version=ai_summary_sources.edit_version+1,locked=1,
       fingerprint=excluded.fingerprint,input=excluded.input,decision=excluded.decision,
@@ -188,6 +194,9 @@ export async function changeSummaryReview(
             manual.guard,
             data.observationToken,
             data.entryId,
+            data.expectedDraftVersion ?? null,
+            data.entryId,
+            data.expectedDraftVersion ?? null,
             data.observationToken,
             data.expectedVersion,
           )
@@ -217,6 +226,15 @@ export async function changeSummaryReview(
               : []),
           ),
   ];
+  if (manual)
+    statements.push(
+      db.$client
+        .prepare(`INSERT INTO manual_intro_versions(entry_id,version,zh,hant,en,kind,actor,created_at,token)
+      SELECT p.entry_id,1,p.zh,p.hant,p.en,'published',?,?,? FROM ai_summary_public p
+      JOIN ai_summary_sources s ON s.entry_id=p.entry_id WHERE s.observation_token=?
+      AND NOT EXISTS(SELECT 1 FROM manual_intro_versions v WHERE v.entry_id=p.entry_id)`)
+        .bind(actor, now, `${token}:baseline`, token),
+    );
   if (data.action === "edit" || manual) {
     statements.push(
       db.$client
@@ -283,19 +301,19 @@ export async function changeSummaryReview(
         .prepare(`INSERT INTO site_state(key,value)
       SELECT 'dirty_since',? WHERE EXISTS(SELECT 1 FROM (${candidate}) n LEFT JOIN ai_summary_public p ON p.entry_id=n.entry_id
         WHERE p.entry_id IS NULL OR p.zh IS NOT n.zh OR p.hant IS NOT n.hant OR p.en IS NOT n.en
-        OR p.fingerprint IS NOT n.fingerprint OR p.contract_version!=1) ON CONFLICT(key) DO UPDATE SET value=excluded.value
+        OR p.fingerprint IS NOT n.fingerprint OR p.contract_version!=${manual ? 3 : 1}) ON CONFLICT(key) DO UPDATE SET value=excluded.value
         WHERE CAST(site_state.value AS INTEGER)<CAST(excluded.value AS INTEGER)`)
         .bind(String(now), token),
     );
     statements.push(
       db.$client
         .prepare(`INSERT INTO ai_summary_public(entry_id,zh,hant,en,fingerprint,contract_version)
-      SELECT entry_id,zh,hant,en,fingerprint,1 FROM (${candidate}) WHERE true
+      SELECT entry_id,zh,hant,en,fingerprint,${manual ? 3 : 1} FROM (${candidate}) WHERE true
       ON CONFLICT(entry_id) DO UPDATE SET zh=excluded.zh,hant=excluded.hant,en=excluded.en,
-      fingerprint=excluded.fingerprint,contract_version=1
+      fingerprint=excluded.fingerprint,contract_version=excluded.contract_version
       WHERE ai_summary_public.zh IS NOT excluded.zh OR ai_summary_public.hant IS NOT excluded.hant
       OR ai_summary_public.en IS NOT excluded.en OR ai_summary_public.fingerprint IS NOT excluded.fingerprint
-      OR ai_summary_public.contract_version!=1`)
+      OR ai_summary_public.contract_version!=excluded.contract_version`)
         .bind(token),
     );
   } else if (data.action === "edit" || data.action === "withdraw") {
@@ -314,6 +332,14 @@ export async function changeSummaryReview(
         .bind(data.entryId, token),
     );
   }
+  if (manual)
+    statements.push(
+      db.$client
+        .prepare(`INSERT INTO manual_intro_versions(entry_id,version,zh,hant,en,kind,actor,created_at,token)
+      SELECT entry_id,coalesce((SELECT max(version) FROM manual_intro_versions WHERE entry_id=s.entry_id),0)+1,
+      ?,?,?,'published',?,?,? FROM ai_summary_sources s WHERE observation_token=?`)
+        .bind(data.zh ?? "", data.hant ?? "", data.en ?? "", actor, now, token, token),
+    );
   const result = await db.$client.batch(statements);
   return result[0]?.meta.changes === 1;
 }

@@ -260,3 +260,6 @@ Linux CI 已在提交 e47892a7b7c71eec96c218d12494bff3ee4aaa7d 全部通过，�
 
 
 2026-12-06 人工三语正文：工作树 C:/Users/123/.codex/worktrees/manual-intro/tgbox，分支 codex/manual-intro-plan，基线 f735ffa。范围契约已记录于 MANUAL-INTRO.md；本节点仅文档，下一步实施数据契约及版本。未生产迁移、合并或部署。
+
+
+2026-12-06 节点1草稿PR #161；节点2当前分支 codex/manual-intro-data，依赖 codex/manual-intro-plan。新增0034人工版本表及v3长正文契约，机器v1/v2短文本校验保持；草稿与自动任务/公开投影隔离，恢复仅生成草稿。Worker109项、追加后管理员24项、快照18项、共享契约1项、Web契约11项通过；全仓类型检查进行中，未生产操作。
