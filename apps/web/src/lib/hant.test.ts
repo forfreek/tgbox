@@ -42,6 +42,18 @@ test("human Traditional descriptions survive body, metadata and structured data"
   ).toContain('content="<img>品牌后台"');
 });
 
+test("card introductions preserve human hant while host metadata still converts", () => {
+  const card =
+    '<p data-card-introduction data-card-intro-preserve="true">人工「后台」品牌 &lt;img&gt;</p>';
+  const result = toTraditionalPage(
+    `<meta name="description" content="机器人导航">${card}<p>其他介绍</p>`,
+  );
+  expect(result).toContain(card);
+  expect(result).toContain('content="機器人導航"');
+  expect(result).toContain("<p>其他介紹</p>");
+  expect(toTraditionalPage('<p data-card-intro-preserve="true">机器人</p>')).toContain("機器人");
+});
+
 test("page text, attributes and inline data are converted to Traditional", () => {
   const page = toTraditionalPage(
     '<html lang="zh-Hant"><title>频道导航</title><meta content="机器人与群组">' +

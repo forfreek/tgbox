@@ -1,5 +1,9 @@
 # AI 资源摘要模块状态
 
+## 2026-12-06 卡片语言一致性修补
+
+工作树`C:/Users/123/.codex/worktrees/manual-intro/tgbox`，分支`codex/manual-intro-card-language`，基线main07182ac。根因：详情页已消费公开正文，EntryCardCompact仍只读旧简介。现已接入当前语言公开正文及有限展示片段；繁体卡片保护独立于详情页metadata保护。详细范围和验证入口见[CARD-LANGUAGE](CARD-LANGUAGE.md)，测试进行中，尚未交付/发布；之前人工正文上线记录保持。
+
 ## 2026-12-06 人工正文已发布
 
 用户要求“合并pr部署，需要部署后台或其他一并触发”后，#158及#161—164已按顺序合并。main代码`776e83d`全仓CI47655125912成功；主库0034已应用，完整备份及本地恢复完整性通过。Admin47655141414/Web47655475032成功，线上版本分别`41ee9360`/`52b06831`承接100%流量，11项线上检查通过。AI生产`enabled=0/auto_scan=0`及100/6000/100/1设置原样保持，人工记录/公开投影各2104，未新增真实稿或模型调用；Bot及AI服务未部署。详细证据、版本、不变项和验收边界见 [MANUAL-INTRO-RELEASE](MANUAL-INTRO-RELEASE.md)。
@@ -292,3 +296,7 @@ Linux CI 已在提交 e47892a7b7c71eec96c218d12494bff3ee4aaa7d 全部通过，�
 2026-12-06 页面节点已提交草稿PR #164 https://github.com/forfreek/tgbox/pull/164 ，依赖#163，源码137dd23。CI47653028232进行中；前三节点最新头CI通过。Edge控制台唯一资源错误为本地后台既有/favicon.ico 404，三语详情页及正文功能无pageerror。所有本地验收服务器已关闭，生成的路由文件恢复，测试脚本/夹具/截图留在ignored缓存。
 
 2026-12-06 本次发布记录入口为 PR #165 https://github.com/forfreek/tgbox/pull/165 ，分支codex/manual-intro-release，仅文档；实际PR合并与最新CI状态以GitHub为准，生产版本以上方发布记录为准。
+
+2026-12-06 卡片修补本地验证：三语构建/摘要/繁体31项通过，Web类型362文件零错误（既有keyCode弃用hint保留）；Edge桌面/390px三语首页和分类卡片、当前locale详情链接及点击通过，无横向溢出或控制台告警；快速跳转仍有既有ViewTransition中断提示，未改动画。94项原构建回归进行中。当前尚未发布，独立PR交付后只需Web更新。
+
+2026-12-06 卡片修补草稿PR #166 https://github.com/forfreek/tgbox/pull/166 ，源码8aad97f；31项三语/摘要/繁体和94项原构建回归全部通过，Web类型通过，Edge三语桌面/390px卡片与详情跳转、截图检查通过。未增加后台/数据库/AI操作；实际CI和上线状态按PR最新头及后续发布记录核验。
