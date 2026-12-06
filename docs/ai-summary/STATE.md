@@ -298,3 +298,5 @@ Linux CI 已在提交 e47892a7b7c71eec96c218d12494bff3ee4aaa7d 全部通过，�
 2026-12-06 本次发布记录入口为 PR #165 https://github.com/forfreek/tgbox/pull/165 ，分支codex/manual-intro-release，仅文档；实际PR合并与最新CI状态以GitHub为准，生产版本以上方发布记录为准。
 
 2026-12-06 卡片修补本地验证：三语构建/摘要/繁体31项通过，Web类型362文件零错误（既有keyCode弃用hint保留）；Edge桌面/390px三语首页和分类卡片、当前locale详情链接及点击通过，无横向溢出或控制台告警；快速跳转仍有既有ViewTransition中断提示，未改动画。94项原构建回归进行中。当前尚未发布，独立PR交付后只需Web更新。
+
+2026-12-06 卡片修补草稿PR #166 https://github.com/forfreek/tgbox/pull/166 ，源码8aad97f；31项三语/摘要/繁体和94项原构建回归全部通过，Web类型通过，Edge三语桌面/390px卡片与详情跳转、截图检查通过。未增加后台/数据库/AI操作；实际CI和上线状态按PR最新头及后续发布记录核验。
