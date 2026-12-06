@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-06 人工三语正文已合并部署：恢复 `C:/Users/123/.codex/worktrees/manual-intro/tgbox`（`codex/manual-intro-release`）[STATE](ai-summary/STATE.md) / [发布记录](ai-summary/MANUAL-INTRO-RELEASE.md)。0034、Admin47655141414/Web47655475032及11项线上检查通过，AI关闭状态和原额度保持。真实供稿/受认证编辑待点验，整体模板清理仅文档待办。
+
 2026-12-06 人工三语正文与详情页渐进替换：工作树 `C:/Users/123/.codex/worktrees/manual-intro/tgbox`，恢复 [AI摘要STATE](ai-summary/STATE.md) / [人工正文计划及后续模板清理入口](ai-summary/MANUAL-INTRO.md)。草稿#161→#162→#163→#164按序交付；外部供稿及翻译、后台版本发布，自动链路保持。未生产迁移、合并、部署；整体模板清理仅文档待办。
 
 2026-12-02 健康通知PR #109已合并，0028/Bot已生产发布，16:30真实Cron通知首次投递成功；最新本地发布工作树（路径已脱敏），分支 codex/health-notifications-release。恢复 [STATE](health-check/STATE.md#2026-12-02-通知链生产发布) 与 [发布记录](health-check/NOTIFICATIONS-RELEASE.md)；下方开发记录为历史。

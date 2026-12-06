@@ -1,5 +1,13 @@
 # AI 资源摘要模块状态
 
+## 2026-12-06 人工正文已发布
+
+用户要求“合并pr部署，需要部署后台或其他一并触发”后，#158及#161—164已按顺序合并。main代码`776e83d`全仓CI47655125912成功；主库0034已应用，完整备份及本地恢复完整性通过。Admin47655141414/Web47655475032成功，线上版本分别`41ee9360`/`52b06831`承接100%流量，11项线上检查通过。AI生产`enabled=0/auto_scan=0`及100/6000/100/1设置原样保持，人工记录/公开投影各2104，未新增真实稿或模型调用；Bot及AI服务未部署。详细证据、版本、不变项和验收边界见 [MANUAL-INTRO-RELEASE](MANUAL-INTRO-RELEASE.md)。
+
+工作树 `C:/Users/123/.codex/worktrees/manual-intro/tgbox`，发布记录分支 `codex/manual-intro-release`。下一步是用户登录后台提供三语正文并点验；不自动扩围或统一删除剩余模板，后续清理仅保留文档入口。受认证的生产编辑未点验，原本地流程测试保持有效。
+
+下方开发期未合并/未部署表述为历史边界，不覆盖本次已授权发布。
+
 ## 2026-12-06 人工三语正文与详情页渐进替换
 
 - 工作树：`C:/Users/123/.codex/worktrees/manual-intro/tgbox`；当前分支 `codex/manual-intro-pages`。
@@ -282,3 +290,5 @@ Linux CI 已在提交 e47892a7b7c71eec96c218d12494bff3ee4aaa7d 全部通过，�
 
 
 2026-12-06 页面节点已提交草稿PR #164 https://github.com/forfreek/tgbox/pull/164 ，依赖#163，源码137dd23。CI47653028232进行中；前三节点最新头CI通过。Edge控制台唯一资源错误为本地后台既有/favicon.ico 404，三语详情页及正文功能无pageerror。所有本地验收服务器已关闭，生成的路由文件恢复，测试脚本/夹具/截图留在ignored缓存。
+
+2026-12-06 本次发布记录入口为 PR #165 https://github.com/forfreek/tgbox/pull/165 ，分支codex/manual-intro-release，仅文档；实际PR合并与最新CI状态以GitHub为准，生产版本以上方发布记录为准。
