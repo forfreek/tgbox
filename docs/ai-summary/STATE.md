@@ -290,3 +290,5 @@ Linux CI 已在提交 e47892a7b7c71eec96c218d12494bff3ee4aaa7d 全部通过，�
 
 
 2026-12-06 页面节点已提交草稿PR #164 https://github.com/forfreek/tgbox/pull/164 ，依赖#163，源码137dd23。CI47653028232进行中；前三节点最新头CI通过。Edge控制台唯一资源错误为本地后台既有/favicon.ico 404，三语详情页及正文功能无pageerror。所有本地验收服务器已关闭，生成的路由文件恢复，测试脚本/夹具/截图留在ignored缓存。
+
+2026-12-06 本次发布记录入口为 PR #165 https://github.com/forfreek/tgbox/pull/165 ，分支codex/manual-intro-release，仅文档；实际PR合并与最新CI状态以GitHub为准，生产版本以上方发布记录为准。
