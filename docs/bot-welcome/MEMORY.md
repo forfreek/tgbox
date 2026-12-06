@@ -7,3 +7,5 @@
 源码：apps/bot/src/bot/i18n/{zh.ts,en.ts,zh-hant.gen.ts}；繁体本地化置于 packages/hant/src/bot-messages.ts，重新生成仍保留。start-help.ts 默认欢迎语及自定义覆盖逻辑未变。此次未新增自动审核或成员数拦截。
 
 实际验证（2026-12-06）：Bot settings.test.ts 12 项通过；Bot tsc 通过；三处手工源码 Biome 检查通过；繁体生成文件一致性通过。人工核对三语新段落紧跟违规提示，人数门槛只涉及群组与频道。未执行生产修改、合并或部署；自定义欢迎语实际配置未查。
+
+交付：独立草稿 PR #157，目标 main；未合并部署。
