@@ -64,6 +64,36 @@ const encode = (s: string) =>
     .replaceAll('"', "&quot;");
 const paragraph = (s: string) =>
   s.match(/<p\b[^>]*\sdata-ai-summary(?:[=\s>])[^>]*>[\s\S]*?<\/p>/)?.[0];
+const card = (s: string, username = selected.username) =>
+  s.match(
+    new RegExp(`<article\\b[^>]*data-entry-card="${username}"[^>]*>[\\s\\S]*?<\\/article>`),
+  )?.[0] ?? "";
+const withoutCardDescriptions = (s: string) =>
+  s.replace(/<article\b[^>]*data-entry-card="[^"]*"[^>]*>[\s\S]*?<\/article>/g, (article) =>
+    article.replace(/<p\b[^>]*>[\s\S]*?<\/p>/g, ""),
+  );
+
+test.each([
+  ["", "本地验收", "zh-CN"],
+  ["en", "Local test", "en"],
+  ["zh-hant", "ZXQAIINTROUNIQUE 人工繁中「后台」", "zh-Hant"],
+])(
+  "home and category cards use the published %s introduction without falling back to the profile",
+  (locale, prefix, lang) => {
+    for (const page of ["", `${selected.kind}/${selected.category}`]) {
+      const on = readFileSync(path.join(output("1"), locale, page, "index.html"), "utf8");
+      const off = readFileSync(path.join(output("0"), locale, page, "index.html"), "utf8");
+      const intro = card(on).match(/<p\b[^>]*>([\s\S]*?)<\/p>/);
+      expect(intro?.[1]?.trim()).toContain(prefix);
+      expect(intro?.[0]).toContain("data-card-introduction");
+      expect(intro?.[0]).toContain(`lang="${lang}"`);
+      expect(intro?.[0]).not.toMatch(/<(?:script|img)\b/);
+      expect(intro?.[1]?.length ?? 1000).toBeLessThan(550);
+      expect(card(off)).not.toContain("data-card-introduction");
+      expect(card(on, invalid.username)).not.toContain("data-card-introduction");
+    }
+  },
+);
 test.each([
   ["", text.zh],
   ["en", text.en],
@@ -132,7 +162,7 @@ test("URLs and unrelated pages stay stable; selected descriptions follow the pub
       expect(on).toContain('name="googlebot" content="noindex, follow"');
     } else {
       expect(seo(on)).toEqual(seo(off));
-      expect(on).toBe(off);
+      expect(withoutCardDescriptions(on)).toBe(withoutCardDescriptions(off));
     }
   }
 });

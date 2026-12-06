@@ -5,8 +5,9 @@ import Avatar from "@/components/Avatar.astro";
 import { htmlLang, localizePath } from "@/i18n/locale.ts";
 import { ui } from "@/i18n/ui.ts";
 import { aiCategoryUi } from "@/i18n/ui-ai-category.ts";
+import { approvedSummaryText } from "@/lib/ai-summary.ts";
 import { fill, formatNumber } from "@/lib/format.ts";
-import { localizedDescription } from "@/lib/seo.ts";
+import { localizedDescription, truncate } from "@/lib/seo.ts";
 
 interface Props {
   entry: Pick<
@@ -16,6 +17,7 @@ interface Props {
     | "description"
     | "descriptionZh"
     | "descriptionEn"
+    | "aiSummary"
     | "verified"
     | "avatarUrl"
     | "promo"
@@ -36,7 +38,14 @@ const {
   lang = null,
 } = Astro.props;
 const strings = ui(locale).entry;
-const { text: description } = localizedDescription(entry, locale);
+const approvedIntro = approvedSummaryText(
+  entry.aiSummary,
+  locale,
+  process.env.AI_SUMMARY_DISPLAY === "1",
+);
+const description = approvedIntro
+  ? truncate(approvedIntro, locale === "en" ? 240 : 120)
+  : localizedDescription(entry, locale).text;
 const aiStrings = aiCategoryUi(locale);
 const languageName =
   detailed && lang
@@ -75,6 +84,10 @@ const languageName =
     </h3>
   </div>
   <p
+    data-card-introduction={approvedIntro ? true : undefined}
+    data-pagefind-ignore={approvedIntro ? true : undefined}
+    data-card-intro-preserve={approvedIntro && locale === "zh-hant" ? "true" : undefined}
+    lang={approvedIntro ? htmlLang[locale] : undefined}
     class:list={["mt-2 text-[0.825rem] text-muted-foreground", detailed ? "line-clamp-3 break-words leading-relaxed [overflow-wrap:anywhere]" : "truncate"]}
     dir="auto"
   >

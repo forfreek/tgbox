@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-06 人工正文卡片语言一致性：恢复[AI摘要STATE](ai-summary/STATE.md)/[CARD-LANGUAGE](ai-summary/CARD-LANGUAGE.md)，工作树`C:/Users/123/.codex/worktrees/manual-intro/tgbox`、分支`codex/manual-intro-card-language`。卡片补读当前locale的公开正文，测试/上线状态见STATE。
+
 2026-12-06 人工三语正文已合并部署：恢复 `C:/Users/123/.codex/worktrees/manual-intro/tgbox`（`codex/manual-intro-release`）[STATE](ai-summary/STATE.md) / [发布记录](ai-summary/MANUAL-INTRO-RELEASE.md)。0034、Admin47655141414/Web47655475032及11项线上检查通过，AI关闭状态和原额度保持。真实供稿/受认证编辑待点验，整体模板清理仅文档待办。
 
 2026-12-06 人工三语正文与详情页渐进替换：工作树 `C:/Users/123/.codex/worktrees/manual-intro/tgbox`，恢复 [AI摘要STATE](ai-summary/STATE.md) / [人工正文计划及后续模板清理入口](ai-summary/MANUAL-INTRO.md)。草稿#161→#162→#163→#164按序交付；外部供稿及翻译、后台版本发布，自动链路保持。未生产迁移、合并、部署；整体模板清理仅文档待办。

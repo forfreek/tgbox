@@ -9,6 +9,8 @@ const EXTERNAL_URL_ATTR = /(\s(?:href|src)=")((?!\/(?!\/)|#)[^"]*)(")/g;
 // Only generated plain-text AI paragraphs: escaped '<' stays text, no nested markup protected.
 const APPROVED_TEXT =
   /<p\b(?=[^>]*\sdata-ai-summary(?:="true")?(?:\s|>))(?=[^>]*\sdata-ai-summary-preserve="true"(?:\s|>))[^>]*>[^<]*<\/p>/g;
+const CARD_INTRO_TEXT =
+  /<p\b(?=[^>]*\sdata-card-introduction(?:="true")?(?:\s|>))(?=[^>]*\sdata-card-intro-preserve="true"(?:\s|>))[^>]*>[^<]*<\/p>/g;
 
 /** A rendered zh page in Traditional Chinese, leaving external URLs untouched. */
 export function toTraditionalPage(html: string): string {
@@ -18,6 +20,8 @@ export function toTraditionalPage(html: string): string {
   let marker = "TGBOX_PRESERVED_TEXT";
   while (html.includes(marker)) marker += "_";
   const protect = (value: string) => `\uE000${marker}${protectedText.push(value) - 1}\uE001`;
+  // Card excerpts preserve human hant without suppressing conversion of the host page's metadata.
+  html = html.replace(CARD_INTRO_TEXT, protect);
   if (html.match(APPROVED_TEXT)) {
     html = html.replace(APPROVED_TEXT, protect);
     html = html.replace(/<meta\b(?:[^>"']|"[^"]*"|'[^']*')*>/g, (tag) =>
