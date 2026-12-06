@@ -11,3 +11,5 @@
 交付：独立草稿 PR #157，目标 main；未合并部署。
 
 2026-12-06 末段口径：人数门槛只适用于群组/频道，删除三语“均按上述要求审核”；繁体末段为“一般收錄免費，審核結果會以私訊通知。”，英文 Standard listings are free. Review results will be sent by private message. 仅修改文案，用户明确要求不等 CI 直接合并。此前 #157 已部署，发布记录草稿 #158 为独立历史记录。
+
+本次 PR #159：繁体生成完成，Biome检查通过，git diff --check通过；未等待 CI，未运行额外业务测试或部署。
