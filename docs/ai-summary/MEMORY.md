@@ -209,3 +209,6 @@ Linux CI 44996364788 对 e47892a 完整通过，文档记录提交 80a58b9 的 C
 源码永久基线为 [GitHub 固定提交](https://github.com/forfreek/tgbox/tree/cb0d6a658d1dc57c45ef3e6092d9f15c66386b7b)。详细源码路径见 AUDIT，平台官方链接见 DELIVERY。既有主线 docs/content-review/AI-DIFFERENTIATION.md 和 DESCRIPTION-CHAIN-AUDIT.md 属于早期专题，必要时用 git show 固定提交读取，不能将其他工作树的状态搬到本目录。
 
 总入口为 [docs/INDEX](../INDEX.md)，恢复时先读 [STATE](STATE.md)，再查具体问题对应文件。禁止为了恢复上下文一次性读取全部文档和源码。
+
+
+2026-12-06 用户最终决定在外部整理、润色及翻译，后台直接存入可用三语版本；不新增 AI 润色/翻译操作，不改变自动链路及配额。人工长正文独立放宽长度，草稿不得影响公开版本。详情页按条目渐进替换；统一清理剩余机械模板只记录在 MANUAL-INTRO.md，不实现清理 API/开关。文档节点通过 git diff --check；后续运行时代码测试按各节点记录。
