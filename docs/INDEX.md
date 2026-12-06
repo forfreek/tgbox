@@ -344,3 +344,5 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 2026-12-05 来源诊断日志发布记录草稿PR #155 https://github.com/forfreek/tgbox/pull/155 ，恢复上述工作树SOURCE-DIAGNOSTICS-RELEASE.md。#153/#154已发布，记录PR仅文档不部署。
 
 2026-12-05 导航维护：见 [状态](source-link/STATE.md) 与 [记录](source-link/MEMORY.md)。
+
+2026-12-06 机器人三语欢迎语收录规则：见 [状态](bot-welcome/STATE.md)、[计划](bot-welcome/PLAN.md)、[记忆](bot-welcome/MEMORY.md)。独立工作树 C:/Users/123/.codex/worktrees/bot-welcome-rules/tgbox，尚未合并部署。
