@@ -348,3 +348,5 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 2026-12-06 机器人三语欢迎语收录规则：见 [状态](bot-welcome/STATE.md)、[计划](bot-welcome/PLAN.md)、[记忆](bot-welcome/MEMORY.md)。独立工作树 C:/Users/123/.codex/worktrees/bot-welcome-rules/tgbox，尚未合并部署。
 
 2026-12-06 欢迎语 #157 已合并部署：Bot47612547129/main CI47612545528/Web47612545511成功，新版71b21fb6承接100%流量、三语源码核验，绑定/变量/Cron保持。恢复 C:/Users/123/.codex/worktrees/bot-welcome-rules/tgbox（codex/bot-welcome-release），docs/bot-welcome/STATE.md、RELEASE.md；真实聊天待点验。
+
+2026-12-06 欢迎语末段三语去除共同审核歧义，PR #159；见 docs/bot-welcome/STATE.md、MEMORY.md。按用户授权推送后直接合并，不等CI；本次未触发Bot部署。
