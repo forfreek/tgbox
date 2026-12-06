@@ -65,7 +65,7 @@ export function ManualIntroEditor({
           <div key={name} className="flex flex-col gap-1">
             <label htmlFor={`manual-intro-${name}`}>{label}</label>
             <Textarea
-              className="max-h-80 overflow-y-auto"
+              className="[&_textarea]:max-h-80 [&_textarea]:overflow-y-auto"
               id={`manual-intro-${name}`}
               name={name}
               lang={lang}

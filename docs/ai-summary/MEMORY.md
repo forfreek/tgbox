@@ -218,3 +218,5 @@ Linux CI 44996364788 对 e47892a 完整通过，文档记录提交 80a58b9 的 C
 
 
 2026-12-06 后台节点：ManualIntroEditor独立于机器证据编辑，按人工版本号重置，自动来源刷新不清空输入；失败保留编辑内容。草稿缺译文可保存，发布三语完整校验；历史最近20条元数据，旧版可输入连续版本号恢复。发现先存草稿再发布会漏归档旧公开正文，已在首次草稿事务补齐基线归档并以管理员回归验证。Browser plugin not available，依前端测试技能使用本地Edge Playwright，Wrangler仅隔离local D1/R2且无AI绑定。
+
+2026-12-06 Textarea组件className作用于包装层，正文长度场景需通过子选择器设置textarea的max-height，保持原生调整尺寸和滚动。
