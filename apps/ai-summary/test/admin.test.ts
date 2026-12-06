@@ -228,6 +228,48 @@ test("manual drafts preserve publication, reject stale writes, and restore only 
   expect(await getSummaryUsage(db, NOW)).toMatchObject({ calls: 0, neurons: 0 });
 });
 
+test("first draft archives the previous publication before replacing it", async () => {
+  const id = await entry();
+  await env.DB.prepare(
+    "INSERT INTO ai_summary_public(entry_id,zh,hant,en,fingerprint,contract_version) VALUES(?,?,?,?,?,1)",
+  )
+    .bind(
+      id,
+      "旧人工正文",
+      "舊人工正文",
+      "Previous manual introduction",
+      `sha256:${"a".repeat(64)}`,
+    )
+    .run();
+  await summaryCommand(
+    core,
+    env.MEDIA,
+    {
+      action: "save_manual_draft",
+      entryId: id,
+      expectedDraftVersion: 0,
+      zh: "新草稿",
+      hant: "",
+      en: "",
+    },
+    actor,
+  );
+  const saved = await summaryAdminDetail(db, id);
+  expect(saved.manualDraft).toMatchObject({ version: 2, zh: "新草稿" });
+  await summaryCommand(
+    core,
+    env.MEDIA,
+    { action: "restore_manual_draft", entryId: id, expectedDraftVersion: 2, restoreVersion: 1 },
+    actor,
+  );
+  expect((await summaryAdminDetail(db, id)).manualDraft).toMatchObject({
+    version: 3,
+    zh: "旧人工正文",
+    kind: "restored",
+  });
+  expect((await summaryAdminDetail(db, id)).publicContract).toBe(1);
+});
+
 test("draft-only editing does not lock or supersede queued automatic work", async () => {
   const id = await entry();
   const msg = await queued(id);
