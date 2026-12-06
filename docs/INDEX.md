@@ -355,5 +355,7 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 
 2026-12-06 欢迎语末段三语去除共同审核歧义，PR #159；见 docs/bot-welcome/STATE.md、MEMORY.md。按用户授权推送后直接合并，不等CI；本次未触发Bot部署。
 
+2026-12-06 欢迎语末段#159已部署：Bot47613326724成功，c2516a46承接100%流量，三语末段及旧句移除读回确认，配置/Cron保持。恢复 C:/Users/123/.codex/worktrees/bot-welcome-rules/tgbox（codex/bot-welcome-scope-release），docs/bot-welcome/STATE.md、SCOPE-RELEASE.md。
+
 
 2026-12-06 人工三语正文与渐进替换：恢复 [专题计划](ai-summary/MANUAL-INTRO.md)。用户外部完成正文与翻译；后台保存版本及发布，自动链路保持。剩余机械模板统一清理仅记录后续入口，本次不开发清理接口。
