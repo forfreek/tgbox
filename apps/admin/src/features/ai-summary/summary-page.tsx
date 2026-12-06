@@ -21,6 +21,7 @@ import {
   summaryDetailOptions,
   summaryOverviewOptions,
 } from "@/functions/ai-summary.ts";
+import { ManualIntroEditor } from "./manual-intro-editor.tsx";
 
 const filters = [
   ["all", "全部"],
@@ -78,7 +79,12 @@ export function SummaryPage() {
   const query = useQuery(summaryOverviewOptions(filter, before));
   const command = useMutation({
     mutationFn: (data: SummaryAction) => $summaryCommand({ data }),
-    onSuccess: () => setNotice("已保存。发布或撤回将在后续网站构建后生效。"),
+    onSuccess: (_result, data) =>
+      setNotice(
+        data.action === "save_manual_draft" || data.action === "restore_manual_draft"
+          ? "草稿已保存，当前发布内容保持。"
+          : "已保存。发布或撤回将在后续网站构建后生效。",
+      ),
     onError: (e) => {
       setNotice(e.message);
       noticeRef.current?.focus();
@@ -395,12 +401,22 @@ function Detail({
   if (query.isPending) return <p role="status">正在加载证据…</p>;
   if (query.isError) return <p role="alert">加载失败：{query.error.message}</p>;
   return (
-    <Editor
-      key={`${entryId}:${query.data.source?.editVersion ?? 0}`}
-      detail={query.data}
-      busy={busy}
-      act={act}
-    />
+    <div className="flex flex-col gap-4">
+      {query.data.entry?.source_guard ? (
+        <ManualIntroEditor
+          key={`manual:${entryId}:${query.data.manualDraft?.version ?? 0}`}
+          detail={query.data}
+          busy={busy}
+          act={act}
+        />
+      ) : null}
+      <Editor
+        key={`${entryId}:${query.data.source?.editVersion ?? 0}`}
+        detail={query.data}
+        busy={busy}
+        act={act}
+      />
+    </div>
   );
 }
 function Editor({
@@ -440,7 +456,7 @@ function Editor({
             value={revisionId}
             onChange={(e) => setRevisionId(e.target.value)}
           >
-            <option value="">手写三语摘要</option>
+            <option value="">人工正文请使用上方编辑器</option>
             {detail.revisions.map((r) => (
               <option key={r.id} value={r.id}>
                 {new Date(r.createdAt).toLocaleString("zh-CN")} · {r.id.slice(0, 8)}
@@ -449,7 +465,7 @@ function Editor({
           </select>
         </div>
       ) : null}
-      {detail.entry?.source_guard ? (
+      {detail.entry?.source_guard && revision ? (
         <Draft
           key={revision?.id ?? "manual"}
           detail={detail}

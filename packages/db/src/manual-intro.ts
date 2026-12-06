@@ -53,11 +53,19 @@ export async function saveManualIntroDraft(
   const result = await db.$client.batch([
     db.$client
       .prepare(`INSERT INTO manual_intro_versions(entry_id,version,zh,hant,en,kind,actor,created_at,token)
-      SELECT ?,?,?,?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM entries WHERE id=? AND status='approved')
-      AND coalesce((SELECT max(version) FROM manual_intro_versions WHERE entry_id=?),0)=?`)
+      SELECT p.entry_id,1,p.zh,p.hant,p.en,'published',?,?,? FROM ai_summary_public p
+      JOIN entries e ON e.id=p.entry_id WHERE p.entry_id=? AND e.status='approved' AND ?=0
+      AND NOT EXISTS(SELECT 1 FROM manual_intro_versions WHERE entry_id=p.entry_id)`)
+      .bind(actor, now, `${token}:baseline`, data.entryId, data.expectedDraftVersion),
+    db.$client
+      .prepare(`INSERT INTO manual_intro_versions(entry_id,version,zh,hant,en,kind,actor,created_at,token)
+      SELECT ?,coalesce((SELECT max(version) FROM manual_intro_versions WHERE entry_id=?),0)+1,?,?,?,?,?,?,?
+      WHERE EXISTS(SELECT 1 FROM entries WHERE id=? AND status='approved')
+      AND (coalesce((SELECT max(version) FROM manual_intro_versions WHERE entry_id=?),0)=?
+        OR EXISTS(SELECT 1 FROM manual_intro_versions WHERE token=?))`)
       .bind(
         data.entryId,
-        data.expectedDraftVersion + 1,
+        data.entryId,
         text.zh,
         text.hant,
         text.en,
@@ -68,6 +76,7 @@ export async function saveManualIntroDraft(
         data.entryId,
         data.entryId,
         data.expectedDraftVersion,
+        `${token}:baseline`,
       ),
     db.$client
       .prepare(`INSERT INTO audit_log(actor,action,target,payload,created_at)
@@ -75,5 +84,5 @@ export async function saveManualIntroDraft(
       FROM manual_intro_versions WHERE token=?`)
       .bind(actor, data.restoreVersion ?? null, now, token),
   ]);
-  return result[0]?.meta.changes === 1;
+  return result[1]?.meta.changes === 1;
 }
