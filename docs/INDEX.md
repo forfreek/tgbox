@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-06 人工三语正文与详情页渐进替换：工作树 `C:/Users/123/.codex/worktrees/manual-intro/tgbox`，恢复 [AI摘要STATE](ai-summary/STATE.md) / [人工正文计划及后续模板清理入口](ai-summary/MANUAL-INTRO.md)。草稿#161→#162→#163→页面节点按序交付；外部供稿及翻译、后台版本发布，自动链路保持。未生产迁移、合并、部署；整体模板清理仅文档待办。
+
 2026-12-02 健康通知PR #109已合并，0028/Bot已生产发布，16:30真实Cron通知首次投递成功；最新本地发布工作树（路径已脱敏），分支 codex/health-notifications-release。恢复 [STATE](health-check/STATE.md#2026-12-02-通知链生产发布) 与 [发布记录](health-check/NOTIFICATIONS-RELEASE.md)；下方开发记录为历史。
 
 验证码ready上线记录草稿[PR #125](https://github.com/forfreek/tgbox/pull/125)，仅文档；代码#124已合并发布，真实挑战/三端验收仍保留。

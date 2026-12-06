@@ -232,6 +232,8 @@ export function detailSeo(
     kind: EntryKind;
     /** The description shown in this locale (translated when available). */
     description: string;
+    /** Already selected from a valid, public three-language introduction. */
+    introduction?: string | null;
     tags: string[];
   },
 ): PageSeo {
@@ -244,7 +246,10 @@ export function detailSeo(
       username: facts.username,
       kind: facts.kindWord,
     }),
-    description: truncate(`${summary} ${input.description}`, descriptionBudget[locale]),
+    description: truncate(
+      input.introduction || `${summary} ${input.description}`,
+      descriptionBudget[locale],
+    ),
     keywords: keywords(
       [
         facts.title,

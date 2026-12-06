@@ -12,6 +12,28 @@ const APPROVED_TEXT =
 
 /** A rendered zh page in Traditional Chinese, leaving external URLs untouched. */
 export function toTraditionalPage(html: string): string {
+  // The selected human Traditional introduction also supplies meta and JSON-LD descriptions.
+  // Protect those values along with the body; leave navigation and other metadata convertible.
+  const protectedText: string[] = [];
+  let marker = "TGBOX_PRESERVED_TEXT";
+  while (html.includes(marker)) marker += "_";
+  const protect = (value: string) => `\uE000${marker}${protectedText.push(value) - 1}\uE001`;
+  if (html.match(APPROVED_TEXT)) {
+    html = html.replace(APPROVED_TEXT, protect);
+    html = html.replace(/<meta\b(?:[^>"']|"[^"]*"|'[^']*')*>/g, (tag) =>
+      /\s(?:name|property)="(?:description|og:description|twitter:description)"/.test(tag)
+        ? protect(tag)
+        : tag,
+    );
+    html = html.replace(
+      /<script\b[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/g,
+      (script) =>
+        script.replace(
+          /"description"\s*:\s*("(?:[^"\\]|\\.)*")/g,
+          (_match, value: string) => `"description":${protect(value)}`,
+        ),
+    );
+  }
   // Markdown has root-relative links, while the surrounding Astro template is localized already.
   html = html.replace(
     /(<article\b[^>]*data-guide-content[^>]*>)([\s\S]*?)(<\/article>)/g,
@@ -24,13 +46,10 @@ export function toTraditionalPage(html: string): string {
       ) +
       close,
   );
-  let out = "";
-  let end = 0;
-  for (const match of html.matchAll(APPROVED_TEXT)) {
-    out += convertChunk(html.slice(end, match.index)) + match[0];
-    end = match.index + match[0].length;
-  }
-  return out + convertChunk(html.slice(end));
+  return convertChunk(html).replace(
+    new RegExp(`\uE000${marker}(\\d+)\uE001`, "g"),
+    (_match, index: string) => protectedText[Number(index)] ?? "",
+  );
 }
 
 function convertChunk(html: string): string {
