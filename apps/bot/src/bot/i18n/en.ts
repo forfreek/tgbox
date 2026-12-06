@@ -56,7 +56,7 @@ const enTarget = (t: PromotionTarget) =>
 
 export const en: typeof zh = {
   welcome:
-    "Welcome to the <b>TGsearch submission bot</b>!\n\nSubmit a public Telegram channel, group or bot link to apply for a listing.\n\nAccepted formats follow.\n• <code>https://t.me/xxx</code>\n• <code>t.me/xxx</code>\n• <code>@xxx</code>\n\n🚫 <b>We reject illegal content, pornography, gambling, scams and illicit services.</b>\n\nWe also reject resources with no meaningful content or only copied-and-pasted material, groups with fewer than 200 members, and channels with fewer than 200 subscribers.\n\nChannels, groups and bots follow the same requirements. Regular listing is free. Review results arrive by private message.",
+    "Welcome to the <b>TGsearch submission bot</b>!\n\nSubmit a public Telegram channel, group or bot link to apply for a listing.\n\nAccepted formats follow.\n• <code>https://t.me/xxx</code>\n• <code>t.me/xxx</code>\n• <code>@xxx</code>\n\n🚫 <b>We reject illegal content, pornography, gambling, scams and illicit services.</b>\n\nWe also reject resources with no meaningful content or only copied-and-pasted material, groups with fewer than 200 members, and channels with fewer than 200 subscribers.\n\nStandard listings are free. Review results will be sent by private message.",
   submitButton: "Submit",
   promoteButton: "Buy promotion",
   submissionsClosed: "Submissions are closed for now. Please come back later.",
