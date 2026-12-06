@@ -1,5 +1,9 @@
 # AI 资源摘要模块项目记忆
 
+2026-12-06 人工三语正文交付：契约和后续清理入口见 [MANUAL-INTRO](MANUAL-INTRO.md)。人工公开投影v3单独扩容；v1旧人工/v2自动投影及模型输出维持原短文本验证。`manual_intro_versions`按条目版本递增、草稿独立CAS，首次编辑归档旧公开稿，恢复另存草稿；发布沿用原来源指纹/可见性、锁定和dirty事务。原自动扫描、生成、翻译、发布、配额及撤回保护保持，不新增模型调用。源码入口：`packages/db/src/manual-intro.ts`、`apps/admin/src/features/ai-summary/manual-intro-editor.tsx`、`apps/web/src/views/DetailPage.astro`。
+
+页面恢复入口：有公开正文才隐藏事实模板，正文仍纯文本转义，原简介/译文折叠保留；元数据优先正文并截断，JSON-LD使用正文，URL/索引策略保持。人工繁体保护扩大到meta和JSON-LD description，meta匹配须识别引号内的`>`；避免人工译文再次OpenCC转换。实际回归在共享契约、AI服务admin、snapshot ai-summary、Web hant/seo/ai-summary及ai-summary-build测试。边界：无生产迁移部署、无真实人工供稿验收、无AdSense结果承诺；后续统一模板清理只有文档待办。
+
 2026-11-25 [PR #80](https://github.com/forfreek/tgbox/pull/80) 实现管理员单击发布手写三语摘要。人工记录的 `revision_id=NULL` 表示独立手写；0026 保留历史记录及非空修订引用的外键。Admin 使用来源防护和版本比较，事务更新人工记录、公开投影、构建标记及锁定，旧机器任务作废。人工发布不消耗推理配额，机器稿仍按既有自动发布逻辑。静态构建允许缺乏机器证据的人工稿，仍比较来源指纹。回归入口为 `apps/ai-summary/test/admin.test.ts` 和 `packages/snapshot/src/ai-summary.test.ts`。
 
 AGENTS已同步2026-11-24机器稿校验后自动发布的新授权，避免未来恢复时套用旧人审门禁；配额、人工稿/锁定/撤回保护继续保留，自动投影不伪造人工审批。
@@ -220,3 +224,8 @@ Linux CI 44996364788 对 e47892a 完整通过，文档记录提交 80a58b9 的 C
 2026-12-06 后台节点：ManualIntroEditor独立于机器证据编辑，按人工版本号重置，自动来源刷新不清空输入；失败保留编辑内容。草稿缺译文可保存，发布三语完整校验；历史最近20条元数据，旧版可输入连续版本号恢复。发现先存草稿再发布会漏归档旧公开正文，已在首次草稿事务补齐基线归档并以管理员回归验证。Browser plugin not available，依前端测试技能使用本地Edge Playwright，Wrangler仅隔离local D1/R2且无AI绑定。
 
 2026-12-06 Textarea组件className作用于包装层，正文长度场景需通过子选择器设置textarea的max-height，保持原生调整尺寸和滚动。
+
+
+2026-12-06 四节点PR为#161→#162→#163→#164。三语构建首次测试的meta匹配边界（引号内含>）修正后16项繁体/三语构建重跑通过。Edge正文与恢复流程通过，控制台仅既有本地Admin favicon 404；无远端写入。统一清理恢复入口仍为MANUAL-INTRO对应章节，不新增功能。
+
+2026-12-06 页面节点启动记录中的CI47653028232被后续文档提交自动取消，不是代码检查失败；CI必须对PR最新头重新核验，不能把前三节点或旧提交结果套用为最终页面检查结果。

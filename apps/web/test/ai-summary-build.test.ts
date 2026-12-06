@@ -14,9 +14,11 @@ const selected = data.entries[0],
   invalid = data.entries[1];
 if (!selected || !invalid) throw new Error("Missing fixture entries");
 const text = {
-  zh: '本地验收 ZXQAIINTROUNIQUE <script>alert(1)</script> & "引号"。',
-  hant: '人工繁中「后台」品牌 & <img src=x onerror="alert(1)">\nhttps://example.com/电报 ZXQAIINTROUNIQUE',
-  en: 'Local test ZXQAIINTROUNIQUE <script>alert(1)</script> & "quotes".',
+  zh: '本地验收 ZXQAIINTROUNIQUE <script>alert(1)</script> & "引号"。\n'.repeat(8).trim(),
+  hant: 'ZXQAIINTROUNIQUE 人工繁中「后台」品牌 & <img src=x onerror="alert(1)">\nhttps://example.com/电报\n'
+    .repeat(8)
+    .trim(),
+  en: 'Local test ZXQAIINTROUNIQUE <script>alert(1)</script> & "quotes".\n'.repeat(20).trim(),
 };
 selected.aiSummary = text;
 // Broken external snapshot content must fall back without failing the build.
@@ -66,23 +68,23 @@ test.each([
   ["", text.zh],
   ["en", text.en],
   ["zh-hant", text.hant],
-])(
-  "renders approved %s as escaped text and retains the original fact paragraph",
-  (locale, value) => {
-    const off = html("0", locale),
-      on = html("1", locale);
-    expect(paragraph(off)).toBeUndefined();
-    const intro = paragraph(on);
-    expect(intro).toBeDefined();
-    expect(intro).toContain(encode(value));
-    expect(intro).toContain("data-pagefind-ignore");
-    expect(intro).not.toMatch(/<(?:script|img)\b/);
-    expect(on.match(/<p\b[^>]*data-entry-summary[^>]*>[\s\S]*?<\/p>/)?.[0]).toBe(
-      off.match(/<p\b[^>]*data-entry-summary[^>]*>[\s\S]*?<\/p>/)?.[0],
-    );
-    expect(paragraph(html("1", locale, invalid.username))).toBeUndefined();
-  },
-);
+])("replaces the template with escaped long %s prose in the about section", (locale, value) => {
+  const off = html("0", locale),
+    on = html("1", locale);
+  expect(paragraph(off)).toBeUndefined();
+  const intro = paragraph(on);
+  expect(intro).toBeDefined();
+  expect(intro).toContain(encode(value));
+  expect(intro).toContain("data-pagefind-ignore");
+  expect(intro).not.toMatch(/<(?:script|img)\b/);
+  expect(on).not.toContain("data-entry-summary");
+  expect(off).toContain("data-entry-summary");
+  expect(on.indexOf("detail-about-title")).toBeLessThan(on.indexOf("data-ai-summary"));
+  expect(on.match(/<p\b[^>]*\sdata-ai-summary(?:[=\s>])/g)).toHaveLength(1);
+  expect(on).toContain("data-original-description");
+  expect(paragraph(html("1", locale, invalid.username))).toBeUndefined();
+  expect(html("1", locale, invalid.username)).toContain("data-entry-summary");
+});
 test("turning display off and rebuilding with the previous on-cache restores original HTML", () => {
   const files = readdirSync(output("0"), { recursive: true })
     .filter((f) => String(f).endsWith(".html"))
@@ -104,7 +106,7 @@ const seo = (s: string) =>
   s.match(
     /<title>[\s\S]*?<\/title>|<meta\b[^>]*>|<link\b(?=[^>]*rel="(?:canonical|alternate)")[^>]*>|<script\b(?=[^>]*type="application\/ld\+json")[^>]*>[\s\S]*?<\/script>/g,
   );
-test("all generated URLs and SEO metadata remain identical with the display toggle", () => {
+test("URLs and unrelated pages stay stable; selected descriptions follow the published prose", () => {
   const files = (flag: string) =>
     readdirSync(output(flag), { recursive: true })
       .filter((f) => String(f).endsWith(".html"))
@@ -114,43 +116,55 @@ test("all generated URLs and SEO metadata remain identical with the display togg
   for (const file of files("0")) {
     const on = readFileSync(path.join(output("1"), file), "utf8"),
       off = readFileSync(path.join(output("0"), file), "utf8");
-    expect(seo(on)).toEqual(seo(off));
-    expect(on.replace(/<p\b[^>]*\sdata-ai-summary(?:[=\s>])[^>]*>[\s\S]*?<\/p>/g, "")).toBe(off);
+    if (file.replaceAll("\\", "/").endsWith(`detail/${selected.username}/index.html`)) {
+      expect(seo(on)).not.toEqual(seo(off));
+      expect(on.match(/<meta name="description" content="[^"]*"/)?.[0]).toContain(
+        "ZXQAIINTROUNIQUE",
+      );
+      const schemas = [
+        ...on.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
+      ].map((m) => JSON.parse(m[1] ?? ""));
+      expect(JSON.stringify(schemas)).toContain("ZXQAIINTROUNIQUE");
+      if (file.startsWith("zh-hant")) {
+        expect(on.match(/<meta name="description" content="[^"]*"/)?.[0]).toContain("「后台」");
+        expect(JSON.stringify(schemas)).toContain("「后台」");
+      }
+      expect(on).toContain('name="googlebot" content="noindex, follow"');
+    } else {
+      expect(seo(on)).toEqual(seo(off));
+      expect(on).toBe(off);
+    }
   }
 });
-test.each(["detail/*/index.html", "zh-hant/detail/*/index.html"])(
-  "actual Pagefind token index and fragments for %s stay byte-identical",
-  async (glob) => {
-    const manifest = async (flag: string) => {
+test.each(["", "zh-hant"])(
+  "Pagefind still excludes the published introduction for %s",
+  async (locale) => {
+    const manifest = async (strip: boolean) => {
       const { index, errors } = await createIndex({ forceLanguage: "zh" });
       if (!index) throw new Error(errors.join(";"));
-      const added = await index.addDirectory({ path: output(flag), glob });
+      const content = html("1", locale);
+      const added = await index.addHTMLFile({
+        url: `/detail/${selected.username}/`,
+        content: strip ? content.replace(paragraph(content) ?? "", "") : content,
+      });
       expect(added.errors).toEqual([]);
       const files = await index.getFiles();
       expect(files.errors).toEqual([]);
       expect(files.files.some((f) => f.path.startsWith("index/"))).toBe(true);
-      expect(files.files.filter((f) => f.path.startsWith("fragment/"))).toHaveLength(
-        added.page_count,
-      );
+      expect(files.files.filter((f) => f.path.startsWith("fragment/"))).toHaveLength(1);
       for (const file of files.files) {
-        const target = path.join(
-          output(flag),
-          "pagefind",
-          glob.startsWith("zh-hant") ? "zh-hant" : "",
-          file.path,
-        );
+        const target = path.join(output("1"), "pagefind", locale, file.path);
         mkdirSync(path.dirname(target), { recursive: true });
         writeFileSync(target, file.content);
       }
-      // Pagefind filter/entry packaging order is nondeterministic. Compare actual tokens/fragments;
-      // the full HTML assertion above also proves all existing filter/metadata source is unchanged.
+      // Compare actual tokens and fragments, excluding nondeterministic packaging order.
       return Object.fromEntries(
         files.files
           .filter((f) => f.path.startsWith("index/") || f.path.startsWith("fragment/"))
           .map((f) => [f.path, createHash("sha256").update(f.content).digest("hex")]),
       );
     };
-    expect(await manifest("1")).toEqual(await manifest("0"));
+    expect(await manifest(false)).toEqual(await manifest(true));
   },
   30000,
 );

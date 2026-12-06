@@ -117,6 +117,7 @@ const seo = detailSeo(locale, {
   facts,
   kind: entry.kind,
   description,
+  introduction: approvedIntro,
   tags: tags.map((tag) => tag.name),
 });
 
@@ -127,7 +128,7 @@ const jsonLd = [
     description: seo.description,
     inLanguage: htmlLang[locale],
     username: entry.username,
-    entryDescription: description,
+    entryDescription: approvedIntro ?? description,
     avatarUrl: entry.avatarUrl,
     tgCreatedAt: entry.tgCreatedAt,
     members: entry.members,
@@ -321,13 +322,10 @@ const statCell =
             </div>
           </header>
 
-          {/* Auto-written from the stats beside it, so the page opens with a sentence, not a table. */}
-          {approvedIntro && <p data-ai-summary data-pagefind-ignore
-            data-ai-summary-preserve={locale==='zh-hant'?'true':undefined}
-            class="mt-6 text-[0.95rem] leading-relaxed break-words whitespace-pre-line text-foreground/85">{approvedIntro}</p>}
-          <p data-entry-summary class="mt-6 text-[0.95rem] leading-relaxed text-foreground/80">
+          {/* Gradual transition: keep the fact template only while no usable introduction exists. */}
+          {!approvedIntro && <p data-entry-summary class="mt-6 text-[0.95rem] leading-relaxed text-foreground/80">
             {summary}
-          </p>
+          </p>}
 
           <section class="mt-7" aria-labelledby="detail-about-title">
             <h2
@@ -336,7 +334,7 @@ const statCell =
             >
               <FileDescription class="size-5" aria-hidden="true" />
               {fill(text.about, { kind: kindLabel.toLowerCase() })}
-              {translated && (
+              {!approvedIntro && translated && (
                 <span
                   data-auto-translated
                   data-pagefind-ignore
@@ -346,12 +344,26 @@ const statCell =
                 </span>
               )}
             </h2>
-            <p
+            {approvedIntro ? <>
+              <p data-ai-summary data-pagefind-ignore
+                data-ai-summary-preserve={locale === "zh-hant" ? "true" : undefined}
+                lang={htmlLang[locale]} dir="auto"
+                class="mt-4 text-[0.95rem] leading-relaxed break-words whitespace-pre-line text-foreground/85">{approvedIntro}</p>
+              {description && <details data-original-description class="mt-4">
+                <summary class="cursor-pointer py-2 text-sm text-muted-foreground">{text.originalDescription}</summary>
+                {translated && <span data-auto-translated data-pagefind-ignore class="text-xs text-muted-foreground">{strings.entry.autoTranslated}</span>}
+                <p class="mt-2 text-[0.95rem] leading-relaxed break-words whitespace-pre-line text-foreground/85 [&_a]:text-primary-accent [&_a]:underline [&_a]:underline-offset-4"
+                  dir="auto" lang={translated ? htmlLang[locale] : (entry.lang ?? undefined)} set:html={linkify(description)} />
+                {translated && entry.description.trim() && <p data-pagefind-ignore
+                  class="mt-3 text-[0.95rem] leading-relaxed break-words whitespace-pre-line text-muted-foreground [&_a]:underline"
+                  dir="auto" lang={entry.lang ?? undefined} set:html={linkify(entry.description)} />}
+              </details>}
+            </> : <p
               class="mt-4 text-[0.95rem] leading-relaxed break-words whitespace-pre-line text-foreground/85 [&_a]:text-primary-accent [&_a]:underline [&_a]:underline-offset-4"
               dir="auto"
               lang={translated ? htmlLang[locale] : (entry.lang ?? undefined)}
               set:html={description ? linkify(description) : strings.entry.noDescription}
-            />
+            />}
             {tags.length > 0 && (
               <ul class="mt-5 flex flex-wrap gap-1.5 text-sm" aria-label={detail.tags}>
                 {tags.map((tag) => (

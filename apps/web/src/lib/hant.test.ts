@@ -22,6 +22,26 @@ test("a forged marker in escaped text or a node containing markup cannot suppres
   ).toContain("機器人");
 });
 
+test("human Traditional descriptions survive body, metadata and structured data", () => {
+  const page = toTraditionalPage(
+    '<meta name="description" content="人工「后台」品牌">' +
+      '<meta property="og:description" content="人工「后台」品牌"><meta name="twitter:description" content="人工「后台」品牌">' +
+      '<script type="application/ld+json">{"name":"机器人","description":"人工「后台」品牌\\n说明"}</script>' +
+      '<p data-ai-summary data-ai-summary-preserve="true">人工「后台」品牌</p><p>其他说明</p>',
+  );
+  expect(page).toContain('content="人工「后台」品牌"');
+  expect(page).toContain('"description":"人工「后台」品牌\\n说明"');
+  expect(page).toContain('"name":"機器人"');
+  expect(page).toContain("<p>其他說明</p>");
+  expect(page).not.toContain("TGBOX_PRESERVED_TEXT");
+  expect(
+    toTraditionalPage(
+      '<meta name="description" content="<img>品牌后台">' +
+        '<p data-ai-summary data-ai-summary-preserve="true">品牌后台</p>',
+    ),
+  ).toContain('content="<img>品牌后台"');
+});
+
 test("page text, attributes and inline data are converted to Traditional", () => {
   const page = toTraditionalPage(
     '<html lang="zh-Hant"><title>频道导航</title><meta content="机器人与群组">' +
