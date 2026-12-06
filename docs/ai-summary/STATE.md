@@ -3,7 +3,7 @@
 ## 2026-12-06 人工三语正文与详情页渐进替换
 
 - 工作树：`C:/Users/123/.codex/worktrees/manual-intro/tgbox`；当前分支 `codex/manual-intro-pages`。
-- 按顺序交付的草稿 PR：[#161](https://github.com/forfreek/tgbox/pull/161) 范围契约 → [#162](https://github.com/forfreek/tgbox/pull/162) 数据 → [#163](https://github.com/forfreek/tgbox/pull/163) 后台 → 页面节点（本分支）。前三项各自最新 Linux CI 已成功；页面节点 PR/CI 待记录。
+- 按顺序交付的草稿 PR：[#161](https://github.com/forfreek/tgbox/pull/161) 范围契约 → [#162](https://github.com/forfreek/tgbox/pull/162) 数据 → [#163](https://github.com/forfreek/tgbox/pull/163) 后台 → [#164](https://github.com/forfreek/tgbox/pull/164) 页面。前三项各自最新 Linux CI 已成功；页面节点的最终CI以PR最新提交检查为准。
 - 人工正文在外部完成三语，后台直接粘贴；每语仅保留20,000字符大小保护。草稿、预览、发布、版本恢复已接入，保存草稿不改变旧公开版本/自动任务；旧公开稿首次编辑归档。
 - 简介区消费有效公开正文，取消顶部重复段落；有正文的条目隐藏机械模板，无正文继续回退；原简介及已有译文可展开。SEO description和结构化数据同步正文，人工繁体在正文/元数据均保留，Google-only noindex及Pagefind排除正文策略保持。
 - 验证：全仓11项类型任务、Admin149项/类型/构建、AI服务110项、共享206项、快照18项、Web80项相关单测、94项原构建回归通过；三语长正文/转义/模板回退/开关回滚/SEO/Pagefind构建8项及繁体8项通过。Edge后台实际草稿→缺译文拒发→三语长正文发布→新草稿→历史恢复通过；桌面/390px及三语详情页原简介键盘展开通过，截图已检查，无pageerror或横向溢出。浏览器来源是隔离本地夹具，非真实业务正文或生产验收。
