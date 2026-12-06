@@ -1,5 +1,11 @@
 # AI 资源摘要模块状态
 
+## 2026-12-06 卡片语言一致性已上线
+
+#166已合并main代码ac1d8ec，PR CI47660591014/main CI47661106836及Web47661106968成功。线上Web08132512承接100%，运行绑定/变量/兼容性/日志保持；没有后台/Bot/AI服务部署或数据库/正文写入。clipsaverhubbot三语首页卡片和详情共6页Edge核验通过，手机无溢出，卡片显示当前语言已发布正文，原文展开仍作来源对照。详细证据及Node HTTP超时边界见[CARD-LANGUAGE](CARD-LANGUAGE.md#2026-12-06-已发布与线上核验)。
+
+当前工作树不变，发布记录分支codex/manual-intro-card-language-release。下方“尚未发布”等为开发期历史记录，不覆盖当前上线状态。
+
 ## 2026-12-06 卡片语言一致性修补
 
 工作树`C:/Users/123/.codex/worktrees/manual-intro/tgbox`，分支`codex/manual-intro-card-language`，基线main07182ac。根因：详情页已消费公开正文，EntryCardCompact仍只读旧简介。现已接入当前语言公开正文及有限展示片段；繁体卡片保护独立于详情页metadata保护。详细范围和验证入口见[CARD-LANGUAGE](CARD-LANGUAGE.md)，测试进行中，尚未交付/发布；之前人工正文上线记录保持。
