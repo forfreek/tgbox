@@ -1,5 +1,9 @@
 # 项目资料索引
 
+2026-12-06 人工三语正文已合并部署：恢复 `C:/Users/123/.codex/worktrees/manual-intro/tgbox`（`codex/manual-intro-release`）[STATE](ai-summary/STATE.md) / [发布记录](ai-summary/MANUAL-INTRO-RELEASE.md)。0034、Admin47655141414/Web47655475032及11项线上检查通过，AI关闭状态和原额度保持。真实供稿/受认证编辑待点验，整体模板清理仅文档待办。
+
+2026-12-06 人工三语正文与详情页渐进替换：工作树 `C:/Users/123/.codex/worktrees/manual-intro/tgbox`，恢复 [AI摘要STATE](ai-summary/STATE.md) / [人工正文计划及后续模板清理入口](ai-summary/MANUAL-INTRO.md)。草稿#161→#162→#163→#164按序交付；外部供稿及翻译、后台版本发布，自动链路保持。未生产迁移、合并、部署；整体模板清理仅文档待办。
+
 2026-12-02 健康通知PR #109已合并，0028/Bot已生产发布，16:30真实Cron通知首次投递成功；最新本地发布工作树（路径已脱敏），分支 codex/health-notifications-release。恢复 [STATE](health-check/STATE.md#2026-12-02-通知链生产发布) 与 [发布记录](health-check/NOTIFICATIONS-RELEASE.md)；下方开发记录为历史。
 
 验证码ready上线记录草稿[PR #125](https://github.com/forfreek/tgbox/pull/125)，仅文档；代码#124已合并发布，真实挑战/三端验收仍保留。
@@ -347,6 +351,11 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 
 2026-12-06 机器人三语欢迎语收录规则：见 [状态](bot-welcome/STATE.md)、[计划](bot-welcome/PLAN.md)、[记忆](bot-welcome/MEMORY.md)。独立工作树 C:/Users/123/.codex/worktrees/bot-welcome-rules/tgbox，尚未合并部署。
 
+2026-12-06 欢迎语 #157 已合并部署：Bot47612547129/main CI47612545528/Web47612545511成功，新版71b21fb6承接100%流量、三语源码核验，绑定/变量/Cron保持。恢复 C:/Users/123/.codex/worktrees/bot-welcome-rules/tgbox（codex/bot-welcome-release），docs/bot-welcome/STATE.md、RELEASE.md；真实聊天待点验。
+
 2026-12-06 欢迎语末段三语去除共同审核歧义，PR #159；见 docs/bot-welcome/STATE.md、MEMORY.md。按用户授权推送后直接合并，不等CI；本次未触发Bot部署。
 
 2026-12-06 欢迎语末段#159已部署：Bot47613326724成功，c2516a46承接100%流量，三语末段及旧句移除读回确认，配置/Cron保持。恢复 C:/Users/123/.codex/worktrees/bot-welcome-rules/tgbox（codex/bot-welcome-scope-release），docs/bot-welcome/STATE.md、SCOPE-RELEASE.md。
+
+
+2026-12-06 人工三语正文与渐进替换：恢复 [专题计划](ai-summary/MANUAL-INTRO.md)。用户外部完成正文与翻译；后台保存版本及发布，自动链路保持。剩余机械模板统一清理仅记录后续入口，本次不开发清理接口。

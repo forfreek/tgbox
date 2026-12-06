@@ -192,6 +192,18 @@ describe("entrySummary", () => {
 });
 
 describe("detailSeo", () => {
+  test("an available introduction takes priority over the fact template", () => {
+    for (const locale of locales) {
+      const result = detailSeo(locale, {
+        facts,
+        kind: "channel",
+        description: "旧简介",
+        introduction: "人工整理的可靠介绍。",
+        tags: [],
+      });
+      expect(result.description).toBe("人工整理的可靠介绍。");
+    }
+  });
   test("titles with the name, handle and kind", () => {
     expect(detailSeo("zh", { facts, kind: "channel", description: "简介", tags: [] }).title).toBe(
       "每日科技（@techdaily）· Telegram 频道",

@@ -150,11 +150,145 @@ test("one manual command publishes with no source or revision, locks, and reject
   expect(after.revisions).toEqual([]);
   expect(after.source).toMatchObject({ locked: true, editVersion: 1 });
   expect(after.review).toMatchObject({ status: "approved", revision_id: null, hant: command.hant });
-  expect(after.publicContract).toBe(1);
+  expect(after.publicContract).toBe(3);
   expect(await getSummaryUsage(db, NOW)).toMatchObject({ calls: 0, neurons: 0 });
   await expect(summaryCommand(core, env.MEDIA, command, actor)).rejects.toThrow("编辑版本已变化");
   await summaryCommand(core, env.MEDIA, { action: "withdraw", ...(await base(id)) }, actor);
   expect((await summaryAdminDetail(db, id)).publicContract).toBeNull();
+});
+
+test("manual drafts preserve publication, reject stale writes, and restore only within entry", async () => {
+  const id = await entry();
+  await queued(id);
+  const initial = await summaryAdminDetail(db, id);
+  const text = {
+    zh: "人工正文\n".repeat(80),
+    hant: "人工繁體\n".repeat(80),
+    en: "Human supplied text. ".repeat(100),
+  };
+  const command = {
+    action: "publish_manual",
+    entryId: id,
+    expectedVersion: initial.source?.editVersion,
+    observationToken: initial.source?.observationToken,
+    sourceGuard: initial.entry?.source_guard,
+    expectedDraftVersion: 0,
+    ...text,
+  };
+  await summaryCommand(core, env.MEDIA, command, actor);
+  const published = await summaryAdminDetail(db, id);
+  const projection = await env.DB.prepare("SELECT * FROM ai_summary_public WHERE entry_id=?")
+    .bind(id)
+    .first();
+  const save = {
+    action: "save_manual_draft",
+    entryId: id,
+    expectedDraftVersion: 1,
+    zh: "新稿",
+    hant: "",
+    en: "",
+  };
+  await summaryCommand(core, env.MEDIA, save, actor);
+  expect((await summaryAdminDetail(db, id)).source).toEqual(published.source);
+  expect(
+    await env.DB.prepare("SELECT * FROM ai_summary_public WHERE entry_id=?").bind(id).first(),
+  ).toEqual(projection);
+  await expect(summaryCommand(core, env.MEDIA, save, actor)).rejects.toThrow("正文版本已变化");
+  await expect(
+    summaryCommand(
+      core,
+      env.MEDIA,
+      { ...command, ...(await base(id)), expectedDraftVersion: 1 },
+      actor,
+    ),
+  ).rejects.toThrow("编辑版本已变化");
+  await summaryCommand(
+    core,
+    env.MEDIA,
+    { action: "restore_manual_draft", entryId: id, expectedDraftVersion: 2, restoreVersion: 1 },
+    actor,
+  );
+  const restored = await summaryAdminDetail(db, id);
+  expect(restored.manualDraft).toMatchObject({ version: 3, kind: "restored", zh: text.zh.trim() });
+  expect(restored.publicContract).toBe(3);
+  const other = await entry("other_bot");
+  await expect(
+    summaryCommand(
+      core,
+      env.MEDIA,
+      {
+        action: "restore_manual_draft",
+        entryId: other,
+        expectedDraftVersion: 0,
+        restoreVersion: 1,
+      },
+      actor,
+    ),
+  ).rejects.toThrow();
+  expect(await getSummaryUsage(db, NOW)).toMatchObject({ calls: 0, neurons: 0 });
+});
+
+test("first draft archives the previous publication before replacing it", async () => {
+  const id = await entry();
+  await env.DB.prepare(
+    "INSERT INTO ai_summary_public(entry_id,zh,hant,en,fingerprint,contract_version) VALUES(?,?,?,?,?,1)",
+  )
+    .bind(
+      id,
+      "旧人工正文",
+      "舊人工正文",
+      "Previous manual introduction",
+      `sha256:${"a".repeat(64)}`,
+    )
+    .run();
+  await summaryCommand(
+    core,
+    env.MEDIA,
+    {
+      action: "save_manual_draft",
+      entryId: id,
+      expectedDraftVersion: 0,
+      zh: "新草稿",
+      hant: "",
+      en: "",
+    },
+    actor,
+  );
+  const saved = await summaryAdminDetail(db, id);
+  expect(saved.manualDraft).toMatchObject({ version: 2, zh: "新草稿" });
+  await summaryCommand(
+    core,
+    env.MEDIA,
+    { action: "restore_manual_draft", entryId: id, expectedDraftVersion: 2, restoreVersion: 1 },
+    actor,
+  );
+  expect((await summaryAdminDetail(db, id)).manualDraft).toMatchObject({
+    version: 3,
+    zh: "旧人工正文",
+    kind: "restored",
+  });
+  expect((await summaryAdminDetail(db, id)).publicContract).toBe(1);
+});
+
+test("draft-only editing does not lock or supersede queued automatic work", async () => {
+  const id = await entry();
+  const msg = await queued(id);
+  const previous = await getSummarySource(db, id);
+  await summaryCommand(
+    core,
+    env.MEDIA,
+    {
+      action: "save_manual_draft",
+      entryId: id,
+      expectedDraftVersion: 0,
+      zh: "草稿",
+      hant: "",
+      en: "",
+    },
+    actor,
+  );
+  expect(await getSummarySource(db, id)).toEqual(previous);
+  expect((await getSummaryJob(db, msg.jobId))?.status).toBe("queued");
 });
 
 test("publishing by hand supersedes queued generation and supports subsequent manual edits", async () => {

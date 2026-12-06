@@ -19,10 +19,16 @@ test.each([
   null,
   {},
   { ...summary, hant: "" },
-  { ...summary, en: "word ".repeat(91) },
-  { ...summary, zh: "字".repeat(121) },
+  { ...summary, en: "x".repeat(20_001) },
+  { ...summary, zh: "字".repeat(20_001) },
 ])("invalid language tuples always fall back", (value) => {
   expect(approvedSummaryText(value, "zh", true)).toBeNull();
   const entry = EntryView.parse({ ...devSiteData.entries[0], aiSummary: value });
   expect(entry.aiSummary ?? null).toBeNull();
+});
+
+test("human introductions may exceed the automatic short-summary budget", () => {
+  const long = { zh: "字".repeat(500), hant: "體".repeat(500), en: "word ".repeat(200).trim() };
+  expect(approvedSummaryText(long, "en", true)).toBe(long.en);
+  expect(EntryView.parse({ ...devSiteData.entries[0], aiSummary: long }).aiSummary).toEqual(long);
 });

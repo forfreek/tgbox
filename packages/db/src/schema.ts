@@ -187,6 +187,27 @@ export const aiSummaryReviews = sqliteTable(
   (t) => [check("ai_summary_review_status", sql`${t.status} IN ('draft','approved','withdrawn')`)],
 );
 
+export const manualIntroVersions = sqliteTable(
+  "manual_intro_versions",
+  {
+    entryId: integer("entry_id")
+      .notNull()
+      .references(() => entries.id, { onDelete: "cascade" }),
+    version: integer().notNull(),
+    zh: text().notNull(),
+    hant: text().notNull(),
+    en: text().notNull(),
+    kind: text().notNull(),
+    actor: text().notNull(),
+    createdAt: integer("created_at").notNull(),
+    token: text().notNull().unique(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.entryId, t.version] }),
+    check("manual_intro_kind", sql`${t.kind} IN ('draft','published','restored')`),
+  ],
+);
+
 export const aiSummaryRuns = sqliteTable(
   "ai_summary_runs",
   {
