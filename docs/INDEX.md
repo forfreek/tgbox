@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-06 卡片语言修补#166已发布：恢复[CARD-LANGUAGE](ai-summary/CARD-LANGUAGE.md)/[STATE](ai-summary/STATE.md)，工作树不变、记录分支codex/manual-intro-card-language-release。main代码ac1d8ec，Web47661106968成功，三语clipsaverhubbot卡片及详情核验通过；仅Web，运行配置保持。
+
 2026-12-06 人工正文卡片语言一致性：恢复[AI摘要STATE](ai-summary/STATE.md)/[CARD-LANGUAGE](ai-summary/CARD-LANGUAGE.md)，工作树`C:/Users/123/.codex/worktrees/manual-intro/tgbox`、分支`codex/manual-intro-card-language`。卡片补读当前locale的公开正文，测试/上线状态见STATE。
 
 2026-12-06 人工三语正文已合并部署：恢复 `C:/Users/123/.codex/worktrees/manual-intro/tgbox`（`codex/manual-intro-release`）[STATE](ai-summary/STATE.md) / [发布记录](ai-summary/MANUAL-INTRO-RELEASE.md)。0034、Admin47655141414/Web47655475032及11项线上检查通过，AI关闭状态和原额度保持。真实供稿/受认证编辑待点验，整体模板清理仅文档待办。

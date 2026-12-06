@@ -1,5 +1,11 @@
 # AI 资源摘要模块状态
 
+## 2026-12-06 卡片语言一致性已上线
+
+#166已合并main代码ac1d8ec，PR CI47660591014/main CI47661106836及Web47661106968成功。线上Web08132512承接100%，运行绑定/变量/兼容性/日志保持；没有后台/Bot/AI服务部署或数据库/正文写入。clipsaverhubbot三语首页卡片和详情共6页Edge核验通过，手机无溢出，卡片显示当前语言已发布正文，原文展开仍作来源对照。详细证据及Node HTTP超时边界见[CARD-LANGUAGE](CARD-LANGUAGE.md#2026-12-06-已发布与线上核验)。
+
+当前工作树不变，发布记录分支codex/manual-intro-card-language-release。下方“尚未发布”等为开发期历史记录，不覆盖当前上线状态。
+
 ## 2026-12-06 卡片语言一致性修补
 
 工作树`C:/Users/123/.codex/worktrees/manual-intro/tgbox`，分支`codex/manual-intro-card-language`，基线main07182ac。根因：详情页已消费公开正文，EntryCardCompact仍只读旧简介。现已接入当前语言公开正文及有限展示片段；繁体卡片保护独立于详情页metadata保护。详细范围和验证入口见[CARD-LANGUAGE](CARD-LANGUAGE.md)，测试进行中，尚未交付/发布；之前人工正文上线记录保持。
@@ -300,3 +306,5 @@ Linux CI 已在提交 e47892a7b7c71eec96c218d12494bff3ee4aaa7d 全部通过，�
 2026-12-06 卡片修补本地验证：三语构建/摘要/繁体31项通过，Web类型362文件零错误（既有keyCode弃用hint保留）；Edge桌面/390px三语首页和分类卡片、当前locale详情链接及点击通过，无横向溢出或控制台告警；快速跳转仍有既有ViewTransition中断提示，未改动画。94项原构建回归进行中。当前尚未发布，独立PR交付后只需Web更新。
 
 2026-12-06 卡片修补草稿PR #166 https://github.com/forfreek/tgbox/pull/166 ，源码8aad97f；31项三语/摘要/繁体和94项原构建回归全部通过，Web类型通过，Edge三语桌面/390px卡片与详情跳转、截图检查通过。未增加后台/数据库/AI操作；实际CI和上线状态按PR最新头及后续发布记录核验。
+
+2026-12-06 卡片上线记录入口PR #167 https://github.com/forfreek/tgbox/pull/167 ，分支codex/manual-intro-card-language-release；仅文档，最新PR状态以GitHub为准。源码#166及main CI/Web发布已通过，记录不再次触发部署。
