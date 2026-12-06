@@ -7,10 +7,12 @@ import {
   insertAuditLog,
   listSummaryAdmin,
   retrySummaryJob,
+  saveManualIntroDraft,
   saveSummaryConfig,
   summaryAdminDetail,
 } from "@tgbox/db";
 import {
+  ManualIntroDraft,
   PublicSummaryText,
   SUMMARY_MODEL,
   SUMMARY_PARAMS_VERSION,
@@ -79,6 +81,19 @@ export const SummaryCommand = z.discriminatedUnion("action", [
     observationToken: base.observationToken.nullable(),
     sourceGuard: z.string().min(1),
     ...PublicSummaryText.shape,
+    expectedDraftVersion: z.number().int().nonnegative().optional(),
+  }),
+  z.strictObject({
+    action: z.literal("save_manual_draft"),
+    entryId: id,
+    expectedDraftVersion: z.number().int().nonnegative(),
+    ...ManualIntroDraft.shape,
+  }),
+  z.strictObject({
+    action: z.literal("restore_manual_draft"),
+    entryId: id,
+    expectedDraftVersion: z.number().int().nonnegative(),
+    restoreVersion: z.number().int().positive(),
   }),
   z.strictObject({ action: z.enum(["withdraw", "lock", "unlock", "sample"]), ...base }),
   z.strictObject({ action: z.literal("retry"), entryId: id }),
@@ -169,6 +184,12 @@ export async function summaryCommand(core: CoreContext, media: Media, raw: unkno
     if (!(await retrySummaryJob(core.db, data.entryId, actor, core.now())))
       throw new Error("仅可重试未锁定条目的技术失败，资料不足不重跑");
     await observeEntry(core.db, media, data.entryId, config, core.now(), 2);
+    return { ok: true };
+  }
+  if (data.action === "save_manual_draft" || data.action === "restore_manual_draft") {
+    const text = data.action === "save_manual_draft" ? data : { ...data, zh: "", hant: "", en: "" };
+    if (!(await saveManualIntroDraft(core.db, text, actor, core.now())))
+      throw new Error("正文版本已变化或资源不可编辑，请刷新后重试");
     return { ok: true };
   }
   if (data.action === "publish_manual") {

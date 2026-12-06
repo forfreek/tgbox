@@ -45,6 +45,29 @@ async function fixture() {
   }
   return { file, db, posts, read };
 }
+test("v3 human long text survives snapshot; automatic v2 remains short", async () => {
+  const f = await fixture();
+  try {
+    const text = {
+      zh: "人工中文正文\n".repeat(80),
+      hant: "人工繁體保留\n".repeat(80),
+      en: "Human supplied introduction. ".repeat(100),
+    };
+    f.db
+      .prepare("UPDATE ai_summary_public SET zh=?,hant=?,en=?,contract_version=3 WHERE entry_id=1")
+      .run(text.zh, text.hant, text.en);
+    expect((await readPublicSummaries(f.db, undefined, f.read, f.db, true)).get(1)).toEqual({
+      zh: text.zh.trim(),
+      hant: text.hant.trim(),
+      en: text.en.trim(),
+    });
+    f.db.prepare("UPDATE ai_summary_public SET contract_version=2 WHERE entry_id=1").run();
+    expect((await readPublicSummaries(f.db, undefined, f.read, f.db, true)).has(1)).toBe(false);
+  } finally {
+    f.db.close();
+  }
+});
+
 test("disabled/empty/invalid whitelist stays off; explicit IDs cannot expand to all entries", () => {
   expect(summaryEntryIds(undefined)).toEqual([]);
   expect(summaryEntryIds("")).toEqual([]);

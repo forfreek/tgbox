@@ -5,6 +5,7 @@ import {
   AiSummarySourceInput,
   AutomaticPublicSummary,
   aiSummaryFingerprint,
+  ManualPublicIntroduction,
   PostView,
   PublicSummary,
   PublicSummaryText,
@@ -71,7 +72,11 @@ export async function readPublicSummaries(
         .get(id);
       // v1 contains human-controlled hant. v2 derives hant at build time, never in Workers.
       const machine = all && row?.contractVersion === 2;
-      const parsed = machine ? AutomaticPublicSummary.safeParse(row) : PublicSummary.safeParse(row);
+      const parsed = machine
+        ? AutomaticPublicSummary.safeParse(row)
+        : row?.contractVersion === 3
+          ? ManualPublicIntroduction.safeParse(row)
+          : PublicSummary.safeParse(row);
       if (!parsed.success) continue;
       const source = await snapshotSummarySource(db, id, readMedia);
       if (!source) continue;
