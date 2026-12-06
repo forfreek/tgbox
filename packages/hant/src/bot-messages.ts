@@ -12,6 +12,7 @@ export function botHantSource(zhSource: string): string {
       /無實質內容、僅[^。]+均不予收錄。/,
       "缺乏實質內容、僅複製貼上他人內容的資源，以及成員未滿 200 人的群組、訂閱人數未滿 200 人的頻道，皆不予收錄。",
     )
+    .replace("普通收錄免費，審核結果會通過私信通知。", "一般收錄免費，審核結果會以私訊通知。")
     // One public export per dictionary file; the helper types stay module-private here.
     .replace(/^export (type|const) (?!zh = )/gm, "$1 ")
     .replace(/^export const zh = /m, "export const zhHant = ");
