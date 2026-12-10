@@ -1,5 +1,13 @@
 # 首页精选项目记忆
 
+## 2026-12-10 节点 6a
+
+- 后台分为 6a 数据/权限→6b 页面/预览/发布，避免以一批 UI 改动掩盖 CAS/审计/状态接口边界。6a 不提供发布操作，保存不能触发 KV 或构建。
+- 所有 server-function 复用 adminMiddleware，写操作另做严格同源 Origin，响应 no-store；actor 只能取认证 context。规则 boolean false 用 not_applied，不把未改变/重复/身份变化一律伪称版本冲突。
+- 状态只投影明确 DTO，最后确认公开包不等于全球实时 KV，校验失败/到期返回 null；禁止返回 lease/pending 等内部字段。搜索 instr + bind 为字面匹配，有界页/offset；分页并非跨请求一致快照，保存依然 CAS。
+- server-function 接线按源码检查，既有认证随 Admin 回归；没有真实受认证页面/HTTP 验收，6b 必须补齐，不把 helper 单测当作端到端。证据与限制见 ADMIN / STATE。
+- 最终Admin163（新增13）、db124/core230共517项通过；Admin/scripts类型、Admin构建、3个TS文件Biome/链接/diff通过。db并行遇本地workerd bad port，不算通过；最终db/core串行通过。构建自动routeTree仅行尾变动已恢复，未提交无关生成文件。
+
 ## 2026-12-10 节点 5
 
 - 一个 WAAPI transform 实例管理一行，周期包含尾部 gap，按 viewport 宽度补副本并保持 resize 相位；不另开 rAF 或逐帧布局。原始列表负责辅助技术/键盘，副本 aria-hidden/tabindex=-1/去 ID，但保留可点击链接；无 JS 或减少动态效果恢复原生横向浏览。
