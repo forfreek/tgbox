@@ -30,6 +30,7 @@ test("0035 preserves a populated 0034 database and previous application queries"
       before,
     );
     for (const item of schemaBefore) {
+      assert(typeof item.type === "string" && typeof item.name === "string");
       assert.deepEqual(
         db
           .prepare("SELECT type,name,sql FROM sqlite_master WHERE type=? AND name=?")

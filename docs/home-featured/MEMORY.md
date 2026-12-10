@@ -2,6 +2,8 @@
 
 ## 2026-12-10 节点 2
 
+- CI 48475328927 的 TS2769 暴露迁移脚本 SQLite 返回行键可能 undefined；绑定参数前用 assert 收窄。后续变更 scripts 必须执行 `pnpm exec tsc -p scripts`，不能只跑所属包类型及 node 测试。
+
 - 契约放 shared，数据操作放 db；不新增第三方依赖、Worker、Namespace。加法迁移 0035 默认关闭，不复用通用 settings 无版本写入，以独立 control.revision 同时保护配置与规则。
 - mutation_token 只在同一 D1 batch 内确认成功写入并写审计，避免冲突也记录成功；审计失败回滚测试通过。generation/lease 获取不是完整发布锁实现，节点 3 仍须补齐提交与 KV 竞态防护。
 - 公开包 UTF-8 上限 256 KiB，有效期最长 15 分钟；单聚合 key 三语同步验证。strict schema 不接受私人字段或任意详情 URL；头像绑定消费者媒体 origin，渲染转义由节点 4 实现。
