@@ -9,6 +9,7 @@
 - 源码与验证入口见 RENDERING.md。构建测试须包含 .mjs 扩展，不能仅扫描 .js 而误判 Adapter 入口丢失。基础静态双行已输出，动画/触摸/已打开页面到期处理留节点 5，真实性能及部署集成留节点 7。
 - 用户负责反馈 GitHub CI；本地测试完成后提交，不等待或轮询 CI，也不将上游通过当作本节点通过。最终本地结果及本节点 PR 见 STATE。
 - 最终本地验证：Web 常规 529、分析 workerd 39（原有容量 1 项跳过）、精选原生 workerd 26 全部通过；Web/scripts 类型、16 个变更文件 Biome、专题链接及差异检查通过。实际构建覆盖 98 项（含 4 项新增精选/入口断言）；build.test.ts 保留原有非空断言 warning，没有全仓格式清洗或真实性能结论。
+- 交付：实现提交 8cec9a7，草稿 [PR #172](https://github.com/forfreek/tgbox/pull/172)，base=codex/home-featured-publish，依赖 #171；同步状态与恢复入口，CI 留用户反馈。初次 push 的 schannel 断线后核实远端已存在同一 SHA，再正常完成 tracking；没有重复提交或禁用 TLS 校验。
 
 ## 2026-12-10 节点 3b
 
