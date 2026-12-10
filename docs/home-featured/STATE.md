@@ -1,5 +1,15 @@
 # 首页精选状态
 
+## 2026-12-10 生产前核验、完整备份与副本迁移
+
+- 当前工作树 `C:/Users/123/.codex/worktrees/home-featured-preflight/tgbox`，分支 `codex/home-featured-preflight`，基线fdd2c08 / #176；本节点无产品代码修改。实际生产、完整备份、本地恢复及0035–0037演练证据见 [PREFLIGHT](PREFLIGHT.md)。整体生产验收仍未完成。
+- 只读确认主库34份迁移、最新0034且尚无精选表；两Worker绑定同一主库/媒体桶/PUBLIC_CACHE。Admin目前无精选执行开关、仅每日Cron，生产媒体域名仍旧r2.dev；不能把候选源配置当生产状态。main仍5586c66，与候选merge-tree无冲突；#168–#176均未合并草稿。
+- 完整SQL20,905,976字节，SHAeef48152…65087de；私有备份及恢复件位于C:/Users/123/tgbox-backups/2026-12-10-home-featured/，仅当前用户/SYSTEM访问。两次独立恢复53表摘要相同、完整性ok/外键0；99个应用结构对象与未截断生产API一致，entries/FTS均2354。
+- 真实备份的clean及故障回滚重试两场景均通过0035–0037；原51业务/FTS表、99结构对象与旧台账/其他序列保持，新增迁移3条，默认关闭，FTS完整性/MATCH通过。原始备份SHA不变。仅本地SQLite演练，不冒称生产D1恢复或真实迁移已通过。
+- 另外运行当前三个迁移脚本测试，3项通过；本次仅文档变更，运行时820项是上一节点记录，不重复声称执行。备份/演练辅助脚本与JSON保留私有目录，未提交业务行、SQL、SQLite或凭证；专题链接/diff另核验。
+- 已触发生产输入[verify_only构建48580732542](https://github.com/forfreek/tgbox/actions/runs/48580732542)，ref=codex/home-featured-integration，候选fdd2c08；不部署、不清dirty、不确认D1清单、不发下游通知。结果由用户反馈，不等待或轮询；#176开始时仍在检查，之后未继续监测。
+- 下一步待候选CI/仅构建结果后刷新书签/主库/部署快照，依据明确授权执行关闭态0035–0037及依赖合并/Web+Admin发布。执行/模块/manifest确认仍未开启；真实登录、手机、生产WorkersCPU/KV账单和现场CWV待后续放行验收。没有生产SQL迁移、资源/配额修改、KV写入、PR合并、部署或Time Travel恢复。
+
 ## 2026-12-10 节点 7：集成与发布准备
 
 - 当前工作树 `C:/Users/123/.codex/worktrees/home-featured-integration/tgbox`，分支 `codex/home-featured-integration`，基线 `187ca76` / #175；用户确认上游测试通过。本节点不轮询 CI，原用户工作区修改保留。

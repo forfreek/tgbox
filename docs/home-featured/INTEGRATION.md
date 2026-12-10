@@ -2,6 +2,8 @@
 
 核验日期：2026-12-10。工作树 `C:/Users/123/.codex/worktrees/home-featured-integration/tgbox`，分支 `codex/home-featured-integration`，依赖 #175 / `187ca76`（上游测试由用户确认通过）。本节点只做开发、本地验证与发布准备；生产迁移、开关启用、合并和部署均未执行。最终结果和 PR 见 [STATE](STATE.md)，16 项交付对照见 [REPORT](REPORT.md)。
 
+后续已补生产完整备份、独立本地恢复及真实备份副本迁移演练，最新恢复入口见 [PREFLIGHT](PREFLIGHT.md)。下方保留节点7实现与操作单；生产Time Travel恢复、迁移部署及真实验收仍未执行。
+
 ## 实际清单与确认协议
 
 `scripts/build-site.ts` 给每次构建分配独立 ID，传给原 Astro 隐藏精选容器。Pagefind 完成后，`scripts/lib/featured-manifest.ts` 从同一份真实快照与 `dist/client` 的实际文件生成 `.data/home-featured-manifest.json`。只纳入带真实 D1 `reportEntryId` 且对应语言详情文件存在的资源；校验三语首页构建 ID、详情 canonical、身份、媒体来源、重复路由与总量。清单记录每页 SHA-256，卡片在构建时预计算繁体，OpenCC 不进入 Worker。
