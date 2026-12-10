@@ -1,5 +1,12 @@
 # 首页精选状态
 
+## 2026-12-11 关闭态生产发布
+
+- 最新工作树 `C:/Users/123/.codex/worktrees/home-featured-release/tgbox`，分支 `codex/home-featured-release`，main基线32ddbc0。用户授权下一步，已刷新完整备份与真实副本演练，主库0035–0037成功；#168–#177按序合并。实际证据与恢复边界见 [RELEASE-DISABLED](RELEASE-DISABLED.md)。
+- Web48592125842、Admin48592328665发布成功；实际执行开关0、模块false、active_deployment=null，清单确认未启用；媒体域名读回已对齐，共享原有绑定，Bot原版本保持。原99结构对象/AI设置保持，entries/FTS2354、外键0；迁移回归3项及线上14项检查通过，认证只确认302。
+- 线上发现启用阻塞：关闭降级删除section中的构建标识，导致严格部署确认无法完成。接下来独立PR修复空隐藏容器/回归，修复前不得开启清单/任务/模块。真实登录、手机、生产CPU/KV账单和现场CWV仍待后续放行，整项验收未完成。
+- 本节点只补关闭态发布记录，不重复运行或套用上游820项测试；开发CI仍由用户反馈。下方2026-12-10记录均为历史快照。
+
 ## 2026-12-10 生产前核验、完整备份与副本迁移
 
 - 当前工作树 `C:/Users/123/.codex/worktrees/home-featured-preflight/tgbox`，分支 `codex/home-featured-preflight`，基线fdd2c08 / #176；本节点无产品代码修改。实际生产、完整备份、本地恢复及0035–0037演练证据见 [PREFLIGHT](PREFLIGHT.md)。整体生产验收仍未完成。

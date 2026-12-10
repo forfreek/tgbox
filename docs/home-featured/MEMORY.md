@@ -1,5 +1,12 @@
 # 首页精选项目记忆
 
+## 2026-12-11 关闭态生产发布
+
+- 恢复home-featured-release工作树/codex分支，基线main32ddbc0；先读STATE/[RELEASE-DISABLED](RELEASE-DISABLED.md)。#168–#177已顺序普通合并，每次校验head及精确合并树；Web48592125842/Admin48592328665成功，Bot未发布。运行配置读回证明keep-vars下显式媒体变量已对齐且HOME_FEATURED_JOBS_ENABLED为0，不凭源码推断。
+- 新鲜完整备份/双恢复/故障演练后实际0035–0037成功，原99结构与AI设置不变；私有备份只在仓库外，SHA与书签见发布记录。SQLite/SQL含FTS不能冒称可直接D1导回；未生产恢复。
+- 14项HTTP检查验证关闭态和静态路径，但同时揭露构建确认与降级契约冲突：HTMLRewriter无结果时删除section，probeFeaturedBuild却要求其构建ID。首次激活/构建切换必须先保留空隐藏构建容器并回归真实重写输出；禁止通过绕过确认、额外KV/D1请求或区分机器人来解决。
+- 下一步修复独立PR；模块、任务及manifest确认均继续关闭，真实认证/移动端/生产CPU/KV账单/CWV仍未放行。当前3个迁移测试通过，不把旧820项计作本次运行。
+
 ## 2026-12-10 生产前核验与真实备份演练
 
 - 记录提交26d467f，草稿[PR #177](https://github.com/forfreek/tgbox/pull/177)，base=codex/home-featured-integration/#176，仅脱敏文档；旧入口追加恢复导航，CI由用户反馈。正式生产写入前再刷新核验，不能把本次备份/本地演练称作已完成上线。
