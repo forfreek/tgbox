@@ -363,3 +363,7 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 
 
 2026-12-06 人工三语正文与渐进替换：恢复 [专题计划](ai-summary/MANUAL-INTRO.md)。用户外部完成正文与翻译；后台保存版本及发布，自动链路保持。剩余机械模板统一清理仅记录后续入口，本次不开发清理接口。
+
+## 首页精选资源（HTMLRewriter）
+
+2026-12-10：独立工作树 C:/Users/123/.codex/worktrees/home-featured/tgbox，分支 codex/home-featured。恢复先读 [STATE](home-featured/STATE.md)，任务拆分见 [PLAN](home-featured/PLAN.md)，架构与边界见 [ARCHITECTURE](home-featured/ARCHITECTURE.md)，决策见 [MEMORY](home-featured/MEMORY.md)。当前仅节点 1 文档，代码及生产变更尚未实施。
