@@ -366,7 +366,7 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 
 ## 首页精选资源（HTMLRewriter）
 
-2026-12-10 生产前核验：恢复 `C:/Users/123/.codex/worktrees/home-featured-preflight/tgbox`（`codex/home-featured-preflight`），先读 [STATE](home-featured/STATE.md) 与 [PREFLIGHT](home-featured/PREFLIGHT.md)。基线#176/fdd2c08；真实完整备份、独立恢复与0035–0037副本/故障演练通过，verify_only已触发待用户反馈。未生产迁移/合并/部署/开启；下一步关闭态发布门槛，历史节点边界保留。
+2026-12-10 生产前核验：恢复 `C:/Users/123/.codex/worktrees/home-featured-preflight/tgbox`（`codex/home-featured-preflight`），先读 [STATE](home-featured/STATE.md) 与 [PREFLIGHT](home-featured/PREFLIGHT.md)。草稿 [PR #177](https://github.com/forfreek/tgbox/pull/177)，基线#176/fdd2c08；真实完整备份、独立恢复与0035–0037副本/故障演练通过，verify_only已触发待用户反馈。未生产迁移/合并/部署/开启；下一步关闭态发布门槛，历史节点边界保留。
 
 2026-12-10 节点7：恢复 `C:/Users/123/.codex/worktrees/home-featured-integration/tgbox`（`codex/home-featured-integration`），先读 [STATE](home-featured/STATE.md)、[集成/操作单](home-featured/INTEGRATION.md) 与 [16项交付对照](home-featured/REPORT.md)。草稿 [PR #176](https://github.com/forfreek/tgbox/pull/176)，依赖#175；真实构建清单、严格成功回执与D1确认、本地演练/性能对照。生产仍关闭，真实登录/手机/备份回执/CPU账单及CWV待实际验收；下方保留历史边界。
 

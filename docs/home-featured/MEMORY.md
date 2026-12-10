@@ -2,6 +2,7 @@
 
 ## 2026-12-10 生产前核验与真实备份演练
 
+- 记录提交26d467f，草稿[PR #177](https://github.com/forfreek/tgbox/pull/177)，base=codex/home-featured-integration/#176，仅脱敏文档；旧入口追加恢复导航，CI由用户反馈。正式生产写入前再刷新核验，不能把本次备份/本地演练称作已完成上线。
 - 最新恢复入口home-featured-preflight工作树/codex分支，base=fdd2c08/#176；先读STATE/PREFLIGHT。生产主库仍0034，feature表不存在；现有Web/Admin确实共用D1/KV/媒体桶，但Admin实际媒体来源仍旧r2.dev且仅每日Cron，需发布后读回，不能以源码证明运行状态。新增5分钟调度即使精选关闭也有288次/日调用，精选分支不读写/推理；SEARCH_CRON仍每日，用户AI配额未改。
 - 完整sqlite3_cli_only导出保留FTS，私有SQL SHAeef48152ef4826cc4276664a2706c637fb3a03d69d4753e9245e2ad4c65087de，23:20:55下载完成。目录仅当前用户/SYSTEM；53表独立恢复摘要一致、99结构与生产API一致、entries/FTS2354。源恢复件SHA在迁移后再次保持，原件不被当演练目标。
 - clean及0036事务故障回滚重试均通过原始0035–0037，51旧业务/FTS表及99旧对象不变，台账追加3、其他序列不变，默认关闭、完整性/外键/FTS通过。时间仅本地单样本，不能外推生产。sqlite3_cli_only不能直接导回D1，生产灾难恢复未演练；正式写入前刷新书签与备份。

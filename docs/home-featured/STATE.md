@@ -3,6 +3,7 @@
 ## 2026-12-10 生产前核验、完整备份与副本迁移
 
 - 当前工作树 `C:/Users/123/.codex/worktrees/home-featured-preflight/tgbox`，分支 `codex/home-featured-preflight`，基线fdd2c08 / #176；本节点无产品代码修改。实际生产、完整备份、本地恢复及0035–0037演练证据见 [PREFLIGHT](PREFLIGHT.md)。整体生产验收仍未完成。
+- 草稿 [PR #177](https://github.com/forfreek/tgbox/pull/177)，base=codex/home-featured-integration，记录提交26d467f；[本节点检查入口](https://github.com/forfreek/tgbox/pull/177/checks)。CI继续用户反馈，不轮询；备份/私有脚本未进入PR。
 - 只读确认主库34份迁移、最新0034且尚无精选表；两Worker绑定同一主库/媒体桶/PUBLIC_CACHE。Admin目前无精选执行开关、仅每日Cron，生产媒体域名仍旧r2.dev；不能把候选源配置当生产状态。main仍5586c66，与候选merge-tree无冲突；#168–#176均未合并草稿。
 - 完整SQL20,905,976字节，SHAeef48152…65087de；私有备份及恢复件位于C:/Users/123/tgbox-backups/2026-12-10-home-featured/，仅当前用户/SYSTEM访问。两次独立恢复53表摘要相同、完整性ok/外键0；99个应用结构对象与未截断生产API一致，entries/FTS均2354。
 - 真实备份的clean及故障回滚重试两场景均通过0035–0037；原51业务/FTS表、99结构对象与旧台账/其他序列保持，新增迁移3条，默认关闭，FTS完整性/MATCH通过。原始备份SHA不变。仅本地SQLite演练，不冒称生产D1恢复或真实迁移已通过。
