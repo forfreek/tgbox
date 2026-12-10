@@ -30,6 +30,10 @@ const cache: FeaturedCacheWriter = {
   },
 };
 const runtime = () => ({ db, cache, mediaOrigin: "https://media.example", now: () => clock });
+
+import { readAdminFeatured } from "../../../apps/admin/src/server/home-featured.ts";
+import { previewAdminFeatured } from "../../../apps/admin/src/server/home-featured-operations.ts";
+
 const config = { ...defaultFeaturedConfig, enabled: true, count: 4 };
 const latest = () => {
   const value = writes.at(-1);
@@ -379,4 +383,126 @@ test("authority bounds card JSON by UTF-8 bytes before loading candidates", asyn
   expect(new TextEncoder().encode(oversized).byteLength).toBeGreaterThan(2048);
   await env.DB.prepare("UPDATE home_featured_pages SET card_json=?").bind(oversized).run();
   expect((await readFeaturedAuthority(db, clock)).pages).toHaveLength(0);
+});
+
+test("draft preview shares filtering without saving, claiming or publishing", async () => {
+  const before = await env.DB.prepare("SELECT * FROM home_featured_control").first();
+  const result = await previewAdminFeatured(
+    db,
+    { config: { ...config, count: 2 }, expectedRevision: 0 },
+    "https://media.example",
+    clock,
+  );
+  expect(result.results.zh.cards).toHaveLength(2);
+  expect(result.results.en.candidateCount).toBeGreaterThan(0);
+  expect(await env.DB.prepare("SELECT * FROM home_featured_control").first()).toEqual(before);
+  expect(writes).toHaveLength(0);
+  await expect(
+    previewAdminFeatured(db, { config, expectedRevision: 99 }, "https://media.example", clock),
+  ).rejects.toThrow("配置已变化");
+});
+test("manual generation CAS prevents replay after a completed publication and audits once", async () => {
+  const expected = { revision: 0, generation: 0, actor: "email:operator" };
+  const before = await env.DB.prepare(
+    "SELECT COUNT(*) n FROM audit_log WHERE action='home_featured.publish'",
+  ).first<number>("n");
+  expect(await refreshFeaturedPublication({ ...runtime(), expected }, "rotate")).toMatchObject({
+    status: "kv_written",
+  });
+  expect(await refreshFeaturedPublication({ ...runtime(), expected }, "rotate")).toMatchObject({
+    status: "busy",
+  });
+  expect(writes).toHaveLength(1);
+  expect(
+    await env.DB.prepare(
+      "SELECT COUNT(*) n FROM audit_log WHERE action='home_featured.publish'",
+    ).first<number>("n"),
+  ).toBe((before ?? 0) + 1);
+  expect(
+    await refreshFeaturedPublication(
+      { ...runtime(), expected: { ...expected, revision: 99 } },
+      "refresh",
+    ),
+  ).toMatchObject({ status: "stale" });
+});
+test("admin search executes real schema joins and treats SQL punctuation as literal input", async () => {
+  const result = await readAdminFeatured(
+    db,
+    { kind: "search", query: "entry_", offset: 0 },
+    "https://media.example",
+    clock,
+  );
+  expect(result.kind === "search" && result.rows.length).toBe(12);
+  expect(result.kind === "search" && result.rows[0]?.category).toBeTypeOf("string");
+  const empty = await readAdminFeatured(
+    db,
+    { kind: "search", query: "%' OR 1=1--", offset: 0 },
+    "https://media.example",
+    clock,
+  );
+  expect(empty.kind === "search" && empty.rows).toEqual([]);
+});
+test("unsafe media is rejected by draft preview without changing control", async () => {
+  await env.DB.prepare(
+    "UPDATE home_featured_pages SET card_json=replace(card_json,'media.example','evil.example')",
+  ).run();
+  await expect(
+    previewAdminFeatured(db, { config, expectedRevision: 0 }, "https://media.example", clock),
+  ).rejects.toThrow("安全规则");
+  expect(
+    await env.DB.prepare("SELECT generation FROM home_featured_control").first("generation"),
+  ).toBe(0);
+  expect(writes).toHaveLength(0);
+});
+
+test("confirmed provenance survives later rule edits and remains private", async () => {
+  await saveFeaturedRule(
+    db,
+    { entryId: 9001, username: "entry_1", kind: "bot", locale: "en", mode: "manual" },
+    0,
+    "email:operator",
+    clock,
+  );
+  expect(await refreshFeaturedPublication(runtime(), "refresh")).toMatchObject({
+    status: "kv_written",
+  });
+  const state = await readAdminFeatured(db, { kind: "state" }, "https://media.example", clock);
+  expect(state.kind === "state" && state.confirmedSources.en.entry_1).toBe("manual");
+  expect(state.kind === "state" && state.generatedAt).toBe(clock);
+  expect(latest()).not.toHaveProperty("published_sources_json");
+  await saveFeaturedRule(
+    db,
+    { entryId: 9001, username: "entry_1", kind: "bot", locale: "en", mode: "excluded" },
+    1,
+    "email:operator",
+    clock,
+  );
+  const later = await readAdminFeatured(db, { kind: "state" }, "https://media.example", clock);
+  expect(later.kind === "state" && later.confirmedSources.en.entry_1).toBe("manual");
+  expect(later.kind === "state" && later.confirmedMatchesSaved).toBe(false);
+});
+test("legacy publications without provenance are unknown rather than inferred", async () => {
+  await refreshFeaturedPublication(runtime(), "refresh");
+  await env.DB.prepare("UPDATE home_featured_control SET published_sources_json=NULL").run();
+  const state = await readAdminFeatured(db, { kind: "state" }, "https://media.example", clock);
+  expect(
+    state.kind === "state" &&
+      Object.values(state.confirmedSources.en).every((v) => v === "unknown"),
+  ).toBe(true);
+});
+test("missing provenance migration fails before any KV write", async () => {
+  await env.DB.prepare(
+    "ALTER TABLE home_featured_control RENAME COLUMN published_sources_json TO legacy_sources_json",
+  ).run();
+  try {
+    expect(await refreshFeaturedPublication(runtime(), "refresh")).toMatchObject({
+      status: "failed",
+      phase: "authority",
+    });
+    expect(writes).toHaveLength(0);
+  } finally {
+    await env.DB.prepare(
+      "ALTER TABLE home_featured_control RENAME COLUMN legacy_sources_json TO published_sources_json",
+    ).run();
+  }
 });

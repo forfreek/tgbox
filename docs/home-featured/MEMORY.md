@@ -1,5 +1,13 @@
 # 首页精选项目记忆
 
+## 2026-12-10 节点 6b
+
+- 后台必须遵循原管理页风格；复用现有Coss/Base UI与导航、React Query、settings SwitchRow/entries OptionSelect，不依components.json过时radix元数据重新安装组件。草稿与保存/发布分离，校验提交后展示并可聚焦，冲突保留草稿。
+- 预览直接复用core候选解码/推荐/安全校验，仅D1读取，独立预览种子；静态双行预览明确标注，不复制首页动画。candidateCount/人工溢出与来源分别展示，禁止用预览证明生产清单已接入。
+- 手动发布expectedRevision+expectedGeneration在D1租约CAS，获取和请求审计同batch；记录接受请求，不代表KV成功。Cron沿原调用方式；运行开关0在前后端均阻止发布。来源按ID/username/kind/locale绑定，0037 nullable私有列与确认包一起提交；不改公开JSON，旧数据或代数/构建/卡片键不匹配一律未知，不能用当前规则倒推历史来源。缺0037发布写KV前失败。
+- 6a mock未发现entries.category不存在；6b实际D1搜索修正category_id JOINcategories，真实集成测试覆盖字面搜索。Vite dev/build命令成功均不能替代产物启动：Admin SSR chunk循环曾令ZodLiteral未初始化；仅SSR开启strictExecutionOrder，重建后原生workerd与RPC通过。证据/复现边界见ADMIN-UI。
+- 最终Admin171/core237/db126/迁移3，共537项通过；全仓11项及scripts类型、Admin构建、变更18个TS/TSX Biome/diff/专题链接通过。实际Edge/构建workerd页面12组、开关0/未认证401两组及原有settings/entries加载已验；真实Access/Telegram成功登录、真实手机与生产性能未验。Browser插件未提供，使用已有Playwright/系统Edge，无新增项目依赖。生产变量/开关保持，节点7须先准备清单回执与0035–0037迁移演练；PR以STATE为准。
+
 ## 2026-12-10 节点 6a
 
 - 后台分为 6a 数据/权限→6b 页面/预览/发布，避免以一批 UI 改动掩盖 CAS/审计/状态接口边界。6a 不提供发布操作，保存不能触发 KV 或构建。

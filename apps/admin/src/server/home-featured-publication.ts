@@ -12,6 +12,7 @@ export type FeaturedAdminRuntime = {
 export async function refreshAdminFeatured(
   env: FeaturedAdminRuntime,
   kind: "cron" | "refresh" | "rotate",
+  expected?: { revision: number; generation: number; actor: string },
 ) {
   if (env.HOME_FEATURED_JOBS_ENABLED !== "1" || !env.PUBLIC_CACHE || !env.R2_PUBLIC_URL)
     return { status: "disabled" as const };
@@ -21,6 +22,7 @@ export async function refreshAdminFeatured(
       cache: env.PUBLIC_CACHE,
       mediaOrigin: env.R2_PUBLIC_URL,
       now: Date.now,
+      expected,
     },
     kind,
   );

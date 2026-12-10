@@ -120,12 +120,28 @@ export async function canPublishFeatured(db: Db, lease: FeaturedLease, raw: stri
     .first());
 }
 
-export async function finishFeaturedPublication(db: Db, lease: FeaturedLease, now: number) {
+export async function finishFeaturedPublication(
+  db: Db,
+  lease: FeaturedLease,
+  now: number,
+  sources?: {
+    generation: number;
+    deploymentId: string | null;
+    locales: Record<"zh" | "zh-hant" | "en", Record<string, "manual" | "automatic">>;
+  },
+) {
   const result = await db.$client
-    .prepare(`UPDATE home_featured_control SET status='kv_written',kv_written_at=?,published_generation=generation,published_json=pending_json,
+    .prepare(`UPDATE home_featured_control SET status='kv_written',kv_written_at=?,published_generation=generation,published_json=pending_json,published_sources_json=?,
     lease_token=NULL,lease_until=NULL,error=NULL WHERE id=1 AND revision=? AND generation=? AND lease_token=? AND lease_until>?
     AND status='generated' AND pending_json IS NOT NULL AND active_deployment IS json_extract(pending_json,'$.deploymentId')`)
-    .bind(now, lease.revision, lease.generation, lease.token, now)
+    .bind(
+      now,
+      sources ? JSON.stringify(sources) : null,
+      lease.revision,
+      lease.generation,
+      lease.token,
+      now,
+    )
     .run();
   return result.meta.changes === 1;
 }

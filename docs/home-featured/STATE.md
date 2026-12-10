@@ -1,5 +1,15 @@
 # 首页精选状态
 
+## 2026-12-10 节点 6b
+
+- 当前工作树 `C:/Users/123/.codex/worktrees/home-featured-admin-ui/tgbox`，分支 `codex/home-featured-admin-ui`，基线 `596feaf` / PR #174；用户确认上游 CI 通过，本节点不轮询 CI。
+- 完成后台三标签页、完整配置与草稿校验/默认、三语人工/禁止规则、候选数与来源、三语/设备/主题静态布局预览、发布确认与状态。沿用原管理页组件/导航/风格；预览不写 D1/KV 或轮换，保存不发布。实现与 QA 见 [ADMIN-UI](ADMIN-UI.md)。
+- 手动发布复用现有发布器，服务端 revision+generation CAS 与原子请求审计；新增 0037 nullable 私有来源列，不改公开包/KV 格式，旧数据来源未知。修正资源搜索 category_id JOIN；真实构建 SSR chunk 循环初始化错误已通过 Admin SSR strictExecutionOrder 修复，原生 workerd 启动与实际浏览器/RPC 复验通过。
+- 最终本地验证：Admin22文件/171项、core22文件/237项、db21文件/126项、迁移3项全部通过，共537项；全仓11项类型及scripts类型、Admin构建与原生workerd启动通过。变更18个TS/TSX的Biome、差异与专题链接检查通过；Web类型372文件0 errors/0 warnings/2个既有hints。core/db按maxWorkers=1依次执行；未重跑未变更的Web整套测试，不套用上游计数。
+- 命令：`pnpm --filter @tgbox/admin test`；core/db分别 `pnpm --filter @tgbox/core exec vitest run --maxWorkers=1` / `pnpm --filter @tgbox/db exec vitest run --maxWorkers=1`；`node --test scripts/home-featured-migration.test.ts scripts/home-featured-publication-migration.test.ts`；`pnpm exec turbo run typecheck --concurrency=2`；`pnpm exec tsc -p scripts`；`pnpm --filter @tgbox/admin build`。构建不等于可启动，原生运行验证见ADMIN-UI。
+- 实际构建 workerd + Edge158 的12组页面检查通过，包括七宽/明暗/三语、规则、只读预览、保存冲突、实际本地 KV 发布、重复提交/Origin403/no-store；另运行开关0与关闭dev auth后的GET/POST401两组通过。正向认证仅使用原有localhost旁路；真实Access/Telegram成功登录与真实手机未验。
+- 新增迁移只应用本地隔离库；生产开关保持0，无生产资源/配额修改、远端KV写入、迁移、合并或部署。下一步节点7：真实构建清单/成功部署回执、0035–0037迁移演练和回滚/性能验证；生产操作另按明确授权。
+
 ## 2026-12-10 节点 6a
 
 - 当前工作树 `C:/Users/123/.codex/worktrees/home-featured-admin/tgbox`，分支 `codex/home-featured-admin`，基线 `34a584e` / PR #173，用户确认上游 CI 通过。本节点不轮询 CI。

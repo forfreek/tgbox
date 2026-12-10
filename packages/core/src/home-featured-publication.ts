@@ -22,7 +22,11 @@ import {
   parseFeaturedPayload,
 } from "@tgbox/shared";
 import { z } from "zod";
-import { type FeaturedCandidate, selectFeaturedResources } from "./home-featured-selection.ts";
+import {
+  type FeaturedCandidate,
+  type FeaturedSelectionRule,
+  selectFeaturedResources,
+} from "./home-featured-selection.ts";
 
 export const FEATURED_CRON = "*/5 * * * *";
 const locales = ["zh", "zh-hant", "en"] as const;
@@ -84,6 +88,7 @@ export async function refreshFeaturedPublication(
     cache: FeaturedCacheWriter;
     now: () => number;
     mediaOrigin: string;
+    expected?: { revision: number; generation: number; actor: string };
   },
   kind: "cron" | "refresh" | "rotate",
 ) {
@@ -105,10 +110,14 @@ export async function refreshFeaturedPublication(
       )
         return { status: "disabled" as const };
     }
-    lease = await claimFeaturedGeneration(db, revision, start);
+    if (runtime.expected && runtime.expected.revision !== revision)
+      return { status: "stale" as const };
+    lease = await claimFeaturedGeneration(db, revision, start, runtime.expected);
     if (!lease) return { status: "busy" as const };
     const snapshot = await readFeaturedAuthority(db, start, config.enabled);
     const control = snapshot.control;
+    if (!Object.hasOwn(control, "published_sources_json"))
+      throw new Error("Missing featured provenance migration");
     if (
       control.revision !== revision ||
       control.generation !== lease.generation ||
@@ -138,46 +147,7 @@ export async function refreshFeaturedPublication(
     const nextRotation = sameCycle
       ? (control.next_rotation_at ?? start)
       : start + config.rotationHours * 3_600_000;
-    const overlap = new Set(snapshot.home.map((r) => homeRowSchema.parse(r).id));
-    const candidates = new Map<number, FeaturedCandidate>();
-    for (const raw of config.enabled ? snapshot.pages : []) {
-      const row = pageSchema.parse(raw);
-      let card: z.infer<typeof FeaturedCard>;
-      try {
-        card = FeaturedCard.parse(JSON.parse(row.card_json));
-      } catch {
-        continue;
-      }
-      const candidate = candidates.get(row.entry_id) ?? {
-        id: row.entry_id,
-        username: row.username,
-        kind: row.kind,
-        status: row.status,
-        liveness: row.liveness,
-        identityReview: row.identity_review === 1,
-        description: row.description,
-        lang: row.lang,
-        activityTier: row.activity_tier,
-        promoted: row.promoted === 1,
-        listedAt: row.listed_at,
-        homeOverlap: overlap.has(row.entry_id),
-        cards: { zh: null, "zh-hant": null, en: null },
-      };
-      candidate.cards[row.locale] = card;
-      candidates.set(row.entry_id, candidate);
-    }
-    const rules = snapshot.rules.map((raw) => {
-      const row = ruleRowSchema.parse(raw);
-      return FeaturedRuleInput.parse({
-        entryId: row.entry_id,
-        username: row.username,
-        kind: row.kind,
-        locale: row.locale,
-        mode: row.mode,
-      });
-    });
-    // Nullable mode exists only on write requests; persisted rules must always have a mode.
-    const selectionRules = rules.flatMap((r) => (r.mode === null ? [] : [{ ...r, mode: r.mode }]));
+    const { candidates, selectionRules } = featuredSelectionInputs(snapshot);
     phase = "generate";
     const results = Object.fromEntries(
       locales.map((locale) => [
@@ -231,7 +201,17 @@ export async function refreshFeaturedPublication(
     phase = "kv_write";
     await cache.put(HOME_FEATURED_KEY, raw, { expiration: Math.floor(payload.validUntil / 1000) });
     phase = "commit";
-    if (!(await finishFeaturedPublication(db, lease, now()))) {
+    const sources = {
+      generation: lease.generation,
+      deploymentId: payload.deploymentId,
+      locales: Object.fromEntries(
+        locales.map((locale) => [
+          locale,
+          featuredSources(candidates.values(), selectionRules, locale, payload.locales[locale]),
+        ]),
+      ) as Record<(typeof locales)[number], Record<string, "manual" | "automatic">>,
+    };
+    if (!(await finishFeaturedPublication(db, lease, now(), sources))) {
       // A suspended writer may have overwritten a newer bundle. Best-effort repair never renews it.
       const latest = await readFeaturedRepair(db);
       if (latest?.pending_json) {
@@ -260,4 +240,80 @@ export async function refreshFeaturedPublication(
     if (lease) await failFeaturedPublication(db, lease, phase).catch(() => undefined);
     return { status: "failed" as const, phase };
   }
+}
+
+/** Shared decoding for publication and side-effect-free admin previews. */
+export function featuredSelectionInputs(snapshot: {
+  home: unknown[];
+  pages: unknown[];
+  rules: unknown[];
+}) {
+  const overlap = new Set(snapshot.home.map((r) => homeRowSchema.parse(r).id));
+  const candidates = new Map<number, FeaturedCandidate>();
+  for (const raw of snapshot.pages) {
+    const row = pageSchema.parse(raw);
+    let card: z.infer<typeof FeaturedCard>;
+    try {
+      card = FeaturedCard.parse(JSON.parse(row.card_json));
+    } catch {
+      continue;
+    }
+    const candidate = candidates.get(row.entry_id) ?? {
+      id: row.entry_id,
+      username: row.username,
+      kind: row.kind,
+      status: row.status,
+      liveness: row.liveness,
+      identityReview: row.identity_review === 1,
+      description: row.description,
+      lang: row.lang,
+      activityTier: row.activity_tier,
+      promoted: row.promoted === 1,
+      listedAt: row.listed_at,
+      homeOverlap: overlap.has(row.entry_id),
+      cards: { zh: null, "zh-hant": null, en: null },
+    };
+    candidate.cards[row.locale] = card;
+    candidates.set(row.entry_id, candidate);
+  }
+  const rules = snapshot.rules.map((raw) => {
+    const row = ruleRowSchema.parse(raw);
+    return FeaturedRuleInput.parse({
+      entryId: row.entry_id,
+      username: row.username,
+      kind: row.kind,
+      locale: row.locale,
+      mode: row.mode,
+    });
+  });
+  // Nullable mode exists only on write requests; persisted rules must always have a mode.
+  const selectionRules = rules.flatMap((r) => (r.mode === null ? [] : [{ ...r, mode: r.mode }]));
+  return { candidates, selectionRules };
+}
+
+/** Same identity-bound rule classification for preview and persisted publication provenance. */
+export function featuredSources(
+  candidates: Iterable<FeaturedCandidate>,
+  rules: FeaturedSelectionRule[],
+  locale: (typeof locales)[number],
+  cards: FeaturedPayload["locales"]["zh"],
+) {
+  const identities = new Map(
+    [...candidates].map((c) => [`${c.username.toLowerCase()}:${c.kind}`, c.id]),
+  );
+  const manual = new Set(
+    rules
+      .filter((r) => r.mode === "manual" && r.locale === locale)
+      .map((r) => `${r.entryId}:${r.username.toLowerCase()}:${r.kind}`),
+  );
+  return Object.fromEntries(
+    cards.map((c) => [
+      c.username,
+      manual.has(
+        `${identities.get(`${c.username.toLowerCase()}:${c.kind}`)}:${c.username.toLowerCase()}:${c.kind}`,
+      )
+        ? ("manual" as const)
+        : ("automatic" as const),
+    ]),
+  );
 }
