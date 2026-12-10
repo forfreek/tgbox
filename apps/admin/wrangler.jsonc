@@ -40,7 +40,7 @@
     "ADMIN_DEV_BYPASS": "",
     "GITHUB_REPO": "forfreek/tgbox",
     "SITE_URL": "https://tgsearch.app",
-    "R2_PUBLIC_URL": "https://pub-bd62a219bc604095a00d17b90e4cc7c4.r2.dev",
+    "R2_PUBLIC_URL": "https://media.tgsearch.app",
     // Public URL of the bot Worker; the admin shows `${BOT_PUBLIC_URL}/cryptopay/webhook` for @CryptoBot.
     "BOT_PUBLIC_URL": "https://bot.tgsearch.app"
   }

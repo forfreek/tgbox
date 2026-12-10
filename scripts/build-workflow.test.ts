@@ -15,6 +15,7 @@ test("verify-only workflow cannot deploy, clear the dirty flag or dispatch downs
   for (const name of [
     "Deploy web",
     "Smoke-check the deployed site",
+    "Confirm featured detail deployment",
     "Clear dirty flag",
     "Tell the awesome list to regenerate",
   ]) {

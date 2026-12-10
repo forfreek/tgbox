@@ -1,12 +1,15 @@
 // End-to-end site build: D1 export → snapshot JSON → astro build → Pagefind index.
 //   local (default): node scripts/build-site.ts [--persist-to .data/wrangler] [--media-dir .data/media]
 //   CI:              node scripts/build-site.ts --remote (authenticated R2 input; public URL is output only)
+
+import { randomUUID } from "node:crypto";
 import { existsSync } from "node:fs";
-import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { parseArgs } from "node:util";
 import { summaryEntryIds } from "../packages/snapshot/src/summary-options.ts";
+import { buildFeaturedManifest } from "./lib/featured-manifest.ts";
 import { repoRoot, run, wrangler } from "./lib/run.ts";
 import { optionalSummaryExport } from "./lib/summary-export.ts";
 
@@ -146,9 +149,12 @@ run("node", [
 ]);
 
 // 3. Astro build (SITE_URL, PUBLIC_BOT_USERNAME, R2_PUBLIC_URL pass through from the environment)
+const featuredBuild = `featured-${randomUUID()}`;
+const buildRevision = run("git", ["rev-parse", "HEAD"], { capture: true }).trim();
+const buildCreatedAt = Date.now();
 await rm(path.join(webDir, "dist"), { recursive: true, force: true });
 run("pnpm", ["--filter", "@tgbox/web", "exec", "astro", "build"], {
-  env: { SITE_DATA_PATH: siteData },
+  env: { SITE_DATA_PATH: siteData, TGBOX_FEATURED_BUILD_ID: featuredBuild },
 });
 
 // 4. Pagefind → apps/web/dist/pagefind, copied into dist/client/pagefind so it ships with the
@@ -164,6 +170,16 @@ async function countFiles(dir: string, filter: (file: string) => boolean = () =>
   ).length;
 }
 const client = path.join(webDir, "dist/client");
+const manifest = await buildFeaturedManifest({
+  snapshot: JSON.parse(await readFile(siteData, "utf8")),
+  client,
+  id: featuredBuild,
+  revision: buildRevision,
+  now: buildCreatedAt,
+  siteOrigin: new URL(process.env.SITE_URL ?? "http://localhost:4321").origin,
+  mediaOrigin: new URL(values["media-base-url"] ?? "https://media.invalid").origin,
+});
+await writeFile(path.join(dataDir, "home-featured-manifest.json"), JSON.stringify(manifest));
 const isDetail = (file: string) => /[/\\]detail[/\\][^/\\]+[/\\]index\.html$/.test(file);
 console.log(
   `build-site: ${await countFiles(client, isDetail)} detail pages (every locale), ` +

@@ -44,6 +44,8 @@ env:
   AI_SUMMARY_AUTO_PUBLISH: ${{ vars.AI_SUMMARY_AUTO_PUBLISH }}
   PUBLIC_SEARCH_ANALYTICS_ENABLED: ${{ vars.PUBLIC_SEARCH_ANALYTICS_ENABLED || '0' }}
   PUBLIC_SEARCH_PUBLICATION_ENABLED: ${{ vars.PUBLIC_SEARCH_PUBLICATION_ENABLED || '0' }}
+  # Enable only after the featured migrations/rehearsal and explicit release approval.
+  HOME_FEATURED_MANIFEST_ENABLED: ${{ vars.HOME_FEATURED_MANIFEST_ENABLED || '0' }}
   # Optional fine-grained token with Contents: write on TGrpg/awesome-telegram. Without it the
   # awesome list still regenerates on its own daily schedule.
   AWESOME_DISPATCH_TOKEN: ${{ secrets.AWESOME_DISPATCH_TOKEN }}
@@ -94,7 +96,10 @@ jobs:
       - name: Deploy web
         if: steps.dirty.outputs.build == 'true' && !inputs.verify_only
         working-directory: apps/web
-        run: pnpm exec wrangler deploy
+        run: |
+          export WRANGLER_OUTPUT_FILE_PATH="$RUNNER_TEMP/featured-web-deploy.jsonl"
+          : > "$WRANGLER_OUTPUT_FILE_PATH"
+          pnpm exec wrangler deploy
 
       # A build that baked the wrong origin, or lost the Pagefind copy, deploys perfectly cleanly
       # and only surfaces weeks later as localhost canonicals in Search Console or as dead search.
@@ -159,6 +164,26 @@ jobs:
             echo "::error::$base/pagefind/pagefind.js is missing — site search is dead"
             exit 1
           fi
+
+      # Stricter than the generic smoke check: WAF challenges never establish this build's identity.
+      - name: Confirm featured detail deployment
+        if: steps.dirty.outputs.build == 'true' && !inputs.verify_only && env.HOME_FEATURED_MANIFEST_ENABLED == '1'
+        run: |
+          node scripts/home-featured-confirm.ts --remote \
+            --manifest .data/home-featured-manifest.json \
+            --deployment-output "$RUNNER_TEMP/featured-web-deploy.jsonl" \
+            --receipt .data/home-featured-receipt.json
+
+      - name: Save public featured build evidence
+        if: always() && steps.dirty.outputs.build == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: featured-build-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .data/home-featured-manifest.json
+            .data/home-featured-receipt.json
+          if-no-files-found: ignore
+          retention-days: 30
 
       # Changes made after this build started keep the flag for the next run.
       - name: Clear dirty flag
