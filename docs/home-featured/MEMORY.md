@@ -2,6 +2,7 @@
 
 ## 2026-12-10 节点 6b
 
+- 实现提交d06168a，草稿[PR #175](https://github.com/forfreek/tgbox/pull/175)，base=codex/home-featured-admin；上游#174用户确认通过。新工作树home-featured-admin-ui为当前恢复入口，旧工作树保留历史边界；CI由用户反馈，不轮询。
 - 后台必须遵循原管理页风格；复用现有Coss/Base UI与导航、React Query、settings SwitchRow/entries OptionSelect，不依components.json过时radix元数据重新安装组件。草稿与保存/发布分离，校验提交后展示并可聚焦，冲突保留草稿。
 - 预览直接复用core候选解码/推荐/安全校验，仅D1读取，独立预览种子；静态双行预览明确标注，不复制首页动画。candidateCount/人工溢出与来源分别展示，禁止用预览证明生产清单已接入。
 - 手动发布expectedRevision+expectedGeneration在D1租约CAS，获取和请求审计同batch；记录接受请求，不代表KV成功。Cron沿原调用方式；运行开关0在前后端均阻止发布。来源按ID/username/kind/locale绑定，0037 nullable私有列与确认包一起提交；不改公开JSON，旧数据或代数/构建/卡片键不匹配一律未知，不能用当前规则倒推历史来源。缺0037发布写KV前失败。

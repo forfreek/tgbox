@@ -3,6 +3,7 @@
 ## 2026-12-10 节点 6b
 
 - 当前工作树 `C:/Users/123/.codex/worktrees/home-featured-admin-ui/tgbox`，分支 `codex/home-featured-admin-ui`，基线 `596feaf` / PR #174；用户确认上游 CI 通过，本节点不轮询 CI。
+- 草稿 [PR #175](https://github.com/forfreek/tgbox/pull/175)，base=`codex/home-featured-admin`，实现提交 `d06168a`；[本节点检查入口](https://github.com/forfreek/tgbox/pull/175/checks)。CI由用户反馈，不以#174结果代替本节点结果。
 - 完成后台三标签页、完整配置与草稿校验/默认、三语人工/禁止规则、候选数与来源、三语/设备/主题静态布局预览、发布确认与状态。沿用原管理页组件/导航/风格；预览不写 D1/KV 或轮换，保存不发布。实现与 QA 见 [ADMIN-UI](ADMIN-UI.md)。
 - 手动发布复用现有发布器，服务端 revision+generation CAS 与原子请求审计；新增 0037 nullable 私有来源列，不改公开包/KV 格式，旧数据来源未知。修正资源搜索 category_id JOIN；真实构建 SSR chunk 循环初始化错误已通过 Admin SSR strictExecutionOrder 修复，原生 workerd 启动与实际浏览器/RPC 复验通过。
 - 最终本地验证：Admin22文件/171项、core22文件/237项、db21文件/126项、迁移3项全部通过，共537项；全仓11项类型及scripts类型、Admin构建与原生workerd启动通过。变更18个TS/TSX的Biome、差异与专题链接检查通过；Web类型372文件0 errors/0 warnings/2个既有hints。core/db按maxWorkers=1依次执行；未重跑未变更的Web整套测试，不套用上游计数。
