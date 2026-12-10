@@ -2,7 +2,8 @@
 
 ## 2026-12-11 构建证明修补已生产验证
 
-- 发布记录提交3a182d6已推送到codex/home-featured-proof-release。GitHub新建草稿PR暂未成功：gh GraphQL连续返回服务内部错误，REST返回unexpected end of JSON input，连接器也返回Internal error；按head查PR仍为空。未伪造PR编号；下次先核对该head是否已有PR，再补建base=main的文档草稿。生产发布及线上证明不受此记录接口故障影响。
+- 发布记录草稿[PR #180](https://github.com/forfreek/tgbox/pull/180)已建立，base=forfreek/tgbox:main，head=codex/home-featured-proof-release（建PR时49fa98e；首份记录3a182d6）。GitHub核验MERGEABLE，main是该分支祖先、behind=0，差异仅6份专题文档。开发CI不等待，由用户反馈。
+- 用户手动创建的是上游[TGrpg/tgbox #11](https://github.com/TGrpg/tgbox/pull/11)，相同head误投到上游main造成冲突。已先建立正确#180，再关闭上游#11，mergedAt=null；未合并上游、重写历史或修改产品代码。此前创建返回GraphQL/REST/连接器错误，本次显式`--repo forfreek/tgbox`成功；后续固定该目标，不依赖fork的默认PR仓库推断。
 
 - 最新工作树 `C:/Users/123/.codex/worktrees/home-featured-proof-release/tgbox`，分支 `codex/home-featured-proof-release`，基线main ebf55e8；用户确认CI通过并授权前两步，#178/#179已顺序合并，仅Web成功发布48600117947。实际版本6b75d515，构建ID featured-c9a32bce-5451-4041-ae59-d6db0775d864；证据见[BUILD-PROOF-RELEASE](BUILD-PROOF-RELEASE.md)。
 - 同次manifest6399份详情记录与源提交匹配；实际部署探针两轮三语通过，另15项首页/规范跳转/HEAD/详情/静态资源通过，首页空隐藏容器保留新构建身份。首次/新构建证明阻塞已在线解决，尚未激活D1清单。

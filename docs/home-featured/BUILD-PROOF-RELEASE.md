@@ -1,5 +1,7 @@
 # 构建证明修补生产发布
 
+发布记录草稿[PR #180](https://github.com/forfreek/tgbox/pull/180)，目标为forfreek/tgbox的main，核验无冲突。误投上游TGrpg/tgbox的#11已关闭、未合并；只纠正PR目标与导航，没有为其合并上游或改变生产状态。
+
 核验日期：2026-12-11（Asia/Shanghai）。工作树 `C:/Users/123/.codex/worktrees/home-featured-proof-release/tgbox`，分支 `codex/home-featured-proof-release`，基线 main `ebf55e80e903dacd8d7426b5b39af400ad0b6753`。用户确认CI通过并同意前两步：顺序合并#178/#179、仅发布Web、验证隐藏构建身份和严格探针。未授权/执行本节点清单激活或模块/任务启用。
 
 ## 发布与版本

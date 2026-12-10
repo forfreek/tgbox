@@ -2,7 +2,8 @@
 
 ## 2026-12-11 构建证明修补上线
 
-- 发布记录3a182d6已推送，base=main草稿PR创建遭GraphQL/REST/连接器内部错误，按head查询尚无PR；先查codex/home-featured-proof-release已有PR再补建，避免错误应答实际成功时重复。54专题链接/diff通过，不能把接口故障说成生产修补失败或捏造PR号。
+- 发布记录3a182d6/49fa98e已形成正确草稿[PR #180](https://github.com/forfreek/tgbox/pull/180)，base=forfreek/tgbox:main，MERGEABLE；原接口错误后仍先按head查重。文档修正与54专题链接/diff核验不涉及生产变更。
+- forfreek/tgbox是TGrpg/tgbox的fork；gh PR命令显式使用`--repo forfreek/tgbox`。用户手动#11位于上游，head虽正确但目标仓库错，不能通过合并/变基上游来“修冲突”。先建立正确PR，再关闭误投上游PR且不删分支；实际#11已关闭、未合并。本次--repo明确后创建成功，不将所有历史接口错误无证据归结为一个原因。
 
 - 恢复home-featured-proof-release工作树/同名codex分支，main ebf55e8，先读STATE/[BUILD-PROOF-RELEASE](BUILD-PROOF-RELEASE.md)。#178/#179已合并，仅Web48600117947成功，实际6b75d515版本；Admin/Bot及AI设置前后保持。
 - 必须将同次成功工作流公开manifest的源提交/构建ID与真实三语响应比较，不能只从线上读到任意ID就宣称正确部署。6399份清单记录、两轮实际探针和另15项HTTP通过，D1清单未激活/生成推荐，严格探针成功与开启确认是不同门槛。

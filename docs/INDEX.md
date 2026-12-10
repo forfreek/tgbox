@@ -1,6 +1,6 @@
 # 项目资料索引
 
-构建证明上线记录已推送codex/home-featured-proof-release（3a182d6）；GitHub新建PR接口故障，文档草稿尚未建立，补建前先按head核对。生产修补及严格探针已经成功，恢复见下方STATE。
+构建证明上线记录草稿[PR #180](https://github.com/forfreek/tgbox/pull/180)已建立，目标固定为forfreek/tgbox的main，无冲突；误投上游TGrpg/tgbox的#11已关闭且未合并。恢复codex/home-featured-proof-release工作树的STATE；后续gh PR操作显式指定`--repo forfreek/tgbox`，不合并上游来消除误投冲突。
 
 2026-12-11 首页精选构建证明修补已上线：最新工作树 `C:/Users/123/.codex/worktrees/home-featured-proof-release/tgbox`，分支 `codex/home-featured-proof-release`；先读[STATE](home-featured/STATE.md)/[BUILD-PROOF-RELEASE](home-featured/BUILD-PROOF-RELEASE.md)。#178/#179合并、仅Web48600117947成功；两轮三语实际探针/另15项HTTP通过，清单确认/精选/任务仍关闭，Admin/Bot与AI设置保持。后续按授权放行清单及首次推荐发布。
 
