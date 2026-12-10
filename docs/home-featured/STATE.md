@@ -1,5 +1,16 @@
 # 首页精选状态
 
+## 2026-12-10 节点 2
+
+- 当前工作树：`C:/Users/123/.codex/worktrees/home-featured-data/tgbox`，分支 `codex/home-featured-data`，依赖节点 1 `codex/home-featured` / PR #168（基线 d7e5d5e）。
+- 当前交付：数据契约、0035 加法迁移、配置/规则 CAS 与原子审计、生成租约获取原语、详情页清单结构；报告见 [DATA](DATA.md)。本节点草稿 [PR #169](https://github.com/forfreek/tgbox/pull/169)，base=codex/home-featured，未合并。
+- 实际验证：shared 228、db 124、旧库迁移 1 项通过；shared/db 类型及变更 TS 文件 Biome 通过。没有完整站点构建或性能测试；CI 状态另记。
+- 下一步：节点 3 推荐与 KV 发布；当前没有生成/写 KV/注入首页/后台页面，也没有声称撤销时限已端到端验证。
+- 生产未操作；模块默认关闭，原有设置/配额和业务路由保持。
+- CI 补验：ac3eb18 的运行 48475328927 在 scripts 类型检查失败，原因是迁移测试将可能 undefined 的 SQLite 结果作为 SQL 参数。本地此前只跑两包类型，遗漏 `tsc -p scripts`；本次补上运行时断言及脚本检查，后续以修复提交 CI 为准。
+
+## 节点 1 历史边界
+
 核验日期：2026-12-10。
 
 - 工作树：`C:/Users/123/.codex/worktrees/home-featured/tgbox`。

@@ -7,6 +7,7 @@ export * from "./domain.ts";
 export * from "./entry-report.ts";
 export * from "./health.ts";
 export * from "./health-source.ts";
+export * from "./home-featured.ts";
 export { type Dictionary, type MessageKey, t } from "./i18n/index.ts";
 export * from "./miniapp.ts";
 export * from "./promo-link.ts";
