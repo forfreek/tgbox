@@ -30,7 +30,8 @@ export type NavItem = {
     | "/settings"
     | "/ai-summary"
     | "/search-analytics"
-    | "/entry-reports";
+    | "/entry-reports"
+    | "/home-featured";
   label: string;
   icon: LucideIcon;
   /** shown in the mobile bottom bar (the rest live under "更多") */
@@ -51,5 +52,6 @@ export const navItems: NavItem[] = [
   { to: "/settings", label: "设置", icon: SettingsIcon, primary: false },
   { to: "/ai-summary", label: "AI 摘要", icon: SparklesIcon, primary: false },
   { to: "/search-analytics", label: "搜索分析", icon: SearchIcon, primary: false },
+  { to: "/home-featured", label: "首页精选", icon: SparklesIcon, primary: false },
   { to: "/entry-reports", label: "失效反馈", icon: ClipboardCheckIcon, primary: false },
 ];

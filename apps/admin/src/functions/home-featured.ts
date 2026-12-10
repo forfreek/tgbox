@@ -7,6 +7,12 @@ import {
   FeaturedAdminQuery,
   readAdminFeatured,
 } from "@/server/home-featured.ts";
+import {
+  FeaturedPreviewInput,
+  FeaturedPublishInput,
+  previewAdminFeatured,
+  publishAdminFeatured,
+} from "@/server/home-featured-operations.ts";
 import { adminMiddleware } from "@/server/middleware.ts";
 
 const privateResponse = createMiddleware({ type: "function" }).server(async ({ next }) => {
@@ -23,17 +29,24 @@ const sameOrigin = createMiddleware({ type: "function" }).server(async ({ next }
 });
 export const $featuredAdminRead = createServerFn({ method: "GET" })
   .middleware([privateResponse, adminMiddleware])
-  .inputValidator(FeaturedAdminQuery)
+  .validator(FeaturedAdminQuery)
   .handler(async ({ data, context }) => {
     try {
-      return await readAdminFeatured(context.core.db, data, env.R2_PUBLIC_URL);
+      return await readAdminFeatured(
+        context.core.db,
+        data,
+        env.R2_PUBLIC_URL,
+        context.core.now(),
+        env.HOME_FEATURED_JOBS_ENABLED === "1",
+        env.SITE_URL,
+      );
     } catch {
       throw new Error("首页精选读取失败，请检查迁移及配置状态");
     }
   });
 export const $featuredAdminChange = createServerFn({ method: "POST" })
   .middleware([privateResponse, adminMiddleware, sameOrigin])
-  .inputValidator(FeaturedAdminCommand)
+  .validator(FeaturedAdminCommand)
   .handler(async ({ data, context }) => {
     try {
       return await changeAdminFeatured(
@@ -46,3 +59,23 @@ export const $featuredAdminChange = createServerFn({ method: "POST" })
       throw new Error("首页精选保存失败，请刷新状态后重试");
     }
   });
+
+export const $featuredAdminPreview = createServerFn({ method: "POST" })
+  .middleware([privateResponse, adminMiddleware, sameOrigin])
+  .validator(FeaturedPreviewInput)
+  .handler(async ({ data, context }) => {
+    try {
+      return await previewAdminFeatured(
+        context.core.db,
+        data,
+        env.R2_PUBLIC_URL,
+        context.core.now(),
+      );
+    } catch {
+      throw new Error("预览失败，请刷新配置并检查详情页发布清单");
+    }
+  });
+export const $featuredAdminPublish = createServerFn({ method: "POST" })
+  .middleware([privateResponse, adminMiddleware, sameOrigin])
+  .validator(FeaturedPublishInput)
+  .handler(({ data, context }) => publishAdminFeatured(env, data, context.auth.actor));

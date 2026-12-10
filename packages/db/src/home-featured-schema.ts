@@ -35,6 +35,7 @@ export const homeFeaturedControl = sqliteTable(
     selectionJson: text("selection_json"),
     publishedGeneration: integer("published_generation"),
     publishedJson: text("published_json"),
+    publishedSourcesJson: text("published_sources_json"),
   },
   (t) => [
     check("featured_singleton", sql`${t.id}=1`),

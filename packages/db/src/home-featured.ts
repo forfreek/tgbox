@@ -101,21 +101,48 @@ export async function saveFeaturedRule(
 }
 
 /** Lease acquisition is a D1 CAS. It does not write KV or assert global publication success. */
-export async function claimFeaturedGeneration(db: Db, expectedRevision: number, now: number) {
+export async function claimFeaturedGeneration(
+  db: Db,
+  expectedRevision: number,
+  now: number,
+  expected?: { generation: number; actor: string },
+) {
   checkRevision(expectedRevision);
   checkRevision(now);
   const token = crypto.randomUUID();
-  const row = await db.$client
+  if (expected) checkRevision(expected.generation);
+  const statement = db.$client
     .prepare(`UPDATE home_featured_control SET generation=generation+1,
     lease_token=?,lease_until=?,authority_checked_at=?,status='generating',pending_json=NULL,error=NULL
     WHERE id=1 AND revision=? AND (lease_until IS NULL OR lease_until<=?)
+    AND (? IS NULL OR generation=?)
     RETURNING generation,revision,authority_checked_at,lease_until`)
-    .bind(token, now + HOME_FEATURED_MAX_AGE_MS, now, expectedRevision, now)
-    .first<{
-      generation: number;
-      revision: number;
-      authority_checked_at: number;
-      lease_until: number;
-    }>();
+    .bind(
+      token,
+      now + HOME_FEATURED_MAX_AGE_MS,
+      now,
+      expectedRevision,
+      now,
+      expected?.generation ?? null,
+      expected?.generation ?? null,
+    );
+  type Row = {
+    generation: number;
+    revision: number;
+    authority_checked_at: number;
+    lease_until: number;
+  };
+  const row = expected
+    ? ((
+        await db.$client.batch([
+          statement,
+          db.$client
+            .prepare(`INSERT INTO audit_log(actor,action,target,payload,created_at)
+      SELECT ?,'home_featured.publish','home_featured',json_object('revision',revision,'generation',generation),?
+      FROM home_featured_control WHERE id=1 AND lease_token=?`)
+            .bind(expected.actor, now, token),
+        ])
+      )[0]?.results[0] as Row | undefined)
+    : await statement.first<Row>();
   return row ? { ...row, token } : null;
 }

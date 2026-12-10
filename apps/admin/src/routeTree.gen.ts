@@ -17,6 +17,7 @@ import { Route as BlacklistRouteImport } from './routes/blacklist'
 import { Route as EntriesRouteImport } from './routes/entries'
 import { Route as EntryReportsRouteImport } from './routes/entry-reports'
 import { Route as FriendLinksRouteImport } from './routes/friend-links'
+import { Route as HomeFeaturedRouteImport } from './routes/home-featured'
 import { Route as PromotionsRouteImport } from './routes/promotions'
 import { Route as ReviewRouteImport } from './routes/review'
 import { Route as SearchAnalyticsRouteImport } from './routes/search-analytics'
@@ -64,6 +65,11 @@ const FriendLinksRoute = FriendLinksRouteImport.update({
   path: '/friend-links',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HomeFeaturedRoute = HomeFeaturedRouteImport.update({
+  id: '/home-featured',
+  path: '/home-featured',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PromotionsRoute = PromotionsRouteImport.update({
   id: '/promotions',
   path: '/promotions',
@@ -104,6 +110,7 @@ export interface FileRoutesByFullPath {
   '/entries': typeof EntriesRoute
   '/entry-reports': typeof EntryReportsRoute
   '/friend-links': typeof FriendLinksRoute
+  '/home-featured': typeof HomeFeaturedRoute
   '/promotions': typeof PromotionsRoute
   '/review': typeof ReviewRoute
   '/search-analytics': typeof SearchAnalyticsRoute
@@ -120,6 +127,7 @@ export interface FileRoutesByTo {
   '/entries': typeof EntriesRoute
   '/entry-reports': typeof EntryReportsRoute
   '/friend-links': typeof FriendLinksRoute
+  '/home-featured': typeof HomeFeaturedRoute
   '/promotions': typeof PromotionsRoute
   '/review': typeof ReviewRoute
   '/search-analytics': typeof SearchAnalyticsRoute
@@ -137,6 +145,7 @@ export interface FileRoutesById {
   '/entries': typeof EntriesRoute
   '/entry-reports': typeof EntryReportsRoute
   '/friend-links': typeof FriendLinksRoute
+  '/home-featured': typeof HomeFeaturedRoute
   '/promotions': typeof PromotionsRoute
   '/review': typeof ReviewRoute
   '/search-analytics': typeof SearchAnalyticsRoute
@@ -155,6 +164,7 @@ export interface FileRouteTypes {
     | '/entries'
     | '/entry-reports'
     | '/friend-links'
+    | '/home-featured'
     | '/promotions'
     | '/review'
     | '/search-analytics'
@@ -171,6 +181,7 @@ export interface FileRouteTypes {
     | '/entries'
     | '/entry-reports'
     | '/friend-links'
+    | '/home-featured'
     | '/promotions'
     | '/review'
     | '/search-analytics'
@@ -187,6 +198,7 @@ export interface FileRouteTypes {
     | '/entries'
     | '/entry-reports'
     | '/friend-links'
+    | '/home-featured'
     | '/promotions'
     | '/review'
     | '/search-analytics'
@@ -204,6 +216,7 @@ export interface RootRouteChildren {
   EntriesRoute: typeof EntriesRoute
   EntryReportsRoute: typeof EntryReportsRoute
   FriendLinksRoute: typeof FriendLinksRoute
+  HomeFeaturedRoute: typeof HomeFeaturedRoute
   PromotionsRoute: typeof PromotionsRoute
   ReviewRoute: typeof ReviewRoute
   SearchAnalyticsRoute: typeof SearchAnalyticsRoute
@@ -270,6 +283,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FriendLinksRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/home-featured': {
+      id: '/home-featured'
+      path: '/home-featured'
+      fullPath: '/home-featured'
+      preLoaderRoute: typeof HomeFeaturedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/promotions': {
       id: '/promotions'
       path: '/promotions'
@@ -324,6 +344,7 @@ const rootRouteChildren: RootRouteChildren = {
   EntriesRoute: EntriesRoute,
   EntryReportsRoute: EntryReportsRoute,
   FriendLinksRoute: FriendLinksRoute,
+  HomeFeaturedRoute: HomeFeaturedRoute,
   PromotionsRoute: PromotionsRoute,
   ReviewRoute: ReviewRoute,
   SearchAnalyticsRoute: SearchAnalyticsRoute,

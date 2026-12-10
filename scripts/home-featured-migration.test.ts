@@ -4,6 +4,42 @@ import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
 
+test("0037 adds nullable private provenance without changing legacy publication JSON", () => {
+  const dir = path.resolve(import.meta.dirname, "../packages/db/migrations");
+  const db = new DatabaseSync(":memory:");
+  try {
+    for (const file of readdirSync(dir)
+      .filter((f) => f.endsWith(".sql") && f < "0037")
+      .sort())
+      db.exec(readFileSync(path.join(dir, file), "utf8"));
+    db.prepare("UPDATE home_featured_control SET published_json=?,published_generation=3").run(
+      '{"legacy":"keep"}',
+    );
+    const before = db
+      .prepare("SELECT config_json,published_json,published_generation FROM home_featured_control")
+      .get();
+    db.exec(readFileSync(path.join(dir, "0037_home_featured_sources.sql"), "utf8"));
+    assert.deepEqual(
+      db
+        .prepare(
+          "SELECT config_json,published_json,published_generation FROM home_featured_control",
+        )
+        .get(),
+      before,
+    );
+    assert.equal(
+      db.prepare("SELECT published_sources_json FROM home_featured_control").get()
+        ?.published_sources_json,
+      null,
+    );
+    assert.throws(() =>
+      db.prepare("UPDATE home_featured_control SET published_sources_json='invalid'").run(),
+    );
+  } finally {
+    db.close();
+  }
+});
+
 test("0035 preserves a populated 0034 database and previous application queries", () => {
   const dir = path.resolve(import.meta.dirname, "../packages/db/migrations");
   const db = new DatabaseSync(":memory:");

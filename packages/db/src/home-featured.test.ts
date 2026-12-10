@@ -35,6 +35,43 @@ async function entry() {
     .run();
 }
 
+test("manual generation guard and audit are one atomic batch under concurrency", async () => {
+  const before = await env.DB.prepare(
+    "SELECT COUNT(*) n FROM audit_log WHERE action='home_featured.publish'",
+  ).first<number>("n");
+  const outcomes = await Promise.all([
+    claimFeaturedGeneration(db, 0, now, { generation: 0, actor: "email:a" }),
+    claimFeaturedGeneration(db, 0, now, { generation: 0, actor: "email:b" }),
+  ]);
+  expect(outcomes.filter(Boolean)).toHaveLength(1);
+  expect(
+    await env.DB.prepare("SELECT generation FROM home_featured_control").first("generation"),
+  ).toBe(1);
+  expect(
+    await env.DB.prepare(
+      "SELECT COUNT(*) n FROM audit_log WHERE action='home_featured.publish'",
+    ).first<number>("n"),
+  ).toBe((before ?? 0) + 1);
+});
+test("manual publication audit failure rolls back generation and lease", async () => {
+  await env.DB.prepare(
+    "CREATE TRIGGER reject_featured_publish BEFORE INSERT ON audit_log WHEN NEW.action='home_featured.publish' BEGIN SELECT RAISE(ABORT,'test'); END",
+  ).run();
+  try {
+    await expect(
+      claimFeaturedGeneration(db, 0, now, { generation: 0, actor: "email:a" }),
+    ).rejects.toThrow();
+    expect(
+      await env.DB.prepare("SELECT generation FROM home_featured_control").first("generation"),
+    ).toBe(0);
+    expect(
+      await env.DB.prepare("SELECT lease_token FROM home_featured_control").first("lease_token"),
+    ).toBeNull();
+  } finally {
+    await env.DB.prepare("DROP TRIGGER reject_featured_publish").run();
+  }
+});
+
 test("migration seeds disabled defaults and leaves legacy settings usable", async () => {
   expect(await readFeaturedConfig(db)).toEqual({ revision: 0, config: defaultFeaturedConfig });
   await env.DB.prepare("INSERT INTO settings(key,value,updated_at) VALUES('site','{}',?)")
