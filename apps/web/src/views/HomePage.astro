@@ -5,6 +5,7 @@ import Trophy from "@tabler/icons/outline/trophy.svg";
 import { entryKinds, type SiteLocale, t } from "@tgbox/shared";
 import EntryCardCompact from "@/components/EntryCardCompact.astro";
 import HomeCta from "@/components/HomeCta.astro";
+import HomeFeatured from "@/components/HomeFeatured.astro";
 import HomeHero from "@/components/HomeHero.astro";
 import HomeHotColumn from "@/components/HomeHotColumn.astro";
 import HomePromos from "@/components/HomePromos.astro";
@@ -60,6 +61,7 @@ const jsonLd = [
 >
   <JsonLd slot="head" data={jsonLd} />
   <HomeHero locale={locale} />
+  <HomeFeatured locale={locale} />
   <HomePromos locale={locale} />
 
   {hotKinds.length > 0 && (

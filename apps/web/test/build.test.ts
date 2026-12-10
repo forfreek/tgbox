@@ -283,6 +283,8 @@ beforeAll(async () => {
         SITE_DATA_PATH: dataPath,
         SITE_URL: siteUrl,
         PUBLIC_BOT_USERNAME: "fixture_submit_bot",
+        TGBOX_FEATURED_BUILD_ID: "fixture-build",
+        TGBOX_BUILD_CACHE_DIR: path.join(work, "cache"),
       },
       stdio: "pipe",
     },
@@ -290,6 +292,40 @@ beforeAll(async () => {
 }, 180_000);
 
 const cleanup: string[] = [];
+
+describe("home featured static build contract", () => {
+  for (const [prefix, locale] of [
+    ["", "zh"],
+    ["zh-hant/", "zh-hant"],
+    ["en/", "en"],
+  ]) {
+    test(`${locale} keeps an empty hidden container bound to this build`, () => {
+      const page = html(prefix ?? "");
+      const container = page.match(/<section\b[^>]*data-home-featured[^>]*>/)?.[0] ?? "";
+      expect(container).toContain('data-featured-build="fixture-build"');
+      expect(container).toContain(`data-featured-locale="${locale}"`);
+      expect(container).toMatch(/\bhidden\b/);
+      expect(page).not.toContain('class="featured-card"');
+      expect(page).not.toContain("/api/home-featured");
+    });
+  }
+  test("generated Wrangler uses the custom Worker and restricts Worker-first assets to home/API/redirect paths", () => {
+    const server = path.join(outDir, "server");
+    const config = JSON.parse(readFileSync(path.join(server, "wrangler.json"), "utf8"));
+    expect(config.assets.binding).toBe("ASSETS");
+    expect(config.assets.run_worker_first).toEqual(["/api/*", "/r/*", "/", "/zh-hant/", "/en/"]);
+    expect(config.kv_namespaces.map((kv: { binding: string }) => kv.binding)).toEqual([
+      "PUBLIC_CACHE",
+    ]);
+    expect(existsSync(path.join(server, config.main))).toBe(true);
+    const worker = allFiles(server)
+      .filter((file) => /\.m?js$/.test(file))
+      .map((file) => readFileSync(file, "utf8"))
+      .join("\n");
+    expect(worker).toContain("HTMLRewriter");
+    expect(worker).toContain("section[data-home-featured]");
+  });
+});
 
 afterAll(() => {
   rmSync(work, { recursive: true, force: true });
@@ -329,6 +365,7 @@ describe("sponsor block with ad slots off", () => {
           SITE_DATA_PATH: offDataPath,
           SITE_URL: siteUrl,
           PUBLIC_BOT_USERNAME: "fixture_submit_bot",
+          TGBOX_FEATURED_BUILD_ID: "",
         },
         stdio: "pipe",
       },

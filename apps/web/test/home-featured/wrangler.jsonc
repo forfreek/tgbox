@@ -1,0 +1,9 @@
+// Isolated local assets/KV fixture only. No production bindings or remote resources.
+{
+  "name": "tgbox-home-featured-test",
+  "compatibility_date": "2026-08-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "kv_namespaces": [{ "binding": "PUBLIC_CACHE", "id": "00000000000000000000000000000000" }],
+  "vars": { "R2_PUBLIC_URL": "https://media.example" },
+  "assets": { "directory": "./assets", "binding": "ASSETS", "not_found_handling": "404-page" }
+}

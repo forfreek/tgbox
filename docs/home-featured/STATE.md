@@ -1,5 +1,14 @@
 # 首页精选状态
 
+## 2026-12-10 节点 4
+
+- 当前工作树：`C:/Users/123/.codex/worktrees/home-featured-render/tgbox`，分支 `codex/home-featured-render`，基线节点 3b `53378ed`，依赖草稿 PR #171；用户已确认依赖 CI 通过。
+- 完成 Web 原生入口、三语隐藏静态容器、单 KV 流消费、HTMLRewriter 安全注入及异常隐藏；实现与证据入口见 [RENDERING](RENDERING.md)。只新增三个首页的 Worker 优先路径，原 `/api/*` 与 `/r/*` 保留。
+- 本地最终验证：Web 常规 38 文件/529 项全部通过（包含 98 项实际构建回归及 13 项入口路由测试）；现有分析 workerd 39 项通过、1 项容量测试按原有开关跳过；首页精选原生 workerd 26 项全部通过。Web 类型 0 errors/0 warnings/1 个既有 keyCode hint；scripts 类型通过；16 个变更文件 Biome 无问题，既有 build.test.ts 另有非空断言 warning，差异及专题链接检查通过。
+- 本节点独立草稿 PR 正在创建，base=`codex/home-featured-publish`；不等待或轮询 GitHub CI，结果由用户反馈。上游通过不代表本节点 CI 通过。
+- 未生产迁移、写 KV、合并或部署；未修改 Admin 执行开关、配额或云资源。真实构建清单/成功部署回执门槛未完成，缺少构建 ID 时模块保持隐藏。
+- 下一步节点 5：双行反向无限循环、暂停/触摸/无障碍、已打开页面过期隐藏及宽度/主题验证；后台操作留节点 6，真实部署集成/性能与费用验收留节点 7。当前不声称交互或实际性能通过。
+
 ## 2026-12-10 节点 3b
 
 - 工作树：`C:/Users/123/.codex/worktrees/home-featured-publish/tgbox`，分支 `codex/home-featured-publish`，基线节点 3a 7fe6bf9，依赖 PR #170（其 CI 48477818504 全部成功）。
