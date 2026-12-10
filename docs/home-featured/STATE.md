@@ -4,7 +4,7 @@
 
 - 当前工作树：`C:/Users/123/.codex/worktrees/home-featured-publication/tgbox`，分支 `codex/home-featured-publication`，基线节点 2 修复提交 78bf22e，依赖草稿 PR #169。
 - #169 的完整 Linux CI 48476317607 已成功；修复 SQLite 查询字段的类型收窄，本地 scripts 类型与迁移测试也通过。
-- 本次实现纯推荐选择器及 21 项专项测试，说明见 [SELECTION](SELECTION.md)；本节点 PR 待创建。完整 core 21 文件/213 项通过；全仓 11 项类型任务与 scripts 类型检查通过；变更 3 个 TS 文件 Biome 及文档链接通过。
+- 本次实现纯推荐选择器及 21 项专项测试，说明见 [SELECTION](SELECTION.md)；本节点草稿 [PR #170](https://github.com/forfreek/tgbox/pull/170)，base=codex/home-featured-data，未合并；[最新 CI](https://github.com/forfreek/tgbox/pull/170/checks) 持续核验。完整 core 21 文件/213 项通过；全仓 11 项类型任务与 scripts 类型检查通过；变更 3 个 TS 文件 Biome 及文档链接通过。
 - 本地全仓格式受既有 CRLF 差异阻塞，未批量改写其他文件；新 PR 的 Linux CI 单独跟踪。
 - 下一步 3b：D1 权威输入、持久化周期、结果提交、KV 和 Cron。尚未实现实际发布、首页注入、后台页面及性能验收。
 - 本节点不增加依赖或云资源，不操作生产，不合并部署，不变更 AI 配额。

@@ -34,3 +34,5 @@
 - 2026-12-10 节点 2 草稿 PR #169：https://github.com/forfreek/tgbox/pull/169，base=codex/home-featured，依赖 #168。代码提交 fedd5bf；本地验证见 DATA.md，CI 按最新提交单独核验。
 
 - 节点 3a 实测：core 完整 213 项（含新增 21 项）、全仓 11 项类型任务、scripts 类型及变更文件 Biome/文档链接通过。Windows 全仓格式因基线 CRLF 未通过，以 Linux CI 另行核验；没有声称全部本地检查通过。
+
+- 2026-12-10 选择器代码 8c0971d，草稿 PR #170 https://github.com/forfreek/tgbox/pull/170 ，base=codex/home-featured-data，依赖 #169；CI 按 PR 最新头核验，不把上游通过结果当作本节点 CI。
