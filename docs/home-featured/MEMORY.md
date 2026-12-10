@@ -1,5 +1,12 @@
 # 首页精选项目记忆
 
+## 2026-12-10 节点 3a
+
+- #169 修复提交 78bf22e 的全仓 Linux CI 48476317607 成功，包含 scripts 类型及测试；后续脚本修改须本地执行 tsc -p scripts。
+- 节点 3 分 3a 选择器→3b 发布器独立 PR，不改变原范围。种子、周期开始、上周期集合由发布器持久化，不能在安全续发时用当前列表作上周期，避免每 5 分钟主动换人。
+- 公开卡片必须来自已确认部署的本地化数据；@tgbox/hant 源码明确 build-only，因此撤回 Admin 直接导入 OpenCC 的早期设计，改为构建预计算、成功部署后落 D1 清单。接入留 3b/7，不能捏造现有字段已存在。
+- 实际选择策略、人工溢出规则、20 字完整性门槛、语言证据与验证限制见 SELECTION.md；不能把选择器测试当作真实 KV/生产验收。
+
 ## 2026-12-10 节点 2
 
 - CI 48475328927 的 TS2769 暴露迁移脚本 SQLite 返回行键可能 undefined；绑定参数前用 assert 收窄。后续变更 scripts 必须执行 `pnpm exec tsc -p scripts`，不能只跑所属包类型及 node 测试。
@@ -25,3 +32,5 @@
 - 节点 1 已提交草稿 PR #168：https://github.com/forfreek/tgbox/pull/168，base=main。专题相对 Markdown 链接与暂存差异检查通过；仅文档，提交钩子确认没有匹配代码检查任务，不代表代码测试通过。
 
 - 2026-12-10 节点 2 草稿 PR #169：https://github.com/forfreek/tgbox/pull/169，base=codex/home-featured，依赖 #168。代码提交 fedd5bf；本地验证见 DATA.md，CI 按最新提交单独核验。
+
+- 节点 3a 实测：core 完整 213 项（含新增 21 项）、全仓 11 项类型任务、scripts 类型及变更文件 Biome/文档链接通过。Windows 全仓格式因基线 CRLF 未通过，以 Linux CI 另行核验；没有声称全部本地检查通过。
