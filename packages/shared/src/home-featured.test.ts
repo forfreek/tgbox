@@ -34,6 +34,7 @@ function payload() {
     configRevision: 0,
     generation: 1,
     enabled: true,
+    deploymentId: "test-build",
     authorityCheckedAt: now,
     validUntil: now + HOME_FEATURED_MAX_AGE_MS,
     generatedAt: now,
@@ -57,7 +58,7 @@ function payload() {
   };
 }
 const parse = (value: unknown, time = now) =>
-  parseFeaturedPayload(JSON.stringify(value), time, "https://media.example");
+  parseFeaturedPayload(JSON.stringify(value), time, "https://media.example", "test-build");
 
 test("defaults are disabled, complete and independently clonable", () => {
   expect(FeaturedConfig.parse(defaultFeaturedConfig)).toEqual(defaultFeaturedConfig);
@@ -77,6 +78,12 @@ test.each([
 });
 test("valid payload keeps text as text; rendering must escape it", () => {
   expect(parse(payload())?.locales.zh[0]?.title).toBe("<test & text>");
+});
+test("deployment identity must match the consuming static build", () => {
+  const raw = JSON.stringify(payload());
+  expect(parseFeaturedPayload(raw, now, "https://media.example", "other-build")).toBeNull();
+  expect(parseFeaturedPayload(raw, now, "https://media.example", "")).toBeNull();
+  expect(parse({ ...payload(), deploymentId: null })).toBeNull();
 });
 test("expiry is absolute and cannot be extended by reads", () => {
   expect(parse(payload(), now + HOME_FEATURED_MAX_AGE_MS - 1)).not.toBeNull();
@@ -136,10 +143,17 @@ test("duplicate identities, arbitrary links and incomplete locale bundles are in
 });
 describe("bounded input", () => {
   test("rejects malformed and oversized input without throwing", () => {
-    expect(parseFeaturedPayload("{", now, "https://media.example")).toBeNull();
-    expect(parseFeaturedPayload(" ".repeat(262145), now, "https://media.example")).toBeNull();
+    expect(parseFeaturedPayload("{", now, "https://media.example", "test-build")).toBeNull();
     expect(
-      parseFeaturedPayload(JSON.stringify("中".repeat(100000)), now, "https://media.example"),
+      parseFeaturedPayload(" ".repeat(262145), now, "https://media.example", "test-build"),
+    ).toBeNull();
+    expect(
+      parseFeaturedPayload(
+        JSON.stringify("中".repeat(100000)),
+        now,
+        "https://media.example",
+        "test-build",
+      ),
     ).toBeNull();
   });
 });

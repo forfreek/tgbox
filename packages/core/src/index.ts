@@ -36,6 +36,7 @@ export {
   setFriendLinks,
 } from "./friend-links.ts";
 export * from "./health.ts";
+export * from "./home-featured-publication.ts";
 export * from "./home-featured-selection.ts";
 export {
   type ModerationError,

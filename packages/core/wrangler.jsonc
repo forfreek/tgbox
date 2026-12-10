@@ -1,4 +1,4 @@
-// Test-only config: gives the vitest Workers pool local D1 and R2 bindings.
+// Test-only config: local D1/R2/KV only. No real PUBLIC_CACHE namespace is created or accessed.
 {
   "name": "tgbox-core-test",
   "compatibility_date": "2026-09-15",
@@ -10,5 +10,6 @@
       "migrations_dir": "../db/migrations"
     }
   ],
-  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "tgbox-media" }]
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "tgbox-media" }],
+  "kv_namespaces": [{ "binding": "PUBLIC_CACHE", "id": "00000000000000000000000000000000" }]
 }

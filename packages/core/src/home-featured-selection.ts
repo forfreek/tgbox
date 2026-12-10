@@ -96,6 +96,8 @@ export function selectFeaturedResources(input: {
   rules: FeaturedSelectionRule[];
   /** Only the previous cycle, never the current cycle's selection. */
   previousCycle: readonly string[];
+  /** Confirmed current-cycle identities; publisher supplies this only for the same config/cycle. */
+  currentCycle?: readonly string[];
 }) {
   const config = FeaturedConfig.parse(input.config);
   const empty = {
@@ -186,6 +188,20 @@ export function selectFeaturedResources(input: {
   const categories = new Map<string, number>();
   const chosen = new Set<string>();
   const cards: Card[] = [];
+  if ((input.currentCycle?.length ?? 0) > config.count)
+    throw new Error("Invalid current cycle capacity");
+  const eligibleByName = new Map(
+    eligible.map((item) => [item.card.username.toLowerCase(), item.card]),
+  );
+  for (const name of input.currentCycle ?? []) {
+    const key = name.toLowerCase();
+    const card = eligibleByName.get(key);
+    if (!card || chosen.has(key)) continue;
+    cards.push(card);
+    chosen.add(key);
+    used[card.kind]++;
+    categories.set(card.category, (categories.get(card.category) ?? 0) + 1);
+  }
   const pick = (relaxCategory: boolean, relaxType: boolean, manualOnly = false) => {
     for (const item of eligible) {
       if (cards.length >= config.count) break;

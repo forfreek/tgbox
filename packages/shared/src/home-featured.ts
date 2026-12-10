@@ -100,6 +100,11 @@ export const FeaturedPayload = z
     configRevision: integer,
     generation: integer.positive(),
     enabled: z.boolean(),
+    /** Must match the build identity embedded in the static home container. */
+    deploymentId: z
+      .string()
+      .regex(/^[A-Za-z0-9_-]{1,128}$/)
+      .nullable(),
     authorityCheckedAt: integer,
     validUntil: integer,
     generatedAt: integer,
@@ -108,6 +113,13 @@ export const FeaturedPayload = z
     locales: z.strictObject({ zh: cards, "zh-hant": cards, en: cards }),
   })
   .superRefine((p, ctx) => {
+    if (
+      p.enabled &&
+      p.deploymentId === null &&
+      Object.values(p.locales).some((items) => items.length > 0)
+    ) {
+      ctx.addIssue({ code: "custom", message: "cards require a confirmed deployment identity" });
+    }
     if (
       p.validUntil <= p.authorityCheckedAt ||
       p.validUntil - p.authorityCheckedAt > HOME_FEATURED_MAX_AGE_MS ||
@@ -128,6 +140,7 @@ export function parseFeaturedPayload(
   raw: string,
   now: number,
   mediaOrigin: string,
+  deploymentId: string,
 ): FeaturedPayload | null {
   if (
     !Number.isSafeInteger(now) ||
@@ -138,6 +151,7 @@ export function parseFeaturedPayload(
     return null;
   try {
     const p = FeaturedPayload.parse(JSON.parse(raw));
+    if (!deploymentId || p.deploymentId !== deploymentId) return null;
     if (!p.enabled || p.authorityCheckedAt > now || p.generatedAt > now || p.validUntil <= now)
       return null;
     const origin = new URL(mediaOrigin);
