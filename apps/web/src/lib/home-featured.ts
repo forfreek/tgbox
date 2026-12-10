@@ -176,19 +176,24 @@ export async function serveFeaturedHome(
       const build = element.getAttribute("data-featured-build") ?? "";
       if (
         !/^[A-Za-z0-9_-]{1,128}$/.test(build) ||
-        element.getAttribute("data-featured-locale") !== locale ||
-        !env.PUBLIC_CACHE ||
-        !env.R2_PUBLIC_URL
+        element.getAttribute("data-featured-locale") !== locale
       ) {
         element.remove();
         return;
       }
+      // Keep the static build identity available for first-deploy/rollover proof,
+      // while always discarding unverified fallback content before reading KV.
+      const hide = () => {
+        element.setAttribute("hidden", "");
+        element.setInnerContent("");
+      };
+      hide();
+      if (!env.PUBLIC_CACHE || !env.R2_PUBLIC_URL) return;
       try {
         const raw = await readFeaturedCache(env.PUBLIC_CACHE);
         const payload =
           raw === null ? null : parseFeaturedPayload(raw, now(), env.R2_PUBLIC_URL, build);
         if (!payload || payload.locales[locale].length === 0) {
-          element.remove();
           return;
         }
         element.setAttribute("data-featured-generation", String(payload.generation));
@@ -199,7 +204,7 @@ export async function serveFeaturedHome(
         element.setInnerContent(renderFeaturedCards(payload, locale), { html: true });
         element.removeAttribute("hidden");
       } catch {
-        element.remove();
+        hide();
       }
     },
   });

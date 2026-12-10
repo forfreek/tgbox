@@ -6,6 +6,7 @@ import {
   HOME_FEATURED_MAX_BYTES,
 } from "@tgbox/shared";
 import { beforeEach, expect, test, vi } from "vitest";
+import { probeFeaturedBuild } from "../../../scripts/lib/featured-probe.ts";
 import { type FeaturedHomeRuntime, serveFeaturedHome } from "../src/lib/home-featured.ts";
 
 function payload(): FeaturedPayload {
@@ -117,6 +118,7 @@ test("escapes names, category labels and avatar attributes rather than accepting
 });
 const faults: Array<[string, (p: FeaturedPayload) => string | null]> = [
   ["missing", () => null],
+  ["empty locale", (p) => JSON.stringify({ ...p, locales: { ...p.locales, zh: [] } })],
   ["invalid JSON", () => "{"],
   ["schema", (p) => JSON.stringify({ ...p, schemaVersion: 2 })],
   ["configuration version", (p) => JSON.stringify({ ...p, configVersion: 2 })],
@@ -169,6 +171,33 @@ const faults: Array<[string, (p: FeaturedPayload) => string | null]> = [
       }),
   ],
 ];
+
+test.each(
+  faults.filter(([name]) => ["missing", "disabled", "expired", "wrong build"].includes(name)),
+)("deployment proof accepts native rewritten hidden homes with %s data", async (_name, make) => {
+  const raw = make(payload());
+  if (raw !== null) await put(raw);
+  const context = runtime();
+  const homes: string[] = [];
+  await probeFeaturedBuild(
+    { siteOrigin: "https://site.example", deployment: { id: "test-build" } },
+    async (input, init) => {
+      const request = new Request(input, init);
+      const pathname = new URL(request.url).pathname;
+      const locale = pathname === "/en/" ? "en" : pathname === "/zh-hant/" ? "zh-hant" : "zh";
+      const response = await serveFeaturedHome(request, context, locale);
+      const html = await response.text();
+      homes.push(html);
+      return new Response(html, response);
+    },
+  );
+  expect(homes).toHaveLength(3);
+  for (const html of homes) {
+    expect(html).toMatch(/<section\b[^>]*\shidden(?:[ >]|=)[^>]*>\s*<\/section>/);
+    expect(html).not.toContain("featured-card");
+  }
+  expect(context.PUBLIC_CACHE.get).toHaveBeenCalledTimes(3);
+});
 test.each(faults)(
   "%s hides the module and never restores a stale fallback",
   async (_name, make) => {
@@ -190,7 +219,8 @@ test.each(faults)(
     const html = await (
       await serveFeaturedHome(new Request("https://site.example/"), context, "zh")
     ).text();
-    expect(html).not.toContain("data-home-featured");
+    expect(html).toContain('data-featured-build="test-build"');
+    expect(html).toMatch(/<section\b[^>]*\shidden(?:[ >]|=)[^>]*><\/section>/);
     expect(html).not.toContain("Stale fallback");
     expect(html).toContain("Original hero");
     expect(html).toContain("Original promotions");
@@ -209,7 +239,8 @@ test("KV errors and a stalled lookup keep other home content available", async (
       await serveFeaturedHome(new Request("https://site.example/"), context, "zh")
     ).text();
     expect(html).toContain("Original promotions");
-    expect(html).not.toContain("data-home-featured");
+    expect(html).toContain('data-featured-build="test-build"');
+    expect(html).toMatch(/<section\b[^>]*\shidden(?:[ >]|=)[^>]*><\/section>/);
   }
 }, 5000);
 test("bounded stream reads cancel oversized or stalled bodies", async () => {
@@ -234,10 +265,40 @@ test("bounded stream reads cancel oversized or stalled bodies", async () => {
     const html = await (
       await serveFeaturedHome(new Request("https://site.example/"), context, "zh")
     ).text();
-    expect(html).not.toContain("data-home-featured");
+    expect(html).toContain('data-featured-build="test-build"');
+    expect(html).toMatch(/<section\b[^>]*\shidden(?:[ >]|=)[^>]*><\/section>/);
     expect(cancelled).toBe(true);
   }
 }, 5000);
+
+test.each(["PUBLIC_CACHE", "R2_PUBLIC_URL"] as const)(
+  "missing %s preserves hidden build proof and clears stale fallback without reading KV",
+  async (binding) => {
+    const original = await (await env.ASSETS.fetch(new Request("https://site.example/"))).text();
+    const context = runtime();
+    const html = await (
+      await serveFeaturedHome(
+        new Request("https://site.example/"),
+        {
+          ...context,
+          [binding]: undefined,
+          ASSETS: {
+            async fetch() {
+              return new Response(original.replace("</section>", "Stale fallback</section>"), {
+                headers: { "content-type": "text/html" },
+              });
+            },
+          },
+        },
+        "zh",
+      )
+    ).text();
+    expect(html).toContain('data-featured-build="test-build"');
+    expect(html).toMatch(/<section\b[^>]*\shidden(?:[ >]|=)[^>]*><\/section>/);
+    expect(html).not.toContain("Stale fallback");
+    expect(context.PUBLIC_CACHE.get).not.toHaveBeenCalled();
+  },
+);
 test("HEAD bypasses KV; conditionals/ranges/compression are removed only for the upstream home read", async () => {
   let seen: Request | undefined;
   const context = {

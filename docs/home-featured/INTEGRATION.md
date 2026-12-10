@@ -1,5 +1,7 @@
 # 首页精选：集成、回执与发布准备
 
+2026-12-11：关闭态实际发布见[RELEASE-DISABLED](RELEASE-DISABLED.md)，构建标识降级删除导致的确认阻塞及修补见[BUILD-PROOF](BUILD-PROOF.md)。修补未上线，启用仍有后续门槛；本页保留历史开发证据。
+
 核验日期：2026-12-10。工作树 `C:/Users/123/.codex/worktrees/home-featured-integration/tgbox`，分支 `codex/home-featured-integration`，依赖 #175 / `187ca76`（上游测试由用户确认通过）。本节点只做开发、本地验证与发布准备；生产迁移、开关启用、合并和部署均未执行。最终结果和 PR 见 [STATE](STATE.md)，16 项交付对照见 [REPORT](REPORT.md)。
 
 后续已补生产完整备份、独立本地恢复及真实备份副本迁移演练，最新恢复入口见 [PREFLIGHT](PREFLIGHT.md)。下方保留节点7实现与操作单；生产Time Travel恢复、迁移部署及真实验收仍未执行。
