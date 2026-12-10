@@ -1,5 +1,7 @@
 # 项目资料索引
 
+构建证明修补草稿[PR #179](https://github.com/forfreek/tgbox/pull/179)，依赖记录#178；实现8f09de0、本地154项通过，CI由用户反馈，修补未生产发布。
+
 2026-12-11 首页精选构建证明修复：最新工作树 `C:/Users/123/.codex/worktrees/home-featured-build-proof/tgbox`，分支 `codex/home-featured-build-proof`，依赖#178；先读[STATE](home-featured/STATE.md)/[BUILD-PROOF](home-featured/BUILD-PROOF.md)。关闭态生产已发布，修补尚未上线；模块、执行和清单确认继续关闭。
 
 首页精选2026-12-11关闭态发布记录草稿[PR #178](https://github.com/forfreek/tgbox/pull/178)，仅脱敏文档；启用阻塞另行修复，恢复见下文STATE。
