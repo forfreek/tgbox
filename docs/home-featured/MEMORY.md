@@ -1,5 +1,12 @@
 # 首页精选项目记忆
 
+## 2026-12-11 构建证明修补上线
+
+- 恢复home-featured-proof-release工作树/同名codex分支，main ebf55e8，先读STATE/[BUILD-PROOF-RELEASE](BUILD-PROOF-RELEASE.md)。#178/#179已合并，仅Web48600117947成功，实际6b75d515版本；Admin/Bot及AI设置前后保持。
+- 必须将同次成功工作流公开manifest的源提交/构建ID与真实三语响应比较，不能只从线上读到任意ID就宣称正确部署。6399份清单记录、两轮实际探针和另15项HTTP通过，D1清单未激活/生成推荐，严格探针成功与开启确认是不同门槛。
+- 本机Node直连与Windows系统代理行为不同，生产探针使用原生--use-env-proxy及已配置代理，未替换fetch规则或改WAF；不新增npm依赖。公开产物与私有读回/临时脚本均留仓库外。
+- 规则revision3→5由审计两次规则保存证明，保持用户最新状态，不从旧快照回写。模块false、执行0、generation0/active=null，未激活清单或写精选KV。本节点不重跑开发154项；后续真实启用/认证/手机/费用/CWV按授权验证。
+
 ## 2026-12-11 构建证明与关闭降级修复
 
 - 实现8f09de0，草稿[PR #179](https://github.com/forfreek/tgbox/pull/179)，堆叠于#178。当前本地154项通过与CI/生产分开记录，不等待开发CI，不把已发布的旧关闭态版本说成修补已上线。
