@@ -51,3 +51,5 @@
 - 2026-12-10 节点3b源码a62563a，草稿PR #171 https://github.com/forfreek/tgbox/pull/171 ，base=codex/home-featured-publication，依赖#170；PR最新CI单独核验，不能套用上游通过结果。
 
 - 交付补验：候选JSON在SQL按BLOB长度限制UTF-8字节；本地KV测试在beforeEach取当前epoch，避免固定日期到期。修正后core230（发布专项17）与core/scripts类型通过，最终Admin构建确认打包UTF-8限制。06447c5的完整CI48482589815已通过；补验提交再按新头核验。
+
+- 最终交付状态：本地验收完成；CI以PR #171/checks最新提交为准，不将创建时的排队状态或旧头通过结果固化为当前状态。最终Admin包已确认包含UTF-8字节限制，执行开关仍为0。
