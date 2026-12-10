@@ -1,5 +1,11 @@
 # 首页精选状态
 
+## 2026-12-11 构建确认阻塞修复
+
+- 最新工作树 `C:/Users/123/.codex/worktrees/home-featured-build-proof/tgbox`，分支 `codex/home-featured-build-proof`，依赖#178 / 53b4630。修复关闭降级删除构建身份造成的首次/新构建确认死锁，证据见 [BUILD-PROOF](BUILD-PROOF.md)。本修复尚未合并部署，生产实际版本见下节及RELEASE-DISABLED。
+- 有效静态身份保留空隐藏容器，所有备用卡片先清空；无效身份/重复容器仍删除。抽离实际HTTP探针给原生workerd串联验证，不放宽WAF/三语/构建/canonical证明。没有新增依赖、访客请求、D1查询、KV key或资源。
+- 最终本地154项通过：原生workerd33、清单脚本9、实际Astro静态构建/入口112（构建99+入口13）。Web Astro373文件0 errors/0 warnings/2个既有hints；scripts类型、4个TS Biome、专题50个链接与diff检查通过。构建回归包含真实产物/manifest哈希/生成Wrangler配置检查。本节点未重跑未变动的全仓820项，不重复计算其他节点结果。GitHub CI由用户反馈，不等待。生产清单/任务/模块继续关闭，AI配额/Bot保持。
+
 ## 2026-12-11 关闭态生产发布
 
 - 脱敏记录草稿 [PR #178](https://github.com/forfreek/tgbox/pull/178)，base=main，记录提交17506c6；开发CI由用户反馈，不等待。该PR仅文档，生产代码和实际发布已完成，启用阻塞另行修复。
