@@ -72,7 +72,7 @@ KV原生cacheTtl60秒，安全期限从D1检查起最长15分钟；默认24小�
 
 本节点新增真实快照/静态文件manifest回归与清单/SQL/回执/原生本地D1测试，完成60次Edge性能实验；最终命令、通过数、重跑情况以STATE为准。项目相关types/build/lint与Web/脚本/后台按变更范围回归，不把不同节点的历史测试相加冒称本次全跑。
 
-生产备份恢复演练、真实Cloudflare deploy回执/传播、Access/Telegram成功登录、真实手机/非Chromium、生产规模与长期指标未验。768px既有页头约2px溢出在隐藏精选后仍存在，保留节点5基线；本节点不改变首页其他内容。
+2026-12-10 后续已完成生产完整备份、本地独立恢复与真实备份副本的迁移/事务回滚演练，见[PREFLIGHT](PREFLIGHT.md)。生产Time Travel灾难恢复、真实Cloudflare deploy回执/传播、Access/Telegram成功登录、真实手机/非Chromium、生产规模与长期指标未验。768px既有页头约2px溢出在隐藏精选后仍存在，保留节点5基线；本节点不改变首页其他内容。
 
 ## 15. 安全与回滚
 
