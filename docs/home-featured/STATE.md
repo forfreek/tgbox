@@ -5,7 +5,7 @@
 - 工作树：`C:/Users/123/.codex/worktrees/home-featured-publish/tgbox`，分支 `codex/home-featured-publish`，基线节点 3a 7fe6bf9，依赖 PR #170（其 CI 48477818504 全部成功）。
 - 实现：0036 加法迁移、D1 权威输入与发布 fencing、周期持久化、固定有效期三语 KV 发布、失败及旧写修复、Admin 独立 Cron/默认关闭开关；报告见 [PUBLICATION](PUBLICATION.md)。本节点草稿 [PR #171](https://github.com/forfreek/tgbox/pull/171)，base=codex/home-featured-publication；[最新 CI](https://github.com/forfreek/tgbox/pull/171/checks) 核验中。
 - 协议补充：deploymentId 与消费端静态构建 ID 强制匹配；节点 4 必须实际接入，节点 7 补清单生成/成功部署回执与激活。
-- 实际验证：最终 core229（含发布专项16）、shared229、db124、Admin150、0035/0036 迁移2项通过；全仓11项类型任务和 scripts 类型通过；变更16个TS/JSONC文件Biome、专题链接及差异检查通过。Admin最终构建、db/core/Admin增量类型与scripts类型再次通过，生成配置核对通过；CI按PR最新提交核验。
+- 实际验证：最终 core230（含发布专项17）、shared229、db124、Admin150、0035/0036 迁移2项通过；全仓11项类型任务和 scripts 类型通过；变更16个TS/JSONC文件Biome、专题链接及差异检查通过。Admin最终构建、db/core/Admin增量类型与scripts类型再次通过，生成配置核对通过；CI按PR最新提交核验。
 - 未进行生产操作；新增调度仅为源配置，执行开关 0；没有网页/后台按钮接入或真实性能结论。
 - 下一步节点 4：首页原生 HTMLRewriter；后台认证操作/预览留节点 6，真实清单与发布集成留节点 7。
 

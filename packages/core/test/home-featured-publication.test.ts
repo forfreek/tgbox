@@ -2,6 +2,7 @@ import { env } from "cloudflare:workers";
 import {
   claimFeaturedGeneration,
   createDb,
+  readFeaturedAuthority,
   saveFeaturedConfig,
   saveFeaturedRule,
   stageFeaturedPublication,
@@ -19,8 +20,8 @@ import {
 } from "../src/home-featured-publication.ts";
 
 const db = createDb(env.DB);
-const start = 1_800_000_000_000;
-let clock = start;
+let start = 0;
+let clock = 0;
 let writes: { raw: string; expiration: number }[];
 const cache: FeaturedCacheWriter = {
   async put(key, raw, options) {
@@ -36,6 +37,7 @@ const latest = () => {
   return JSON.parse(value.raw);
 };
 beforeEach(async () => {
+  start = Date.now();
   clock = start;
   writes = [];
   await env.DB.batch([
@@ -370,4 +372,11 @@ test("unsafe media is not published and does not leak errors", async () => {
     phase: "generate",
   });
   expect(writes).toHaveLength(0);
+});
+test("authority bounds card JSON by UTF-8 bytes before loading candidates", async () => {
+  const oversized = JSON.stringify({ unexpected: "中".repeat(1000) });
+  expect(oversized.length).toBeLessThan(2048);
+  expect(new TextEncoder().encode(oversized).byteLength).toBeGreaterThan(2048);
+  await env.DB.prepare("UPDATE home_featured_pages SET card_json=?").bind(oversized).run();
+  expect((await readFeaturedAuthority(db, clock)).pages).toHaveLength(0);
 });

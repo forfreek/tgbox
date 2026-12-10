@@ -8,7 +8,7 @@
 - 候选必须匹配 active_deployment、已确认且记录数完整的部署清单，以及当前 entries 的 ID/username/kind。旧清单没有 card_json 时排除。每语言卡片在构建阶段预计算后写入 D1，Admin 不导入 OpenCC。清单字段的生产写入、完整性检查、成功部署回执和激活仍由节点 7 完成；当前真实资源不会凭空被认定为已发布。
 - 使用 entries.lang 的来源是 `packages/telegram/src/snapshot.ts` 中对原始标题、简介及可用帖子做语言检测，`packages/core/src/add.ts` 写入；不读取 description_en/description_zh 作为资源语言。它是已有的粗粒度检测，不证明机器人界面多语能力或每条频道帖子的语言，不伪造简繁、通用工具或多语字段。
 - 首页重复惩罚采用各类型成员排序前 10 项和新近 10 项的代理，未声称完整复刻付费推广排序。安全续发时先保留本周期仍合格的资源，优先级统计变化不会主动替换整组；失效/撤销项会被重新筛选与补位。
-- 候选清单行最多 20000，规则最多 60000，超过上限失败；卡片 JSON 最长 2048 字符，原介绍只取前 200 字符做既有完整性检查，不把正文带到 KV。所有 SQL 参数绑定，不拼接用户输入。
+- 候选清单行最多 20000，规则最多 60000，超过上限失败；卡片 JSON 最长 2048 个 UTF-8 字节，原介绍只取前 200 字符做既有完整性检查，不把正文带到 KV。所有 SQL 参数绑定，不拼接用户输入。
 
 ## 周期与状态
 
@@ -47,7 +47,7 @@ Admin 构建已成功；实际 `dist/server/wrangler.json` 的 main=index.js、�
 
 参考：[D1 batch 与默认绑定](https://developers.cloudflare.com/d1/worker-api/d1-database/)、[KV 写入/绝对过期/并发](https://developers.cloudflare.com/kv/api/write-key-value-pairs/)。
 
-最终本地结果：core 22 文件/229 项（含发布专项16）、shared 11 文件/229 项、db 21 文件/124 项、Admin 19 文件/150 项、两项迁移通过；全仓11项类型任务通过，最终db/core/Admin和scripts类型再次通过；16个变更TS/JSONC文件Biome、文档链接、差异检查及最终Admin构建/生成配置通过。未做本地全仓CRLF批量格式化，Linux全仓检查以新PR的最新CI为准。
+最终本地结果：core 22 文件/230 项（含发布专项17）、shared 11 文件/229 项、db 21 文件/124 项、Admin 19 文件/150 项、两项迁移通过；全仓11项类型任务通过，最终db/core/Admin和scripts类型再次通过；16个变更TS/JSONC文件Biome、文档链接、差异检查及最终Admin构建/生成配置通过。未做本地全仓CRLF批量格式化，Linux全仓检查以新PR的最新CI为准。
 
 写入错误的边界：异常发生前旧key可能保留，也可能因供应商确认丢失而实际已写入新包；代码不删除key、不盲目回滚，仍以不可延长的有效期兜底。published字段只表示最后一次已确认记录，不能推断各地区当前读到的版本。
 

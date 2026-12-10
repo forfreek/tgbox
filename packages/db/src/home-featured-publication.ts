@@ -45,7 +45,7 @@ export async function readFeaturedAuthority(db: Db, now: number, includeCandidat
       AND d.expected_count=(SELECT COUNT(*) FROM home_featured_pages WHERE deployment_id=d.id)
       JOIN entries e ON e.id=p.entry_id AND e.username=p.username COLLATE NOCASE AND e.kind=p.kind
       LEFT JOIN entry_stats s ON s.entry_id=e.id LEFT JOIN entry_health h ON h.entry_id=e.id
-      WHERE p.card_json IS NOT NULL AND length(p.card_json)<=2048 ORDER BY p.entry_id,p.locale LIMIT 20001`)
+      WHERE p.card_json IS NOT NULL AND length(CAST(p.card_json AS BLOB))<=2048 ORDER BY p.entry_id,p.locale LIMIT 20001`)
       .bind(now, now, now),
     db.$client.prepare(
       "SELECT entry_id,username,kind,locale,mode FROM home_featured_rules ORDER BY entry_id,locale LIMIT 60001",
