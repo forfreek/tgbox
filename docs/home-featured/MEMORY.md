@@ -47,3 +47,5 @@
 - 2026-12-10 选择器代码 8c0971d，草稿 PR #170 https://github.com/forfreek/tgbox/pull/170 ，base=codex/home-featured-data，依赖 #169；CI 按 PR 最新头核验，不把上游通过结果当作本节点 CI。
 
 - 本地最终回归：core229（发布专项16）、shared229、db124、Admin150及两项迁移通过；全仓11项类型任务/scripts类型、16个变更TS/JSONC文件Biome及专题链接通过。此前迁移调整期间旧测试进程结果已废弃，最终重跑229全部通过。
+
+- 2026-12-10 节点3b源码a62563a，草稿PR #171 https://github.com/forfreek/tgbox/pull/171 ，base=codex/home-featured-publication，依赖#170；PR最新CI单独核验，不能套用上游通过结果。
