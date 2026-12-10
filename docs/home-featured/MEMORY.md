@@ -21,3 +21,5 @@
 - 已核对的源码证据与具体参数见 ARCHITECTURE.md；实际进度见 STATE.md，节点顺序及验收见 PLAN.md。不把设计当作已经实现或线上生效。
 
 - 节点 1 已提交草稿 PR #168：https://github.com/forfreek/tgbox/pull/168，base=main。专题相对 Markdown 链接与暂存差异检查通过；仅文档，提交钩子确认没有匹配代码检查任务，不代表代码测试通过。
+
+- 2026-12-10 节点 2 草稿 PR #169：https://github.com/forfreek/tgbox/pull/169，base=codex/home-featured，依赖 #168。代码提交 fedd5bf；本地验证见 DATA.md，CI 按最新提交单独核验。
