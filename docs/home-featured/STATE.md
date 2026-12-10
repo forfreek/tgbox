@@ -6,7 +6,7 @@
 - 实现原生双行反向循环、实测宽度副本、三语手动暂停、每行悬停/键盘暂停、横向拖动/纵向页面滚动、延迟恢复及中断、减少动态效果、离屏/后台暂停、有效期隐藏、生命周期与销毁清理。源码/证据/边界见 [INTERACTIONS](INTERACTIONS.md)。
 - 本地最终验证：Web 常规 38 文件/529 项、分析 workerd 39 项（原有容量 1 项按开关跳过）、精选原生 workerd 26 项全部通过；Edge 158.0.4370.61 的 21 项浏览器专项全部通过。合计 615 项通过/1 项跳过；默认静态 e2e 只核对列表仍为 80 项，没有冒称本次执行这 80 项。
 - Web 类型 372 文件/0 errors/0 warnings/2 hints（既有 keyCode 与异步函数建议），scripts 类型、9 个变更文件 Biome、差异及专题链接检查通过。精选编译 JS 5633 bytes、本地 gzip 2252 bytes，不等于生产性能结论。
-- 本节点独立草稿 PR 正在创建，base=`codex/home-featured-render`；GitHub CI 由用户反馈，不等待或轮询，不将上游结果套用于本节点。
+- 本节点草稿 [PR #173](https://github.com/forfreek/tgbox/pull/173)，base=`codex/home-featured-render`，实现提交 `0e4bf87`；[本节点检查入口](https://github.com/forfreek/tgbox/pull/173/checks)。GitHub CI 由用户反馈，不等待或轮询，不将上游结果套用于本节点。
 - 768px 现有页头约 2px 溢出在隐藏精选后仍存在，精选模块没有增加页面溢出，未修改其他首页内容。Edge/Chromium 触摸/后台/生命周期模拟不等于真实 iOS/Android 或实际 BFCache 验收；生产性能与费用未测。
 - 未生产迁移、写 KV、开启调度、合并或部署，新增依赖/云资源均为 0。下一步节点 6 后台管理；真实部署清单/成功回执、端到端性能及发布门槛留节点 7。
 

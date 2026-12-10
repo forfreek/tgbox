@@ -10,6 +10,7 @@
 - 现有 Chromium 对应缓存缺失，使用已安装 Edge；没有 Browser 插件及 skill，按前端测试技能使用 Playwright。三语/七宽/主题、原生触摸模拟、无 JS、稀疏列表及清理见 INTERACTIONS；未声称真实移动设备/Firefox/Safari/性能通过。
 - 768px 页头控件约 2px 溢出是隐藏精选后仍存在的既有问题；保持本节点边界，不用全局 overflow-x:hidden 掩盖，也不改页头。精选测试比较隐藏前后基线和自身边界，不能将其写成全页面没有溢出。
 - 最终本地结果：Web529/分析workerd39（容量1跳过）/精选原生workerd26、Edge21全部通过；Web与scripts类型、9个变更文件Biome、文档链接与差异检查通过。默认静态e2e仅核对80项列表，未声称实际跑过；新增脚本5633 bytes/gzip2252 bytes不是Core Web Vitals或Workers CPU。PR与恢复入口见STATE，CI按用户反馈。
+- 交付：实现提交 0e4bf87，草稿 [PR #173](https://github.com/forfreek/tgbox/pull/173)，base=codex/home-featured-render，依赖 #172；状态/计划/交互说明及原入口同步，不向旧节点分支混入后续实现，无生产操作。
 
 ## 2026-12-10 节点 4
 
