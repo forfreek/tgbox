@@ -2,6 +2,7 @@
 
 ## 2026-12-10 节点7
 
+- 实现991a333，草稿[PR #176](https://github.com/forfreek/tgbox/pull/176)，base=codex/home-featured-admin-ui；当前节点只交付本地集成/发布准备，整体尚未完成生产验收。CI用户反馈，不轮询；后续恢复先读本工作树STATE/INTEGRATION/REPORT，旧入口仅追加导航。
 - 当前恢复入口home-featured-integration工作树/同名codex分支，依赖#175 / 187ca76，上游测试用户确认。真实manifest由build-site的同一快照与实际静态文件生成，详情身份用既有公开reportEntryId；缺语言文件或旧快照缺ID不作发布证明。独立构建ID贯穿首页/manifest/KV，OpenCC只用于构建卡片。
 - Wrangler 4.132结构化输出只接受成功deploy记录，不接受version-upload；三语在线构建ID/canonical必须两次核验，WAF挑战不能套用原smoke跳过逻辑。D1先暂存再完整读回比对，活动指针revision/active CAS清旧租约，重复确认不推进；清单记录本身confirmed不代表活动。保留活动与两份其他已确认版本，暂存阶段串行最多4份；旧版回滚需新成功回执和在线证明，不续期旧KV。
 - 活动清单切换要推进revision以fence旧发布任务，但对仍匹配原配置的cycle_revision同步推进，保留种子/已选身份/下次轮换；否则普通6小时站点构建会提前轮换24小时精选。已因配置或规则变更不匹配的周期保持失效。成功应答丢失可能已有D1提交，重放以同一manifest幂等检查，不伪称失败必然未生效。

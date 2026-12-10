@@ -366,7 +366,7 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 
 ## 首页精选资源（HTMLRewriter）
 
-2026-12-10 节点7：恢复 `C:/Users/123/.codex/worktrees/home-featured-integration/tgbox`（`codex/home-featured-integration`），先读 [STATE](home-featured/STATE.md)、[集成/操作单](home-featured/INTEGRATION.md) 与 [16项交付对照](home-featured/REPORT.md)。依赖#175；真实构建清单、严格成功回执与D1确认、本地演练/性能对照。生产仍关闭，真实登录/手机/备份回执/CPU账单及CWV待实际验收；下方保留历史边界。
+2026-12-10 节点7：恢复 `C:/Users/123/.codex/worktrees/home-featured-integration/tgbox`（`codex/home-featured-integration`），先读 [STATE](home-featured/STATE.md)、[集成/操作单](home-featured/INTEGRATION.md) 与 [16项交付对照](home-featured/REPORT.md)。草稿 [PR #176](https://github.com/forfreek/tgbox/pull/176)，依赖#175；真实构建清单、严格成功回执与D1确认、本地演练/性能对照。生产仍关闭，真实登录/手机/备份回执/CPU账单及CWV待实际验收；下方保留历史边界。
 
 2026-12-10 节点 6b：恢复 `C:/Users/123/.codex/worktrees/home-featured-admin-ui/tgbox`（`codex/home-featured-admin-ui`），先读 [STATE](home-featured/STATE.md) 与 [ADMIN-UI](home-featured/ADMIN-UI.md)。草稿 [PR #175](https://github.com/forfreek/tgbox/pull/175)，依赖 #174；沿用原后台风格的完整页面、只读预览、规则与CAS发布，0037仅本地迁移。下一步节点7清单/回执与迁移演练、性能集成，生产仍未操作。下方保留历史边界。
 

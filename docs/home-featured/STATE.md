@@ -3,6 +3,7 @@
 ## 2026-12-10 节点 7：集成与发布准备
 
 - 当前工作树 `C:/Users/123/.codex/worktrees/home-featured-integration/tgbox`，分支 `codex/home-featured-integration`，基线 `187ca76` / #175；用户确认上游测试通过。本节点不轮询 CI，原用户工作区修改保留。
+- 草稿 [PR #176](https://github.com/forfreek/tgbox/pull/176)，base=`codex/home-featured-admin-ui`，实现提交 `991a333`；[本节点检查入口](https://github.com/forfreek/tgbox/pull/176/checks)。CI由用户反馈，不将#175结果套用于本节点。节点7本地开发/发布准备已交付，整项生产验收未完成。
 - 已接入真实快照/实际语言文件 manifest、独立构建 ID/文件哈希、成功 Wrangler deploy 回执、严格三语在线证明、D1 暂存/完整读回/活动指针 CAS 与有界保留。工作流仅成功部署后、非verify_only且显式开关1时确认；默认0。完整过程、迁移/回滚与性能证据见 [INTEGRATION](INTEGRATION.md)，16项交付对照见 [REPORT](REPORT.md)。
 - 对齐 Admin 源媒体域名至既有 Web/2026-12-10 只读核对的构建变量 `media.tgsearch.app`；未修改生产变量。Admin types重新生成无语义变化，构建实际输出执行开关0、现有单KV。没有新迁移或第三方依赖/云资源。
 - 本地60次 Edge/原生Web Worker对照：390/1440 × 三语 × 两模式 ×5；精选TTFB中位23.8/22.1ms（静态18.4/18.1），LCP212/224ms（静态188/200），CLS最大0，稳定动画新增请求0。脚本交互延迟及浏览器CPU另列，不冒称现场INP或WorkersCPU；没有新增Cache API。
