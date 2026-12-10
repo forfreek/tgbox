@@ -2,6 +2,8 @@ import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
   testDir: "e2e",
+  // These tests require the real local Worker/KV fixture, not the static-only global setup.
+  testIgnore: "home-featured.spec.ts",
   globalSetup: "./e2e/global-setup.ts",
   timeout: 30_000,
   forbidOnly: Boolean(process.env.CI),

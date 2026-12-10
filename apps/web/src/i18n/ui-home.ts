@@ -11,6 +11,8 @@ const zh = {
     string
   >,
   featuredVerified: "已认证",
+  featuredPause: "暂停滚动",
+  featuredResume: "继续滚动",
   sponsored: "赞助商推广",
   dismissPromos: "隐藏推广",
   hot: { channel: "频道", group: "群组", bot: "机器人" } satisfies Record<EntryKind, string>,
@@ -36,6 +38,8 @@ const en: typeof zh = {
   featured: "Featured Resources",
   featuredKinds: { channel: "Channel", group: "Group", bot: "Bot" },
   featuredVerified: "Verified",
+  featuredPause: "Pause scrolling",
+  featuredResume: "Resume scrolling",
   sponsored: "Sponsored",
   dismissPromos: "Hide sponsored",
   hot: { channel: "Channels", group: "Groups", bot: "Bots" },
@@ -65,6 +69,8 @@ const zhHant: typeof zh = {
   featured: "精選資源",
   featuredKinds: { channel: "頻道", group: "群組", bot: "機器人" },
   featuredVerified: "已認證",
+  featuredPause: "暫停捲動",
+  featuredResume: "繼續捲動",
   latest: "最新收錄",
 };
 

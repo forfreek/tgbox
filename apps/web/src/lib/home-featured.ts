@@ -113,7 +113,7 @@ function renderFeaturedCards(payload: FeaturedPayload, locale: SiteLocale) {
   };
   const split = Math.ceil(cards.length / 2);
   const rows = [cards.slice(0, split), cards.slice(split)].filter((row) => row.length > 0);
-  return `<h2 class="featured-heading">${escapeFeaturedHtml(homeUi(locale).featured)}</h2>${rows.map((row, index) => `<ul class="featured-track" data-featured-row="${index}" role="list">${row.map(render).join("")}</ul>`).join("")}`;
+  return `<div class="featured-header"><h2 class="featured-heading">${escapeFeaturedHtml(strings.featured)}</h2><button type="button" class="featured-toggle" data-featured-toggle data-pause="${escapeFeaturedHtml(strings.featuredPause)}" data-resume="${escapeFeaturedHtml(strings.featuredResume)}" hidden>${escapeFeaturedHtml(strings.featuredPause)}</button></div>${rows.map((row, index) => `<div class="featured-viewport" data-featured-viewport><div class="featured-belt"><ul class="featured-track" data-featured-row="${index}" role="list">${row.map(render).join("")}</ul></div></div>`).join("")}`;
 }
 
 function dynamicHomeHeaders(response: Response) {
