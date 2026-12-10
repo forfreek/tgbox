@@ -366,6 +366,8 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 
 ## 首页精选资源（HTMLRewriter）
 
+2026-12-10 节点 4：恢复 `C:/Users/123/.codex/worktrees/home-featured-render/tgbox`（`codex/home-featured-render`），先读 [STATE](home-featured/STATE.md) 与 [RENDERING](home-featured/RENDERING.md)。草稿 [PR #172](https://github.com/forfreek/tgbox/pull/172)，依赖 #171；首页原生 HTMLRewriter 与隐藏降级，交互留节点 5，真实部署清单接入留节点 7。下方保留各历史节点边界。
+
 2026-12-10 节点 3b：恢复 `C:/Users/123/.codex/worktrees/home-featured-publish/tgbox`（`codex/home-featured-publish`），先读 [STATE](home-featured/STATE.md) 与 [PUBLICATION](home-featured/PUBLICATION.md)。依赖 #170，实现 D1/KV 后端发布和默认关闭调度；生产未迁移、开启、合并或部署。后续节点 4/7 必须完成构建 ID 校验及真实发布清单接入。
 
 2026-12-10 节点 3a：工作树 `C:/Users/123/.codex/worktrees/home-featured-publication/tgbox`（`codex/home-featured-publication`），恢复 [STATE](home-featured/STATE.md) 与 [SELECTION](home-featured/SELECTION.md)。依赖 #169，先完成选择器，后续 3b 接入 D1/KV；生产未操作。原始分阶段设计见下方历史入口。

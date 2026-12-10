@@ -1,5 +1,16 @@
 # 首页精选项目记忆
 
+## 2026-12-10 节点 4
+
+- 当前 Adapter 支持 Wrangler 自定义 main 包装原生默认 server.fetch；不使用旧 workerEntryPoint 设置。静态 canonical 跳转须对 ASSETS 显式使用 redirect: manual，否则内部 fetch 会跟随并掩盖重定向。
+- 消费端 build ID 来自 Astro 构建时的 TGBOX_FEATURED_BUILD_ID，缺失则不读 KV 且隐藏；节点 7 必须用同一 ID 接入部署清单/成功回执，不能提前开启生产。
+- 只在三个 canonical 首页 200 HTML GET 上重写指定 section；HEAD 不读 KV，其他路径保留原 handler/Static Assets。动态页不保留静态 ETag/长度/范围并设置 no-store，避免 304 或整页缓存越过有效期。
+- 单聚合 KV 流读取 cacheTtl 60，严格 UTF-8/256 KiB/1500ms 总期限，错误不恢复旧内容。验证 shared 契约与静态构建 ID 后才生成转义模板；无 D1/客户端 API/Cache API。繁体运行时标签显式本地化，不能依赖构建转换动态 HTML。
+- 源码与验证入口见 RENDERING.md。构建测试须包含 .mjs 扩展，不能仅扫描 .js 而误判 Adapter 入口丢失。基础静态双行已输出，动画/触摸/已打开页面到期处理留节点 5，真实性能及部署集成留节点 7。
+- 用户负责反馈 GitHub CI；本地测试完成后提交，不等待或轮询 CI，也不将上游通过当作本节点通过。最终本地结果及本节点 PR 见 STATE。
+- 最终本地验证：Web 常规 529、分析 workerd 39（原有容量 1 项跳过）、精选原生 workerd 26 全部通过；Web/scripts 类型、16 个变更文件 Biome、专题链接及差异检查通过。实际构建覆盖 98 项（含 4 项新增精选/入口断言）；build.test.ts 保留原有非空断言 warning，没有全仓格式清洗或真实性能结论。
+- 交付：实现提交 8cec9a7，草稿 [PR #172](https://github.com/forfreek/tgbox/pull/172)，base=codex/home-featured-publish，依赖 #171；同步状态与恢复入口，CI 留用户反馈。初次 push 的 schannel 断线后核实远端已存在同一 SHA，再正常完成 tracking；没有重复提交或禁用 TLS 校验。
+
 ## 2026-12-10 节点 3b
 
 - 权威输入用普通 D1 binding 的 batch；候选需匹配已确认且完整的 active_deployment 及当前资源身份。新增 card_json 只接受构建预计算数据，旧空值排除，生产导入/激活尚未实现。

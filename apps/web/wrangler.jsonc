@@ -1,7 +1,7 @@
 {
   "$schema": "../../node_modules/wrangler/config-schema.json",
   "name": "tgbox-web",
-  "main": "@astrojs/cloudflare/entrypoints/server",
+  "main": "./src/worker.ts",
   "compatibility_date": "2026-09-15",
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
@@ -54,9 +54,9 @@
     // Astro writes static pages to dist/client; its build also emits dist/server/wrangler.json, which
     // `wrangler deploy` picks up via .wrangler/deploy/config.json.
     "directory": "./dist/client",
-    // Public pages never hit the Worker; only dynamic API routes and the promo click redirect do.
-    // /r/* costs one Worker request per click out of the 100k/day free allowance.
-    "run_worker_first": ["/api/*", "/r/*"],
+    "binding": "ASSETS",
+    // Only the three canonical homes add Worker-first rendering; all other assets stay asset-first.
+    "run_worker_first": ["/api/*", "/r/*", "/", "/zh-hant/", "/en/"],
     "not_found_handling": "404-page"
   }
   // Secrets (see .dev.vars.example): BOT_TOKEN — Mini App initData verification only.

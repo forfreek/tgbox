@@ -10,7 +10,7 @@
     "preview": "wrangler dev --local",
     "types": "wrangler types --strict-vars=false --env-file .dev.vars.example",
     "typecheck": "astro check",
-    "test": "vitest run --passWithNoTests && vitest run --config vitest.analytics.config.ts",
+    "test": "vitest run --passWithNoTests && vitest run --config vitest.analytics.config.ts && vitest run --config vitest.home-featured.config.ts",
     "test:e2e": "playwright test",
     "test:analytics": "vitest run --config vitest.analytics.config.ts"
   },

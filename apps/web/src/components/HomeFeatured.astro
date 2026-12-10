@@ -1,0 +1,116 @@
+---
+import type { SiteLocale } from "@tgbox/shared";
+
+interface Props {
+  locale: SiteLocale;
+}
+const value = process.env.TGBOX_FEATURED_BUILD_ID ?? "";
+const buildId = /^[A-Za-z0-9_-]{1,128}$/.test(value) ? value : "";
+---
+
+<section
+  data-home-featured
+  data-featured-build={buildId}
+  data-featured-locale={Astro.props.locale}
+  hidden
+></section>
+
+<style is:global>
+[data-home-featured] {
+  max-width: 80rem;
+  margin: 1.5rem auto;
+  padding-inline: 1rem;
+  min-width: 0;
+}
+[data-home-featured][hidden] {
+  display: none;
+}
+[data-home-featured] .featured-heading {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-block: 0 1rem;
+}
+[data-home-featured] .featured-track {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0.25rem;
+  margin-block: 0.5rem;
+  overflow-x: auto;
+}
+[data-home-featured] li {
+  flex: 0 0 auto;
+}
+[data-home-featured] .featured-card {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 190px;
+  min-height: 56px;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--card);
+  color: var(--foreground);
+  text-decoration: none;
+}
+[data-home-featured] .featured-card:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+[data-home-featured] .featured-avatar {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+[data-home-featured] .featured-placeholder {
+  display: grid;
+  place-items: center;
+  background: var(--muted);
+}
+[data-home-featured] .featured-copy {
+  min-width: 0;
+}
+[data-home-featured] .featured-name {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+[data-home-featured] .featured-title,
+[data-home-featured] .featured-meta {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+[data-home-featured] .featured-meta {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+[data-home-featured] .featured-verified {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  color: var(--primary);
+}
+@media (min-width: 640px) {
+  [data-home-featured] {
+    padding-inline: 1.5rem;
+  }
+  [data-home-featured] .featured-track {
+    gap: 0.75rem;
+  }
+  [data-home-featured] .featured-card {
+    width: 244px;
+    min-height: 64px;
+  }
+  [data-home-featured] .featured-avatar {
+    width: 40px;
+    height: 40px;
+  }
+}
+</style>
