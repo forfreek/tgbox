@@ -1,5 +1,13 @@
 # 首页精选状态
 
+## 2026-12-10 节点 6a
+
+- 当前工作树 `C:/Users/123/.codex/worktrees/home-featured-admin/tgbox`，分支 `codex/home-featured-admin`，基线 `34a584e` / PR #173，用户确认上游 CI 通过。本节点不轮询 CI。
+- 后台节点拆为 6a 数据/权限接口 → 6b 页面/预览/发布操作，边界见 [ADMIN](ADMIN.md) / PLAN。已实现认证 server-function 定义、strict 配置/规则 CAS 保存、有界字面搜索与分页、最后确认状态 DTO，不返回租约或 pending 数据；没有 KV 写入或实际推荐计算。
+- 最终本地验证：Admin 20文件/163项（新增专项13）、db 21文件/124项、core 22文件/230项通过，共517项；Admin/scripts类型、Admin构建、3个变更TS文件Biome、差异与专题链接检查通过。db首次并行受workerd bad port阻塞不算通过，最终db/core串行重跑通过；构建既有弃用/包体提示未全仓清洗。
+- 草稿 [PR #174](https://github.com/forfreek/tgbox/pull/174)，base=codex/home-featured-motion，实现提交7d30909；[检查入口](https://github.com/forfreek/tgbox/pull/174/checks)，CI由用户反馈，不轮询。真实受认证 HTTP/页面、预览、发布按钮未实现或验收，不将 helper 测试当作权限端到端证明。
+- 未生产迁移、修改资源/配额、写 KV、开启调度、合并或部署。下一步 6b；真实清单/成功部署回执和生产性能门槛仍在节点 7。
+
 ## 2026-12-10 节点 5
 
 - 当前工作树：`C:/Users/123/.codex/worktrees/home-featured-motion/tgbox`，分支 `codex/home-featured-motion`，基线节点 4 `3fd57ed`，依赖草稿 PR #172；Git 核验本地/远端一致，原用户工作区修改保留。
