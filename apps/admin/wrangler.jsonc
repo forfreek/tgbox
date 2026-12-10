@@ -10,7 +10,7 @@
   "workers_dev": false,
   "routes": [{ "pattern": "admin.tgsearch.app", "custom_domain": true }],
   "observability": { "enabled": true },
-  "triggers": { "crons": ["5 16 * * *"] },
+  "triggers": { "crons": ["5 16 * * *", "*/5 * * * *"] },
   "d1_databases": [
     {
       "binding": "ANALYTICS_DB",
@@ -31,6 +31,7 @@
   "kv_namespaces": [{ "binding": "PUBLIC_CACHE", "id": "6fa85752b8364d6fbbede7f024b1f162" }],
   "vars": {
     "SEARCH_JOBS_ENABLED": "1",
+    "HOME_FEATURED_JOBS_ENABLED": "0",
     // e.g. "myteam.cloudflareaccess.com"
     "CF_ACCESS_TEAM_DOMAIN": "authacs.cloudflareaccess.com",
     // Application Audience (AUD) tag of the Access application.

@@ -145,16 +145,16 @@ test("deployment pages retain historical identities, reject duplicate routes and
     .bind(now)
     .run();
   await env.DB.prepare(
-    "INSERT INTO home_featured_pages VALUES('build-a','en',9001,'Test_Bot','bot')",
+    "INSERT INTO home_featured_pages(deployment_id,locale,entry_id,username,kind) VALUES('build-a','en',9001,'Test_Bot','bot')",
   ).run();
   await expect(
     env.DB.prepare(
-      "INSERT INTO home_featured_pages VALUES('build-a','en',9002,'test_bot','bot')",
+      "INSERT INTO home_featured_pages(deployment_id,locale,entry_id,username,kind) VALUES('build-a','en',9002,'test_bot','bot')",
     ).run(),
   ).rejects.toThrow();
   await expect(
     env.DB.prepare(
-      "INSERT INTO home_featured_pages VALUES('build-a','bad',9003,'other','bot')",
+      "INSERT INTO home_featured_pages(deployment_id,locale,entry_id,username,kind) VALUES('build-a','bad',9003,'other','bot')",
     ).run(),
   ).rejects.toThrow();
   expect(

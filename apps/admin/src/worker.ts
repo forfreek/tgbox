@@ -1,13 +1,21 @@
 import server from "@tanstack/react-start/server-entry";
+import { FEATURED_CRON } from "@tgbox/core";
 import { SEARCH_CRON } from "@tgbox/search-analytics";
+import {
+  type FeaturedAdminRuntime,
+  refreshAdminFeatured,
+} from "./server/home-featured-publication.ts";
 import { refreshAdminSearch, type SearchAdminRuntime } from "./server/search-publication.ts";
 
-type Runtime = Env & SearchAdminRuntime;
+type Runtime = Env & SearchAdminRuntime & FeaturedAdminRuntime;
 export default {
   fetch(request: Request) {
     return server.fetch(request);
   },
   scheduled(controller, env, ctx) {
+    if (controller.cron === FEATURED_CRON && env.HOME_FEATURED_JOBS_ENABLED === "1") {
+      ctx.waitUntil(refreshAdminFeatured(env, "cron"));
+    }
     if (
       controller.cron !== SEARCH_CRON ||
       env.SEARCH_JOBS_ENABLED !== "1" ||

@@ -25,6 +25,16 @@ export const homeFeaturedControl = sqliteTable(
     error: text(),
     activeDeployment: text("active_deployment"),
     updatedAt: integer("updated_at").notNull().default(0),
+    cycleSeed: text("cycle_seed"),
+    cycleRevision: integer("cycle_revision"),
+    cycleStartedAt: integer("cycle_started_at"),
+    nextRotationAt: integer("next_rotation_at"),
+    previousCycleJson: text("previous_cycle_json")
+      .notNull()
+      .default('{"zh":[],"zh-hant":[],"en":[]}'),
+    selectionJson: text("selection_json"),
+    publishedGeneration: integer("published_generation"),
+    publishedJson: text("published_json"),
   },
   (t) => [
     check("featured_singleton", sql`${t.id}=1`),
@@ -68,6 +78,7 @@ export const homeFeaturedPages = sqliteTable(
     // SQL migration supplies NOCASE; this index also documents the public route identity.
     username: text().notNull(),
     kind: text().notNull(),
+    cardJson: text("card_json"),
   },
   (t) => [
     primaryKey({ columns: [t.deploymentId, t.locale, t.entryId] }),

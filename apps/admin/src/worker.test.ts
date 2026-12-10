@@ -13,6 +13,27 @@ vi.mock("@tgbox/search-analytics", async (importOriginal) => ({
 
 import worker from "./worker.ts";
 
+const featured = vi.hoisted(() => vi.fn(async () => ({ status: "disabled" as const })));
+vi.mock("./server/home-featured-publication.ts", () => ({ refreshAdminFeatured: featured }));
+
+test("featured cron has an independent gate and attaches its job even when search is disabled", async () => {
+  featured.mockClear();
+  const waitUntil = vi.fn();
+  const env = { HOME_FEATURED_JOBS_ENABLED: "1", SEARCH_JOBS_ENABLED: "0" };
+  Reflect.apply(worker.scheduled, worker, [{ cron: "*/5 * * * *" }, env, { waitUntil }]);
+  expect(featured).toHaveBeenCalledWith(env, "cron");
+  expect(waitUntil).toHaveBeenCalledTimes(1);
+  featured.mockClear();
+  waitUntil.mockClear();
+  Reflect.apply(worker.scheduled, worker, [
+    { cron: "*/5 * * * *" },
+    { ...env, HOME_FEATURED_JOBS_ENABLED: "0" },
+    { waitUntil },
+  ]);
+  expect(featured).not.toHaveBeenCalled();
+  expect(waitUntil).not.toHaveBeenCalled();
+});
+
 test("wrapper preserves existing fetch and leaves disabled or unrelated scheduled invocations inert", async () => {
   const request = new Request("https://admin.test/");
   expect(await (await worker.fetch(request)).text()).toBe("existing admin");
