@@ -88,7 +88,7 @@ test.each([
     expect(html).toContain(title);
     expect(html).toContain(`href="${href}"`);
     expect(html).toContain('data-featured-valid-until="');
-    expect(html).not.toMatch(/\shidden(?:[ >]|=)/);
+    expect(html.match(/<section\b[^>]*>/)?.[0]).not.toMatch(/\shidden(?:[ >]|=)/);
     expect(html.split("<section")[0]).toBe(original.split("<section")[0]);
     expect(html.split("</section>")[1]).toBe(original.split("</section>")[1]);
     expect(response.headers.get("cache-control")).toBe("no-store");

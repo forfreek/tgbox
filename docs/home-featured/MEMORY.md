@@ -1,5 +1,17 @@
 # 首页精选项目记忆
 
+## 2026-12-10 节点 5
+
+- 一个 WAAPI transform 实例管理一行，周期包含尾部 gap，按 viewport 宽度补副本并保持 resize 相位；不另开 rAF 或逐帧布局。原始列表负责辅助技术/键盘，副本 aria-hidden/tabindex=-1/去 ID，但保留可点击链接；无 JS 或减少动态效果恢复原生横向浏览。
+- 手动暂停独立持久在容器状态，其他事件不能恢复；变化的按钮动作文案不混用 aria-pressed。键盘焦点阻止运动，指针输入清除键盘原因，避免拖动后链接焦点导致永不恢复。
+- 触摸隐式 capture 先在链接，转给 viewport 会产生从子元素冒泡的 lostpointercapture；只有 event.target===viewport 才结束轨道手势，否则横向拖动仅移动一帧。此缺陷由 CDP 原生触摸事件验证发现并修复，不能只用鼠标或 dispatchEvent 证明触摸正确。
+- 生命周期、过期/可见性、销毁都清理动画、capture、事件/计时器/观察器及副本；有效期来自服务端原始 validUntil，不联网续期。页面冻结/离线仍不能承诺立即运行脚本。
+- 真实本地测试链由 Astro 构建→已有 Web Worker→本地 KV/Static Assets→原生 HTMLRewriter→浏览器构成。专用 Playwright 配置与静态 e2e 配置隔离，后者排除首页精选用例，避免 KV 隐藏模块导致误失败。截图在系统临时目录，不提交生成产物。
+- 现有 Chromium 对应缓存缺失，使用已安装 Edge；没有 Browser 插件及 skill，按前端测试技能使用 Playwright。三语/七宽/主题、原生触摸模拟、无 JS、稀疏列表及清理见 INTERACTIONS；未声称真实移动设备/Firefox/Safari/性能通过。
+- 768px 页头控件约 2px 溢出是隐藏精选后仍存在的既有问题；保持本节点边界，不用全局 overflow-x:hidden 掩盖，也不改页头。精选测试比较隐藏前后基线和自身边界，不能将其写成全页面没有溢出。
+- 最终本地结果：Web529/分析workerd39（容量1跳过）/精选原生workerd26、Edge21全部通过；Web与scripts类型、9个变更文件Biome、文档链接与差异检查通过。默认静态e2e仅核对80项列表，未声称实际跑过；新增脚本5633 bytes/gzip2252 bytes不是Core Web Vitals或Workers CPU。PR与恢复入口见STATE，CI按用户反馈。
+- 交付：实现提交 0e4bf87，草稿 [PR #173](https://github.com/forfreek/tgbox/pull/173)，base=codex/home-featured-render，依赖 #172；状态/计划/交互说明及原入口同步，不向旧节点分支混入后续实现，无生产操作。
+
 ## 2026-12-10 节点 4
 
 - 当前 Adapter 支持 Wrangler 自定义 main 包装原生默认 server.fetch；不使用旧 workerEntryPoint 设置。静态 canonical 跳转须对 ASSETS 显式使用 redirect: manual，否则内部 fetch 会跟随并掩盖重定向。
