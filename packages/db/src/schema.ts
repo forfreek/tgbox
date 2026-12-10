@@ -32,6 +32,27 @@ import {
 } from "drizzle-orm/sqlite-core";
 
 // Timestamps are unix epoch milliseconds (integer columns).
+export * from "./home-featured-schema.ts";
+
+export const homeFeaturedRules = sqliteTable(
+  "home_featured_rules",
+  {
+    entryId: integer("entry_id")
+      .notNull()
+      .references(() => entries.id, { onDelete: "cascade" }),
+    locale: text().notNull(),
+    username: text().notNull(),
+    kind: text().notNull(),
+    mode: text().notNull(),
+    updatedAt: integer("updated_at").notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.entryId, t.locale] }),
+    check("featured_rule_locale", sql`${t.locale} IN ('zh','zh-hant','en')`),
+    check("featured_rule_kind", sql`${t.kind} IN ('channel','group','bot')`),
+    check("featured_rule_mode", sql`${t.mode} IN ('manual','excluded')`),
+  ],
+);
 
 export const aiSummarySettings = sqliteTable(
   "ai_summary_settings",

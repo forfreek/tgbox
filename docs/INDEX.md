@@ -366,4 +366,6 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 
 ## 首页精选资源（HTMLRewriter）
 
+2026-12-10 节点 2：恢复 `C:/Users/123/.codex/worktrees/home-featured-data/tgbox`（`codex/home-featured-data`），先读 [STATE](home-featured/STATE.md)，数据契约/迁移报告见 [DATA](home-featured/DATA.md)。依赖节点 1 PR #168；本地数据测试通过，未操作生产，推荐发布与页面接入尚未实施。下段保留节点 1 历史边界。
+
 2026-12-10：独立工作树 C:/Users/123/.codex/worktrees/home-featured/tgbox，分支 codex/home-featured。恢复先读 [STATE](home-featured/STATE.md)，任务拆分见 [PLAN](home-featured/PLAN.md)，架构与边界见 [ARCHITECTURE](home-featured/ARCHITECTURE.md)，决策见 [MEMORY](home-featured/MEMORY.md)。当前仅节点 1 文档，代码及生产变更尚未实施。

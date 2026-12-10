@@ -1,0 +1,82 @@
+import { sql } from "drizzle-orm";
+import {
+  check,
+  integer,
+  primaryKey,
+  sqliteTable,
+  text,
+  uniqueIndex,
+} from "drizzle-orm/sqlite-core";
+
+export const homeFeaturedControl = sqliteTable(
+  "home_featured_control",
+  {
+    id: integer().primaryKey(),
+    revision: integer().notNull().default(0),
+    configJson: text("config_json").notNull(),
+    mutationToken: text("mutation_token"),
+    generation: integer().notNull().default(0),
+    leaseToken: text("lease_token"),
+    leaseUntil: integer("lease_until"),
+    authorityCheckedAt: integer("authority_checked_at"),
+    pendingJson: text("pending_json"),
+    status: text().notNull().default("saved"),
+    kvWrittenAt: integer("kv_written_at"),
+    error: text(),
+    activeDeployment: text("active_deployment"),
+    updatedAt: integer("updated_at").notNull().default(0),
+  },
+  (t) => [
+    check("featured_singleton", sql`${t.id}=1`),
+    check("featured_revision", sql`${t.revision}>=0 AND ${t.generation}>=0`),
+    check(
+      "featured_json",
+      sql`json_valid(${t.configJson}) AND (${t.pendingJson} IS NULL OR json_valid(${t.pendingJson}))`,
+    ),
+    check(
+      "featured_status",
+      sql`${t.status} IN ('saved','generating','generated','kv_written','failed')`,
+    ),
+    check(
+      "featured_lease",
+      sql`(${t.leaseToken} IS NULL AND ${t.leaseUntil} IS NULL) OR (${t.leaseToken} IS NOT NULL AND ${t.leaseUntil} IS NOT NULL)`,
+    ),
+  ],
+);
+
+// Entry FK is declared beside entries in schema.ts to avoid a circular module reference.
+export const homeFeaturedDeployments = sqliteTable(
+  "home_featured_deployments",
+  {
+    id: text().primaryKey().notNull(),
+    buildRevision: text("build_revision").notNull(),
+    expectedCount: integer("expected_count").notNull(),
+    createdAt: integer("created_at").notNull(),
+    confirmedAt: integer("confirmed_at"),
+  },
+  (t) => [check("featured_page_count", sql`${t.expectedCount} BETWEEN 0 AND 20000`)],
+);
+
+export const homeFeaturedPages = sqliteTable(
+  "home_featured_pages",
+  {
+    deploymentId: text("deployment_id")
+      .notNull()
+      .references(() => homeFeaturedDeployments.id, { onDelete: "cascade" }),
+    locale: text().notNull(),
+    entryId: integer("entry_id").notNull(),
+    // SQL migration supplies NOCASE; this index also documents the public route identity.
+    username: text().notNull(),
+    kind: text().notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.deploymentId, t.locale, t.entryId] }),
+    uniqueIndex("featured_page_username").on(
+      t.deploymentId,
+      t.locale,
+      sql`${t.username} COLLATE NOCASE`,
+    ),
+    check("featured_page_locale", sql`${t.locale} IN ('zh','zh-hant','en')`),
+    check("featured_page_kind", sql`${t.kind} IN ('channel','group','bot')`),
+  ],
+);

@@ -18,6 +18,7 @@ export * from "./friend-links.ts";
 export * from "./health.ts";
 export * from "./health-notices.ts";
 export * from "./health-source.ts";
+export * from "./home-featured.ts";
 export * from "./manual-intro.ts";
 export * from "./prefs.ts";
 export * from "./promotions.ts";
