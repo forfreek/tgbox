@@ -24,6 +24,10 @@ import {
   fixtureNow,
   writeFixtureMedia,
 } from "../../../packages/snapshot/test/fixtures/build-fixture.ts";
+import {
+  buildFeaturedManifest,
+  verifyManifestFiles,
+} from "../../../scripts/lib/featured-manifest.ts";
 import { botDirectoryUi } from "../src/i18n/ui-bot-directory.ts";
 import { channelDirectoryUi } from "../src/i18n/ui-channel-directory.ts";
 import { groupDirectoryUi } from "../src/i18n/ui-group-directory.ts";
@@ -294,6 +298,27 @@ beforeAll(async () => {
 const cleanup: string[] = [];
 
 describe("home featured static build contract", () => {
+  test("real snapshot and emitted language files produce a matching deployment manifest", async () => {
+    const manifest = await buildFeaturedManifest({
+      snapshot: JSON.parse(readFileSync(path.join(work, "site-data.json"), "utf8")),
+      client,
+      id: "fixture-build",
+      revision: "a".repeat(40),
+      now: fixtureNow.getTime(),
+      siteOrigin: siteUrl,
+      mediaOrigin: mediaBaseUrl,
+    });
+    expect(manifest.pages.length).toBeGreaterThan(0);
+    expect(manifest.pages.length).toBe(
+      approved.length * 3 +
+        (gameChannels.length +
+          botCopyEntries.length +
+          channelCopyEntries.length +
+          groupCopyEntries.length) *
+          3,
+    );
+    await verifyManifestFiles(manifest, client);
+  });
   for (const [prefix, locale] of [
     ["", "zh"],
     ["zh-hant/", "zh-hant"],

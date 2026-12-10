@@ -1,0 +1,146 @@
+// No implicit remote mode: local rehearsal or explicitly enabled post-deploy confirmation only.
+import { execFileSync } from "node:child_process";
+import { randomUUID } from "node:crypto";
+import { mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { parseArgs } from "node:util";
+import {
+  confirmManifestSql,
+  deployedVersion,
+  deploymentReadSql,
+  digest,
+  manifestReadSql,
+  parseManifest,
+  probeFeaturedBuild,
+  pruneFeaturedSql,
+  stageManifestSql,
+  verifyManifestFiles,
+  verifyStoredManifest,
+} from "./lib/featured-manifest.ts";
+import { repoRoot } from "./lib/run.ts";
+
+const { values } = parseArgs({
+  options: {
+    manifest: { type: "string" },
+    client: { type: "string", default: "apps/web/dist/client" },
+    remote: { type: "boolean", default: false },
+    local: { type: "boolean", default: false },
+    "persist-to": { type: "string" },
+    "deployment-output": { type: "string" },
+    receipt: { type: "string" },
+  },
+});
+if (!values.manifest || !values.receipt || values.remote === values.local)
+  throw new Error("Specify --manifest, --receipt and exactly one of --local / --remote");
+if (values.remote && process.env.HOME_FEATURED_MANIFEST_ENABLED !== "1")
+  throw new Error("Manifest confirmation is not enabled");
+if (values.local && !values["persist-to"])
+  throw new Error("Local rehearsal requires explicit --persist-to");
+const file = path.resolve(values.manifest);
+if ((await stat(file)).size > 64 * 1024 * 1024) throw new Error("Manifest exceeds limit");
+const raw = await readFile(file, "utf8");
+const manifest = parseManifest(JSON.parse(raw));
+if (values.remote && new URL(manifest.siteOrigin).protocol !== "https:")
+  throw new Error("Remote confirmation requires HTTPS");
+await verifyManifestFiles(manifest, path.resolve(values.client));
+let workerVersion = "local-rehearsal";
+if (values.remote) {
+  if (!values["deployment-output"])
+    throw new Error("Remote confirmation requires successful Wrangler output");
+  const generated = JSON.parse(
+    await readFile(path.resolve(values.client, "../server/wrangler.json"), "utf8"),
+  ) as { name: string };
+  workerVersion = deployedVersion(
+    await readFile(values["deployment-output"], "utf8"),
+    generated.name,
+    manifest.deployment.createdAt,
+    Date.now(),
+  );
+}
+// This check happens before any D1 write, including inactive staging.
+await probeFeaturedBuild(manifest);
+const work = await mkdtemp(path.join(tmpdir(), "tgbox-featured-confirm-"));
+try {
+  const wrangler = path.join(repoRoot, "apps/bot/node_modules/wrangler/bin/wrangler.js");
+  const target = values.remote
+    ? ["--remote"]
+    : ["--local", "--persist-to", path.resolve(values["persist-to"] ?? "")];
+  function execute(args: string[]) {
+    const output = execFileSync(
+      process.execPath,
+      [wrangler, "d1", "execute", "tgbox", ...target, "--json", ...args],
+      {
+        cwd: path.join(repoRoot, "apps/bot"),
+        encoding: "utf8",
+        maxBuffer: 64 * 1024 * 1024,
+        env: { ...process.env, WRANGLER_OUTPUT_FILE_PATH: "", WRANGLER_OUTPUT_FILE_DIRECTORY: "" },
+      },
+    );
+    const results = JSON.parse(output) as {
+      success?: boolean;
+      results?: Record<string, unknown>[];
+    }[];
+    if (!Array.isArray(results) || results.some((r) => r.success === false))
+      throw new Error("D1 confirmation failed");
+    return results.flatMap((r) => r.results ?? []);
+  }
+  async function apply(sql: string) {
+    const script = path.join(work, "manifest.sql");
+    await writeFile(script, sql);
+    return execute(["--file", script, "--yes"]);
+  }
+  // Require every migration before staging; do not create tables or apply migrations here.
+  const before = execute([
+    "--command",
+    `SELECT revision,active_deployment,published_sources_json FROM home_featured_control WHERE id=1; ${pruneFeaturedSql};`,
+  ])[0];
+  if (
+    !before ||
+    typeof before.revision !== "number" ||
+    (before.active_deployment !== null && typeof before.active_deployment !== "string")
+  )
+    throw new Error("Invalid deployment control");
+  await apply(stageManifestSql(manifest));
+  const stored = execute(["--command", deploymentReadSql(manifest) + manifestReadSql(manifest)]);
+  verifyStoredManifest(manifest, stored[0], stored.slice(1));
+  // A delayed uploader must prove the current live build again immediately before the CAS.
+  await probeFeaturedBuild(manifest);
+  const now = Date.now();
+  const confirmation = await apply(
+    confirmManifestSql(
+      manifest,
+      { revision: before.revision, active: before.active_deployment },
+      now,
+      randomUUID(),
+    ) +
+      `\n${pruneFeaturedSql};\nSELECT revision,active_deployment FROM home_featured_control WHERE id=1;`,
+  );
+  const after = confirmation[0];
+  if (after?.active_deployment !== manifest.deployment.id)
+    throw new Error("Deployment changed concurrently; no activation");
+  // Pruning protects the current active pointer even if the confirmation CAS lost a race.
+  await writeFile(
+    path.resolve(values.receipt),
+    JSON.stringify(
+      {
+        version: 1,
+        mode: values.remote ? "remote" : "local-rehearsal",
+        deploymentId: manifest.deployment.id,
+        buildRevision: manifest.deployment.buildRevision,
+        manifestSha256: digest(raw),
+        workerVersion,
+        siteOrigin: manifest.siteOrigin,
+        confirmedAt: now,
+        revision: after.revision,
+      },
+      null,
+      2,
+    ),
+  );
+  console.log(
+    `Featured manifest confirmed: ${manifest.deployment.id}; pages=${manifest.pages.length}; mode=${values.remote ? "remote" : "local-rehearsal"}`,
+  );
+} finally {
+  await rm(work, { recursive: true, force: true });
+}

@@ -1,5 +1,15 @@
 # 首页精选项目记忆
 
+## 2026-12-10 节点7
+
+- 当前恢复入口home-featured-integration工作树/同名codex分支，依赖#175 / 187ca76，上游测试用户确认。真实manifest由build-site的同一快照与实际静态文件生成，详情身份用既有公开reportEntryId；缺语言文件或旧快照缺ID不作发布证明。独立构建ID贯穿首页/manifest/KV，OpenCC只用于构建卡片。
+- Wrangler 4.132结构化输出只接受成功deploy记录，不接受version-upload；三语在线构建ID/canonical必须两次核验，WAF挑战不能套用原smoke跳过逻辑。D1先暂存再完整读回比对，活动指针revision/active CAS清旧租约，重复确认不推进；清单记录本身confirmed不代表活动。保留活动与两份其他已确认版本，暂存阶段串行最多4份；旧版回滚需新成功回执和在线证明，不续期旧KV。
+- 活动清单切换要推进revision以fence旧发布任务，但对仍匹配原配置的cycle_revision同步推进，保留种子/已选身份/下次轮换；否则普通6小时站点构建会提前轮换24小时精选。已因配置或规则变更不匹配的周期保持失效。成功应答丢失可能已有D1提交，重放以同一manifest幂等检查，不伪称失败必然未生效。
+- 工作流确认默认0且verify_only不写；Admin媒体源在源码对齐既有Web/仓库构建变量media.tgsearch.app，生产未修改。配置types再生无语义变化，生成纯行尾不提交。无新迁移，先备份恢复并验证0035–0037后再按授权放行。
+- 新脚本真实Wrangler D1测试曾因逐条历史迁移/多次CLI启动超时，改同一SQL一次导入、按阶段合并SQL，保留原超时。并行Web回归受本地资源竞争，按既有串行策略复验，不改快照/放宽断言。最终数量/PR按STATE，过程失败不伪称通过。
+- 本地同产物60样本：两宽三语、静态对照与原生注入交替；精选TTFB中位23.8/22.1ms，LCP212/224ms，CLS0，稳定动画无新增请求。短期EventTiming不是现场INP，浏览器ScriptDuration不是WorkersCPU，生产费用未测；无证据支持Cache API。复现脚本、日志/临时原始数据、发布回滚单及剩余门槛见INTEGRATION/REPORT。
+- 最终本地820项通过/1项原有容量跳过：Web530（519+隔离摘要11）、分析39/精选26、Admin171、脚本33、Edge21；另60性能采样。全仓11项/scripts类型、Admin构建及生成配置、变更格式/链接通过；最新校验器再对实际Astro108份详情与三语容器/哈希通过。首次并行/串行摘要hook/本地fetch失败不冒称通过，最终隔离执行且不放宽断言/超时。当前节点代码9文件+1244/-4，专题共68文件+7198/-18（含测试/配置，不含文档）；PR与恢复路径以STATE为准，整体生产验收仍未完成。
+
 ## 2026-12-10 节点 6b
 
 - 实现提交d06168a，草稿[PR #175](https://github.com/forfreek/tgbox/pull/175)，base=codex/home-featured-admin；上游#174用户确认通过。新工作树home-featured-admin-ui为当前恢复入口，旧工作树保留历史边界；CI由用户反馈，不轮询。

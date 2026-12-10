@@ -1,5 +1,16 @@
 # 首页精选状态
 
+## 2026-12-10 节点 7：集成与发布准备
+
+- 当前工作树 `C:/Users/123/.codex/worktrees/home-featured-integration/tgbox`，分支 `codex/home-featured-integration`，基线 `187ca76` / #175；用户确认上游测试通过。本节点不轮询 CI，原用户工作区修改保留。
+- 已接入真实快照/实际语言文件 manifest、独立构建 ID/文件哈希、成功 Wrangler deploy 回执、严格三语在线证明、D1 暂存/完整读回/活动指针 CAS 与有界保留。工作流仅成功部署后、非verify_only且显式开关1时确认；默认0。完整过程、迁移/回滚与性能证据见 [INTEGRATION](INTEGRATION.md)，16项交付对照见 [REPORT](REPORT.md)。
+- 对齐 Admin 源媒体域名至既有 Web/2026-12-10 只读核对的构建变量 `media.tgsearch.app`；未修改生产变量。Admin types重新生成无语义变化，构建实际输出执行开关0、现有单KV。没有新迁移或第三方依赖/云资源。
+- 本地60次 Edge/原生Web Worker对照：390/1440 × 三语 × 两模式 ×5；精选TTFB中位23.8/22.1ms（静态18.4/18.1），LCP212/224ms（静态188/200），CLS最大0，稳定动画新增请求0。脚本交互延迟及浏览器CPU另列，不冒称现场INP或WorkersCPU；没有新增Cache API。
+- 最终本地验证：Web常规519项串行通过，另11项既有AI摘要构建在隔离复验通过，共530项；分析原生workerd39通过/1个原有容量跳过，精选原生workerd26通过；Admin171、脚本全量33（含清单9）、Edge浏览器专项21通过。共820项通过/1项跳过，另60次性能采样。构建专项99已包含在Web常规数中，不重复相加。全仓11项类型与scripts类型通过，Web373文件0 errors/0 warnings/2个既有hints；Admin构建/生成配置、8个变更TS/JSONC Biome（build.test既有非空断言warning）、差异/专题链接通过。
+- 首次并行Web/脚本运行有构建超时/本地运行时fetch失败，Web串行后仍有原有AI摘要180秒hook超时；这些均不计通过。最终将该11项与原生运行时/脚本逐项隔离复验；Node脚本全量使用 `--test-concurrency=1`，没有放宽超时或断言。当前容器校验器另对实际Astro108份详情文件/三语容器/哈希核对通过。真实手机/Access/Telegram成功登录、生产备份恢复/回执、实际WorkersCPU/KV账单与生产CWV未验。
+- 复现命令：Web `vitest run --maxWorkers=1` 加上述11项独立文件复验，分别运行 `vitest.analytics.config.ts` / `vitest.home-featured.config.ts`；`node --test --test-concurrency=1 'scripts/**/*.test.ts'`；Admin test/types/build（构建设置TGBOX_LOCAL_ONLY=1）；`pnpm exec turbo run typecheck --concurrency=2` / `pnpm exec tsc -p scripts`；Edge `playwright test --config playwright.home-featured.config.ts`。浏览器截图目录 `C:/Users/123/AppData/Local/Temp/tgbox-featured-integration-qa/`，性能原始数据 `tgbox-featured-performance/samples.json`，临时日志前缀 `featured-*`。代码量/文件范围见REPORT。
+- 无生产迁移、资源/配额修改、远端KV写入、开关启用、合并或部署。本节点完成后下一步为按操作单逐项补齐生产授权与验收证据，不能将本地准备冒称生产可用验收完成。
+
 ## 2026-12-10 节点 6b
 
 - 当前工作树 `C:/Users/123/.codex/worktrees/home-featured-admin-ui/tgbox`，分支 `codex/home-featured-admin-ui`，基线 `596feaf` / PR #174；用户确认上游 CI 通过，本节点不轮询 CI。
