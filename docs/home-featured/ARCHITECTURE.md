@@ -2,6 +2,8 @@
 
 2026-12-10，设计节点，尚未实现。关联 [计划](PLAN.md) 与 [状态](STATE.md)。
 
+2026-12-10 节点 3a 修正：`@tgbox/hant` 是构建专用，不能在 Admin 发布计算导入。下文原复用设想以 [SELECTION](SELECTION.md) 为准：构建预计算三语卡片，成功部署后写入 D1 发布清单展示字段，Admin 仅消费；尚未实现此数据接入。
+
 ## 已核对现状
 
 - `apps/web/astro.config.ts` 使用 `output: static`、Cloudflare Adapter、Node prerender，保留现有三语静态页面与繁体构建转换。
