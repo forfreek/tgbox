@@ -7,6 +7,7 @@
 - 状态只投影明确 DTO，最后确认公开包不等于全球实时 KV，校验失败/到期返回 null；禁止返回 lease/pending 等内部字段。搜索 instr + bind 为字面匹配，有界页/offset；分页并非跨请求一致快照，保存依然 CAS。
 - server-function 接线按源码检查，既有认证随 Admin 回归；没有真实受认证页面/HTTP 验收，6b 必须补齐，不把 helper 单测当作端到端。证据与限制见 ADMIN / STATE。
 - 最终Admin163（新增13）、db124/core230共517项通过；Admin/scripts类型、Admin构建、3个TS文件Biome/链接/diff通过。db并行遇本地workerd bad port，不算通过；最终db/core串行通过。构建自动routeTree仅行尾变动已恢复，未提交无关生成文件。
+- 交付实现7d30909，草稿 [PR #174](https://github.com/forfreek/tgbox/pull/174)，base=codex/home-featured-motion，依赖#173。6b与完整后台尚未完成，恢复本工作树STATE/ADMIN；CI用户反馈，无生产操作。
 
 ## 2026-12-10 节点 5
 

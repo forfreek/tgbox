@@ -366,7 +366,7 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 
 ## 首页精选资源（HTMLRewriter）
 
-2026-12-10 节点 6a：恢复 `C:/Users/123/.codex/worktrees/home-featured-admin/tgbox`（`codex/home-featured-admin`），先读 [STATE](home-featured/STATE.md) 与 [ADMIN](home-featured/ADMIN.md)。依赖 #173，后台权限/配置规则/搜索/状态接口；6b 接页面、预览和发布操作，保留原有节点边界。
+2026-12-10 节点 6a：恢复 `C:/Users/123/.codex/worktrees/home-featured-admin/tgbox`（`codex/home-featured-admin`），先读 [STATE](home-featured/STATE.md) 与 [ADMIN](home-featured/ADMIN.md)。草稿 [PR #174](https://github.com/forfreek/tgbox/pull/174)，依赖 #173，后台权限/配置规则/搜索/状态接口；6b 接页面、预览和发布操作，保留原有节点边界。
 
 2026-12-10 节点 5：恢复 `C:/Users/123/.codex/worktrees/home-featured-motion/tgbox`（`codex/home-featured-motion`），先读 [STATE](home-featured/STATE.md) 与 [INTERACTIONS](home-featured/INTERACTIONS.md)。草稿 [PR #173](https://github.com/forfreek/tgbox/pull/173)，依赖 #172；原生双行循环、暂停/触摸/有效期与清理，后续节点 6 后台管理、节点 7 真实部署/性能集成。下方保留历史节点边界。
 
