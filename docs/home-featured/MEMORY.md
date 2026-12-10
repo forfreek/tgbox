@@ -2,6 +2,8 @@
 
 ## 2026-12-11 关闭态生产发布
 
+- 脱敏记录17506c6，草稿[PR #178](https://github.com/forfreek/tgbox/pull/178)，base=main；没有将私有备份纳入Git，代码修补独立交付。
+
 - 恢复home-featured-release工作树/codex分支，基线main32ddbc0；先读STATE/[RELEASE-DISABLED](RELEASE-DISABLED.md)。#168–#177已顺序普通合并，每次校验head及精确合并树；Web48592125842/Admin48592328665成功，Bot未发布。运行配置读回证明keep-vars下显式媒体变量已对齐且HOME_FEATURED_JOBS_ENABLED为0，不凭源码推断。
 - 新鲜完整备份/双恢复/故障演练后实际0035–0037成功，原99结构与AI设置不变；私有备份只在仓库外，SHA与书签见发布记录。SQLite/SQL含FTS不能冒称可直接D1导回；未生产恢复。
 - 14项HTTP检查验证关闭态和静态路径，但同时揭露构建确认与降级契约冲突：HTMLRewriter无结果时删除section，probeFeaturedBuild却要求其构建ID。首次激活/构建切换必须先保留空隐藏构建容器并回归真实重写输出；禁止通过绕过确认、额外KV/D1请求或区分机器人来解决。

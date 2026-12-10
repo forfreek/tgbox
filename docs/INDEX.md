@@ -1,5 +1,7 @@
 # 项目资料索引
 
+首页精选2026-12-11关闭态发布记录草稿[PR #178](https://github.com/forfreek/tgbox/pull/178)，仅脱敏文档；启用阻塞另行修复，恢复见下文STATE。
+
 2026-12-11 首页精选关闭态已生产发布：最新工作树 `C:/Users/123/.codex/worktrees/home-featured-release/tgbox`，分支 `codex/home-featured-release`；先读[STATE](home-featured/STATE.md)/[RELEASE-DISABLED](home-featured/RELEASE-DISABLED.md)。0035–0037、#168–#177合并、Web/Admin发布及14项HTTP检查完成，模块/任务/清单确认仍关闭，Bot及AI配额保持；启用前须修复降级删除构建标识的确认阻塞。
 
 2026-12-06 卡片语言修补#166已发布：恢复[CARD-LANGUAGE](ai-summary/CARD-LANGUAGE.md)/[STATE](ai-summary/STATE.md)，工作树不变、记录分支codex/manual-intro-card-language-release。main代码ac1d8ec，Web47661106968成功，三语clipsaverhubbot卡片及详情核验通过；仅Web，运行配置保持。
