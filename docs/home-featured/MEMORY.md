@@ -2,6 +2,8 @@
 
 ## 2026-12-11 构建证明修补上线
 
+- 发布记录3a182d6已推送，base=main草稿PR创建遭GraphQL/REST/连接器内部错误，按head查询尚无PR；先查codex/home-featured-proof-release已有PR再补建，避免错误应答实际成功时重复。54专题链接/diff通过，不能把接口故障说成生产修补失败或捏造PR号。
+
 - 恢复home-featured-proof-release工作树/同名codex分支，main ebf55e8，先读STATE/[BUILD-PROOF-RELEASE](BUILD-PROOF-RELEASE.md)。#178/#179已合并，仅Web48600117947成功，实际6b75d515版本；Admin/Bot及AI设置前后保持。
 - 必须将同次成功工作流公开manifest的源提交/构建ID与真实三语响应比较，不能只从线上读到任意ID就宣称正确部署。6399份清单记录、两轮实际探针和另15项HTTP通过，D1清单未激活/生成推荐，严格探针成功与开启确认是不同门槛。
 - 本机Node直连与Windows系统代理行为不同，生产探针使用原生--use-env-proxy及已配置代理，未替换fetch规则或改WAF；不新增npm依赖。公开产物与私有读回/临时脚本均留仓库外。
