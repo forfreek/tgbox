@@ -1,5 +1,7 @@
 # 关闭降级保留部署构建证明
 
+2026-12-11 后续上线验证：#179已合并并发布，仅Web；真实三语严格探针通过，见[BUILD-PROOF-RELEASE](BUILD-PROOF-RELEASE.md)/STATE。下文保留开发交付时尚未部署的历史边界。
+
 核验日期：2026-12-11。工作树 `C:/Users/123/.codex/worktrees/home-featured-build-proof/tgbox`，分支 `codex/home-featured-build-proof`，依赖关闭态记录 #178 / 53b4630。生产证据见 [RELEASE-DISABLED](RELEASE-DISABLED.md)；本修复尚未合并部署，不开启清单确认、精选任务或模块。
 
 ## 问题与修复

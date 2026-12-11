@@ -1,5 +1,16 @@
 # 首页精选状态
 
+## 2026-12-11 构建证明修补已生产验证
+
+- 发布记录草稿[PR #180](https://github.com/forfreek/tgbox/pull/180)已建立，base=forfreek/tgbox:main，head=codex/home-featured-proof-release（建PR时49fa98e；首份记录3a182d6）。GitHub核验MERGEABLE，main是该分支祖先、behind=0，差异仅6份专题文档。开发CI不等待，由用户反馈。
+- 用户手动创建的是上游[TGrpg/tgbox #11](https://github.com/TGrpg/tgbox/pull/11)，相同head误投到上游main造成冲突。已先建立正确#180，再关闭上游#11，mergedAt=null；未合并上游、重写历史或修改产品代码。此前创建返回GraphQL/REST/连接器错误，本次显式`--repo forfreek/tgbox`成功；后续固定该目标，不依赖fork的默认PR仓库推断。
+
+- 最新工作树 `C:/Users/123/.codex/worktrees/home-featured-proof-release/tgbox`，分支 `codex/home-featured-proof-release`，基线main ebf55e8；用户确认CI通过并授权前两步，#178/#179已顺序合并，仅Web成功发布48600117947。实际版本6b75d515，构建ID featured-c9a32bce-5451-4041-ae59-d6db0775d864；证据见[BUILD-PROOF-RELEASE](BUILD-PROOF-RELEASE.md)。
+- 同次manifest6399份详情记录与源提交匹配；实际部署探针两轮三语通过，另15项首页/规范跳转/HEAD/详情/静态资源通过，首页空隐藏容器保留新构建身份。首次/新构建证明阻塞已在线解决，尚未激活D1清单。
+- Admin/Bot部署与AI设置保持；模块false、执行0、active_deployment=null、generation0。规则审计显示期间revision3→5来自两次home_featured.rule保存，保留当前规则，不恢复旧状态。没有迁移、推荐生成、精选KV写入或开关启用。
+- 本节点只交付发布记录，154项是#179开发验证，未重复声称运行；开发CI继续由用户反馈。下一步按授权放行详情清单确认及首次推荐发布；真实登录/手机/撤销/生产CPU/KV账单/CWV仍待后续验收。下文为各节点历史快照。
+- 本节点专题54个链接与diff检查通过；没有产品代码改动。
+
 ## 2026-12-11 构建确认阻塞修复
 
 - 草稿 [PR #179](https://github.com/forfreek/tgbox/pull/179)，base=codex/home-featured-release / #178，实现提交8f09de0；[检查入口](https://github.com/forfreek/tgbox/pull/179/checks)。不等待/轮询开发CI，由用户反馈结果；本修补未合并部署。
