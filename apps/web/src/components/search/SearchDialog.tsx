@@ -29,6 +29,7 @@ interface Props {
   /** Directory that holds `pagefind.js` (R2 public URL in production, `/pagefind` locally). */
   pagefindUrl: string;
   siteUrl: string;
+  telegramSearchUrl?: string;
   analyticsEnabled?: boolean;
   publicationEnabled?: boolean;
   kindLabels: Record<string, string>;
@@ -43,6 +44,7 @@ interface Props {
     fallback: string;
     google: string;
     bing: string;
+    telegram: string;
   };
 }
 
@@ -87,6 +89,7 @@ export default function SearchDialog({
   locale,
   pagefindUrl,
   siteUrl,
+  telegramSearchUrl,
   analyticsEnabled = false,
   publicationEnabled = false,
   kindLabels,
@@ -523,10 +526,13 @@ export default function SearchDialog({
                         <Spinner className="absolute top-3 right-3 size-4 text-muted-foreground" />
                       )}
                     </CommandPanel>
-                    <CommandFooter className="shrink-0 rounded-none bg-muted/50 px-4 py-2.5">
+                    <CommandFooter className="shrink-0 flex-wrap rounded-none bg-muted/50 px-4 py-2.5">
                       <span className="truncate">{strings.fallback}</span>
-                      <span className="flex shrink-0 gap-1">
+                      <span className="flex min-w-0 flex-wrap items-center gap-1">
                         {[
+                          ...(telegramSearchUrl
+                            ? [{ href: telegramSearchUrl, label: strings.telegram }]
+                            : []),
                           { href: external.google, label: strings.google },
                           { href: external.bing, label: strings.bing },
                         ].map((link) => (
@@ -535,7 +541,7 @@ export default function SearchDialog({
                             href={link.href}
                             target="_blank"
                             rel="noopener nofollow"
-                            className="rounded-full px-2.5 py-1 font-medium text-foreground transition-colors hover:bg-card"
+                            className="rounded-full px-2.5 py-1 font-medium text-foreground transition-colors hover:bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                           >
                             {link.label}
                           </a>

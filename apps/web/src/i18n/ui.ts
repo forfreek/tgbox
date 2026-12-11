@@ -23,6 +23,7 @@ const zh = {
     fallback: "用其他搜索引擎搜索本站",
     google: "Google",
     bing: "Bing",
+    telegram: "使用Telegram 机器人搜索",
   },
   random: {
     eyebrow: "Drift bottle",
@@ -212,6 +213,7 @@ const en: typeof zh = {
     fallback: "Search this site with",
     google: "Google",
     bing: "Bing",
+    telegram: "Search with a Telegram bot",
   },
   random: {
     eyebrow: "Drift bottle",
@@ -378,6 +380,10 @@ const en: typeof zh = {
 
 const zhHant: typeof zh = {
   ...zh,
+  search: {
+    ...zh.search,
+    telegram: "使用Telegram 機器人搜尋",
+  },
   footer: {
     ...zh.footer,
     tagline: "TG搜尋 · Telegram 電報頻道、群組與機器人搜尋指南",

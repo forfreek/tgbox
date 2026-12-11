@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { externalSearchUrls, safeExcerpt } from "./search.ts";
+import { externalSearchUrls, safeExcerpt, telegramSearchUrl } from "./search.ts";
 
 describe("safeExcerpt", () => {
   test.each([
@@ -17,4 +17,28 @@ test("external search links restrict the query to the site host", () => {
   expect(urls.google.startsWith("https://www.google.com/search?")).toBe(true);
   expect(new URL(urls.bing).searchParams.get("q")).toBe("site:nav.example.org 科技 频道");
   expect(urls.bing.startsWith("https://www.bing.com/search?")).toBe(true);
+});
+
+describe("fixed Telegram referral", () => {
+  test("preserves referral parameters without adding a search query", () => {
+    const referral = "https://t.me/example_bot?start=ref_123";
+    expect(telegramSearchUrl(referral)).toBe(referral);
+    expect(telegramSearchUrl(`  ${referral}  `)).toBe(referral);
+  });
+  test.each([undefined, "", "  "])("missing configuration is optional: %s", (value) => {
+    expect(telegramSearchUrl(value)).toBeUndefined();
+  });
+  test.each([
+    "javascript:alert(1)",
+    "http://t.me/example_bot",
+    "https://t.me.evil.test/bot",
+    "https://t.me@evil.test/bot",
+    "https://user@t.me/bot",
+    "https://t.me:8443/bot",
+    "https://t.me/",
+  ])("rejects unsafe destinations: %s", (value) => {
+    expect(() => telegramSearchUrl(value)).toThrow(
+      "TELEGRAM_SEARCH_URL must be an https://t.me/ link",
+    );
+  });
 });

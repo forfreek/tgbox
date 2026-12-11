@@ -13,6 +13,7 @@ import { alternatePaths, htmlLang, isNotFoundPath } from "@/i18n/locale.ts";
 import { ui } from "@/i18n/ui.ts";
 import { announcementKey, paidAnnouncement } from "@/lib/announcement.ts";
 import { langChoice } from "@/lib/lang-pref.ts";
+import { telegramSearchUrl } from "@/lib/search.ts";
 import { siteUrl } from "@/lib/site.ts";
 import { getSiteData } from "@/lib/site-data.ts";
 
@@ -164,6 +165,7 @@ const pagefindUrl = locale === "zh-hant" ? `${pagefindBase}/zh-hant` : pagefindB
       analyticsEnabled={import.meta.env.PUBLIC_SEARCH_ANALYTICS_ENABLED === "1"}
       publicationEnabled={import.meta.env.PUBLIC_SEARCH_PUBLICATION_ENABLED === "1"}
       kindLabels={strings.entry.kind}
+      telegramSearchUrl={telegramSearchUrl(import.meta.env.TELEGRAM_SEARCH_URL)}
       strings={strings.search}
     />
     <script is:inline>
