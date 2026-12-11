@@ -148,6 +148,20 @@ test("live proof requires all three matching homes; redirects, WAF and oversized
     }) as typeof fetch;
     await probeFeaturedBuild(manifest, fetcher);
     assert.deepEqual(calls, ["/", "/zh-hant/", "/en/"]);
+    await assert.rejects(
+      probeFeaturedBuild(
+        manifest,
+        (async () =>
+          new Response("private challenge body", {
+            status: 403,
+            headers: { "cf-mitigated": "challenge", "Content-Type": "text/html" },
+          })) as typeof fetch,
+      ),
+      {
+        message:
+          "Featured deployment probe refused for /: HTTP 403, challenge=true, html=true; no activation",
+      },
+    );
     for (const response of [
       new Response("", { status: 302 }),
       new Response("", { status: 403, headers: { "cf-mitigated": "challenge" } }),

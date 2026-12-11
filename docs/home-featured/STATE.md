@@ -1,5 +1,15 @@
 # 首页精选状态
 
+## 2026-12-11 详情清单确认被严格探针阻塞
+
+- 用户要求再次重试，48707510427 attempt3同样在首次严格探针拒绝（2026-12-11 12:03:29北京时间），未套用PR #181尚未上线的诊断。Web成功更新为21767581-f32a-435e-b658-460e16716132，D1再次读回revision5/generation0/enabled=false/active=null、两清单表0；确认变量已恢复0。当前累计三次尝试，未声称确认成功，无新增产品改动或测试执行。
+
+- 草稿[PR #181](https://github.com/forfreek/tgbox/pull/181)，base=codex/home-featured-proof-release / #180，实现ab15cad。9项脚本及增强消息复验、scripts类型、两TS格式、57链接/diff均通过；诊断未上线，开发CI不等待。
+
+- 最新工作树home-featured-manifest-release/tgbox、分支codex/home-featured-manifest-release，依赖#180/afa64d2。两次生产尝试48707510427均已部署Web但首次严格探针拒绝，清单未激活；详情见[MANIFEST-RELEASE](MANIFEST-RELEASE.md)。
+- 确认变量已恢复0；模块false/执行0、revision5/generation0、活动清单null，清单表及详情表均0。AI设置/Admin/Bot部署保持。Web当前版本7f0e1e63，未伪称整条工作流成功。原CI错误缺状态码，本地200不能替代runner证明。
+- 独立修补只增加路由/状态/挑战/HTML诊断消息及回归，不放宽规则、不改WAF。本地9项及增强消息单独复验通过，scripts类型/两TS格式与文档检查另核对；开发CI继续由用户反馈。下一步先上线诊断获取实际失败原因，再重试确认；精选仍不能开放。
+
 ## 2026-12-11 构建证明修补已生产验证
 
 - 发布记录草稿[PR #180](https://github.com/forfreek/tgbox/pull/180)已建立，base=forfreek/tgbox:main，head=codex/home-featured-proof-release（建PR时49fa98e；首份记录3a182d6）。GitHub核验MERGEABLE，main是该分支祖先、behind=0，差异仅6份专题文档。开发CI不等待，由用户反馈。
