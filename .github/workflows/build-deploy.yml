@@ -23,6 +23,10 @@ on:
         description: Build from live D1/R2 without deploying or clearing the dirty flag
         type: boolean
         default: false
+      export_featured_evidence:
+        description: Export static HTML evidence for controlled confirmation (large; manual opt-in)
+        type: boolean
+        default: false
 
 # Never cancel a running deploy; queued runs pick up whatever is dirty by then.
 concurrency:
@@ -177,12 +181,19 @@ jobs:
       # A controlled operator environment may run the same strict confirmation
       # when Bot Fight Mode challenges GitHub-hosted runners. Preserve actual
       # deploy output and emitted files; never synthesize a deployment receipt.
-      - name: Package featured confirmation evidence
+      - name: Save featured deployment receipt
         if: always() && steps.dirty.outputs.build == 'true' && !inputs.verify_only
         run: |
-          if [ -f "$RUNNER_TEMP/featured-web-deploy.jsonl" ] && [ -f apps/web/dist/server/wrangler.json ]; then
+          if [ -f "$RUNNER_TEMP/featured-web-deploy.jsonl" ]; then
             cp "$RUNNER_TEMP/featured-web-deploy.jsonl" .data/home-featured-deploy.jsonl
-            tar -czf .data/home-featured-static.tar.gz -C apps/web/dist client server/wrangler.json
+          fi
+
+      - name: Package featured confirmation evidence
+        if: always() && steps.dirty.outputs.build == 'true' && !inputs.verify_only && inputs.export_featured_evidence
+        run: |
+          if [ -f "$RUNNER_TEMP/featured-web-deploy.jsonl" ] && [ -f apps/web/dist/server/wrangler.json ]; then
+            node scripts/home-featured-evidence.ts --manifest .data/home-featured-manifest.json --out .data/home-featured-files.list
+            tar -czf .data/home-featured-static.tar.gz -C apps/web/dist --null -T "$GITHUB_WORKSPACE/.data/home-featured-files.list"
             (cd .data && sha256sum home-featured-static.tar.gz home-featured-deploy.jsonl home-featured-manifest.json > home-featured-evidence.sha256)
           fi
 

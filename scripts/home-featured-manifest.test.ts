@@ -16,6 +16,7 @@ import {
   deploymentReadSql,
   detailPath,
   featuredHomes,
+  manifestEvidenceFiles,
   manifestReadSql,
   parseManifest,
   probeFeaturedBuild,
@@ -282,18 +283,31 @@ test("workflow confirmation is opt-in, follows deploy and smoke, and precedes di
     "utf8",
   );
   assert.match(yaml, /HOME_FEATURED_MANIFEST_ENABLED:.*\|\| '0'/);
+  const input = yaml.split("      export_featured_evidence:")[1]?.split("\n#")[0];
+  assert.ok(input);
+  assert.match(input, /type: boolean\s+default: false/);
+  const receiptStep = yaml
+    .split("      - name: Save featured deployment receipt")[1]
+    ?.split("      - name:")[0];
+  assert.ok(receiptStep);
+  assert.match(receiptStep, /always\(\).*steps\.dirty\.outputs\.build.*!inputs\.verify_only/);
+  assert.match(
+    receiptStep,
+    /cp "\$RUNNER_TEMP\/featured-web-deploy\.jsonl" \.data\/home-featured-deploy\.jsonl/,
+  );
   const packaging = yaml
     .split("      - name: Package featured confirmation evidence")[1]
     ?.split("      - name:")[0];
   assert.ok(packaging);
   assert.match(packaging, /always\(\).*steps\.dirty\.outputs\.build.*!inputs\.verify_only/);
+  assert.match(packaging, /if: .*inputs\.export_featured_evidence/);
   assert.match(
     packaging,
-    /cp "\$RUNNER_TEMP\/featured-web-deploy\.jsonl" \.data\/home-featured-deploy\.jsonl/,
+    /node scripts\/home-featured-evidence\.ts --manifest \.data\/home-featured-manifest\.json --out \.data\/home-featured-files\.list/,
   );
   assert.match(
     packaging,
-    /tar -czf \.data\/home-featured-static\.tar\.gz -C apps\/web\/dist client server\/wrangler\.json/,
+    /tar -czf \.data\/home-featured-static\.tar\.gz -C apps\/web\/dist --null -T "\$GITHUB_WORKSPACE\/\.data\/home-featured-files\.list"/,
   );
   assert.match(
     packaging,
@@ -406,13 +420,44 @@ test("transported static archive preserves file proof and excludes private runti
     await writeFile(path.join(dist, "server/wrangler.json"), JSON.stringify({ name: "tgbox-web" }));
     await writeFile(path.join(dist, ".dev.vars"), "private sentinel");
     await writeFile(path.join(dist, "server/index.js"), "private server sentinel");
+    await mkdir(path.join(dist, "client/pagefind"));
+    await writeFile(path.join(dist, "client/pagefind/index.js"), "unrelated search index");
+    await writeFile(path.join(dist, "client/unrelated-image.png"), "unrelated public image");
+    const files = manifestEvidenceFiles(f.manifest);
+    assert.equal(files.length, f.manifest.pages.length + 4);
+    assert.equal(new Set(files).size, files.length);
+    for (const username of ["../escape", "bad\npath", "-C"]) {
+      const invalid = structuredClone(f.manifest);
+      const page = invalid.pages[0];
+      assert.ok(page);
+      page.username = username;
+      page.card.username = username;
+      assert.throws(() => manifestEvidenceFiles(invalid));
+    }
+    const manifestPath = path.join(work, "manifest.json");
+    const fileList = path.join(work, "files.list");
+    await writeFile(manifestPath, JSON.stringify(f.manifest));
+    await run(process.execPath, [
+      path.resolve(import.meta.dirname, "home-featured-evidence.ts"),
+      "--manifest",
+      manifestPath,
+      "--out",
+      fileList,
+    ]);
+    assert.deepEqual((await readFile(fileList, "utf8")).split("\0").filter(Boolean), files);
     const archive = path.join(work, "static.tar.gz");
-    await run("tar", ["-czf", archive, "-C", dist, "client", "server/wrangler.json"]);
+    await run("tar", ["-czf", archive, "-C", dist, "--null", "-T", fileList]);
     const unpacked = path.join(work, "unpacked");
     await mkdir(unpacked);
     await run("tar", ["-xzf", archive, "-C", unpacked]);
     assert.deepEqual((await readdir(unpacked)).sort(), ["client", "server"]);
     assert.deepEqual(await readdir(path.join(unpacked, "server")), ["wrangler.json"]);
+    await assert.rejects(readFile(path.join(unpacked, "client/pagefind/index.js")), {
+      code: "ENOENT",
+    });
+    await assert.rejects(readFile(path.join(unpacked, "client/unrelated-image.png")), {
+      code: "ENOENT",
+    });
     await verifyManifestFiles(f.manifest, path.join(unpacked, "client"));
     const page = f.manifest.pages[0];
     assert.ok(page);

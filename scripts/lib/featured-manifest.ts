@@ -79,6 +79,15 @@ export function parseManifest(raw: unknown): Manifest {
   });
   return { version: 1, deployment, siteOrigin: m.siteOrigin, mediaOrigin: m.mediaOrigin, pages };
 }
+/** Exact public files needed by verifyManifestFiles, never the full client bundle. */
+export function manifestEvidenceFiles(raw: unknown) {
+  const manifest = parseManifest(raw);
+  return [
+    ...Object.values(featuredHomes).map((route) => `client${route}index.html`),
+    ...manifest.pages.map((page) => `client${detailPath(page.locale, page.username)}index.html`),
+    "server/wrangler.json",
+  ].sort();
+}
 /** Actual emitted files, after Traditional conversion. This never asserts deployment success. */
 export async function buildFeaturedManifest(input: {
   snapshot: unknown;

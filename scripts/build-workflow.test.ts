@@ -16,6 +16,8 @@ test("verify-only workflow cannot deploy, clear the dirty flag or dispatch downs
     "Deploy web",
     "Smoke-check the deployed site",
     "Confirm featured detail deployment",
+    "Save featured deployment receipt",
+    "Package featured confirmation evidence",
     "Clear dirty flag",
     "Tell the awesome list to regenerate",
   ]) {
