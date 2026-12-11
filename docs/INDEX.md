@@ -410,4 +410,4 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 
 2026-12-10：独立工作树 C:/Users/123/.codex/worktrees/home-featured/tgbox，分支 codex/home-featured。恢复先读 [STATE](home-featured/STATE.md)，任务拆分见 [PLAN](home-featured/PLAN.md)，架构与边界见 [ARCHITECTURE](home-featured/ARCHITECTURE.md)，决策见 [MEMORY](home-featured/MEMORY.md)。当前仅节点 1 文档，代码及生产变更尚未实施。
 
-2026-12-11 Telegram 固定机器人搜索入口：恢复 [STATE](telegram-search-link/STATE.md)、[PLAN](telegram-search-link/PLAN.md)、[MEMORY](telegram-search-link/MEMORY.md)，独立工作树 C:/Users/123/.codex/worktrees/telegram-search-link/tgbox，分支 codex/telegram-search-link。三语固定按钮与64项测试、类型/构建/12组浏览器检查通过；尚未配置远端 Secret 或部署。
+2026-12-11 Telegram 固定机器人搜索入口草稿 [PR #186](https://github.com/forfreek/tgbox/pull/186)：恢复 [STATE](telegram-search-link/STATE.md)、[PLAN](telegram-search-link/PLAN.md)、[MEMORY](telegram-search-link/MEMORY.md)，独立工作树 C:/Users/123/.codex/worktrees/telegram-search-link/tgbox，分支 codex/telegram-search-link。三语固定按钮与64项测试、类型/构建/12组浏览器检查通过；尚未配置远端 Secret 或部署。

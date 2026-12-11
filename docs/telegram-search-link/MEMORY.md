@@ -13,3 +13,5 @@
 验证：链接与搜索/i18n回归64项通过；Web类型373文件0错误、0警告、2条既有提示；静态夹具构建通过（285文件、繁中47页）。Biome修改文件检查通过，BaseLayout现有gtag arguments警告保留。git diff --check通过。
 
 本地静态服务需将根目录 path.resolve 后传给 e2e/static-server.ts，否则Windows路径分隔符造成startsWith判断失败而全站404；仅修正仓库外测试启动器，未修改项目静态服务。浏览器12组合全部通过（三语×375/1280×明暗），真实引荐地址逐字验证，新窗口Enter与固定目标检查通过，未捕获页面JS异常。静态环境既有API404，未验证热门词/API与真实Telegram页面、真实手机、CI。证据截图和脚本位于仓库外 C:/Users/123/.codex/private/tgbox/，不入库。
+
+2026-12-11 交付草稿 PR #186（base main，实现 b1d0fbe）。专题 STATE/PLAN/MEMORY 与实际验证保持一致；远端 Secret 仍待明确授权，未合并部署。
