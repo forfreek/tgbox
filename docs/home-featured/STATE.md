@@ -2,6 +2,8 @@
 
 ## 2026-12-11 #183上线与现有Admin只读探针开发
 
+- 草稿[PR #184](https://github.com/forfreek/tgbox/pull/184)，base=main，实现7d284ae；Admin只读诊断默认关闭，尚未部署。180项本地测试/类型/构建通过，云端可达性不作保证，CI由用户反馈。
+
 - 复用独立工作树home-featured-controlled-confirm/tgbox，新分支codex/home-featured-confirm-release，main94a6347。#183按已验证head合并，Web48718335870成功，正式CLI一次完成6408条确认；详见[CONFIRM-RELEASE](CONFIRM-RELEASE.md)。
 - 活动featured-8357d65d-734b-4730-8004-0b9bfcbc09b5，三语各2136，revision7/generation0，Web7f05c943；D1、真实回执和三语首页独立读回一致。Bot Fight开启，模块false/执行0、AI设置/配置/Admin/Bot保持。下载包约163MB尚未缩减。
 - 用户询问常驻依赖，尚未选择/授权安装runner或本机后台程序；没有安装。本机确认是过渡验证，模块计算/展示仍属于原Cloudflare架构。下一节点优先实测现有Admin Worker公开首页fetch是否通过Bot Fight，再评估复用Cron的可信暂存/严格确认；当前不可宣称可行或无人值守完成，不默认新增服务器。

@@ -1,5 +1,7 @@
 # 项目资料索引
 
+现有Admin只读探针草稿[PR #184](https://github.com/forfreek/tgbox/pull/184)，base=main，实现7d284ae；180项本地/类型/构建通过，默认关闭且未部署。复用独立工作树home-featured-controlled-confirm的新分支codex/home-featured-confirm-release，恢复STATE/CONFIRM-RELEASE。
+
 现有Admin只读可达性诊断已开发，独立门禁默认关闭、复用原Cron，Admin180项/类型/构建通过；尚未生产部署，不证明云端可达，也不激活清单。当前分支codex/home-featured-confirm-release，恢复STATE/CONFIRM-RELEASE。
 
 2026-12-11 #183上线与新构建确认：复用 `C:/Users/123/.codex/worktrees/home-featured-controlled-confirm/tgbox`，新记录分支codex/home-featured-confirm-release；恢复[STATE](home-featured/STATE.md)/[CONFIRM-RELEASE](home-featured/CONFIRM-RELEASE.md)。Web48718335870成功，正式CLI确认6408条；精选仍关闭。用户未同意常驻本机或新服务器，下一步优先验证既有Admin Worker/Cron能否承接严格确认，当前不保证可行、不安装后台组件。
