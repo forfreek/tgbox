@@ -14,3 +14,23 @@ export function externalSearchUrls(query: string, siteUrl: string) {
     bing: `https://www.bing.com/search?${params}`,
   };
 }
+
+/** Fixed referral destination; never append the visitor's search query. */
+export function telegramSearchUrl(value: string | undefined): string | undefined {
+  if (!value?.trim()) return undefined;
+  try {
+    const url = new URL(value.trim());
+    if (
+      url.protocol === "https:" &&
+      url.hostname === "t.me" &&
+      !url.port &&
+      !url.username &&
+      !url.password &&
+      url.pathname !== "/"
+    )
+      return value.trim();
+  } catch {
+    // Never echo the configured value in build logs.
+  }
+  throw new Error("TELEGRAM_SEARCH_URL must be an https://t.me/ link");
+}
