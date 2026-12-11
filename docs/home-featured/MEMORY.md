@@ -2,6 +2,8 @@
 
 ## 2026-12-11 受控确认真实成功
 
+- 本机修补46d3202，草稿[PR #183](https://github.com/forfreek/tgbox/pull/183)，base=main。受控远端成功是真实生产操作，脚本修补本身仍在PR未合并，不能把两者混为部署状态。63专题链接/diff通过。
+
 - 恢复home-featured-controlled-confirm工作树/分支，main6d79bb3；先读STATE/[CONTROLLED-CONFIRM](CONTROLLED-CONFIRM.md)。#182合并，48714264672成功产物经三份SHA/源提交/实际版本验证后本机确认，active=featured-bd6c5cd8-4f67-4f16-96a4-bb8818f40c3c，6405/三语各2135，revision6。BotFight与所有用户配置/AI设置保持，模块/执行关闭。
 - Wrangler4.132远端--file --json仍可能输出进度且返回导入统计，不返回SELECT行。首次暂存已写成功再解析失败；失败后先读权威状态。修补不猜测剥除日志：导入只校验进程成功，随后command/json显式读回；暂存完整比对及CAS后活动指针均验证。本地已用修补完成远端，main尚待PR。
 - Node与Wrangler/gh大文件需显式使用既有系统代理，最初直连身份刷新失败不代表令牌过期。私有证据约163MB，不能把大包说成已优化；后续应缩减，当前没有新增依赖或云资源。
