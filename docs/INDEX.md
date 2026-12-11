@@ -1,5 +1,9 @@
 # 项目资料索引
 
+受控首次确认与导入修补草稿[PR #183](https://github.com/forfreek/tgbox/pull/183)，base=main，实现46d3202；活动清单真实确认成功，脚本修补待CI/合并，精选仍关闭，恢复见STATE/CONTROLLED-CONFIRM。
+
+2026-12-11 首页精选受控清单确认成功：最新工作树 `C:/Users/123/.codex/worktrees/home-featured-controlled-confirm/tgbox`，分支codex/home-featured-controlled-confirm；先读[STATE](home-featured/STATE.md)/[CONTROLLED-CONFIRM](home-featured/CONTROLLED-CONFIRM.md)。#182合并、Web48714264672成功，本机严格确认6405条并独立读回；保留Bot Fight，模块/任务仍关闭。远端SQL导入解析修补本地通过但未合并，持续自动化与完整生产验收仍待后续。
+
 受控环境交接草稿[PR #182](https://github.com/forfreek/tgbox/pull/182)，base=main，实现78ae82d；12项本地测试通过，CI用户反馈，证据交接尚未生产发布。
 
 2026-12-11 首页精选受控环境交接：恢复 `C:/Users/123/.codex/worktrees/home-featured-probe-release/tgbox`，分支codex/home-featured-probe-release；先读[STATE](home-featured/STATE.md)/[PROBE-RELEASE](home-featured/PROBE-RELEASE.md)。诊断已上线并证明Bot Fight挑战，用户选择保留防护；开发真实部署证据/静态文件交接，尚未上线，清单/精选仍关闭。

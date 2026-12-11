@@ -1,5 +1,14 @@
 # 首页精选状态
 
+## 2026-12-11 受控本机清单确认成功
+
+- 草稿[PR #183](https://github.com/forfreek/tgbox/pull/183)，base=main，实现46d3202；本机生产确认及导入/查询分离修补一并记录。10项验证（9首次+隔离CLI1）及scripts类型/TS格式/63链接/diff通过；修补未合并，开发CI由用户反馈，不等待。
+
+- 最新工作树home-featured-controlled-confirm/tgbox、分支codex/home-featured-controlled-confirm，基线main6d79bb3。#182合并，Web48714264672成功，真实回执/静态文件/三份SHA验证后，本机严格确认完成；详见[CONTROLLED-CONFIRM](CONTROLLED-CONFIRM.md)。
+- 活动清单featured-bd6c5cd8-4f67-4f16-96a4-bb8818f40c3c，期望/实际6405（各语言2135），Web3acd472b，revision6/generation0；API独立读回、确认回执、三语隐藏首页一致。Bot Fight开启、模块false/执行0、AI设置/用户配置/Admin/Bot保持；不生成推荐或写精选KV。
+- 实际确认发现远端--file输出进度及导入统计不能当SELECT JSON，暂存成功后解析失败。已本地修补为导入只检查退出、写后显式查询，保留全清单读回和严格证明；修补尚未合并。脚本全量初次9过/1个workerd fetch失败，隔离该项复验通过，共10项验证；类型/格式通过，不放宽超时或断言。
+- 受控首次确认已完成，持续自动执行仍未接通，归档约163MB需缩减。真实认证/手机/撤销及生产指标等门槛仍保留，精选继续关闭；CI继续用户反馈。
+
 ## 2026-12-11 诊断上线与受控环境交接开发
 
 - 草稿[PR #182](https://github.com/forfreek/tgbox/pull/182)，base=main，实现78ae82d；12项本地测试和类型/格式/链接检查通过，工作流交接未上线，CI由用户反馈。原始部署输出与完整文件转交不能被manifest单独替代。
