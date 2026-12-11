@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -282,6 +282,31 @@ test("workflow confirmation is opt-in, follows deploy and smoke, and precedes di
     "utf8",
   );
   assert.match(yaml, /HOME_FEATURED_MANIFEST_ENABLED:.*\|\| '0'/);
+  const packaging = yaml
+    .split("      - name: Package featured confirmation evidence")[1]
+    ?.split("      - name:")[0];
+  assert.ok(packaging);
+  assert.match(packaging, /always\(\).*steps\.dirty\.outputs\.build.*!inputs\.verify_only/);
+  assert.match(
+    packaging,
+    /cp "\$RUNNER_TEMP\/featured-web-deploy\.jsonl" \.data\/home-featured-deploy\.jsonl/,
+  );
+  assert.match(
+    packaging,
+    /tar -czf \.data\/home-featured-static\.tar\.gz -C apps\/web\/dist client server\/wrangler\.json/,
+  );
+  assert.match(
+    packaging,
+    /sha256sum home-featured-static\.tar\.gz home-featured-deploy\.jsonl home-featured-manifest\.json/,
+  );
+  for (const name of [
+    "home-featured-deploy.jsonl",
+    "home-featured-static.tar.gz",
+    "home-featured-evidence.sha256",
+  ])
+    assert.ok(
+      yaml.split("      - name: Save public featured build evidence")[1]?.includes(`.data/${name}`),
+    );
   const step = yaml
     .split("      - name: Confirm featured detail deployment")[1]
     ?.split("      - name:")[0];
@@ -367,6 +392,41 @@ test("retention keeps an old active rollback and two other confirmed builds, pru
     );
   } finally {
     db.close();
+  }
+});
+
+test("transported static archive preserves file proof and excludes private runtime files", async () => {
+  const f = await fixture();
+  const work = await mkdtemp(path.join(tmpdir(), "tgbox-featured-transport-"));
+  const run = promisify(execFile);
+  try {
+    const dist = path.join(work, "dist");
+    await mkdir(path.join(dist, "server"), { recursive: true });
+    await cp(f.dir, path.join(dist, "client"), { recursive: true });
+    await writeFile(path.join(dist, "server/wrangler.json"), JSON.stringify({ name: "tgbox-web" }));
+    await writeFile(path.join(dist, ".dev.vars"), "private sentinel");
+    await writeFile(path.join(dist, "server/index.js"), "private server sentinel");
+    const archive = path.join(work, "static.tar.gz");
+    await run("tar", ["-czf", archive, "-C", dist, "client", "server/wrangler.json"]);
+    const unpacked = path.join(work, "unpacked");
+    await mkdir(unpacked);
+    await run("tar", ["-xzf", archive, "-C", unpacked]);
+    assert.deepEqual((await readdir(unpacked)).sort(), ["client", "server"]);
+    assert.deepEqual(await readdir(path.join(unpacked, "server")), ["wrangler.json"]);
+    await verifyManifestFiles(f.manifest, path.join(unpacked, "client"));
+    const page = f.manifest.pages[0];
+    assert.ok(page);
+    await writeFile(
+      path.join(unpacked, "client", detailPath(page.locale, page.username), "index.html"),
+      "changed",
+    );
+    await assert.rejects(
+      verifyManifestFiles(f.manifest, path.join(unpacked, "client")),
+      /Built detail changed/,
+    );
+  } finally {
+    await rm(f.dir, { recursive: true, force: true });
+    await rm(work, { recursive: true, force: true });
   }
 });
 
