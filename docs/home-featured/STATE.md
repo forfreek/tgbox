@@ -2,6 +2,8 @@
 
 ## 2026-12-11 诊断上线与受控环境交接开发
 
+- 草稿[PR #182](https://github.com/forfreek/tgbox/pull/182)，base=main，实现78ae82d；12项本地测试和类型/格式/链接检查通过，工作流交接未上线，CI由用户反馈。原始部署输出与完整文件转交不能被manifest单独替代。
+
 - 最新工作树home-featured-probe-release/tgbox，分支codex/home-featured-probe-release，基线main f65cc2f。#180/#181按序合并，诊断已发布；48711546213明确报告首页403挑战，安全事件ruleId=bot_fight_mode/source=botFight精确对应。详见[PROBE-RELEASE](PROBE-RELEASE.md)。
 - 用户选择保留Bot Fight Mode，未更改安全配置；确认变量恢复0，D1清单空、模块false/执行未开启，AI/配置/Admin/Bot保持。本次新增真实部署证据+实际静态文件归档及SHA256，供受控本机复用原CLI，不放宽证明条件；交接修改尚未上线，清单仍未激活。
 - 本地原清单9项及新增实际归档传输1项通过，共10项；新增用例验证解压后文件证明及篡改拒绝，不重复计数。scripts类型、格式/专题链接/diff最终另核对。CI不等待。下一步上线交接工作流、实际本机严格确认；后续每次静态构建的受控执行自动化未解决，精选仍不能开放。

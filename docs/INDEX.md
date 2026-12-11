@@ -1,5 +1,7 @@
 # 项目资料索引
 
+受控环境交接草稿[PR #182](https://github.com/forfreek/tgbox/pull/182)，base=main，实现78ae82d；12项本地测试通过，CI用户反馈，证据交接尚未生产发布。
+
 2026-12-11 首页精选受控环境交接：恢复 `C:/Users/123/.codex/worktrees/home-featured-probe-release/tgbox`，分支codex/home-featured-probe-release；先读[STATE](home-featured/STATE.md)/[PROBE-RELEASE](home-featured/PROBE-RELEASE.md)。诊断已上线并证明Bot Fight挑战，用户选择保留防护；开发真实部署证据/静态文件交接，尚未上线，清单/精选仍关闭。
 
 清单探针诊断草稿[PR #181](https://github.com/forfreek/tgbox/pull/181)，依赖#180，实现ab15cad；两次生产确认失败后恢复关闭，诊断修补未上线，恢复见STATE/MANIFEST-RELEASE。
