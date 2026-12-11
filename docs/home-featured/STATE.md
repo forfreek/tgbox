@@ -2,6 +2,8 @@
 
 ## 2026-12-11 详情清单确认被严格探针阻塞
 
+- 用户要求再次重试，48707510427 attempt3同样在首次严格探针拒绝（2026-12-11 12:03:29北京时间），未套用PR #181尚未上线的诊断。Web成功更新为21767581-f32a-435e-b658-460e16716132，D1再次读回revision5/generation0/enabled=false/active=null、两清单表0；确认变量已恢复0。当前累计三次尝试，未声称确认成功，无新增产品改动或测试执行。
+
 - 草稿[PR #181](https://github.com/forfreek/tgbox/pull/181)，base=codex/home-featured-proof-release / #180，实现ab15cad。9项脚本及增强消息复验、scripts类型、两TS格式、57链接/diff均通过；诊断未上线，开发CI不等待。
 
 - 最新工作树home-featured-manifest-release/tgbox、分支codex/home-featured-manifest-release，依赖#180/afa64d2。两次生产尝试48707510427均已部署Web但首次严格探针拒绝，清单未激活；详情见[MANIFEST-RELEASE](MANIFEST-RELEASE.md)。

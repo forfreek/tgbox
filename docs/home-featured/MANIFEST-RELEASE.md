@@ -1,5 +1,7 @@
 # 详情清单确认尝试与阻塞
 
+后续用户要求再次重试：attempt3于2026-12-11 12:03:29同样首次严格探针拒绝，累计三次。Web实际版本21767581-f32a-435e-b658-460e16716132，部署edb2f7f5-7a49-44af-8dd4-907dc4c79d47；D1清单/详情仍0，revision5/generation0/enabled=false/active=null。确认变量已再次恢复0。下文“两次”为最初诊断节点历史；本次仅重跑旧main任务，#181诊断尚未上线，不宣称取得具体失败状态码。
+
 2026-12-11，工作树 `C:/Users/123/.codex/worktrees/home-featured-manifest-release/tgbox`，分支 `codex/home-featured-manifest-release`，依赖#180/afa64d2。用户同意推进详情清单确认；本节点不启用精选模块或推荐执行。
 
 ## 实际结果

@@ -2,6 +2,8 @@
 
 ## 2026-12-11 首次真实清单确认失败
 
+- 用户明确再次重试后，48707510427 attempt3依旧首次probe refused，Web21767581成功但D1清单仍空、revision5/关闭状态保持，确认变量退回0。重跑旧任务仍使用main旧代码，不会自动包含未合并#181的诊断；不能将再次部署成功称作清单已激活。
+
 - 实现ab15cad，草稿[PR #181](https://github.com/forfreek/tgbox/pull/181)，依赖#180。最终scripts类型、两TS格式、57专题链接/diff通过；9项与增强消息单独复验不重复计数，CI用户反馈，修补未部署。
 
 - 恢复home-featured-manifest-release工作树/分支，依赖#180；先读STATE/[MANIFEST-RELEASE](MANIFEST-RELEASE.md)。48707510427两attempt均Web部署成功但首次严格探针拒绝，D1未暂存/激活；确认变量退回0，模块/执行保持关闭，AI及Admin/Bot不变。
