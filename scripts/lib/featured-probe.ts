@@ -28,7 +28,9 @@ export async function probeFeaturedBuild(
       response.headers.get("cf-mitigated") ||
       !response.headers.get("content-type")?.includes("text/html")
     )
-      throw new Error("Featured deployment probe refused; no activation");
+      throw new Error(
+        `Featured deployment probe refused for ${route}: HTTP ${response.status}, challenge=${response.headers.has("cf-mitigated")}, html=${response.headers.get("content-type")?.includes("text/html") === true}; no activation`,
+      );
     const reader = response.body?.getReader();
     if (!reader) throw new Error("Empty deployment probe");
     const chunks: Uint8Array[] = [];
