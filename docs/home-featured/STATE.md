@@ -1,5 +1,14 @@
 # 首页精选状态
 
+## 2026-12-11 #183上线与现有Admin只读探针开发
+
+- 复用独立工作树home-featured-controlled-confirm/tgbox，新分支codex/home-featured-confirm-release，main94a6347。#183按已验证head合并，Web48718335870成功，正式CLI一次完成6408条确认；详见[CONFIRM-RELEASE](CONFIRM-RELEASE.md)。
+- 活动featured-8357d65d-734b-4730-8004-0b9bfcbc09b5，三语各2136，revision7/generation0，Web7f05c943；D1、真实回执和三语首页独立读回一致。Bot Fight开启，模块false/执行0、AI设置/配置/Admin/Bot保持。下载包约163MB尚未缩减。
+- 用户询问常驻依赖，尚未选择/授权安装runner或本机后台程序；没有安装。本机确认是过渡验证，模块计算/展示仍属于原Cloudflare架构。下一节点优先实测现有Admin Worker公开首页fetch是否通过Bot Fight，再评估复用Cron的可信暂存/严格确认；当前不可宣称可行或无人值守完成，不默认新增服务器。
+- 本次发布未重跑上游10项；实际哈希、远端确认、D1及三语HTTP已通过。另开发现有Admin五分钟Cron只读诊断、独立默认关闭门禁，不写D1/KV或推荐；源码未部署，不能把本地模拟称云端已可达。
+- Admin180项通过（新增9项），受影响12项另复验不重复计数；Admin类型/构建、生成配置（探针0/推荐0、原Cron/单KV）通过，格式/链接/diff最终核对。探针不是清单证明，不替代完整证据链。精选仍关闭，CI由用户反馈。
+- 最终5个变更TS/JSONC Biome、67专题链接/diff通过；生成类型由Wrangler输出，未手写，构建产生的无语义路由树行尾变化未提交。无新增第三方依赖/云资源，后台原有界面与风格未改。
+
 ## 2026-12-11 受控本机清单确认成功
 
 - 草稿[PR #183](https://github.com/forfreek/tgbox/pull/183)，base=main，实现46d3202；本机生产确认及导入/查询分离修补一并记录。10项验证（9首次+隔离CLI1）及scripts类型/TS格式/63链接/diff通过；修补未合并，开发CI由用户反馈，不等待。

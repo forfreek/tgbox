@@ -15,6 +15,33 @@ import worker from "./worker.ts";
 
 const featured = vi.hoisted(() => vi.fn(async () => ({ status: "disabled" as const })));
 vi.mock("./server/home-featured-publication.ts", () => ({ refreshAdminFeatured: featured }));
+const accessProbe = vi.hoisted(() => vi.fn(async () => ({ status: "reachable" as const })));
+vi.mock("./server/home-featured-access-probe.ts", () => ({
+  probeFeaturedConfirmationAccess: accessProbe,
+}));
+
+test("read-only access diagnosis has a separate default-off gate on the existing five-minute Cron", () => {
+  const waitUntil = vi.fn();
+  const env = {
+    HOME_FEATURED_CONFIRM_PROBE_ENABLED: "1",
+    HOME_FEATURED_JOBS_ENABLED: "0",
+    SEARCH_JOBS_ENABLED: "0",
+  };
+  accessProbe.mockClear();
+  Reflect.apply(worker.scheduled, worker, [{ cron: "*/5 * * * *" }, env, { waitUntil }]);
+  expect(accessProbe).toHaveBeenCalledExactlyOnceWith(env);
+  expect(waitUntil).toHaveBeenCalledTimes(1);
+  accessProbe.mockClear();
+  waitUntil.mockClear();
+  Reflect.apply(worker.scheduled, worker, [{ cron: "5 16 * * *" }, env, { waitUntil }]);
+  Reflect.apply(worker.scheduled, worker, [
+    { cron: "*/5 * * * *" },
+    { ...env, HOME_FEATURED_CONFIRM_PROBE_ENABLED: "0" },
+    { waitUntil },
+  ]);
+  expect(accessProbe).not.toHaveBeenCalled();
+  expect(waitUntil).not.toHaveBeenCalled();
+});
 
 test("featured cron has an independent gate and attaches its job even when search is disabled", async () => {
   featured.mockClear();

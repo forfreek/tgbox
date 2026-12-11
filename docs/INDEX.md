@@ -1,5 +1,9 @@
 # 项目资料索引
 
+现有Admin只读可达性诊断已开发，独立门禁默认关闭、复用原Cron，Admin180项/类型/构建通过；尚未生产部署，不证明云端可达，也不激活清单。当前分支codex/home-featured-confirm-release，恢复STATE/CONFIRM-RELEASE。
+
+2026-12-11 #183上线与新构建确认：复用 `C:/Users/123/.codex/worktrees/home-featured-controlled-confirm/tgbox`，新记录分支codex/home-featured-confirm-release；恢复[STATE](home-featured/STATE.md)/[CONFIRM-RELEASE](home-featured/CONFIRM-RELEASE.md)。Web48718335870成功，正式CLI确认6408条；精选仍关闭。用户未同意常驻本机或新服务器，下一步优先验证既有Admin Worker/Cron能否承接严格确认，当前不保证可行、不安装后台组件。
+
 受控首次确认与导入修补草稿[PR #183](https://github.com/forfreek/tgbox/pull/183)，base=main，实现46d3202；活动清单真实确认成功，脚本修补待CI/合并，精选仍关闭，恢复见STATE/CONTROLLED-CONFIRM。
 
 2026-12-11 首页精选受控清单确认成功：最新工作树 `C:/Users/123/.codex/worktrees/home-featured-controlled-confirm/tgbox`，分支codex/home-featured-controlled-confirm；先读[STATE](home-featured/STATE.md)/[CONTROLLED-CONFIRM](home-featured/CONTROLLED-CONFIRM.md)。#182合并、Web48714264672成功，本机严格确认6405条并独立读回；保留Bot Fight，模块/任务仍关闭。远端SQL导入解析修补本地通过但未合并，持续自动化与完整生产验收仍待后续。
