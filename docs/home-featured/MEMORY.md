@@ -1,5 +1,7 @@
 # 首页精选项目记忆
 
+草稿[PR #185](https://github.com/forfreek/tgbox/pull/185)，base=codex/home-featured-confirm-release（#184），实现e32910c；2026-12-11核验。尚未部署，CI由用户反馈。
+
 ## 2026-12-11 确认成本与精确文件归档
 
 - 恢复home-featured-evidence-cost工作树/分支，依赖#184/03c4af5；先读STATE/[COST](COST.md)。上线证明必要，但随机构建ID每次全量投影/完整client归档是可优化的保守实现，不等于业务必须全量重写或人工确认。

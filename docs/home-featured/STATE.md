@@ -1,5 +1,7 @@
 # 首页精选状态
 
+草稿[PR #185](https://github.com/forfreek/tgbox/pull/185)，base=codex/home-featured-confirm-release（#184），实现e32910c；2026-12-11核验。尚未部署，CI由用户反馈。
+
 ## 2026-12-11 发布证明成本与证据减量
 
 - 最新独立工作树home-featured-evidence-cost/tgbox，分支codex/home-featured-evidence-cost，依赖#184/03c4af5。必要上线证明与当前全量重写/大包搬运分开解释，详见[COST](COST.md)。当前方案确有发布期开销；访客仍有Worker/KV开销，不能说完全0成本。

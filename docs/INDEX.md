@@ -1,5 +1,7 @@
 # 项目资料索引
 
+草稿[PR #185](https://github.com/forfreek/tgbox/pull/185)，base=codex/home-featured-confirm-release（#184），实现e32910c；2026-12-11核验。尚未部署，CI由用户反馈。
+
 成本节点进一步将大HTML证据归档设为手动显式导出、默认关闭；正常发布只保留manifest/小回执，显式导出再按必要文件减包。未部署，D1策略/证明门槛未改；恢复COST/STATE。
 
 2026-12-11 发布证明成本与减包：独立工作树 `C:/Users/123/.codex/worktrees/home-featured-evidence-cost/tgbox`，分支codex/home-featured-evidence-cost，依赖#184；恢复[STATE](home-featured/STATE.md)/[COST](home-featured/COST.md)。必要证据精确打包、本机同构建样本减12.15%，D1写入策略未变，未部署；仍先验证现有Admin云端可达性，精选关闭。
