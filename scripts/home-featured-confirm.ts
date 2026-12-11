@@ -66,10 +66,10 @@ try {
   const target = values.remote
     ? ["--remote"]
     : ["--local", "--persist-to", path.resolve(values["persist-to"] ?? "")];
-  function execute(args: string[]) {
-    const output = execFileSync(
+  function runWrangler(args: string[]) {
+    return execFileSync(
       process.execPath,
-      [wrangler, "d1", "execute", "tgbox", ...target, "--json", ...args],
+      [wrangler, "d1", "execute", "tgbox", ...target, ...args],
       {
         cwd: path.join(repoRoot, "apps/bot"),
         encoding: "utf8",
@@ -77,7 +77,9 @@ try {
         env: { ...process.env, WRANGLER_OUTPUT_FILE_PATH: "", WRANGLER_OUTPUT_FILE_DIRECTORY: "" },
       },
     );
-    const results = JSON.parse(output) as {
+  }
+  function execute(args: string[]) {
+    const results = JSON.parse(runWrangler(["--json", ...args])) as {
       success?: boolean;
       results?: Record<string, unknown>[];
     }[];
@@ -88,7 +90,9 @@ try {
   async function apply(sql: string) {
     const script = path.join(work, "manifest.sql");
     await writeFile(script, sql);
-    return execute(["--file", script, "--yes"]);
+    // Remote file imports emit progress and return import statistics rather than
+    // SELECT rows. Trust the CLI exit status, then verify authoritative readback.
+    runWrangler(["--file", script, "--yes"]);
   }
   // Require every migration before staging; do not create tables or apply migrations here.
   const before = execute([
@@ -107,16 +111,18 @@ try {
   // A delayed uploader must prove the current live build again immediately before the CAS.
   await probeFeaturedBuild(manifest);
   const now = Date.now();
-  const confirmation = await apply(
-    confirmManifestSql(
+  await apply(
+    `${confirmManifestSql(
       manifest,
       { revision: before.revision, active: before.active_deployment },
       now,
       randomUUID(),
-    ) +
-      `\n${pruneFeaturedSql};\nSELECT revision,active_deployment FROM home_featured_control WHERE id=1;`,
+    )}\n${pruneFeaturedSql};`,
   );
-  const after = confirmation[0];
+  const after = execute([
+    "--command",
+    "SELECT revision,active_deployment FROM home_featured_control WHERE id=1",
+  ])[0];
   if (after?.active_deployment !== manifest.deployment.id)
     throw new Error("Deployment changed concurrently; no activation");
   // Pruning protects the current active pointer even if the confirmation CAS lost a race.
