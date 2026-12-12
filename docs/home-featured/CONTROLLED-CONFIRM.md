@@ -1,5 +1,7 @@
 # 受控环境首次详情清单确认
 
+后续#183已合并发布，正式脚本新构建6408条确认成功；当前状态与用户关于常驻依赖的澄清见[CONFIRM-RELEASE](CONFIRM-RELEASE.md)/STATE。下文为首次6405条验证的历史记录。
+
 2026-12-11（Asia/Shanghai）。工作树 `C:/Users/123/.codex/worktrees/home-featured-controlled-confirm/tgbox`，分支 `codex/home-featured-controlled-confirm`，main基线6d79bb34dc4f22b7f64c8463770bb740ac104306。用户确认#182通过并授权下一步；继续保留Bot Fight Mode，模块和推荐执行关闭。
 
 ## 发布与真实证据
