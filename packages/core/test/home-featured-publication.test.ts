@@ -115,6 +115,52 @@ test("publishes one bounded three-language bundle and distinguishes KV write fro
   );
   expect(latest()).not.toHaveProperty("actor");
 });
+
+test("delta authority resolves changed cards and withdrawals without changing the retained parent", async () => {
+  await env.DB.prepare(
+    "INSERT INTO home_featured_deployments(id,build_revision,expected_count,created_at,confirmed_at,page_parent_id) VALUES('delta','xyz',35,?,?,'test-build')",
+  )
+    .bind(start, start)
+    .run();
+  await env.DB.prepare("INSERT INTO home_featured_page_removals VALUES('delta','en',9000)").run();
+  await env.DB.prepare(`INSERT INTO home_featured_pages(deployment_id,locale,entry_id,username,kind,card_json)
+    SELECT 'delta',locale,entry_id,username,kind,json_set(card_json,'$.title','Delta card') FROM home_featured_pages WHERE deployment_id='test-build' AND locale='zh' AND entry_id=9000`).run();
+  await env.DB.prepare("UPDATE home_featured_control SET active_deployment='delta'").run();
+  const state = await readFeaturedAuthority(db, clock);
+  expect(state.pages).toHaveLength(35);
+  expect(
+    state.pages.some(
+      (r) =>
+        (r as Record<string, unknown>).entry_id === 9000 &&
+        (r as Record<string, unknown>).locale === "en",
+    ),
+  ).toBe(false);
+  expect(
+    state.pages.find(
+      (r) =>
+        (r as Record<string, unknown>).entry_id === 9000 &&
+        (r as Record<string, unknown>).locale === "zh",
+    ),
+  ).toMatchObject({
+    card_json: expect.stringContaining("Delta card"),
+  });
+  expect(await refreshFeaturedPublication(runtime(), "cron")).toMatchObject({
+    status: "kv_written",
+  });
+  expect(latest().deploymentId).toBe("delta");
+  await env.DB.prepare("UPDATE home_featured_control SET active_deployment='test-build'").run();
+  const parent = await readFeaturedAuthority(db, clock);
+  expect(parent.pages).toHaveLength(36);
+  expect(
+    parent.pages.find(
+      (r) =>
+        (r as Record<string, unknown>).entry_id === 9000 &&
+        (r as Record<string, unknown>).locale === "zh",
+    ),
+  ).toMatchObject({
+    card_json: expect.not.stringContaining("Delta card"),
+  });
+});
 test("real local Workers KV round-trip uses the shared key and immutable absolute expiration", async () => {
   await env.PUBLIC_CACHE.delete(HOME_FEATURED_KEY);
   expect(

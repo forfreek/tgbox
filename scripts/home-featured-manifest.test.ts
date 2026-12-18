@@ -10,6 +10,10 @@ import { test } from "node:test";
 import { promisify } from "node:util";
 import { devSiteData } from "../apps/web/src/lib/dev-site-data.ts";
 import {
+  featuredPageDepthSql,
+  MAX_FEATURED_DELTA_DEPTH,
+} from "../packages/db/src/home-featured-pages.ts";
+import {
   buildFeaturedManifest,
   confirmManifestSql,
   deployedVersion,
@@ -22,6 +26,7 @@ import {
   parseManifest,
   probeFeaturedBuild,
   pruneFeaturedSql,
+  stageChangedManifestSql,
   stageManifestSql,
   verifyManifestFiles,
   verifyStoredManifest,
@@ -29,6 +34,171 @@ import {
 
 const now = 1_800_000_000_000;
 const revision = "a".repeat(40);
+test("delta sets update only changes, retain removals and compact at a bounded depth", async () => {
+  const { dir, manifest } = await fixture();
+  const db = new DatabaseSync(":memory:");
+  try {
+    for (const file of readdirSync(path.resolve(import.meta.dirname, "../packages/db/migrations"))
+      .filter((f) => f.endsWith(".sql"))
+      .sort())
+      db.exec(
+        readFileSync(path.resolve(import.meta.dirname, "../packages/db/migrations", file), "utf8"),
+      );
+    db.exec("PRAGMA foreign_keys=ON");
+    db.exec(stageManifestSql(manifest));
+    db.exec(confirmManifestSql(manifest, { revision: 0, active: null }, now + 1, "init"));
+    let previous = structuredClone(manifest);
+    let fence = 1;
+    for (let i = 1; i <= MAX_FEATURED_DELTA_DEPTH + 1; i++) {
+      const next = structuredClone(previous);
+      next.deployment.id = `delta-${i}`;
+      next.deployment.createdAt = now + i;
+      const page = next.pages[0];
+      assert.ok(page);
+      page.card.title = `Changed ${i}`;
+      const rows = db.prepare(manifestReadSql(previous)).all();
+      const depth = db.prepare(featuredPageDepthSql(`'${previous.deployment.id}'`)).get()?.depth;
+      assert.equal(typeof depth, "number");
+      db.exec(stageChangedManifestSql(next, previous.deployment.id, rows, Number(depth)));
+      // Partial writes stay invisible; retries cannot overwrite staged values.
+      assert.equal(
+        db.prepare("SELECT active_deployment FROM home_featured_control").get()?.active_deployment,
+        previous.deployment.id,
+      );
+      verifyStoredManifest(
+        next,
+        db.prepare(deploymentReadSql(next)).get(),
+        db.prepare(manifestReadSql(next)).all(),
+      );
+      const inserted = db
+        .prepare("SELECT COUNT(*) AS n FROM home_featured_pages WHERE deployment_id=?")
+        .get(next.deployment.id)?.n;
+      assert.equal(inserted, i <= MAX_FEATURED_DELTA_DEPTH ? 1 : next.pages.length);
+      db.exec(confirmManifestSql(next, { revision: 0, active: null }, now + 100, "stale"));
+      assert.equal(
+        db.prepare("SELECT active_deployment FROM home_featured_control").get()?.active_deployment,
+        previous.deployment.id,
+      );
+      db.exec(
+        confirmManifestSql(
+          next,
+          { revision: fence++, active: previous.deployment.id },
+          now + 100,
+          `ok-${i}`,
+        ),
+      );
+      db.exec(pruneFeaturedSql);
+      previous = next;
+    }
+    assert.equal(db.prepare(featuredPageDepthSql(`'${previous.deployment.id}'`)).get()?.depth, 0);
+    const withdrawn = structuredClone(previous);
+    withdrawn.deployment.id = "withdrawn";
+    const removed = withdrawn.pages.pop();
+    assert.ok(removed);
+    withdrawn.deployment.expectedCount--;
+    const rows = db.prepare(manifestReadSql(previous)).all();
+    db.exec(stageChangedManifestSql(withdrawn, previous.deployment.id, rows, 0));
+    verifyStoredManifest(
+      withdrawn,
+      db.prepare(deploymentReadSql(withdrawn)).get(),
+      db.prepare(manifestReadSql(withdrawn)).all(),
+    );
+    assert.equal(
+      db
+        .prepare("SELECT COUNT(*) AS n FROM home_featured_pages WHERE deployment_id='withdrawn'")
+        .get()?.n,
+      0,
+    );
+    assert.equal(
+      db
+        .prepare(
+          "SELECT COUNT(*) AS n FROM home_featured_page_removals WHERE deployment_id='withdrawn'",
+        )
+        .get()?.n,
+      1,
+    );
+    const restored = structuredClone(previous);
+    restored.deployment.id = "restored";
+    db.exec(stageManifestSql(withdrawn)); // Cannot turn a staged delta into a full set.
+    verifyStoredManifest(
+      withdrawn,
+      db.prepare(deploymentReadSql(withdrawn)).get(),
+      db.prepare(manifestReadSql(withdrawn)).all(),
+    );
+    db.exec(
+      confirmManifestSql(
+        withdrawn,
+        { revision: fence++, active: previous.deployment.id },
+        now + 100,
+        "withdraw",
+      ),
+    );
+    db.exec(
+      stageChangedManifestSql(
+        restored,
+        withdrawn.deployment.id,
+        db.prepare(manifestReadSql(withdrawn)).all(),
+        1,
+      ),
+    );
+    verifyStoredManifest(
+      restored,
+      db.prepare(deploymentReadSql(restored)).get(),
+      db.prepare(manifestReadSql(restored)).all(),
+    );
+    assert.equal(
+      db
+        .prepare("SELECT COUNT(*) AS n FROM home_featured_pages WHERE deployment_id='restored'")
+        .get()?.n,
+      1,
+    );
+    db.exec(
+      confirmManifestSql(
+        restored,
+        { revision: fence++, active: withdrawn.deployment.id },
+        now + 100,
+        "restore",
+      ),
+    );
+    const alias = structuredClone(restored);
+    alias.deployment.id = "delta-alias";
+    db.exec(stageManifestSql(alias, restored.deployment.id));
+    verifyStoredManifest(
+      alias,
+      db.prepare(deploymentReadSql(alias)).get(),
+      db.prepare(manifestReadSql(alias)).all(),
+    );
+    // A new entry may take over a withdrawn route; removal keys have no username uniqueness conflict.
+    const replacement = structuredClone(previous);
+    replacement.deployment.id = "replacement";
+    const replaced = replacement.pages[0];
+    assert.ok(replaced);
+    replaced.entryId += 1;
+    db.exec(
+      stageChangedManifestSql(
+        replacement,
+        previous.deployment.id,
+        db.prepare(manifestReadSql(previous)).all(),
+        0,
+      ),
+    );
+    verifyStoredManifest(
+      replacement,
+      db.prepare(deploymentReadSql(replacement)).get(),
+      db.prepare(manifestReadSql(replacement)).all(),
+    );
+    // Retained snapshot still has the language page removed from the newer one.
+    verifyStoredManifest(
+      previous,
+      db.prepare(deploymentReadSql(previous)).get(),
+      db.prepare(manifestReadSql(previous)).all(),
+    );
+    assert.throws(() => stageChangedManifestSql(restored, "withdrawn", rows, -1), /depth/);
+  } finally {
+    db.close();
+    await rm(dir, { recursive: true, force: true });
+  }
+});
 test("unchanged proven deployments share pages, fence stale writers and retain sources", async () => {
   const { dir, manifest } = await fixture();
   const db = new DatabaseSync(":memory:");

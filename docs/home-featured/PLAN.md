@@ -1,5 +1,7 @@
 # 首页精选实施计划
 
+2026-12-19 变化增量节点：工作树 C:/Users/123/.codex/worktrees/home-featured-delta/tgbox，分支 codex/home-featured-delta，依赖 #187/c76f0ec。新增/改卡写变化行，撤下写删除标记，不原地改旧快照；16层上限后压实。必要41项/scripts及db类型通过，规模/生产演练留待办；未迁移部署。恢复 [DELTA](DELTA.md)。
+
 当前节点：无变化部署复用不可变详情清单，见 [REUSE](REUSE.md)。工作树 C:/Users/123/.codex/worktrees/home-featured-reuse/tgbox，分支 codex/home-featured-reuse，依赖 #185；必要验证40项及scripts/db类型通过，未迁移/部署。来源保护与新部署证明保留；有变化时仍全量，逐条增量和扩大验证列待办。
 
 当前补充：大HTML证据归档改成手动显式导出、默认关闭，日常发布只保留小manifest/原始回执等，不反复打/传约143MB；需要受控确认时同次真实部署传export_featured_evidence=true。该改动未部署，不改变D1导入策略，不替代尚未完成的自动确认或成本实测。

@@ -1,6 +1,7 @@
 import { FeaturedPayload } from "@tgbox/shared";
 import type { Db } from "./access.ts";
 import type { claimFeaturedGeneration } from "./home-featured.ts";
+import { resolvedFeaturedPagesSql } from "./home-featured-pages.ts";
 
 export type FeaturedLease = NonNullable<Awaited<ReturnType<typeof claimFeaturedGeneration>>>;
 export type FeaturedControl = {
@@ -33,7 +34,8 @@ export async function readFeaturedAuthority(db: Db, now: number, includeCandidat
   const results = await db.$client.batch([
     db.$client.prepare("SELECT * FROM home_featured_control WHERE id=1"),
     db.$client
-      .prepare(`SELECT p.entry_id,p.locale,p.card_json,e.username,e.kind,e.status,e.liveness,
+      .prepare(`WITH featured_effective AS (${resolvedFeaturedPagesSql("(SELECT active_deployment FROM home_featured_control WHERE id=1)")})
+      SELECT p.entry_id,p.locale,p.card_json,e.username,e.kind,e.status,e.liveness,
       substr(e.description,1,200) AS description,e.lang,e.listed_at,s.activity_tier,
       CASE WHEN h.binding_username=e.username COLLATE NOCASE AND h.binding_kind=e.kind
         AND h.public_state='identity_review' THEN 1 ELSE 0 END AS identity_review,
@@ -42,8 +44,7 @@ export async function readFeaturedAuthority(db: Db, now: number, includeCandidat
       COALESCE(s.members,0) AS members
       FROM home_featured_control c JOIN home_featured_deployments d ON c.id=1 AND d.id=c.active_deployment
       AND d.confirmed_at IS NOT NULL AND d.confirmed_at<=?
-      JOIN home_featured_pages p ON p.deployment_id=COALESCE(d.page_source_id,d.id)
-      AND d.expected_count=(SELECT COUNT(*) FROM home_featured_pages WHERE deployment_id=COALESCE(d.page_source_id,d.id))
+      JOIN featured_effective p ON d.expected_count=(SELECT COUNT(*) FROM featured_effective)
       JOIN entries e ON e.id=p.entry_id AND e.username=p.username COLLATE NOCASE AND e.kind=p.kind
       LEFT JOIN entry_stats s ON s.entry_id=e.id LEFT JOIN entry_health h ON h.entry_id=e.id
       WHERE p.card_json IS NOT NULL AND length(CAST(p.card_json AS BLOB))<=2048 ORDER BY p.entry_id,p.locale LIMIT 20001`)

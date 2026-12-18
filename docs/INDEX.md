@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-19 最新变化增量：独立工作树 home-featured-delta/tgbox，codex/home-featured-delta，依赖 #187；恢复 [STATE](home-featured/STATE.md) / [DELTA](home-featured/DELTA.md)。必要验证通过，未迁移部署；16层压实及性能待办见说明。
+
 草稿 [PR #187](https://github.com/forfreek/tgbox/pull/187)，base=codex/home-featured-evidence-cost（#185），实现0ccef94。无变化清单复用节点；必要验证通过，未迁移/部署，开发CI由用户反馈。
 
 无变化部署复用节点：codex/home-featured-reuse，独立工作树 home-featured-reuse/tgbox，依赖 #185；恢复 [STATE](home-featured/STATE.md) / [REUSE](home-featured/REUSE.md)。必要验证通过，未迁移或部署；有变化时逐条增量仍待办。
