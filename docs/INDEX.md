@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-19 Admin可达性实测：home-featured-access-check/tgbox，codex/home-featured-access-check，依赖#190；恢复 [STATE](home-featured/STATE.md) / [ACCESS-CHECK](home-featured/ACCESS-CHECK.md)。真实三语探针通过并已恢复0，精选关闭；确认闭环待开发。
+
 2026-12-19 发布记录草稿 [PR #190](https://github.com/forfreek/tgbox/pull/190)，base=main，实现ce9d228；实际生产迁移/部署已完成，精选保持关闭，HTTP完整正文核验因网络超时待办。
 
 2026-12-19 实际增量上线：工作树home-featured-delta-release/tgbox，分支codex/home-featured-delta-release，main3dde049；恢复 [STATE](home-featured/STATE.md) / [RELEASE-DELTA](home-featured/RELEASE-DELTA.md)。四PR合并/备份/0038—0039/Admin及最终Web部署完成，精选保持关闭。

@@ -1,5 +1,7 @@
 # 首页精选实施计划
 
+2026-12-19 现有Admin云端可达性真实验证通过：三语200/无挑战/HTML和容器canonical均匹配，reachable；探针仅开启4分38秒后恢复0，任务0/其他绑定一致，独立GET及D1控制行保持。当前Admin恢复版本bc0b0f59，未激活清单。独立工作树home-featured-access-check/tgbox，codex/home-featured-access-check，依赖#190/fb6e014；见 [ACCESS-CHECK](ACCESS-CHECK.md)。下一步开发可信候选→严格确认闭环，不能以探针代替证明。
+
 2026-12-19 已授权发布：#184/#185/#187/#188按序合并，main3dde049；主库备份本地恢复验证通过，0038/0039迁移并API读回成功。Admin50353242245及最终Web50353815873实际部署成功，API版本/真实回执一致；精选/任务/探针/仓库确认仍关闭。原活动revision7/generation0保持，无新清单导入。恢复 [RELEASE-DELTA](RELEASE-DELTA.md)，工作树home-featured-delta-release/tgbox，codex/home-featured-delta-release。只核验实际发布，不重跑上游41项；线上HTTP最终补记另列。
 
 2026-12-19 变化增量节点：工作树 C:/Users/123/.codex/worktrees/home-featured-delta/tgbox，分支 codex/home-featured-delta，依赖 #187/c76f0ec。新增/改卡写变化行，撤下写删除标记，不原地改旧快照；16层上限后压实。必要41项/scripts及db类型通过，规模/生产演练留待办；未迁移部署。恢复 [DELTA](DELTA.md)。
