@@ -5,6 +5,7 @@ import { mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { parseArgs } from "node:util";
+import { featuredPageDepthSql } from "../packages/db/src/home-featured-pages.ts";
 import {
   confirmManifestSql,
   deployedVersion,
@@ -15,6 +16,7 @@ import {
   parseManifest,
   probeFeaturedBuild,
   pruneFeaturedSql,
+  stageChangedManifestSql,
   stageManifestSql,
   verifyManifestFiles,
   verifyStoredManifest,
@@ -30,6 +32,7 @@ const { values } = parseArgs({
     "persist-to": { type: "string" },
     "deployment-output": { type: "string" },
     receipt: { type: "string" },
+    "full-snapshot": { type: "boolean", default: false },
   },
 });
 if (!values.manifest || !values.receipt || values.remote === values.local)
@@ -108,16 +111,25 @@ try {
     throw new Error("Invalid deployment control");
   // Read the active immutable set before choosing the write path. Equality ignores
   // build-only HTML hashes, which are still checked locally and proven live twice.
-  let source: string | undefined;
-  if (typeof before.active_deployment === "string") {
+  let stageSql = stageManifestSql(manifest);
+  if (typeof before.active_deployment === "string" && !values["full-snapshot"]) {
     const previous = {
       ...manifest,
       deployment: { ...manifest.deployment, id: before.active_deployment },
     };
     const rows = execute(["--command", manifestReadSql(previous)]);
-    if (matchingPageSet(manifest, rows)) source = before.active_deployment;
+    if (matchingPageSet(manifest, rows))
+      stageSql = stageManifestSql(manifest, before.active_deployment);
+    else {
+      const depth = execute([
+        "--command",
+        featuredPageDepthSql(`'${before.active_deployment.replaceAll("'", "''")}'`),
+      ])[0]?.depth;
+      if (typeof depth !== "number") throw new Error("Missing active page set depth");
+      stageSql = stageChangedManifestSql(manifest, before.active_deployment, rows, depth);
+    }
   }
-  await apply(stageManifestSql(manifest, source));
+  await apply(stageSql);
   const stored = execute(["--command", deploymentReadSql(manifest) + manifestReadSql(manifest)]);
   verifyStoredManifest(manifest, stored[0], stored.slice(1));
   // A delayed uploader must prove the current live build again immediately before the CAS.

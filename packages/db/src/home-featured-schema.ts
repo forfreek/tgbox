@@ -65,8 +65,24 @@ export const homeFeaturedDeployments = sqliteTable(
     createdAt: integer("created_at").notNull(),
     confirmedAt: integer("confirmed_at"),
     pageSourceId: text("page_source_id"),
+    pageParentId: text("page_parent_id"),
   },
   (t) => [check("featured_page_count", sql`${t.expectedCount} BETWEEN 0 AND 20000`)],
+);
+
+export const homeFeaturedPageRemovals = sqliteTable(
+  "home_featured_page_removals",
+  {
+    deploymentId: text("deployment_id")
+      .notNull()
+      .references(() => homeFeaturedDeployments.id, { onDelete: "cascade" }),
+    locale: text().notNull(),
+    entryId: integer("entry_id").notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.deploymentId, t.locale, t.entryId] }),
+    check("featured_removal_locale", sql`${t.locale} IN ('zh','zh-hant','en')`),
+  ],
 );
 
 export const homeFeaturedPages = sqliteTable(

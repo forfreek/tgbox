@@ -1,6 +1,10 @@
 import { createHash } from "node:crypto";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
+import {
+  MAX_FEATURED_DELTA_DEPTH,
+  resolvedFeaturedPagesSql,
+} from "../../packages/db/src/home-featured-pages.ts";
 import { toHant } from "../../packages/hant/src/index.ts";
 import {
   FeaturedCard,
@@ -229,12 +233,53 @@ FROM home_featured_deployments WHERE id=${sql(source)} AND confirmed_at IS NOT N
     `INSERT OR IGNORE INTO home_featured_deployments(id,build_revision,expected_count,created_at) VALUES(${sql(d.id)},${sql(d.buildRevision)},${d.expectedCount},${d.createdAt});`,
     ...m.pages.map(
       (p) =>
-        `INSERT OR IGNORE INTO home_featured_pages(deployment_id,locale,entry_id,username,kind,card_json) SELECT ${sql(d.id)},${sql(p.locale)},${p.entryId},${sql(p.username)},${sql(p.kind)},${sql(JSON.stringify(p.card))} FROM home_featured_deployments WHERE id=${sql(d.id)} AND confirmed_at IS NULL AND build_revision=${sql(d.buildRevision)} AND expected_count=${d.expectedCount} AND created_at=${d.createdAt};`,
+        `INSERT OR IGNORE INTO home_featured_pages(deployment_id,locale,entry_id,username,kind,card_json) SELECT ${sql(d.id)},${sql(p.locale)},${p.entryId},${sql(p.username)},${sql(p.kind)},${sql(JSON.stringify(p.card))} FROM home_featured_deployments WHERE id=${sql(d.id)} AND confirmed_at IS NULL AND page_source_id IS NULL AND page_parent_id IS NULL AND build_revision=${sql(d.buildRevision)} AND expected_count=${d.expectedCount} AND created_at=${d.createdAt};`,
     ),
   ].join("\n");
 }
+/** Changed rows plus explicit removals, staged without mutating the parent. */
+export function stageChangedManifestSql(
+  m: Manifest,
+  source: string,
+  rows: Record<string, unknown>[],
+  depth: number,
+) {
+  if (!Number.isInteger(depth) || depth < 0 || depth > MAX_FEATURED_DELTA_DEPTH)
+    throw new Error("Invalid page set depth");
+  if (depth === MAX_FEATURED_DELTA_DEPTH) return stageManifestSql(m); // Bound future reads.
+  const d = m.deployment;
+  const key = (locale: unknown, id: unknown) => `${locale}:${id}`;
+  const previous = new Map(rows.map((r) => [key(r.locale, r.entry_id), r]));
+  const nextKeys = new Set(m.pages.map((p) => key(p.locale, p.entryId)));
+  const guard = `FROM home_featured_deployments WHERE id=${sql(d.id)} AND confirmed_at IS NULL AND page_source_id IS NULL AND page_parent_id=(SELECT COALESCE(page_source_id,id) FROM home_featured_deployments WHERE id=${sql(source)}) AND build_revision=${sql(d.buildRevision)} AND expected_count=${d.expectedCount} AND created_at=${d.createdAt}`;
+  const statements = [
+    `INSERT OR IGNORE INTO home_featured_deployments(id,build_revision,expected_count,created_at,page_parent_id)
+SELECT ${sql(d.id)},${sql(d.buildRevision)},${d.expectedCount},${d.createdAt},COALESCE(page_source_id,id) FROM home_featured_deployments WHERE id=${sql(source)} AND confirmed_at IS NOT NULL;`,
+  ];
+  for (const p of m.pages) {
+    const old = previous.get(key(p.locale, p.entryId));
+    if (
+      old?.username === p.username &&
+      old.kind === p.kind &&
+      old.card_json === JSON.stringify(p.card)
+    )
+      continue;
+    statements.push(
+      `INSERT OR IGNORE INTO home_featured_pages(deployment_id,locale,entry_id,username,kind,card_json) SELECT ${sql(d.id)},${sql(p.locale)},${p.entryId},${sql(p.username)},${sql(p.kind)},${sql(JSON.stringify(p.card))} ${guard};`,
+    );
+  }
+  for (const old of rows)
+    if (!nextKeys.has(key(old.locale, old.entry_id))) {
+      if (typeof old.locale !== "string" || !Number.isSafeInteger(old.entry_id))
+        throw new Error("Invalid previous page key");
+      statements.push(
+        `INSERT OR IGNORE INTO home_featured_page_removals(deployment_id,locale,entry_id) SELECT ${sql(d.id)},${sql(old.locale)},${old.entry_id} ${guard};`,
+      );
+    }
+  return statements.join("\n");
+}
 export function manifestReadSql(m: Manifest) {
-  return `SELECT locale,entry_id,username,kind,card_json FROM home_featured_pages WHERE deployment_id=(SELECT COALESCE(page_source_id,id) FROM home_featured_deployments WHERE id=${sql(m.deployment.id)}) ORDER BY locale,entry_id;`;
+  return `${resolvedFeaturedPagesSql(sql(m.deployment.id))} ORDER BY locale,entry_id;`;
 }
 export function verifyStoredManifest(
   m: Manifest,
@@ -280,11 +325,11 @@ export function confirmManifestSql(
   const id = sql(m.deployment.id);
   // Marking a staged build confirmed alone does not expose it. The following single CAS fences
   // the previous generator and changes the only active pointer. Partial failure stays hidden.
-  const source = `(SELECT COALESCE(page_source_id,id) FROM home_featured_deployments WHERE id=${id})`;
-  return `UPDATE home_featured_deployments SET confirmed_at=COALESCE(confirmed_at,${now}) WHERE id=${id} AND expected_count=(SELECT COUNT(*) FROM home_featured_pages WHERE deployment_id=${source});
+  const count = `(SELECT COUNT(*) FROM (${resolvedFeaturedPagesSql(id)}))`;
+  return `UPDATE home_featured_deployments SET confirmed_at=COALESCE(confirmed_at,${now}) WHERE id=${id} AND expected_count=${count};
 UPDATE home_featured_control SET active_deployment=${id},cycle_revision=CASE WHEN cycle_revision=revision THEN revision+1 ELSE cycle_revision END,revision=revision+1,mutation_token=${sql(token)},lease_token=NULL,lease_until=NULL,pending_json=NULL,status='saved',error=NULL,updated_at=${now}
 WHERE id=1 AND revision=${expected.revision} AND active_deployment IS ${expected.active === null ? "NULL" : sql(expected.active)} AND active_deployment IS NOT ${id}
-AND EXISTS(SELECT 1 FROM home_featured_deployments WHERE id=${id} AND confirmed_at IS NOT NULL AND expected_count=(SELECT COUNT(*) FROM home_featured_pages WHERE deployment_id=${source}));`;
+AND EXISTS(SELECT 1 FROM home_featured_deployments WHERE id=${id} AND confirmed_at IS NOT NULL AND expected_count=${count});`;
 }
 export function deploymentReadSql(m: Manifest) {
   return `SELECT * FROM home_featured_deployments WHERE id=${sql(m.deployment.id)};`;
@@ -315,4 +360,4 @@ export function deployedVersion(output: string, worker: string, createdAt: numbe
   return r.version_id;
 }
 export const pruneFeaturedSql =
-  "DELETE FROM home_featured_deployments WHERE EXISTS(SELECT 1 FROM home_featured_control WHERE id=1) AND id NOT IN (SELECT page_source_id FROM home_featured_deployments WHERE page_source_id IS NOT NULL) AND id IS NOT (SELECT active_deployment FROM home_featured_control WHERE id=1) AND id NOT IN (SELECT id FROM home_featured_deployments WHERE confirmed_at IS NOT NULL AND id IS NOT (SELECT active_deployment FROM home_featured_control WHERE id=1) ORDER BY confirmed_at DESC,id LIMIT 2)";
+  "DELETE FROM home_featured_deployments WHERE EXISTS(SELECT 1 FROM home_featured_control WHERE id=1) AND id NOT IN (SELECT page_source_id FROM home_featured_deployments WHERE page_source_id IS NOT NULL UNION SELECT page_parent_id FROM home_featured_deployments WHERE page_parent_id IS NOT NULL) AND id IS NOT (SELECT active_deployment FROM home_featured_control WHERE id=1) AND id NOT IN (SELECT id FROM home_featured_deployments WHERE confirmed_at IS NOT NULL AND id IS NOT (SELECT active_deployment FROM home_featured_control WHERE id=1) ORDER BY confirmed_at DESC,id LIMIT 2)";
