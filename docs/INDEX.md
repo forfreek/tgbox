@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-19 草稿 [PR #189](https://github.com/forfreek/tgbox/pull/189)，base=codex/home-featured-delta（#188），实现b174b2e；发布准备完成，所有生产操作尚未执行。
+
 2026-12-19 发布准备恢复：home-featured-release-prep/tgbox，分支codex/home-featured-release-prep，依赖#188；见 [STATE](home-featured/STATE.md) / [RELEASE-PREP](home-featured/RELEASE-PREP.md)。仅只读检查及方案，未执行生产操作。
 
 2026-12-19 草稿 [PR #188](https://github.com/forfreek/tgbox/pull/188)，base=codex/home-featured-reuse（#187），实现c678340。必要41项/类型/格式/76专题链接/diff通过；未迁移部署，CI由用户反馈。
