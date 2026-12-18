@@ -38,3 +38,5 @@ D1/schema/控制行、原始同次成功部署回执、API实际版本和工作�
 全仓回归、生产回退演练、最大层数D1/CPU/存储实测、真实后台登录及三端验收保留待办。新发现的dirty-clean repository_dispatch替换pending push、进而跳过发布的队列风险另列后续修补，本次用明确强制代码发布完成授权目标。
 
 2026-12-19 最终HTTP限制：Node直连超时；curl正常及压缩下载均未完整收齐正文（根首页收到200，Admin现有保护302）。不能声称三语完整HTML/隐藏标记/真实认证验收通过；发布步骤与版本/schema核验已完成，精选继续关闭，完整HTTP核验保留下一节点。
+
+2026-12-19 补充HTTP完整复核通过：curl使用IPv4/HTTP1.1/压缩后三语GET均完整结束且退出0，HTTP200、HTML、无cf-mitigated，canonical均正确；唯一精选section隐藏，build均为featured-0cde355e-0c3c-48d8-821a-522018adedbc，与最终同次manifest一致。Admin302为现有登录保护，未绕过且不代表登录后验收。先前超时记录保留为历史，本项完整三语正文限制现已解除。HOME_FEATURED_CONFIRM_PROBE_ENABLED/JOBS均读回0；短时探针授权已询问，未收到前不修改生产。
