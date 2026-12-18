@@ -1,5 +1,7 @@
 # 项目资料索引
 
+无变化部署复用节点：codex/home-featured-reuse，独立工作树 home-featured-reuse/tgbox，依赖 #185；恢复 [STATE](home-featured/STATE.md) / [REUSE](home-featured/REUSE.md)。必要验证通过，未迁移或部署；有变化时逐条增量仍待办。
+
 草稿[PR #185](https://github.com/forfreek/tgbox/pull/185)，base=codex/home-featured-confirm-release（#184），实现e32910c；2026-12-11核验。尚未部署，CI由用户反馈。
 
 成本节点进一步将大HTML证据归档设为手动显式导出、默认关闭；正常发布只保留manifest/小回执，显式导出再按必要文件减包。未部署，D1策略/证明门槛未改；恢复COST/STATE。

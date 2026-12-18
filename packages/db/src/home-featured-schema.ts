@@ -64,6 +64,7 @@ export const homeFeaturedDeployments = sqliteTable(
     expectedCount: integer("expected_count").notNull(),
     createdAt: integer("created_at").notNull(),
     confirmedAt: integer("confirmed_at"),
+    pageSourceId: text("page_source_id"),
   },
   (t) => [check("featured_page_count", sql`${t.expectedCount} BETWEEN 0 AND 20000`)],
 );

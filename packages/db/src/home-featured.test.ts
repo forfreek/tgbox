@@ -178,7 +178,9 @@ test("concurrent config updates have exactly one winner", async () => {
   expect(results.sort()).toEqual(["conflict", "saved"]);
 });
 test("deployment pages retain historical identities, reject duplicate routes and cascade by deployment", async () => {
-  await env.DB.prepare("INSERT INTO home_featured_deployments VALUES('build-a','abc',3,?,NULL)")
+  await env.DB.prepare(
+    "INSERT INTO home_featured_deployments(id,build_revision,expected_count,created_at,confirmed_at) VALUES('build-a','abc',3,?,NULL)",
+  )
     .bind(now)
     .run();
   await env.DB.prepare(
