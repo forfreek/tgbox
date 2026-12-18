@@ -1,5 +1,7 @@
 # 首页精选项目记忆
 
+2026-12-19 草稿 [PR #188](https://github.com/forfreek/tgbox/pull/188)，base=codex/home-featured-reuse（#187），实现c678340。必要41项/类型/格式/76专题链接/diff通过；未迁移部署，CI由用户反馈。
+
 2026-12-19 变化增量节点：工作树 C:/Users/123/.codex/worktrees/home-featured-delta/tgbox，分支 codex/home-featured-delta，依赖 #187/c76f0ec。新增/改卡写变化行，撤下写删除标记，不原地改旧快照；16层上限后压实。必要41项/scripts及db类型通过，规模/生产演练留待办；未迁移部署。恢复 [DELTA](DELTA.md)。
 
 草稿 [PR #187](https://github.com/forfreek/tgbox/pull/187)，base=codex/home-featured-evidence-cost（#185），实现0ccef94。无变化清单复用节点；必要验证通过，未迁移/部署，开发CI由用户反馈。
