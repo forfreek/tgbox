@@ -1,5 +1,7 @@
 # 首页精选实施计划
 
+2026-12-19 发布准备节点：独立工作树 home-featured-release-prep/tgbox，codex/home-featured-release-prep，依赖 #188/59c7504。只读核实生产0037/开关0；main合并检查无冲突，Admin手动发布。命令/先后顺序/停止与回退条件见 [RELEASE-PREP](RELEASE-PREP.md)。未合并、迁移、部署或改开关，不重跑上游测试。
+
 2026-12-19 变化增量节点：工作树 C:/Users/123/.codex/worktrees/home-featured-delta/tgbox，分支 codex/home-featured-delta，依赖 #187/c76f0ec。新增/改卡写变化行，撤下写删除标记，不原地改旧快照；16层上限后压实。必要41项/scripts及db类型通过，规模/生产演练留待办；未迁移部署。恢复 [DELTA](DELTA.md)。
 
 当前节点：无变化部署复用不可变详情清单，见 [REUSE](REUSE.md)。工作树 C:/Users/123/.codex/worktrees/home-featured-reuse/tgbox，分支 codex/home-featured-reuse，依赖 #185；必要验证40项及scripts/db类型通过，未迁移/部署。来源保护与新部署证明保留；有变化时仍全量，逐条增量和扩大验证列待办。

@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-19 发布准备恢复：home-featured-release-prep/tgbox，分支codex/home-featured-release-prep，依赖#188；见 [STATE](home-featured/STATE.md) / [RELEASE-PREP](home-featured/RELEASE-PREP.md)。仅只读检查及方案，未执行生产操作。
+
 2026-12-19 草稿 [PR #188](https://github.com/forfreek/tgbox/pull/188)，base=codex/home-featured-reuse（#187），实现c678340。必要41项/类型/格式/76专题链接/diff通过；未迁移部署，CI由用户反馈。
 
 2026-12-19 最新变化增量：独立工作树 home-featured-delta/tgbox，codex/home-featured-delta，依赖 #187；恢复 [STATE](home-featured/STATE.md) / [DELTA](home-featured/DELTA.md)。必要验证通过，未迁移部署；16层压实及性能待办见说明。
