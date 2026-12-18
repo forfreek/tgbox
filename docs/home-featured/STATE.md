@@ -1,5 +1,7 @@
 # 首页精选状态
 
+2026-12-19 已授权发布：#184/#185/#187/#188按序合并，main3dde049；主库备份本地恢复验证通过，0038/0039迁移并API读回成功。Admin50353242245及最终Web50353815873实际部署成功，API版本/真实回执一致；精选/任务/探针/仓库确认仍关闭。原活动revision7/generation0保持，无新清单导入。恢复 [RELEASE-DELTA](RELEASE-DELTA.md)，工作树home-featured-delta-release/tgbox，codex/home-featured-delta-release。只核验实际发布，不重跑上游41项；线上HTTP最终补记另列。
+
 2026-12-19 草稿 [PR #188](https://github.com/forfreek/tgbox/pull/188)，base=codex/home-featured-reuse（#187），实现c678340。必要41项/类型/格式/76专题链接/diff通过；未迁移部署，CI由用户反馈。
 
 2026-12-19 变化增量节点：工作树 C:/Users/123/.codex/worktrees/home-featured-delta/tgbox，分支 codex/home-featured-delta，依赖 #187/c76f0ec。新增/改卡写变化行，撤下写删除标记，不原地改旧快照；16层上限后压实。必要41项/scripts及db类型通过，规模/生产演练留待办；未迁移部署。恢复 [DELTA](DELTA.md)。
@@ -185,3 +187,5 @@
 - 后续：节点 2 契约/迁移/本地数据测试，再按 PLAN 顺序；代码节点必须各建独立草稿 PR，不能往本节点塞后续实现。
 - 待证明门槛：Adapter 实际生成入口及路由、D1 一致快照和旧写过期边界、部署回执与回滚同步、真实触摸、实际性能及费用。
 - 生产：未迁移、写 KV、修改配置、合并或部署；AI 配额与现有业务开关均未变更。
+
+2026-12-19 最终HTTP限制：Node直连超时；curl正常及压缩下载均未完整收齐正文（根首页收到200，Admin现有保护302）。不能声称三语完整HTML/隐藏标记/真实认证验收通过；发布步骤与版本/schema核验已完成，精选继续关闭，完整HTTP核验保留下一节点。

@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-19 实际增量上线：工作树home-featured-delta-release/tgbox，分支codex/home-featured-delta-release，main3dde049；恢复 [STATE](home-featured/STATE.md) / [RELEASE-DELTA](home-featured/RELEASE-DELTA.md)。四PR合并/备份/0038—0039/Admin及最终Web部署完成，精选保持关闭。
+
 2026-12-19 草稿 [PR #188](https://github.com/forfreek/tgbox/pull/188)，base=codex/home-featured-reuse（#187），实现c678340。必要41项/类型/格式/76专题链接/diff通过；未迁移部署，CI由用户反馈。
 
 2026-12-19 最新变化增量：独立工作树 home-featured-delta/tgbox，codex/home-featured-delta，依赖 #187；恢复 [STATE](home-featured/STATE.md) / [DELTA](home-featured/DELTA.md)。必要验证通过，未迁移部署；16层压实及性能待办见说明。
