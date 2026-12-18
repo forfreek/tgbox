@@ -1,5 +1,7 @@
 # 首页精选项目记忆
 
+2026-12-19 发布记录草稿 [PR #190](https://github.com/forfreek/tgbox/pull/190)，base=main，实现ce9d228；实际生产迁移/部署已完成，精选保持关闭，HTTP完整正文核验因网络超时待办。
+
 2026-12-19 已授权发布：#184/#185/#187/#188按序合并，main3dde049；主库备份本地恢复验证通过，0038/0039迁移并API读回成功。Admin50353242245及最终Web50353815873实际部署成功，API版本/真实回执一致；精选/任务/探针/仓库确认仍关闭。原活动revision7/generation0保持，无新清单导入。恢复 [RELEASE-DELTA](RELEASE-DELTA.md)，工作树home-featured-delta-release/tgbox，codex/home-featured-delta-release。只核验实际发布，不重跑上游41项；线上HTTP最终补记另列。
 
 2026-12-19 草稿 [PR #188](https://github.com/forfreek/tgbox/pull/188)，base=codex/home-featured-reuse（#187），实现c678340。必要41项/类型/格式/76专题链接/diff通过；未迁移部署，CI由用户反馈。
