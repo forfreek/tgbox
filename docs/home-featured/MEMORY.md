@@ -1,5 +1,15 @@
 # 首页精选项目记忆
 
+## 2026-12-11 正式修补确认与长期架构澄清
+
+- Admin只读诊断实现7d284ae，草稿[PR #184](https://github.com/forfreek/tgbox/pull/184)，base=main；属于验证既有Cloudflare位置的开发交付，不是发布确认自动化已完成。180项本地/构建通过，未生产部署探针。
+
+- 恢复原独立工作树home-featured-controlled-confirm/tgbox的新分支codex/home-featured-confirm-release，main94a6347；先读STATE/[CONFIRM-RELEASE](CONFIRM-RELEASE.md)。#183合并发布48718335870，正式CLI确认6408/三语各2136，revision7；D1/回执/Web/三语首页一致，模块仍关闭。
+- 用户问“模块需要常驻环境？”不是同意安装组件或选择服务器。精选计算/展示仍在既有Cloudflare链路；本机承接确认只是过渡方案，不能默认用户接受常驻电脑或新服务器。当前runner0，未安装任何任务/后台程序。
+- 下一步优先评估现有Admin Worker/Cron：先真实测三语公开首页fetch，不能从普通WAF同zone规则推断Bot Fight可达。可行后再设计CI非活动暂存→Admin严格证明/CAS的可信链路及成本/并发门槛；未验证前不声称自动化可行，也不关防护/增资源。
+- 新增既有Admin只读网络诊断（独立变量默认0、现有五分钟Cron），不访问D1/KV绑定、不激活或发布；公共HTTP仍可能产生Web KV读取。只诊断网络正常不能当可信部署证明，云端尚未实测。Admin180项/受影响12复验、类型/构建/默认配置通过；归档仍163MB、持续确认未完成。
+- 变更格式/67链接/diff通过，Wrangler生成类型并确认探针0/推荐0、原两个Cron与单KV；无语义路由树行尾不提交，不把模拟测试当Bot Fight云端豁免证据。
+
 ## 2026-12-11 受控确认真实成功
 
 - 本机修补46d3202，草稿[PR #183](https://github.com/forfreek/tgbox/pull/183)，base=main。受控远端成功是真实生产操作，脚本修补本身仍在PR未合并，不能把两者混为部署状态。63专题链接/diff通过。
