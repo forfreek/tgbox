@@ -53,10 +53,9 @@ beforeEach(async () => {
     env.DB.prepare(
       "INSERT INTO home_featured_control(id,config_json,active_deployment) VALUES(1,?,'test-build')",
     ).bind(JSON.stringify(config)),
-    env.DB.prepare("INSERT INTO home_featured_deployments VALUES('test-build','abc',36,?,?)").bind(
-      start - 1,
-      start - 1,
-    ),
+    env.DB.prepare(
+      "INSERT INTO home_featured_deployments(id,build_revision,expected_count,created_at,confirmed_at) VALUES('test-build','abc',36,?,?)",
+    ).bind(start - 1, start - 1),
   ]);
   for (let i = 0; i < 12; i++) {
     const username = `entry_${i}`;
@@ -80,6 +79,22 @@ beforeEach(async () => {
         .run();
     }
   }
+});
+
+test("shared page set publishes the newly proven build and still checks current entry authority", async () => {
+  await env.DB.prepare(
+    "INSERT INTO home_featured_deployments(id,build_revision,expected_count,created_at,confirmed_at,page_source_id) VALUES('new-build','def',36,?,?, 'test-build')",
+  )
+    .bind(start, start)
+    .run();
+  await env.DB.prepare("UPDATE home_featured_control SET active_deployment='new-build'").run();
+  expect((await readFeaturedAuthority(db, clock)).pages).toHaveLength(36);
+  expect(await refreshFeaturedPublication(runtime(), "cron")).toMatchObject({
+    status: "kv_written",
+  });
+  expect(latest().deploymentId).toBe("new-build");
+  await env.DB.prepare("UPDATE entries SET username='changed_identity' WHERE id=9000").run();
+  expect((await readFeaturedAuthority(db, clock)).pages).toHaveLength(33);
 });
 
 test("publishes one bounded three-language bundle and distinguishes KV write from propagation", async () => {

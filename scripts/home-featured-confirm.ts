@@ -11,6 +11,7 @@ import {
   deploymentReadSql,
   digest,
   manifestReadSql,
+  matchingPageSet,
   parseManifest,
   probeFeaturedBuild,
   pruneFeaturedSql,
@@ -105,7 +106,18 @@ try {
     (before.active_deployment !== null && typeof before.active_deployment !== "string")
   )
     throw new Error("Invalid deployment control");
-  await apply(stageManifestSql(manifest));
+  // Read the active immutable set before choosing the write path. Equality ignores
+  // build-only HTML hashes, which are still checked locally and proven live twice.
+  let source: string | undefined;
+  if (typeof before.active_deployment === "string") {
+    const previous = {
+      ...manifest,
+      deployment: { ...manifest.deployment, id: before.active_deployment },
+    };
+    const rows = execute(["--command", manifestReadSql(previous)]);
+    if (matchingPageSet(manifest, rows)) source = before.active_deployment;
+  }
+  await apply(stageManifestSql(manifest, source));
   const stored = execute(["--command", deploymentReadSql(manifest) + manifestReadSql(manifest)]);
   verifyStoredManifest(manifest, stored[0], stored.slice(1));
   // A delayed uploader must prove the current live build again immediately before the CAS.

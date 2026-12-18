@@ -202,8 +202,29 @@ export async function verifyManifestFiles(m: Manifest, client: string) {
   }
 }
 const sql = (value: string) => `'${value.replaceAll("'", "''")}'`;
-export function stageManifestSql(m: Manifest) {
+/** Only exact card/identity/locale equality permits sharing an immutable page set. */
+export function matchingPageSet(m: Manifest, rows: Record<string, unknown>[]) {
+  try {
+    verifyStoredManifest(
+      m,
+      {
+        build_revision: m.deployment.buildRevision,
+        expected_count: m.deployment.expectedCount,
+        created_at: m.deployment.createdAt,
+      },
+      rows,
+    );
+    return true;
+  } catch {
+    return false;
+  }
+}
+export function stageManifestSql(m: Manifest, source?: string) {
   const d = m.deployment;
+  if (source)
+    return `INSERT OR IGNORE INTO home_featured_deployments(id,build_revision,expected_count,created_at,page_source_id)
+SELECT ${sql(d.id)},${sql(d.buildRevision)},${d.expectedCount},${d.createdAt},COALESCE(page_source_id,id)
+FROM home_featured_deployments WHERE id=${sql(source)} AND confirmed_at IS NOT NULL AND expected_count=${d.expectedCount};`;
   return [
     `INSERT OR IGNORE INTO home_featured_deployments(id,build_revision,expected_count,created_at) VALUES(${sql(d.id)},${sql(d.buildRevision)},${d.expectedCount},${d.createdAt});`,
     ...m.pages.map(
@@ -213,7 +234,7 @@ export function stageManifestSql(m: Manifest) {
   ].join("\n");
 }
 export function manifestReadSql(m: Manifest) {
-  return `SELECT locale,entry_id,username,kind,card_json FROM home_featured_pages WHERE deployment_id=${sql(m.deployment.id)} ORDER BY locale,entry_id;`;
+  return `SELECT locale,entry_id,username,kind,card_json FROM home_featured_pages WHERE deployment_id=(SELECT COALESCE(page_source_id,id) FROM home_featured_deployments WHERE id=${sql(m.deployment.id)}) ORDER BY locale,entry_id;`;
 }
 export function verifyStoredManifest(
   m: Manifest,
@@ -259,10 +280,11 @@ export function confirmManifestSql(
   const id = sql(m.deployment.id);
   // Marking a staged build confirmed alone does not expose it. The following single CAS fences
   // the previous generator and changes the only active pointer. Partial failure stays hidden.
-  return `UPDATE home_featured_deployments SET confirmed_at=COALESCE(confirmed_at,${now}) WHERE id=${id} AND expected_count=(SELECT COUNT(*) FROM home_featured_pages WHERE deployment_id=${id});
+  const source = `(SELECT COALESCE(page_source_id,id) FROM home_featured_deployments WHERE id=${id})`;
+  return `UPDATE home_featured_deployments SET confirmed_at=COALESCE(confirmed_at,${now}) WHERE id=${id} AND expected_count=(SELECT COUNT(*) FROM home_featured_pages WHERE deployment_id=${source});
 UPDATE home_featured_control SET active_deployment=${id},cycle_revision=CASE WHEN cycle_revision=revision THEN revision+1 ELSE cycle_revision END,revision=revision+1,mutation_token=${sql(token)},lease_token=NULL,lease_until=NULL,pending_json=NULL,status='saved',error=NULL,updated_at=${now}
 WHERE id=1 AND revision=${expected.revision} AND active_deployment IS ${expected.active === null ? "NULL" : sql(expected.active)} AND active_deployment IS NOT ${id}
-AND EXISTS(SELECT 1 FROM home_featured_deployments WHERE id=${id} AND confirmed_at IS NOT NULL AND expected_count=(SELECT COUNT(*) FROM home_featured_pages WHERE deployment_id=${id}));`;
+AND EXISTS(SELECT 1 FROM home_featured_deployments WHERE id=${id} AND confirmed_at IS NOT NULL AND expected_count=(SELECT COUNT(*) FROM home_featured_pages WHERE deployment_id=${source}));`;
 }
 export function deploymentReadSql(m: Manifest) {
   return `SELECT * FROM home_featured_deployments WHERE id=${sql(m.deployment.id)};`;
@@ -293,4 +315,4 @@ export function deployedVersion(output: string, worker: string, createdAt: numbe
   return r.version_id;
 }
 export const pruneFeaturedSql =
-  "DELETE FROM home_featured_deployments WHERE EXISTS(SELECT 1 FROM home_featured_control WHERE id=1) AND id IS NOT (SELECT active_deployment FROM home_featured_control WHERE id=1) AND id NOT IN (SELECT id FROM home_featured_deployments WHERE confirmed_at IS NOT NULL AND id IS NOT (SELECT active_deployment FROM home_featured_control WHERE id=1) ORDER BY confirmed_at DESC,id LIMIT 2)";
+  "DELETE FROM home_featured_deployments WHERE EXISTS(SELECT 1 FROM home_featured_control WHERE id=1) AND id NOT IN (SELECT page_source_id FROM home_featured_deployments WHERE page_source_id IS NOT NULL) AND id IS NOT (SELECT active_deployment FROM home_featured_control WHERE id=1) AND id NOT IN (SELECT id FROM home_featured_deployments WHERE confirmed_at IS NOT NULL AND id IS NOT (SELECT active_deployment FROM home_featured_control WHERE id=1) ORDER BY confirmed_at DESC,id LIMIT 2)";

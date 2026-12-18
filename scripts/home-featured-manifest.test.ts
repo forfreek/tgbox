@@ -18,6 +18,7 @@ import {
   featuredHomes,
   manifestEvidenceFiles,
   manifestReadSql,
+  matchingPageSet,
   parseManifest,
   probeFeaturedBuild,
   pruneFeaturedSql,
@@ -28,6 +29,73 @@ import {
 
 const now = 1_800_000_000_000;
 const revision = "a".repeat(40);
+test("unchanged proven deployments share pages, fence stale writers and retain sources", async () => {
+  const { dir, manifest } = await fixture();
+  const db = new DatabaseSync(":memory:");
+  try {
+    const migrations = path.resolve(import.meta.dirname, "../packages/db/migrations");
+    for (const file of readdirSync(migrations)
+      .filter((f) => f.endsWith(".sql"))
+      .sort())
+      db.exec(readFileSync(path.join(migrations, file), "utf8"));
+    db.exec("PRAGMA foreign_keys=ON");
+    db.exec(stageManifestSql(manifest));
+    db.exec(confirmManifestSql(manifest, { revision: 0, active: null }, now + 1, "first"));
+    db.exec(
+      "CREATE TABLE page_writes(n INTEGER); INSERT INTO page_writes VALUES(0); CREATE TRIGGER count_pages AFTER INSERT ON home_featured_pages BEGIN UPDATE page_writes SET n=n+1; END",
+    );
+    let active = manifest.deployment.id;
+    for (let i = 1; i <= 5; i++) {
+      const next = structuredClone(manifest);
+      next.deployment.id = `reuse-${i}`;
+      next.deployment.createdAt += i;
+      const previous = { ...manifest, deployment: { ...manifest.deployment, id: active } };
+      const rows = db.prepare(manifestReadSql(previous)).all();
+      const firstRow = rows[0];
+      assert.ok(firstRow);
+      assert.equal(matchingPageSet(next, rows), true);
+      for (const changed of [
+        rows.slice(1),
+        [...rows, firstRow],
+        rows.map((r, j) => (j ? r : { ...r, card_json: "{}" })),
+        rows.map((r, j) => (j ? r : { ...r, locale: "en" })),
+      ])
+        assert.equal(matchingPageSet(next, changed), false);
+      db.exec(stageManifestSql(next, active));
+      verifyStoredManifest(
+        next,
+        db.prepare(deploymentReadSql(next)).get(),
+        db.prepare(manifestReadSql(next)).all(),
+      );
+      db.exec(confirmManifestSql(next, { revision: 0, active: null }, now + 20, "stale"));
+      assert.equal(
+        db.prepare("SELECT active_deployment FROM home_featured_control").get()?.active_deployment,
+        active,
+      );
+      db.exec(confirmManifestSql(next, { revision: i, active }, now + 20, `proof-${i}`));
+      active = next.deployment.id;
+      db.exec(pruneFeaturedSql);
+      assert.equal(
+        db.prepare("SELECT page_source_id FROM home_featured_deployments WHERE id=?").get(active)
+          ?.page_source_id,
+        manifest.deployment.id,
+      );
+      assert.equal(
+        db.prepare("SELECT COUNT(*) AS n FROM home_featured_pages").get()?.n,
+        manifest.pages.length,
+      );
+    }
+    assert.equal(db.prepare("SELECT n FROM page_writes").get()?.n, 0);
+    // A changed/withdrawn language page cannot reuse the old set.
+    const withdrawn = structuredClone(manifest);
+    withdrawn.pages.pop();
+    withdrawn.deployment.expectedCount--;
+    assert.equal(matchingPageSet(withdrawn, db.prepare(manifestReadSql(manifest)).all()), false);
+  } finally {
+    db.close();
+    await rm(dir, { recursive: true, force: true });
+  }
+});
 async function fixture(siteOrigin = "https://site.example") {
   const dir = await mkdtemp(path.join(tmpdir(), "tgbox-featured-manifest-"));
   const data = structuredClone(devSiteData);

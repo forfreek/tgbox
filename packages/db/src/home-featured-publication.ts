@@ -40,9 +40,10 @@ export async function readFeaturedAuthority(db: Db, now: number, includeCandidat
       CASE WHEN e.is_promoted=1 OR EXISTS(SELECT 1 FROM promotions pr
         WHERE pr.entry_username=e.username COLLATE NOCASE AND pr.starts_at<=? AND pr.ends_at>?) THEN 1 ELSE 0 END AS promoted,
       COALESCE(s.members,0) AS members
-      FROM home_featured_pages p JOIN home_featured_control c ON c.id=1 AND c.active_deployment=p.deployment_id
-      JOIN home_featured_deployments d ON d.id=p.deployment_id AND d.confirmed_at IS NOT NULL AND d.confirmed_at<=?
-      AND d.expected_count=(SELECT COUNT(*) FROM home_featured_pages WHERE deployment_id=d.id)
+      FROM home_featured_control c JOIN home_featured_deployments d ON c.id=1 AND d.id=c.active_deployment
+      AND d.confirmed_at IS NOT NULL AND d.confirmed_at<=?
+      JOIN home_featured_pages p ON p.deployment_id=COALESCE(d.page_source_id,d.id)
+      AND d.expected_count=(SELECT COUNT(*) FROM home_featured_pages WHERE deployment_id=COALESCE(d.page_source_id,d.id))
       JOIN entries e ON e.id=p.entry_id AND e.username=p.username COLLATE NOCASE AND e.kind=p.kind
       LEFT JOIN entry_stats s ON s.entry_id=e.id LEFT JOIN entry_health h ON h.entry_id=e.id
       WHERE p.card_json IS NOT NULL AND length(CAST(p.card_json AS BLOB))<=2048 ORDER BY p.entry_id,p.locale LIMIT 20001`)
