@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-19 TGsearch 收录、内容质量与 AdSense 新方案见[状态](search-quality/STATE.md)、[计划](search-quality/PLAN.md)、[记忆](search-quality/MEMORY.md)。当前仅规划，旧 Google 核心地图记录保留为历史。实施前重新核验。
+
 2026-12-19 用户授权合并收尾：#200（90f8b97）、#201（72fe3ae）、#202（9d70b5d）已依次普通合并main，#203已改base=main，作为最后配置及实机记录节点提交合并。10:40 UTC线上独立读回：enabled/published均1，JOBS1/CONFIRM1/诊断0；Cron已刷新generation18，新活动构建6f56cb6d，安全期限有效。iPhone12/iOS26/Chrome三语用户自测无问题已记录。继续公开测试，不自动关闭；最终合并提交及CI/发布状态以GitHub实时记录为准。本次不重复整套测试、不修改生产数据。
 
 
