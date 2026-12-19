@@ -42,6 +42,58 @@ mkdirSync(path.join(webRoot, "node_modules/.cache"), { recursive: true });
 const outDir = mkdtempSync(path.join(webRoot, "node_modules/.cache/build-test-"));
 const client = path.join(outDir, "client");
 
+// Audit the actual fixture build without requests to production.
+describe("index baseline inventory", () => {
+  test("writes local evidence and compares the current Google/full URL sets", () => {
+    const reportPath = process.env.INDEX_BASELINE_OUTPUT ?? path.join(work, "index-baseline.json");
+    execFileSync(
+      process.platform === "win32" ? "py" : "python3",
+      [
+        path.resolve(webRoot, "../../scripts/index-baseline.py"),
+        "--client",
+        client,
+        "--origin",
+        siteUrl,
+        "--output",
+        reportPath,
+      ],
+      { stdio: "pipe" },
+    );
+    const report = JSON.parse(readFileSync(reportPath, "utf8"));
+    expect(report.googleUrls.length).toBeGreaterThan(0);
+    expect(report.googleUrls.every((url: string) => report.fullUrls.includes(url))).toBe(true);
+    expect(report.googleUrls.some((url: string) => url.includes("/detail/"))).toBe(false);
+    expect(
+      report.pages.find((page: { url: string }) => page.url === siteUrl + "/").httpStatus,
+    ).toBeNull();
+    // S2 removes the unavailable English tutorial alternate. Other issues remain visible.
+    expect(
+      report.issues.filter((issue: { code: string }) =>
+        [
+          "invalid-xml",
+          "missing-artifact",
+          "google-noindex",
+          "google-canonical",
+          "google-robots-blocked",
+        ].includes(issue.code),
+      ),
+    ).toEqual([]);
+    expect(
+      report.issues.filter(
+        (issue: { code: string; detail: string; url: string }) =>
+          !["sitemap-alternate-unavailable", "html-alternate-unavailable"].includes(issue.code) ||
+          ![
+            "/help/telegram-chinese-language-pack/",
+            "/zh-hant/help/telegram-chinese-language-pack/",
+          ]
+            .map((route) => siteUrl + route)
+            .includes(issue.url) ||
+          !issue.detail.endsWith(siteUrl + "/en/help/telegram-chinese-language-pack/"),
+      ),
+    ).toEqual([]);
+  }, 120_000);
+});
+
 // 61 approved channels in one category → two listing pages (60 per page).
 const gameChannels: FixtureEntry[] = Array.from({ length: 61 }, (_, index) => ({
   username: `gamechan${String(index).padStart(2, "0")}`,
