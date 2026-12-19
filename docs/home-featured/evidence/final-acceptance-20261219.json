@@ -1,0 +1,186 @@
+{
+  "date": "2026-12-19",
+  "build": "featured-f6d3529b-5b5e-4f62-a7cf-0fb28fbb31c1",
+  "webVersion": "4d100f93-2ed5-4897-8147-fce15c8a2de1",
+  "target": {
+    "entryId": 2207,
+    "username": "qumao",
+    "locale": "zh"
+  },
+  "baseline": [
+    {
+      "locale": "zh",
+      "start": 1797673971454,
+      "end": 1797673973906,
+      "status": 200,
+      "build": "featured-f6d3529b-5b5e-4f62-a7cf-0fb28fbb31c1",
+      "hidden": false,
+      "cards": 30,
+      "targetPresent": true,
+      "generation": 7,
+      "validUntil": 1797674714545,
+      "colo": "SJC"
+    },
+    {
+      "locale": "zh-hant",
+      "start": 1797673974252,
+      "end": 1797673976087,
+      "status": 200,
+      "build": "featured-f6d3529b-5b5e-4f62-a7cf-0fb28fbb31c1",
+      "hidden": false,
+      "cards": 30,
+      "targetPresent": false,
+      "generation": 7,
+      "validUntil": 1797674714545,
+      "colo": "SJC"
+    },
+    {
+      "locale": "en",
+      "start": 1797673976518,
+      "end": 1797673978283,
+      "status": 200,
+      "build": "featured-f6d3529b-5b5e-4f62-a7cf-0fb28fbb31c1",
+      "hidden": false,
+      "cards": 30,
+      "targetPresent": false,
+      "generation": 7,
+      "validUntil": 1797674714545,
+      "colo": "SJC"
+    }
+  ],
+  "excluded": [
+    {
+      "locale": "zh",
+      "start": 1797674266267,
+      "end": 1797674268295,
+      "status": 200,
+      "build": "featured-f6d3529b-5b5e-4f62-a7cf-0fb28fbb31c1",
+      "hidden": false,
+      "cards": 30,
+      "targetPresent": false,
+      "generation": 9,
+      "validUntil": 1797675141964,
+      "colo": "SJC"
+    },
+    {
+      "locale": "zh-hant",
+      "start": 1797674268660,
+      "end": 1797674270787,
+      "status": 200,
+      "build": "featured-f6d3529b-5b5e-4f62-a7cf-0fb28fbb31c1",
+      "hidden": false,
+      "cards": 30,
+      "targetPresent": false,
+      "generation": 9,
+      "validUntil": 1797675141964,
+      "colo": "SJC"
+    },
+    {
+      "locale": "en",
+      "start": 1797674271172,
+      "end": 1797674272786,
+      "status": 200,
+      "build": "featured-f6d3529b-5b5e-4f62-a7cf-0fb28fbb31c1",
+      "hidden": false,
+      "cards": 30,
+      "targetPresent": false,
+      "generation": 9,
+      "validUntil": 1797675141964,
+      "colo": "SJC"
+    }
+  ],
+  "published": {
+    "revision": 19,
+    "generation": 9,
+    "kvWrittenAt": 1797674243431,
+    "authorityCheckedAt": 1797674241964,
+    "validUntil": 1797675141964
+  },
+  "firstObservedUpperBoundMs": 24864,
+  "scope": "Single SJC edge, complete server HTML, not global propagation or interaction/performance measurement",
+  "mobile": {
+    "status": "pending-user-report"
+  },
+  "cleanup": {
+    "status": "verified",
+    "revision": 21,
+    "generation": 11,
+    "kvWrittenAt": 1797674671532,
+    "enabled": false,
+    "publishedEnabled": false,
+    "rulesRestored": true,
+    "originalManualRules": 5,
+    "otherBindingsUnchanged": true,
+    "checkedAt": 1797674731272,
+    "flags": [
+      {
+        "name": "HOME_FEATURED_CONFIRM_ENABLED",
+        "text": "1",
+        "type": "plain_text"
+      },
+      {
+        "name": "HOME_FEATURED_CONFIRM_PROBE_ENABLED",
+        "text": "0",
+        "type": "plain_text"
+      },
+      {
+        "name": "HOME_FEATURED_JOBS_ENABLED",
+        "text": "0",
+        "type": "plain_text"
+      }
+    ],
+    "admin": [
+      {
+        "version_id": "e7c52d21-a83a-4859-9127-6960720da9cc",
+        "percentage": 100
+      }
+    ],
+    "web": [
+      {
+        "version_id": "4d100f93-2ed5-4897-8147-fce15c8a2de1",
+        "percentage": 100
+      }
+    ]
+  },
+  "closed": [
+    {
+      "locale": "zh",
+      "start": 1797674722414,
+      "end": 1797674724689,
+      "status": 200,
+      "build": "featured-f6d3529b-5b5e-4f62-a7cf-0fb28fbb31c1",
+      "hidden": true,
+      "cards": 0,
+      "targetPresent": false,
+      "generation": 0,
+      "validUntil": 0,
+      "colo": "SJC"
+    },
+    {
+      "locale": "zh-hant",
+      "start": 1797674725049,
+      "end": 1797674727256,
+      "status": 200,
+      "build": "featured-f6d3529b-5b5e-4f62-a7cf-0fb28fbb31c1",
+      "hidden": true,
+      "cards": 0,
+      "targetPresent": false,
+      "generation": 0,
+      "validUntil": 0,
+      "colo": "SJC"
+    },
+    {
+      "locale": "en",
+      "start": 1797674727629,
+      "end": 1797674729095,
+      "status": 200,
+      "build": "featured-f6d3529b-5b5e-4f62-a7cf-0fb28fbb31c1",
+      "hidden": true,
+      "cards": 0,
+      "targetPresent": false,
+      "generation": 0,
+      "validUntil": 0,
+      "colo": "SJC"
+    }
+  ]
+}
