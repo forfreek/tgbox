@@ -33,7 +33,8 @@
     "SEARCH_JOBS_ENABLED": "1",
     "HOME_FEATURED_JOBS_ENABLED": "0",
     "HOME_FEATURED_CONFIRM_PROBE_ENABLED": "0",
-    "HOME_FEATURED_CONFIRM_ENABLED": "0",
+    // Authorized for continuous build confirmation; recommendation publication stays off.
+    "HOME_FEATURED_CONFIRM_ENABLED": "1",
     // e.g. "myteam.cloudflareaccess.com"
     "CF_ACCESS_TEAM_DOMAIN": "authacs.cloudflareaccess.com",
     // Application Audience (AUD) tag of the Access application.
