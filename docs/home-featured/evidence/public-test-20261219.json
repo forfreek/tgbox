@@ -91,11 +91,7 @@
     "device": "iPhone 12",
     "os": "iOS 26",
     "browser": "Chrome",
-    "locales": [
-      "zh",
-      "zh-hant",
-      "en"
-    ],
+    "locales": ["zh", "zh-hant", "en"],
     "result": "No issues encountered so far",
     "individualChecklistResults": "not separately reported",
     "performanceMeasurements": "not provided"
