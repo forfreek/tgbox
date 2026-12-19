@@ -1,5 +1,8 @@
 # 项目资料索引
 
+2026-12-19 本地必要验收：独立工作树 `C:/Users/123/.codex/worktrees/home-featured-acceptance/tgbox`，分支 `codex/home-featured-acceptance`，依赖 #195/1baff6a；恢复 [ACCEPTANCE](home-featured/ACCEPTANCE.md)。Core安全7项、原生HTMLRewriter集成33项、Edge定向交互12项通过；同构建12个本地性能样本CLS/动画请求均0。明确15分钟原始期限和离线终端边界；没有生产操作，线上CPU/KV、现场INP和真实手机仍待验收。
+
+
 2026-12-19 发布记录草稿 [PR #195](https://github.com/forfreek/tgbox/pull/195)，base=main ca1e7b0，实现d01852e；真实CI→Admin严格确认首次成功，revision8/active/同次证据一致，所有演练开关0、精选false，完整三语HTML复核通过。
 
 2026-12-19 首次严格确认真实贯通：home-featured-confirm-verified/tgbox，codex/home-featured-confirm-verified，main ca1e7b0；恢复 [STATE](home-featured/STATE.md) / [CONFIRM-VERIFIED](home-featured/CONFIRM-VERIFIED.md)。CI/Admin/D1/HTML独立一致、revision8，演练开关已恢复0，精选保持关闭。
