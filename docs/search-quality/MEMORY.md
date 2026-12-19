@@ -9,6 +9,8 @@
 - 本地用当日 XML 快照重放。两个索引各 11 个分片，核心 431 个唯一地址全部包含在完整 6,593 个地址中。详情 6,150 个，核心中为零。两处教程语言替代指向核心清单外的同一英文跳转页。模拟平铺只保留指南与帮助日期，解析后地址集合相同，反转输入并替换其余页面日期后输出字节相同。仅为设计验证，未测试新生产路由或 Google 读取结果。
 - 公开仓库不存放 GSC、GA4 和 Bing 私有报表，检查记录按日期和口径私下留存。Google 的历史抓取与当前源码分开比较。复盘按首次抓到新版建立观察窗口。
 
+2026-12-19 [草稿 PR #204](https://github.com/forfreek/tgbox/pull/204) 仅含计划、项目记忆、状态和索引。16 个编号、文档相对链接和索引检查通过。预览 XML 为本地模拟，不作为待发布站点文件。
+
 ## 官方依据
 
 [地图生成与提交](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) · [语言替代](https://developers.google.com/search/docs/specialty/international/localized-versions) · [noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing) · [AdSense 内容体验](https://support.google.com/adsense/answer/10015918) · [整站审核](https://support.google.com/adsense/answer/7584263) · [无内容或导航页](https://support.google.com/publisherpolicies/answer/11112688) · [重复内容](https://support.google.com/publisherpolicies/answer/11190248)
