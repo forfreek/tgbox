@@ -1,5 +1,9 @@
 # 首页精选状态
 
+2026-12-19 草稿 [PR #192](https://github.com/forfreek/tgbox/pull/192)，base=codex/home-featured-access-check（#191），实现49b4bc0。候选生产者必要9项/类型/格式通过，0040未生产迁移、入口默认关闭；Admin消费下一节点。
+
+2026-12-19 CI可信候选生产者开发：home-featured-candidate/tgbox，codex/home-featured-candidate，依赖#191/a0ec59f。默认关闭--stage-only先校验实际HTML/部署回执和完整D1读回，再登记小证据pending候选，不激活；0040未生产迁移，Admin消费者下一节点。必要9项/scripts及db类型通过，未部署或改开关。恢复 [CANDIDATE](CANDIDATE.md)。
+
 2026-12-19 草稿 [PR #191](https://github.com/forfreek/tgbox/pull/191)，base=codex/home-featured-delta-release（#190），实现b2bf00d；真实三语可达性通过，探针/任务0独立读回，自动确认闭环待开发。
 
 2026-12-19 现有Admin云端可达性真实验证通过：三语200/无挑战/HTML和容器canonical均匹配，reachable；探针仅开启4分38秒后恢复0，任务0/其他绑定一致，独立GET及D1控制行保持。当前Admin恢复版本bc0b0f59，未激活清单。独立工作树home-featured-access-check/tgbox，codex/home-featured-access-check，依赖#190/fb6e014；见 [ACCESS-CHECK](ACCESS-CHECK.md)。下一步开发可信候选→严格确认闭环，不能以探针代替证明。

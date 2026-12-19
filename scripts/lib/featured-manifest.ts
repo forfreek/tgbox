@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
+import { featuredProjectionText } from "../../packages/db/src/home-featured-evidence.ts";
 import {
   MAX_FEATURED_DELTA_DEPTH,
   resolvedFeaturedPagesSql,
@@ -206,6 +207,45 @@ export async function verifyManifestFiles(m: Manifest, client: string) {
   }
 }
 const sql = (value: string) => `'${value.replaceAll("'", "''")}'`;
+export function stageCandidateSql(
+  m: Manifest,
+  input: {
+    workerVersion: string;
+    manifestSha256: string;
+    rows: Record<string, unknown>[];
+    revision: number;
+    active: string | null;
+    now: number;
+  },
+) {
+  if (
+    m.siteOrigin !== "https://tgsearch.app" ||
+    !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(input.workerVersion) ||
+    !/^[a-f0-9]{64}$/.test(input.manifestSha256) ||
+    !Number.isSafeInteger(input.revision) ||
+    input.revision < 0 ||
+    !Number.isSafeInteger(input.now) ||
+    input.now < m.deployment.createdAt
+  )
+    throw new Error("Invalid candidate evidence");
+  const evidence = JSON.stringify({
+    version: 1,
+    deployment: m.deployment,
+    siteOrigin: m.siteOrigin,
+    mediaOrigin: m.mediaOrigin,
+    workerVersion: input.workerVersion,
+    manifestSha256: input.manifestSha256,
+    projectionSha256: digest(featuredProjectionText(input.rows)),
+  });
+  const active = input.active === null ? "NULL" : sql(input.active);
+  return {
+    evidence,
+    statement: `INSERT OR IGNORE INTO home_featured_candidates(deployment_id,evidence_json,expected_revision,expected_active,created_at,expires_at)
+SELECT ${sql(m.deployment.id)},${sql(evidence)},${input.revision},${active},${input.now},${input.now + 1800000}
+FROM home_featured_control WHERE id=1 AND revision=${input.revision} AND active_deployment IS ${active};`,
+    read: `SELECT * FROM home_featured_candidates WHERE deployment_id=${sql(m.deployment.id)};`,
+  };
+}
 /** Only exact card/identity/locale equality permits sharing an immutable page set. */
 export function matchingPageSet(m: Manifest, rows: Record<string, unknown>[]) {
   try {
@@ -360,4 +400,4 @@ export function deployedVersion(output: string, worker: string, createdAt: numbe
   return r.version_id;
 }
 export const pruneFeaturedSql =
-  "DELETE FROM home_featured_deployments WHERE EXISTS(SELECT 1 FROM home_featured_control WHERE id=1) AND id NOT IN (SELECT page_source_id FROM home_featured_deployments WHERE page_source_id IS NOT NULL UNION SELECT page_parent_id FROM home_featured_deployments WHERE page_parent_id IS NOT NULL) AND id IS NOT (SELECT active_deployment FROM home_featured_control WHERE id=1) AND id NOT IN (SELECT id FROM home_featured_deployments WHERE confirmed_at IS NOT NULL AND id IS NOT (SELECT active_deployment FROM home_featured_control WHERE id=1) ORDER BY confirmed_at DESC,id LIMIT 2)";
+  "DELETE FROM home_featured_deployments WHERE EXISTS(SELECT 1 FROM home_featured_control WHERE id=1) AND id NOT IN (SELECT deployment_id FROM home_featured_candidates WHERE status='pending' AND expires_at>CAST(strftime('%s','now') AS INTEGER)*1000) AND id NOT IN (SELECT page_source_id FROM home_featured_deployments WHERE page_source_id IS NOT NULL UNION SELECT page_parent_id FROM home_featured_deployments WHERE page_parent_id IS NOT NULL) AND id IS NOT (SELECT active_deployment FROM home_featured_control WHERE id=1) AND id NOT IN (SELECT id FROM home_featured_deployments WHERE confirmed_at IS NOT NULL AND id IS NOT (SELECT active_deployment FROM home_featured_control WHERE id=1) ORDER BY confirmed_at DESC,id LIMIT 2)";

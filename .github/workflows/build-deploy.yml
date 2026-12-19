@@ -51,6 +51,7 @@ env:
   PUBLIC_SEARCH_PUBLICATION_ENABLED: ${{ vars.PUBLIC_SEARCH_PUBLICATION_ENABLED || '0' }}
   # Enable only after the featured migrations/rehearsal and explicit release approval.
   HOME_FEATURED_MANIFEST_ENABLED: ${{ vars.HOME_FEATURED_MANIFEST_ENABLED || '0' }}
+  HOME_FEATURED_CANDIDATES_ENABLED: ${{ vars.HOME_FEATURED_CANDIDATES_ENABLED || '0' }}
   # Optional fine-grained token with Contents: write on TGrpg/awesome-telegram. Without it the
   # awesome list still regenerates on its own daily schedule.
   AWESOME_DISPATCH_TOKEN: ${{ secrets.AWESOME_DISPATCH_TOKEN }}
@@ -172,12 +173,21 @@ jobs:
 
       # Stricter than the generic smoke check: WAF challenges never establish this build's identity.
       - name: Confirm featured detail deployment
-        if: steps.dirty.outputs.build == 'true' && !inputs.verify_only && env.HOME_FEATURED_MANIFEST_ENABLED == '1'
+        if: steps.dirty.outputs.build == 'true' && !inputs.verify_only && env.HOME_FEATURED_MANIFEST_ENABLED == '1' && env.HOME_FEATURED_CANDIDATES_ENABLED != '1'
         run: |
           node scripts/home-featured-confirm.ts --remote \
             --manifest .data/home-featured-manifest.json \
             --deployment-output "$RUNNER_TEMP/featured-web-deploy.jsonl" \
             --receipt .data/home-featured-receipt.json
+
+      # A controlled operator environment may run the same strict confirmation
+      - name: Stage trusted featured candidate
+        if: steps.dirty.outputs.build == 'true' && !inputs.verify_only && env.HOME_FEATURED_CANDIDATES_ENABLED == '1'
+        run: |
+          node scripts/home-featured-confirm.ts --remote --stage-only \
+            --manifest .data/home-featured-manifest.json \
+            --deployment-output "$RUNNER_TEMP/featured-web-deploy.jsonl" \
+            --receipt .data/home-featured-candidate.json
 
       # A controlled operator environment may run the same strict confirmation
       # when Bot Fight Mode challenges GitHub-hosted runners. Preserve actual
@@ -206,6 +216,7 @@ jobs:
           path: |
             .data/home-featured-manifest.json
             .data/home-featured-receipt.json
+            .data/home-featured-candidate.json
             .data/home-featured-deploy.jsonl
             .data/home-featured-static.tar.gz
             .data/home-featured-evidence.sha256
