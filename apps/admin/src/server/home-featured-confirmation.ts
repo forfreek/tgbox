@@ -119,7 +119,7 @@ export async function confirmAdminFeatured(
         if (
           u.origin !== env.R2_PUBLIC_URL ||
           !/^\/avatars\/[A-Za-z0-9_]+\.jpg$/.test(u.pathname) ||
-          u.search
+          (u.search && !/^\?v=[a-f0-9]{1,64}$/.test(u.search))
         )
           throw Error("Unsafe avatar");
       }

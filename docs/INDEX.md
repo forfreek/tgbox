@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-19 候选真实上线/头像契约修补：home-featured-avatar-proof/tgbox，codex/home-featured-avatar-proof，base main e745630；恢复 [STATE](home-featured/STATE.md) / [CONFIRM-ROLLOUT](home-featured/CONFIRM-ROLLOUT.md)。迁移/Admin和CI暂存完成，消费者未启用，合法头像v修补待CI，所有开关保持关闭。
+
 2026-12-19 草稿 [PR #193](https://github.com/forfreek/tgbox/pull/193)，base=codex/home-featured-candidate（#192），实现92dfa1e。Admin严格消费代码节点必要18项/类型/构建通过，独立开关默认0；0040/0041及真实端到端演练尚未执行，精选关闭。
 
 2026-12-19 Admin确认消费代码：home-featured-confirm-consumer/tgbox，codex/home-featured-confirm-consumer，依赖#192；恢复 [STATE](home-featured/STATE.md) / [CONFIRM-CONSUMER](home-featured/CONFIRM-CONSUMER.md)。18项必要验证/类型/构建通过，默认关闭，尚未生产迁移部署。

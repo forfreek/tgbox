@@ -178,3 +178,38 @@ test("wrong live build is never proof", async () => {
   expect(await confirmAdminFeatured(runtime(), f, () => now)).toEqual({ status: "retry" });
   expect((await state())?.active_deployment).toBeNull();
 });
+
+test.each([
+  ["https://media.example/avatars/sample_bot.jpg?v=0123456789abcdef", true],
+  ["https://media.example/avatars/sample_bot.jpg?v=a1", true],
+  ["https://media.example/avatars/sample_bot.jpg", true],
+  ["https://media.example/avatars/sample_bot.jpg?v=abc&redirect=https://evil.example", false],
+  ["https://media.example/avatars/sample_bot.jpg?v=abc&v=def", false],
+  ["https://media.example/avatars/sample_bot.jpg?v=javascript:alert(1)", false],
+  ["https://evil.example/avatars/sample_bot.jpg?v=0123456789abcdef", false],
+])("avatar version contract %s", async (avatar, allowed) => {
+  const stored = await env.DB.prepare("SELECT card_json FROM home_featured_pages").first<{
+    card_json: string;
+  }>();
+  if (!stored) throw Error("Missing fixture");
+  const card = JSON.parse(stored.card_json);
+  card.avatar = avatar;
+  await env.DB.prepare("UPDATE home_featured_pages SET card_json=?")
+    .bind(JSON.stringify(card))
+    .run();
+  const rows = (
+    await env.DB.prepare(
+      "SELECT locale,entry_id,username,kind,card_json FROM home_featured_pages",
+    ).all()
+  ).results;
+  await env.DB.prepare(
+    "UPDATE home_featured_candidates SET evidence_json=json_set(evidence_json,'$.projectionSha256',?)",
+  )
+    .bind(await digest(featuredProjectionText(rows)))
+    .run();
+  const f = vi.fn(async (url: RequestInfo | URL) => html(url));
+  expect(await confirmAdminFeatured(runtime(), f, () => now)).toMatchObject({
+    status: allowed ? "confirmed" : "rejected",
+  });
+  expect(f).toHaveBeenCalledTimes(allowed ? 6 : 0);
+});
