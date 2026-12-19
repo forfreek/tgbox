@@ -11,6 +11,14 @@
 
 2026-12-19 [草稿 PR #204](https://github.com/forfreek/tgbox/pull/204) 仅含计划、项目记忆、状态和索引。16 个编号、文档相对链接和索引检查通过。预览 XML 为本地模拟，不作为待发布站点文件。
 
+## 2026-12-19 · 追加核对
+
+- 按站主反馈校正范围。已有反馈流程见[上线记录](../entry-report/STATE.md)。在 apps/web/src 下，views/DetailPage.astro 引用 ReportEntry，i18n/ui-report.ts 的简中按钮为“报告失效”，其他问题可附说明。components/layout/Footer.astro 另有违规举报、移除联系方式。未向生产提交测试反馈。
+- lib/search-promotion.ts 按结果 ID 去重后截取，lib/site-data.ts 的 relatedWithPromos 按用户名排除与置顶重复的相关推荐。此证据覆盖对应列表，不外推到全站跨模块互斥。
+- 三语首页公开 HTML 均有 4 个现有赞助卡片链接，无招租卡。components/HomePromos.astro 调用 lib/promos.ts 的 promoSlots，showAdSlots 关闭时仍返回 paidSlots。该分支说明可能原因，未读取订单或确认实际后台设置。请勿把站内横幅、空位招租、条目推广及 AdSense 脚本混作一个开关。
+- 站主已说明爬虫来源并启用防护。未独立核验供应商日志或后台，私有归因、数据和防护细节不入公开仓库。保持现状，分开报告原始访问和有效行为。
+- 在 apps/web 下以 Vitest 单 worker 跑 src/lib 中 search-promotion、report-client、promos、home 的四个 .test.ts 文件，32 项通过。只覆盖现有逻辑，不代表完整线上交互或新收录方案已验收。
+
 ## 官方依据
 
 [地图生成与提交](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) · [语言替代](https://developers.google.com/search/docs/specialty/international/localized-versions) · [noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing) · [AdSense 内容体验](https://support.google.com/adsense/answer/10015918) · [整站审核](https://support.google.com/adsense/answer/7584263) · [无内容或导航页](https://support.google.com/publisherpolicies/answer/11112688) · [重复内容](https://support.google.com/publisherpolicies/answer/11190248)
