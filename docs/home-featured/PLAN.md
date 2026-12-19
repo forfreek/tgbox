@@ -1,5 +1,8 @@
 # 首页精选实施计划
 
+2026-12-19 单资源撤销已实测通过：同构建 f6d3529b/Web4d100f93，简体 @qumao 禁止后消失，三语仍各30张，SJC首次观察上界24.864秒；已恢复原五条人工规则，关闭并发布 revision21/generation11，三语首页200/隐藏0张、JOBS0/CONFIRM1/诊断0独立读回。用户确认可配合实机，但设备及五项结果尚未收到，实机门槛保留。独立工作树 home-featured-final-acceptance/tgbox，codex/home-featured-final-acceptance，依赖#201；恢复 [FINAL-ACCEPTANCE](FINAL-ACCEPTANCE.md)。本节点无运行源码变更，无额外构建。
+
+
 2026-12-19 同构建禁用撤销通过：aa027ee5/Web c12e5e44全程一致，三语从各30张到隐藏0张，LAX首次观察上界最大76.539秒，早于旧包到期；仅六次GET，不代表全球传播。已恢复精选false/JOBS0，长期CONFIRM1保持。home-featured-revocation/tgbox，codex/home-featured-revocation，依赖#200，恢复 [REVOCATION](REVOCATION.md)。实机及单资源撤下仍待办。
 
 
