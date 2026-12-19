@@ -66,31 +66,19 @@ describe("index baseline inventory", () => {
     expect(
       report.pages.find((page: { url: string }) => page.url === siteUrl + "/").httpStatus,
     ).toBeNull();
-    // S2 removes the unavailable English tutorial alternate. Other issues remain visible.
-    expect(
-      report.issues.filter((issue: { code: string }) =>
-        [
-          "invalid-xml",
-          "missing-artifact",
-          "google-noindex",
-          "google-canonical",
-          "google-robots-blocked",
-        ].includes(issue.code),
-      ),
-    ).toEqual([]);
-    expect(
-      report.issues.filter(
-        (issue: { code: string; detail: string; url: string }) =>
-          !["sitemap-alternate-unavailable", "html-alternate-unavailable"].includes(issue.code) ||
-          ![
-            "/help/telegram-chinese-language-pack/",
-            "/zh-hant/help/telegram-chinese-language-pack/",
-          ]
-            .map((route) => siteUrl + route)
-            .includes(issue.url) ||
-          !issue.detail.endsWith(siteUrl + "/en/help/telegram-chinese-language-pack/"),
-      ),
-    ).toEqual([]);
+    expect(report.googleSitemap).toBe("sitemap-google.xml");
+    expect(report.issues).toEqual([]);
+    const legacy = new Set<string>();
+    for (const file of allFiles(client).filter(
+      (file) =>
+        /sitemap-core-(?:pages|(?:channel|group|bot)-(?:zh|en|zh-hant))\.xml$/.test(file) ||
+        file.endsWith("sitemap-guides.xml"),
+    )) {
+      for (const match of readFileSync(file, "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)) {
+        if (match[1]) legacy.add(match[1]);
+      }
+    }
+    expect(report.googleUrls).toEqual([...legacy].sort());
   }, 120_000);
 });
 
@@ -422,6 +410,7 @@ describe("sponsor block with ad slots off", () => {
     const offOut = mkdtempSync(path.join(webRoot, "node_modules/.cache/build-test-noads-"));
     offClient = path.join(offOut, "client");
     const data = await buildSiteData({ dbPath, mediaBaseUrl, mediaDir, now: fixtureNow });
+    data.generatedAt = new Date(fixtureNow.getTime() + 60_000).toISOString();
     data.promos = [];
     data.showAdSlots = false;
     // A paid announcement bar replaces the admin's for as long as it runs.
@@ -451,6 +440,14 @@ describe("sponsor block with ad slots off", () => {
   }, 180_000);
 
   const page = (route: string) => readFileSync(path.join(offClient, route, "index.html"), "utf8");
+
+  test("changing only snapshot time and promotion settings preserves all sitemap bytes", () => {
+    for (const file of allFiles(client).filter((file) => /sitemap[^/\\]*\.xml$/.test(file))) {
+      expect(readFileSync(path.join(offClient, path.basename(file)), "utf8")).toBe(
+        readFileSync(file, "utf8"),
+      );
+    }
+  });
 
   test("the whole sponsor section is gone from the home page", () => {
     const home = page(".");
@@ -1951,34 +1948,54 @@ describe("site build from snapshot data", () => {
     );
   });
 
-  test("every sitemap URL has a lastmod: entries report their own, listings the snapshot", () => {
-    const generatedAt = fixtureNow.toISOString();
-    for (const shard of [
-      "pages",
-      "core-pages",
-      "guides",
-      "channel-zh",
-      "core-channel-zh",
-      "channel-en",
-      "bot-zh",
-    ]) {
-      const sitemap = readFileSync(path.join(client, `sitemap-${shard}.xml`), "utf8");
-      const locs = sitemap.match(/<loc>/g)?.length ?? 0;
-      expect(locs, shard).toBeGreaterThan(0);
-      expect(sitemap.match(/<lastmod>/g)?.length, shard).toBe(locs);
-      // W3C datetime, which is what the sitemap protocol asks for.
-      for (const [, value = ""] of sitemap.matchAll(/<lastmod>([^<]*)<\/lastmod>/g)) {
-        expect(new Date(value).toISOString(), `${shard} → ${value}`).toBe(value);
-      }
+  test("sitemaps omit unverified listing dates and retain source-backed dates", () => {
+    for (const shard of ["pages", "core-pages", "core-channel-zh"]) {
+      expect(readFileSync(path.join(client, `sitemap-${shard}.xml`), "utf8")).not.toContain(
+        "<lastmod>",
+      );
     }
-    const pages = readFileSync(path.join(client, "sitemap-pages.xml"), "utf8");
-    expect(pages).toContain(`<loc>${siteUrl}/</loc><lastmod>${generatedAt}</lastmod>`);
     const channels = readFileSync(path.join(client, "sitemap-channel-zh.xml"), "utf8");
-    expect(channels).toContain(`<loc>${siteUrl}/channel/</loc><lastmod>${generatedAt}</lastmod>`);
-    // techdaily's content changed after it was listed and before the snapshot was built.
+    expect(channels.split(`<loc>${siteUrl}/channel/</loc>`)[1]?.split("</url>")[0]).not.toContain(
+      "<lastmod>",
+    );
     expect(channels).toContain(
       `<loc>${siteUrl}/detail/techdaily/</loc><lastmod>${techdailyUpdatedAt}</lastmod>`,
     );
+    for (const shard of ["guides", "channel-zh", "google"]) {
+      const xml = readFileSync(path.join(client, `sitemap-${shard}.xml`), "utf8");
+      for (const [, value = ""] of xml.matchAll(/<lastmod>([^<]*)<\/lastmod>/g)) {
+        expect(new Date(value).toISOString()).toBe(value);
+      }
+    }
+    const google = readFileSync(path.join(client, "sitemap-google.xml"), "utf8");
+    expect(google).toContain("<urlset");
+    expect(google).not.toContain("<sitemapindex");
+    expect(google).not.toContain("hreflang");
+    expect(google).not.toContain("xmlns:xhtml");
+    expect(google).not.toContain(`<lastmod>${fixtureNow.toISOString()}</lastmod>`);
+  });
+
+  test("tutorial alternates use the same existing language versions in HTML and XML", () => {
+    const xml = readFileSync(path.join(client, "sitemap-guides.xml"), "utf8");
+    for (const prefix of ["", "zh-hant/"]) {
+      const route = prefix + "help/telegram-chinese-language-pack/";
+      const page = html(route).split("</head>")[0] ?? "";
+      expect(page).not.toContain('hreflang="en"');
+      expect(page).toContain(
+        `hreflang="zh-CN" href="${siteUrl}/help/telegram-chinese-language-pack/"`,
+      );
+      expect(page).toContain(
+        `hreflang="zh-Hant" href="${siteUrl}/zh-hant/help/telegram-chinese-language-pack/"`,
+      );
+      expect(page).toContain(
+        `hreflang="x-default" href="${siteUrl}/help/telegram-chinese-language-pack/"`,
+      );
+      const row = xml.split(`<loc>${siteUrl}/${route}</loc>`)[1]?.split("</url>")[0] ?? "";
+      expect(row).not.toContain('hreflang="en"');
+      expect(row).toContain('hreflang="zh-CN"');
+      expect(row).toContain('hreflang="zh-Hant"');
+    }
+    expect(html("en/help/telegram-chinese-language-pack")).toContain('content="noindex"');
   });
 
   test("thin category listings stay crawlable but are kept out of the index and the sitemap", () => {

@@ -8,7 +8,14 @@ import { ui } from "@/i18n/ui.ts";
 import { seoUi } from "@/i18n/ui-seo.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { formatDate } from "@/lib/format.ts";
-import { GUIDES_PATH, type Guide, guidePath, listGuides, tableOfContents } from "@/lib/guides.ts";
+import {
+  GUIDES_PATH,
+  type Guide,
+  guideLocales,
+  guidePath,
+  listGuides,
+  tableOfContents,
+} from "@/lib/guides.ts";
 import { articleJsonLd, faqJsonLd } from "@/lib/json-ld.ts";
 import { keywords } from "@/lib/seo.ts";
 import { absoluteUrl, siteUrl } from "@/lib/site.ts";
@@ -66,6 +73,7 @@ const jsonLd = [
   description={description}
   keywords={keywords(guide.data.keywords, seoUi(locale).keywords.base)}
   type="article"
+  alternateLocales={await guideLocales(guide.data.slug)}
 >
   <JsonLd slot="head" data={jsonLd} />
   <div class="mx-auto max-w-7xl px-4 pt-5 pb-20 sm:px-6 md:pt-8">

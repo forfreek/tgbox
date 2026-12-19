@@ -16,6 +16,11 @@ export type PageSeo = { title: string; description: string; keywords: string };
  */
 export const MIN_INDEXED_LISTING_ENTRIES = 3;
 
+/** Shared by listing HTML and sitemap generation; count is for the complete listing. */
+export function indexableListing(count: number) {
+  return count >= MIN_INDEXED_LISTING_ENTRIES;
+}
+
 /** Roughly what Google renders before truncating; Chinese glyphs are about twice as wide. */
 export const descriptionBudget: Record<SiteLocale, number> = { zh: 90, "zh-hant": 90, en: 170 };
 

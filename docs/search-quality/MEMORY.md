@@ -31,3 +31,13 @@
 - S1 本地样本扫描 806 个 HTML，完整/核心集合分别 458/68。仅报告 4 条已知英文教程关联错误，无其他冲突。数字为固定测试数据，不能代替生产规模。11 项 Python 用例与 pnpm check 通过。构建回归使用适当超时串行重跑 100 项通过，126.41 秒。首次超时及本地文件占用已恢复，不将首轮失败记为通过。
 
 - 独立草稿 [PR #205](https://github.com/forfreek/tgbox/pull/205) 基于 codex/tgsearch-quality-plan，依赖 #204。本节点仅离线检查和测试，Google 新地图仍待 S2。
+
+## 2026-12-19 · S2 地图与语言
+
+- [交付](SITEMAP.md)记录新 sitemap-google.xml 与旧核心、完整地图的迁移兼容。入口 apps/web/src/lib/sitemap.ts 与 sitemap-xml.ts，HTML 索引与地图共用 seo.ts 的 indexableListing。GuidePage 经 BaseLayout 向 Seo 传实际内容语言，来源 lib/guides.ts 的 guideLocales。
+- 默认以 HTML 维护语言互链，新 Google XML 省略语言扩展。完整及旧核心仍保留有效语言关联，不能将英文兼容跳转当作正文版本。目录无可靠日期就省略，避免每次构建都更新。旧文件未退役，留给 S3 的上线切换。
+- S2 扫描同一固定样本 806 个 HTML、完整 458、Google 核心 68，URL 集合相对 S1 无增减，已知四项冲突归零。线上状态、GSC 读取及收录未验证。其他测试结果见 STATE。
+
+- S2 验证通过定向单测 64 项、构建回归 102 项（109.08 秒）、pnpm check 的 11 个类型任务。首次构建有一项断言范围误含普通语言导航，修正为 head 后重跑通过。文档链接和 diff 检查通过。
+
+- 独立草稿 [PR #206](https://github.com/forfreek/tgbox/pull/206) 堆叠在 #205 上，代码首提交 e3ecc6c。旧 sitemap 与 GSC 提交未切换，下一阶段 S3。

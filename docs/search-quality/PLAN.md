@@ -1,6 +1,6 @@
 # TGsearch 收录、内容质量与 AdSense 执行计划
 
-2026-12-19 制定，基线 `forfreek/tgbox@ca28dab`。先读[状态](STATE.md)，设计依据见[项目记忆](MEMORY.md)。S1 已实施并进入本地验证，其余节点按状态记录推进，已上线能力按下文复用。周次相对首次实施授权，Google 重新抓取、收录和审核时间不计入开发工期。
+2026-12-19 制定，基线 `forfreek/tgbox@ca28dab`。先读[状态](STATE.md)，设计依据见[项目记忆](MEMORY.md)。S1 已交付，S2 实施与本地验证结果见状态，其余节点按状态记录推进，已上线能力按下文复用。周次相对首次实施授权，Google 重新抓取、收录和审核时间不计入开发工期。
 
 ## 目标与决策
 
@@ -33,6 +33,8 @@
 - 入口为 `apps/web/src/lib/sitemap.ts`、`components/layout/Seo.astro`、`pages/robots.txt.ts`、`apps/web/test/build.test.ts`。本节点只引入检查及固定测试样本，无线上行为变化。回退仅撤检查。
 
 ### S2 替换地图生成方式，修正语言互链
+
+实现与迁移边界见 [S2 交付说明](SITEMAP.md)。S1 检查器中的已知教程例外已移除，新文件未对 Google 提交。
 
 依赖 S1。新增 `apps/web/src/pages/sitemap-google.xml.ts`，输出一个普通 urlset。选择新路径使旧提交记录和新实验可分辨。采用现有静态构建与本地数据，禁止每个请求查询 D1。
 

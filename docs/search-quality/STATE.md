@@ -1,18 +1,19 @@
 # TGsearch 收录与内容质量状态
 
-2026-12-19 · 工作树 C:/Users/123/.codex/worktrees/tgsearch-index-baseline/tgbox · 分支 codex/tgsearch-index-baseline。
-依赖计划[PR #204](https://github.com/forfreek/tgbox/pull/204)，基于 ee6cbd1。S1 独立[草稿 PR #205](https://github.com/forfreek/tgbox/pull/205)，目标计划分支，先合并 #204 再合并 #205。
+2026-12-19 · 工作树 C:/Users/123/.codex/worktrees/tgsearch-google-sitemap/tgbox · 分支 codex/tgsearch-google-sitemap。
+依赖 S1 [PR #205](https://github.com/forfreek/tgbox/pull/205)，基线 ae1fa70，S2 [草稿 PR #206](https://github.com/forfreek/tgbox/pull/206)，目标 codex/tgsearch-index-baseline。先按 #204、#205、本节点顺序交付。S1 的 GitHub CI 已核验成功。
 
 ## 当前交付
 
-S1 已实现构建基线检查和自动回归，[操作与限制](BASELINE.md)。新地图、内容和广告代码仍待后续节点。只改离线工具、测试、CI 和专题文档。首页横幅配置已关闭，当前公开产物尚未重新构建，下一次正常构建后验收生效，不重复排查订单或开关。
+S1 已完成。S2 实现[单文件地图和语言关联](SITEMAP.md)，新增 /sitemap-google.xml，保留旧地图作迁移兼容。未执行生产部署或 S3 的 GSC 切换。广告配置仍等待正常构建生效，不修改广告、AI 配额、生产数据或资源。
 
 ## 验证
 
-- Python 标准库 11 项回归通过。
-- 本地真实样本包含 806 个 HTML 产物、完整地图 458 个网址、Google 核心 68 个。四条已知问题为简繁教程 HTML 与地图各指向一个不可用英文版本。其他索引、地图和规范地址检查通过。
-- pnpm check 通过，11 个工作区类型任务成功。Windows 初次检查受检出 CRLF 影响，在独立树转换工作副本换行后通过，提交仅包含任务差异。
-- 构建回归首次遇到超时，调整后串行重跑 100 项全部通过，耗时 126.41 秒。未跑全部应用测试或线上交互验收。
-- 私有产物与用户分析不入库，未执行生产、GSC 或广告后台操作。
+- sitemap XML 与现有 SEO 定向测试 2 文件共 64 项通过。
+- pnpm check 通过，11 个工作区类型任务成功，保留既有警告和提示。
+- 同一固定样本含 806 个 HTML、完整地图 458 个网址、Google 核心 68 个。与 S1 URL 集合无增减，S1 检查器报告零问题，原四条教程关联错误已清零。
+- 第一轮构建回归 101 项通过，1 项因测试误把普通语言切换链接视为头部语言声明而失败。已限定 head，串行重跑 102 项全部通过，耗时 109.08 秒。包含新 Google 与所有旧地图跨构建字节稳定性验证。
+- 新路由与页面头部已做源码审阅及构建验证，尚未核验线上 HTTP、Google 读取或实际索引。
+- 私有基线和扫描报表不入库。原工作树用户修改保留。
 
-下一步为 S2 单文件地图与有效语言版本修正，按后续授权启动。
+下一节点 S3 需要本节点实际部署后才执行提交和切换。后续操作按授权推进。

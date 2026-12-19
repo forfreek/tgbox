@@ -19,6 +19,7 @@ interface Props {
   noindex?: boolean | undefined;
   /** Google-only; other engines still see canonical + hreflang. */
   googleNoindex?: boolean | undefined;
+  alternateLocales?: SiteLocale[] | undefined;
 }
 
 const {
@@ -32,6 +33,7 @@ const {
   type = "website",
   noindex = false,
   googleNoindex = false,
+  alternateLocales = siteLocales,
 } = Astro.props;
 const siteName = t(locale, "site.title");
 const fullTitle =
@@ -39,6 +41,7 @@ const fullTitle =
 const metaDescription = description ?? ui(locale).meta.description;
 const alternates = alternatePaths(path);
 const canonical = absoluteUrl(alternates[locale]);
+const defaultLocale = alternateLocales.includes("zh") ? "zh" : (alternateLocales[0] ?? locale);
 const ogLocale: Record<SiteLocale, string> = { zh: "zh_CN", "zh-hant": "zh_TW", en: "en_US" };
 // The default card is a 1200×630 PNG (SVG is not rendered by social crawlers), so it gets the
 // wide Twitter card. A per-page `image` is an entry avatar — square, and wrong in a wide card.
@@ -69,10 +72,10 @@ const imageAlt = homeCard?.alt ?? fullTitle;
 {!noindex && googleNoindex && <meta name="googlebot" content="noindex, follow">}
 {!noindex && (
     <>
-      {siteLocales.map((other) => (
+      {alternateLocales.map((other) => (
         <link rel="alternate" hreflang={htmlLang[other]} href={absoluteUrl(alternates[other])}>
       ))}
-      <link rel="alternate" hreflang="x-default" href={absoluteUrl(alternates.zh)}>
+      <link rel="alternate" hreflang="x-default" href={absoluteUrl(alternates[defaultLocale])}>
     </>
   )}
 <meta property="og:type" content={type}>
@@ -90,7 +93,7 @@ const imageAlt = homeCard?.alt ?? fullTitle;
     </>
   )}
 <meta property="og:locale" content={ogLocale[locale]}>
-{siteLocales
+{alternateLocales
   .filter((other) => other !== locale)
   .map((other) => <meta property="og:locale:alternate" content={ogLocale[other]}>)}
 <meta name="twitter:card" content={wideCard ? "summary_large_image" : "summary"}>
