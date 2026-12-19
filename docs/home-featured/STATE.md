@@ -1,5 +1,9 @@
 # 首页精选状态
 
+2026-12-19 草稿 [PR #194](https://github.com/forfreek/tgbox/pull/194)，base=main e745630，实现53e12b4。合法头像v契约修补20项/Admin类型通过，修补未部署；0040/0041/Admin/CI暂存实际已完成但消费未启用，所有开关0，真实确认未验收。
+
+2026-12-19 受控上线部分完成：#190—#193合并/main e745630，备份恢复/0040—0041/Admin发布成功，真实CI50441892815成功暂存6273条投影候选（实际变化5586/删除189），未激活。发现消费者拒绝合法头像v参数，Admin未启用；修补home-featured-avatar-proof/tgbox，codex/home-featured-avatar-proof。必要20项/Admin类型通过，修补未部署；所有相关开关0、原revision7/active保持。见 [CONFIRM-ROLLOUT](CONFIRM-ROLLOUT.md)。CI通过后沿用授权继续，不重复询问。
+
 2026-12-19 草稿 [PR #193](https://github.com/forfreek/tgbox/pull/193)，base=codex/home-featured-candidate（#192），实现92dfa1e。Admin严格消费代码节点必要18项/类型/构建通过，独立开关默认0；0040/0041及真实端到端演练尚未执行，精选关闭。
 
 2026-12-19 Admin消费者代码节点：home-featured-confirm-consumer/tgbox，codex/home-featured-confirm-consumer，依赖#192/595955f；独立默认0开关，单候选租约/摘要校验/两轮精确三语证明/受版本和期限守卫的batch确认。必要18项/Admin及db类型/构建通过；0040—0041未生产迁移，未部署或改开关，真实CI端到端演练待办，精选关闭。恢复 [CONFIRM-CONSUMER](CONFIRM-CONSUMER.md)。

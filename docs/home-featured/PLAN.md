@@ -1,5 +1,7 @@
 # 首页精选实施计划
 
+2026-12-19 受控上线部分完成：#190—#193合并/main e745630，备份恢复/0040—0041/Admin发布成功，真实CI50441892815成功暂存6273条投影候选（实际变化5586/删除189），未激活。发现消费者拒绝合法头像v参数，Admin未启用；修补home-featured-avatar-proof/tgbox，codex/home-featured-avatar-proof。必要20项/Admin类型通过，修补未部署；所有相关开关0、原revision7/active保持。见 [CONFIRM-ROLLOUT](CONFIRM-ROLLOUT.md)。CI通过后沿用授权继续，不重复询问。
+
 2026-12-19 Admin消费者代码节点：home-featured-confirm-consumer/tgbox，codex/home-featured-confirm-consumer，依赖#192/595955f；独立默认0开关，单候选租约/摘要校验/两轮精确三语证明/受版本和期限守卫的batch确认。必要18项/Admin及db类型/构建通过；0040—0041未生产迁移，未部署或改开关，真实CI端到端演练待办，精选关闭。恢复 [CONFIRM-CONSUMER](CONFIRM-CONSUMER.md)。
 
 2026-12-19 CI可信候选生产者开发：home-featured-candidate/tgbox，codex/home-featured-candidate，依赖#191/a0ec59f。默认关闭--stage-only先校验实际HTML/部署回执和完整D1读回，再登记小证据pending候选，不激活；0040未生产迁移，Admin消费者下一节点。必要9项/scripts及db类型通过，未部署或改开关。恢复 [CANDIDATE](CANDIDATE.md)。
