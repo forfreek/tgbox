@@ -113,6 +113,40 @@ for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
   });
 }
 
+test("mobile bottom navigation leaves both featured rows reachable after scrolling", async ({
+  page,
+}, info) => {
+  for (const height of [667, 900]) {
+    await page.setViewportSize({ width: 390, height });
+    await ready(page);
+    const nav = page.locator(".mobile-tab-bar");
+    await expect(nav).toBeVisible();
+    // Reproduce a row initially at the screen edge, where fixed navigation overlays content.
+    await page.locator(section).evaluate((element) => element.scrollIntoView({ block: "end" }));
+    const edgeBar = await nav.boundingBox();
+    const edgeRow = await page.locator(viewports).last().boundingBox();
+    expect(edgeBar && edgeRow && edgeRow.y + edgeRow.height > edgeBar.y).toBeTruthy();
+    await page.mouse.wheel(0, 180);
+    await expect
+      .poll(async () => {
+        const bar = await nav.boundingBox();
+        const rows = await page.locator(viewports).evaluateAll((elements) =>
+          elements.map((element) => ({
+            top: element.getBoundingClientRect().top,
+            bottom: element.getBoundingClientRect().bottom,
+          })),
+        );
+        return Boolean(
+          bar && rows.length === 2 && rows.every((row) => row.top >= 0 && row.bottom <= bar.y),
+        );
+      })
+      .toBe(true);
+    await page
+      .locator(section)
+      .screenshot({ path: info.outputPath(`mobile-${height}-after-scroll.png`) });
+  }
+});
+
 test("opposite linear motion, no animation network requests, healthy page", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));

@@ -1,5 +1,8 @@
 # 首页精选项目记忆
 
+2026-12-19 手机导航本地复核：home-featured-mobile-review/tgbox，codex/home-featured-mobile-review，依赖#197。390×667/900复现临时叠放，正常滚动后两行均可见；新增复核与既有纵向触摸模拟2项通过，截图已查看，无需布局改动。撤销同构建观察操作单已准备、尚未线上执行，见 [MOBILE-REVIEW](MOBILE-REVIEW.md)。没有生产操作，真实手机仍待办。
+
+
 2026-12-19 线上验收记录草稿 [PR #197](https://github.com/forfreek/tgbox/pull/197)，base=main，记录4332d91；真实试验已关闭、临时开关均0，12个线上样本及CPU证据已保存，剩余门槛见LIVE-ACCEPTANCE。
 
 
