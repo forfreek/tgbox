@@ -1,5 +1,11 @@
 # 首页精选项目记忆
 
+2026-12-19 线上验收记录草稿 [PR #197](https://github.com/forfreek/tgbox/pull/197)，base=main，记录4332d91；真实试验已关闭、临时开关均0，12个线上样本及CPU证据已保存，剩余门槛见LIVE-ACCEPTANCE。
+
+
+2026-12-19 短期线上验收已结束：#195/#196合并，实际50448668584严格确认新构建；后台启用/发布三语各30张约5分钟后关闭并发布空墓碑，Admin/CI临时开关均0。12个线上样本CLS0，首页CPU关闭1/4ms、精选12/20ms（中位/最大，各6条）；真实手机、导航覆盖与同构建撤销传播仍待办。恢复 [LIVE-ACCEPTANCE](LIVE-ACCEPTANCE.md)，工作树home-featured-live-acceptance/tgbox，codex/home-featured-live-acceptance。
+
+
 2026-12-19 草稿 [PR #196](https://github.com/forfreek/tgbox/pull/196)，base=codex/home-featured-confirm-verified（#195），验收实现e712603；7项发布安全/33项原生渲染/12项Edge交互通过，12个本地性能样本已留档。没有生产操作，真实手机/现场INP/线上CPU及KV仍待办，CI由用户反馈。
 
 
