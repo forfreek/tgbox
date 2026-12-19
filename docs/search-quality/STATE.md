@@ -1,7 +1,7 @@
 # TGsearch 收录与内容质量状态
 
 2026-12-19 · 工作树 C:/Users/123/.codex/worktrees/tgsearch-index-baseline/tgbox · 分支 codex/tgsearch-index-baseline。
-依赖计划[PR #204](https://github.com/forfreek/tgbox/pull/204)，基于 ee6cbd1。S1 独立草稿 PR 待创建。
+依赖计划[PR #204](https://github.com/forfreek/tgbox/pull/204)，基于 ee6cbd1。S1 独立[草稿 PR #205](https://github.com/forfreek/tgbox/pull/205)，目标计划分支，先合并 #204 再合并 #205。
 
 ## 当前交付
 
