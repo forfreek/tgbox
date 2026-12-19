@@ -15,6 +15,9 @@ declare global {
 }
 
 const root = path.resolve(import.meta.dirname, "..");
+// Use one repeat for a smoke measurement; keep the five-repeat baseline by default.
+const repeats = Number(process.env.TGBOX_FEATURED_PERF_REPEATS ?? "5");
+assert.ok(Number.isInteger(repeats) && repeats >= 1 && repeats <= 5, "Repeats must be 1–5");
 const work = path.join(root, "node_modules/.cache/home-featured-e2e");
 const output =
   process.env.TGBOX_FEATURED_QA_DIR ?? path.join(tmpdir(), "tgbox-featured-performance");
@@ -78,7 +81,7 @@ try {
   // Alternating mode order avoids assigning all warm-up cost to one variant.
   for (const width of [390, 1440])
     for (const route of ["/", "/zh-hant/", "/en/"])
-      for (let repeat = 0; repeat < 5; repeat++) {
+      for (let repeat = 0; repeat < repeats; repeat++) {
         for (const mode of repeat % 2 ? ["featured", "static"] : ["static", "featured"]) {
           const context = await browser.newContext({ viewport: { width, height: 900 } });
           const page = await context.newPage();
@@ -193,6 +196,7 @@ try {
       {
         date: new Date().toISOString(),
         browser: browser.version(),
+        repeats,
         environment:
           "loopback, unthrottled, fresh browser contexts; external images stubbed equally; scripted interaction latency is not field INP; ScriptDuration is browser CPU, not Workers CPU",
         samples,
