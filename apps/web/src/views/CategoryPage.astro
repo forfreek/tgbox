@@ -28,7 +28,7 @@ import {
   listingTags,
   sortEntries,
 } from "@/lib/kind-listing.ts";
-import { categorySeo, MIN_INDEXED_LISTING_ENTRIES } from "@/lib/seo.ts";
+import { categorySeo, indexableListing } from "@/lib/seo.ts";
 import { absoluteUrl } from "@/lib/site.ts";
 import { getSiteData, localName, PAGE_SIZE, pageHref, pageSlice } from "@/lib/site-data.ts";
 
@@ -104,7 +104,7 @@ const jsonLd = [
   title={title}
   description={description}
   keywords={seo.keywords}
-  noindex={sort === "latest" || entries.length < MIN_INDEXED_LISTING_ENTRIES}
+  noindex={sort === "latest" || !indexableListing(entries.length)}
 >
   <JsonLd slot="head" data={jsonLd} />
   <KindListingShell locale={locale} kind={category.kind} current={category.slug}>

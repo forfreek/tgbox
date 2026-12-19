@@ -1,5 +1,5 @@
 import { type CollectionEntry, getCollection } from "astro:content";
-import { type SiteLocale, textLocale } from "@tgbox/shared";
+import { type SiteLocale, siteLocales, textLocale } from "@tgbox/shared";
 import type { MarkdownHeading } from "astro";
 
 export type Guide = CollectionEntry<"guides">;
@@ -11,6 +11,14 @@ export function guidePath(slug: string) {
 }
 
 export const GUIDES_PATH = "/guides/";
+
+/** Traditional Chinese is rendered from the Chinese source; absent translations are not alternates. */
+export async function guideLocales(slug: string): Promise<SiteLocale[]> {
+  const guides = await getCollection("guides", (guide) => guide.data.slug === slug);
+  return siteLocales.filter((locale) =>
+    guides.some((guide) => guide.data.locale === textLocale(locale)),
+  );
+}
 
 /** Newest first — an index that leads with stale copy is the thing search engines discount. */
 export async function listGuides(locale: SiteLocale): Promise<Guide[]> {
