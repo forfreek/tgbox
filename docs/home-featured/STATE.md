@@ -1,5 +1,8 @@
 # 首页精选状态
 
+2026-12-19 用户授权长期确认：CI CANDIDATES=1，Admin CONFIRM=1已实际开启/独立读回；MANIFEST=0、诊断/推荐任务0、D1精选false保持。源码确认配置同步1待合并，已有Worker5项/目标JSONC/Biome通过；不额外构建，下一自然发布的自动确认尚待观察。工作树home-featured-confirm-always/tgbox，codex/home-featured-confirm-always，恢复 [CONTINUOUS-CONFIRM](CONTINUOUS-CONFIRM.md)。
+
+
 2026-12-19 草稿 [PR #198](https://github.com/forfreek/tgbox/pull/198)，base=codex/home-featured-live-acceptance（#197），实现a054f7d；手机导航复核/纵向触摸模拟2项通过，最终Biome/链接/diff通过。无布局及生产变更，同构建撤销操作单待线上执行。
 
 
