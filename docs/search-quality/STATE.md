@@ -1,7 +1,7 @@
 # TGsearch 收录与内容质量状态
 
 2026-12-19 · 工作树 C:/Users/123/.codex/worktrees/tgsearch-google-sitemap/tgbox · 分支 codex/tgsearch-google-sitemap。
-依赖 S1 [PR #205](https://github.com/forfreek/tgbox/pull/205)，基线 ae1fa70，S2 草稿 PR 待创建。先按 #204、#205、本节点顺序交付。S1 的 GitHub CI 已核验成功。
+依赖 S1 [PR #205](https://github.com/forfreek/tgbox/pull/205)，基线 ae1fa70，S2 [草稿 PR #206](https://github.com/forfreek/tgbox/pull/206)，目标 codex/tgsearch-index-baseline。先按 #204、#205、本节点顺序交付。S1 的 GitHub CI 已核验成功。
 
 ## 当前交付
 
