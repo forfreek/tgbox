@@ -13,6 +13,24 @@ vi.mock("@tgbox/search-analytics", async (importOriginal) => ({
 
 import worker from "./worker.ts";
 
+const confirmation = vi.hoisted(() => vi.fn(async () => ({ status: "disabled" })));
+vi.mock("./server/home-featured-confirmation.ts", () => ({ confirmAdminFeatured: confirmation }));
+test("confirmation has a separate default-off gate on existing Cron", () => {
+  const waitUntil = vi.fn();
+  const env = { HOME_FEATURED_CONFIRM_ENABLED: "1", SEARCH_JOBS_ENABLED: "0" };
+  confirmation.mockClear();
+  Reflect.apply(worker.scheduled, worker, [{ cron: "*/5 * * * *" }, env, { waitUntil }]);
+  expect(confirmation).toHaveBeenCalledExactlyOnceWith(env);
+  confirmation.mockClear();
+  Reflect.apply(worker.scheduled, worker, [{ cron: "5 16 * * *" }, env, { waitUntil }]);
+  Reflect.apply(worker.scheduled, worker, [
+    { cron: "*/5 * * * *" },
+    { ...env, HOME_FEATURED_CONFIRM_ENABLED: "0" },
+    { waitUntil },
+  ]);
+  expect(confirmation).not.toHaveBeenCalled();
+});
+
 const featured = vi.hoisted(() => vi.fn(async () => ({ status: "disabled" as const })));
 vi.mock("./server/home-featured-publication.ts", () => ({ refreshAdminFeatured: featured }));
 const accessProbe = vi.hoisted(() => vi.fn(async () => ({ status: "reachable" as const })));
