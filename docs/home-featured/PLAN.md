@@ -1,5 +1,8 @@
 # 首页精选实施计划
 
+2026-12-19 同构建禁用撤销通过：aa027ee5/Web c12e5e44全程一致，三语从各30张到隐藏0张，LAX首次观察上界最大76.539秒，早于旧包到期；仅六次GET，不代表全球传播。已恢复精选false/JOBS0，长期CONFIRM1保持。home-featured-revocation/tgbox，codex/home-featured-revocation，依赖#200，恢复 [REVOCATION](REVOCATION.md)。实机及单资源撤下仍待办。
+
+
 2026-12-19 #199已普通合并main11bee469；持续确认下两次正常发布50468730680/50469622916真实成功暂存并由Cron confirmed/attempts1。最新active=aa027ee5、revision14、generation2、精选false，与Web c12e5e44唯一100%版本一致；确认1/诊断和推荐任务0保持，三语完整HTTP200/隐藏通过。独立记录树home-featured-confirm-live/tgbox，codex/home-featured-confirm-live，恢复 [CONTINUOUS-VERIFIED](CONTINUOUS-VERIFIED.md)。同构建撤销及真实手机仍未完成。
 
 
