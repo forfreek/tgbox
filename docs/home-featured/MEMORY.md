@@ -1,5 +1,8 @@
 # 首页精选项目记忆
 
+2026-12-19 #199已普通合并main11bee469；持续确认下两次正常发布50468730680/50469622916真实成功暂存并由Cron confirmed/attempts1。最新active=aa027ee5、revision14、generation2、精选false，与Web c12e5e44唯一100%版本一致；确认1/诊断和推荐任务0保持，三语完整HTTP200/隐藏通过。独立记录树home-featured-confirm-live/tgbox，codex/home-featured-confirm-live，恢复 [CONTINUOUS-VERIFIED](CONTINUOUS-VERIFIED.md)。同构建撤销及真实手机仍未完成。
+
+
 2026-12-19 草稿 [PR #199](https://github.com/forfreek/tgbox/pull/199)，base=main ba1dfea，实现233635d；持续确认线上已授权开启，源码配置固化待合并，必要5项/JSONC/Biome/链接/diff通过。推荐任务及展示仍关闭，下一正常发布确认尚待观察。
 
 
