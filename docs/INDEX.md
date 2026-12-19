@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-19 草稿 [PR #193](https://github.com/forfreek/tgbox/pull/193)，base=codex/home-featured-candidate（#192），实现92dfa1e。Admin严格消费代码节点必要18项/类型/构建通过，独立开关默认0；0040/0041及真实端到端演练尚未执行，精选关闭。
+
 2026-12-19 Admin确认消费代码：home-featured-confirm-consumer/tgbox，codex/home-featured-confirm-consumer，依赖#192；恢复 [STATE](home-featured/STATE.md) / [CONFIRM-CONSUMER](home-featured/CONFIRM-CONSUMER.md)。18项必要验证/类型/构建通过，默认关闭，尚未生产迁移部署。
 
 2026-12-19 草稿 [PR #192](https://github.com/forfreek/tgbox/pull/192)，base=codex/home-featured-access-check（#191），实现49b4bc0。候选生产者必要9项/类型/格式通过，0040未生产迁移、入口默认关闭；Admin消费下一节点。
