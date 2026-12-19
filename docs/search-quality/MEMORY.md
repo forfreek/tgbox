@@ -15,10 +15,19 @@
 
 - 按站主反馈校正范围。已有反馈流程见[上线记录](../entry-report/STATE.md)。在 apps/web/src 下，views/DetailPage.astro 引用 ReportEntry，i18n/ui-report.ts 的简中按钮为“报告失效”，其他问题可附说明。components/layout/Footer.astro 另有违规举报、移除联系方式。未向生产提交测试反馈。
 - lib/search-promotion.ts 按结果 ID 去重后截取，lib/site-data.ts 的 relatedWithPromos 按用户名排除与置顶重复的相关推荐。此证据覆盖对应列表，不外推到全站跨模块互斥。
-- 三语首页公开 HTML 均有 4 个现有赞助卡片链接，无招租卡。components/HomePromos.astro 调用 lib/promos.ts 的 promoSlots，showAdSlots 关闭时仍返回 paidSlots。该分支说明可能原因，未读取订单或确认实际后台设置。请勿把站内横幅、空位招租、条目推广及 AdSense 脚本混作一个开关。
+- 三语首页公开 HTML 均有 4 个现有赞助卡片链接，无招租卡。components/HomePromos.astro 调用 lib/promos.ts 的 promoSlots，showAdSlots 关闭时仍返回 paidSlots。该分支说明可能原因，未读取订单或确认实际后台设置。站主进一步确认尚未重新构建，因此页面仍保留旧展示。配置关闭与构建生效分开记录，不再安排订单或开关调查。
 - 站主已说明爬虫来源并启用防护。未独立核验供应商日志或后台，私有归因、数据和防护细节不入公开仓库。保持现状，分开报告原始访问和有效行为。
 - 在 apps/web 下以 Vitest 单 worker 跑 src/lib 中 search-promotion、report-client、promos、home 的四个 .test.ts 文件，32 项通过。只覆盖现有逻辑，不代表完整线上交互或新收录方案已验收。
 
 ## 官方依据
 
 [地图生成与提交](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) · [语言替代](https://developers.google.com/search/docs/specialty/international/localized-versions) · [noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing) · [AdSense 内容体验](https://support.google.com/adsense/answer/10015918) · [整站审核](https://support.google.com/adsense/answer/7584263) · [无内容或导航页](https://support.google.com/publisherpolicies/answer/11112688) · [重复内容](https://support.google.com/publisherpolicies/answer/11190248)
+
+## 2026-12-19 · S1 构建基线
+
+- 标准库 Python 扫描生成产物，无业务路由和地图输出变更。入口 scripts/index-baseline.py，回归 scripts/test_index_baseline.py，真实构建集成 apps/web/test/build.test.ts。保留明确的不可用英文教程替代例外，其他问题使构建测试失败。S2 移除该例外。使用与限制见 [交付](BASELINE.md)。
+- 用户关于广告的最新解释覆盖此前差异调查。保留已关闭设置，等待正常构建后核对，不擅自触发部署。
+
+- S1 本地样本扫描 806 个 HTML，完整/核心集合分别 458/68。仅报告 4 条已知英文教程关联错误，无其他冲突。数字为固定测试数据，不能代替生产规模。11 项 Python 用例与 pnpm check 通过。构建回归使用适当超时串行重跑 100 项通过，126.41 秒。首次超时及本地文件占用已恢复，不将首轮失败记为通过。
+
+- 独立草稿 [PR #205](https://github.com/forfreek/tgbox/pull/205) 基于 codex/tgsearch-quality-plan，依赖 #204。本节点仅离线检查和测试，Google 新地图仍待 S2。
