@@ -1,5 +1,8 @@
 # 首页精选状态
 
+2026-12-19 草稿 [PR #202](https://github.com/forfreek/tgbox/pull/202)，base=codex/home-featured-revocation（#201），记录5e679a1；单资源撤销通过并已关闭试验，真实手机结果待用户反馈，不能标记全部验收完成。
+
+
 2026-12-19 单资源撤销已实测通过：同构建 f6d3529b/Web4d100f93，简体 @qumao 禁止后消失，三语仍各30张，SJC首次观察上界24.864秒；已恢复原五条人工规则，关闭并发布 revision21/generation11，三语首页200/隐藏0张、JOBS0/CONFIRM1/诊断0独立读回。用户确认可配合实机，但设备及五项结果尚未收到，实机门槛保留。独立工作树 home-featured-final-acceptance/tgbox，codex/home-featured-final-acceptance，依赖#201；恢复 [FINAL-ACCEPTANCE](FINAL-ACCEPTANCE.md)。本节点无运行源码变更，无额外构建。
 
 
