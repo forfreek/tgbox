@@ -1,5 +1,11 @@
 # 项目资料索引
 
+2026-12-19 草稿 [PR #201](https://github.com/forfreek/tgbox/pull/201)，base=codex/home-featured-confirm-live（#200），记录47295cf；同构建禁用撤销六次HTTP验证通过，单LAX观察上界最大76.539秒，已关闭精选/任务，长期确认保持。
+
+
+2026-12-19 同构建禁用撤销通过：aa027ee5/Web c12e5e44全程一致，三语从各30张到隐藏0张，LAX首次观察上界最大76.539秒，早于旧包到期；仅六次GET，不代表全球传播。已恢复精选false/JOBS0，长期CONFIRM1保持。home-featured-revocation/tgbox，codex/home-featured-revocation，依赖#200，恢复 [REVOCATION](home-featured/REVOCATION.md)。实机及单资源撤下仍待办。
+
+
 2026-12-19 发布记录草稿 [PR #200](https://github.com/forfreek/tgbox/pull/200)，base=main11bee469，记录4e9ef98；两次正常发布自动confirmed，最后revision14/活动/同次Web一致，精选及任务关闭、持续确认开启。
 
 

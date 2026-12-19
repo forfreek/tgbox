@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-19",
+  "build": "featured-aa027ee5-cf5a-4989-a43f-8e542d76245c",
+  "webVersion": "c12e5e44-78fa-4f33-8c05-f05f391d3349",
+  "t0": 1797672914642,
+  "baseline": [
+    {
+      "locale": "zh",
+      "route": "/",
+      "start": 1797672723836,
+      "end": 1797672726949,
+      "status": 200,
+      "build": "featured-aa027ee5-cf5a-4989-a43f-8e542d76245c",
+      "generation": 4,
+      "validUntil": 1797673578748,
+      "hidden": false,
+      "cards": 30,
+      "colo": "LAX"
+    },
+    {
+      "locale": "zh-hant",
+      "route": "/zh-hant/",
+      "start": 1797672727114,
+      "end": 1797672744361,
+      "status": 200,
+      "build": "featured-aa027ee5-cf5a-4989-a43f-8e542d76245c",
+      "generation": 4,
+      "validUntil": 1797673578748,
+      "hidden": false,
+      "cards": 30,
+      "colo": "LAX"
+    },
+    {
+      "locale": "en",
+      "route": "/en/",
+      "start": 1797672744517,
+      "end": 1797672746196,
+      "status": 200,
+      "build": "featured-aa027ee5-cf5a-4989-a43f-8e542d76245c",
+      "generation": 4,
+      "validUntil": 1797673578748,
+      "hidden": false,
+      "cards": 30,
+      "colo": "LAX"
+    }
+  ],
+  "after": [
+    {
+      "locale": "zh",
+      "route": "/",
+      "start": 1797672970515,
+      "end": 1797672985051,
+      "status": 200,
+      "build": "featured-aa027ee5-cf5a-4989-a43f-8e542d76245c",
+      "generation": 0,
+      "validUntil": 0,
+      "hidden": true,
+      "cards": 0,
+      "colo": "LAX",
+      "observedUpperBoundMs": 70409
+    },
+    {
+      "locale": "zh-hant",
+      "route": "/zh-hant/",
+      "start": 1797672985214,
+      "end": 1797672987747,
+      "status": 200,
+      "build": "featured-aa027ee5-cf5a-4989-a43f-8e542d76245c",
+      "generation": 0,
+      "validUntil": 0,
+      "hidden": true,
+      "cards": 0,
+      "colo": "LAX",
+      "observedUpperBoundMs": 73105
+    },
+    {
+      "locale": "en",
+      "route": "/en/",
+      "start": 1797672987898,
+      "end": 1797672991181,
+      "status": 200,
+      "build": "featured-aa027ee5-cf5a-4989-a43f-8e542d76245c",
+      "generation": 0,
+      "validUntil": 0,
+      "hidden": true,
+      "cards": 0,
+      "colo": "LAX",
+      "observedUpperBoundMs": 76539
+    }
+  ],
+  "scope": "single LAX edge; sequential GET sampling, not exact/global propagation delay"
+}
