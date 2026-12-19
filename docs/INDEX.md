@@ -1,5 +1,17 @@
 # 项目资料索引
 
+2026-12-19 用户授权合并收尾：#200（90f8b97）、#201（72fe3ae）、#202（9d70b5d）已依次普通合并main，#203已改base=main，作为最后配置及实机记录节点提交合并。10:40 UTC线上独立读回：enabled/published均1，JOBS1/CONFIRM1/诊断0；Cron已刷新generation18，新活动构建6f56cb6d，安全期限有效。iPhone12/iOS26/Chrome三语用户自测无问题已记录。继续公开测试，不自动关闭；最终合并提交及CI/发布状态以GitHub实时记录为准。本次不重复整套测试、不修改生产数据。
+
+
+2026-12-19 实机反馈已收到：用户在 iPhone 12 / iOS 26 / Chrome 测试简体、繁体、英文，目前未遇到问题。记为单台真实iPhone的用户自测反馈，未单独量化五项操作或性能指标，不扩展为Android/Safari验证。与既有单资源撤销实测合并，先前请求的两项验收已有对应证据；继续按授权公开测试，不执行关停或额外部署。追加至草稿PR #203。
+
+
+2026-12-19 草稿 [PR #203](https://github.com/forfreek/tgbox/pull/203)，base=codex/home-featured-final-acceptance（#202），实现22bc276；线上精选及JOBS已持续开启，三语30张冒烟通过。配置源码同步1待合并；不自动关闭，实机结果待用户反馈。
+
+
+2026-12-19 用户授权持续公开测试，替代此前短期自动收尾：线上精选enabled=true/revision23、已发布generation12，三语首页均200/可见30张；JOBS1/CONFIRM1/诊断0保持，既有Cron持续刷新，不主动定时关闭。实机结果仍待用户反馈。源码同步JOBS1避免后续Admin部署覆盖线上设置，待PR合并；无额外全站构建。独立工作树home-featured-public-test/tgbox，codex/home-featured-public-test，依赖#202；恢复 [PUBLIC-TEST](home-featured/PUBLIC-TEST.md)。
+
+
 2026-12-19 草稿 [PR #202](https://github.com/forfreek/tgbox/pull/202)，base=codex/home-featured-revocation（#201），记录5e679a1；单资源撤销通过并已关闭试验，真实手机结果待用户反馈，不能标记全部验收完成。
 
 

@@ -1,0 +1,99 @@
+{
+  "checkedAt": 1797675260260,
+  "flags": [
+    {
+      "name": "HOME_FEATURED_CONFIRM_ENABLED",
+      "text": "1",
+      "type": "plain_text"
+    },
+    {
+      "name": "HOME_FEATURED_CONFIRM_PROBE_ENABLED",
+      "text": "0",
+      "type": "plain_text"
+    },
+    {
+      "name": "HOME_FEATURED_JOBS_ENABLED",
+      "text": "1",
+      "type": "plain_text"
+    }
+  ],
+  "admin": [
+    {
+      "version_id": "db8e0290-f30d-4ad8-8791-160b526954fa",
+      "percentage": 100
+    }
+  ],
+  "web": [
+    {
+      "version_id": "e6907b2f-8109-4535-9e6c-26beff99facc",
+      "percentage": 100
+    }
+  ],
+  "control": {
+    "revision": 23,
+    "generation": 12,
+    "published_generation": 12,
+    "kv_written_at": 1797675239713,
+    "active_deployment": "featured-0fa7d719-72eb-4269-ae5a-54260f1e861e",
+    "config_json": "{\"version\":1,\"enabled\":true,\"count\":30,\"rotationHours\":24,\"quotas\":{\"channel\":40,\"bot\":40,\"group\":20},\"categoryLimit\":3,\"excludePromoted\":false,\"chineseFallback\":true,\"quotaFallback\":true,\"display\":{\"desktopSpeed\":[35,30],\"mobileSpeed\":[22,18],\"resumeDelayMs\":2000}}"
+  },
+  "publishedEnabled": true,
+  "validUntil": 1797676138205,
+  "counts": {
+    "zh": 30,
+    "zh-hant": 30,
+    "en": 30
+  },
+  "html": [
+    {
+      "locale": "zh",
+      "start": 1797675263595,
+      "end": 1797675265714,
+      "status": 200,
+      "build": "featured-0fa7d719-72eb-4269-ae5a-54260f1e861e",
+      "hidden": false,
+      "cards": 30,
+      "targetPresent": false,
+      "generation": 12,
+      "validUntil": 1797676138205,
+      "colo": "SJC"
+    },
+    {
+      "locale": "zh-hant",
+      "start": 1797675266123,
+      "end": 1797675268035,
+      "status": 200,
+      "build": "featured-0fa7d719-72eb-4269-ae5a-54260f1e861e",
+      "hidden": false,
+      "cards": 30,
+      "targetPresent": false,
+      "generation": 12,
+      "validUntil": 1797676138205,
+      "colo": "SJC"
+    },
+    {
+      "locale": "en",
+      "start": 1797675268430,
+      "end": 1797675270184,
+      "status": 200,
+      "build": "featured-0fa7d719-72eb-4269-ae5a-54260f1e861e",
+      "hidden": false,
+      "cards": 30,
+      "targetPresent": false,
+      "generation": 12,
+      "validUntil": 1797676138205,
+      "colo": "SJC"
+    }
+  ],
+  "mobile": {
+    "reportedDate": "2026-12-19",
+    "source": "user-reported physical device testing",
+    "device": "iPhone 12",
+    "os": "iOS 26",
+    "browser": "Chrome",
+    "locales": ["zh", "zh-hant", "en"],
+    "result": "No issues encountered so far",
+    "individualChecklistResults": "not separately reported",
+    "performanceMeasurements": "not provided"
+  }
+}
