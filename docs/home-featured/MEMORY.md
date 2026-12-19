@@ -1,5 +1,8 @@
 # 首页精选项目记忆
 
+2026-12-19 草稿 [PR #198](https://github.com/forfreek/tgbox/pull/198)，base=codex/home-featured-live-acceptance（#197），实现a054f7d；手机导航复核/纵向触摸模拟2项通过，最终Biome/链接/diff通过。无布局及生产变更，同构建撤销操作单待线上执行。
+
+
 2026-12-19 手机导航本地复核：home-featured-mobile-review/tgbox，codex/home-featured-mobile-review，依赖#197。390×667/900复现临时叠放，正常滚动后两行均可见；新增复核与既有纵向触摸模拟2项通过，截图已查看，无需布局改动。撤销同构建观察操作单已准备、尚未线上执行，见 [MOBILE-REVIEW](MOBILE-REVIEW.md)。没有生产操作，真实手机仍待办。
 
 
