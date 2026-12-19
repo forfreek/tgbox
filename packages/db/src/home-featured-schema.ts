@@ -85,6 +85,8 @@ export const homeFeaturedCandidates = sqliteTable(
     expiresAt: integer("expires_at").notNull(),
     status: text().notNull().default("pending"),
     attempts: integer().notNull().default(0),
+    leaseToken: text("lease_token"),
+    leaseUntil: integer("lease_until"),
   },
   (t) => [
     index("featured_candidates_pending").on(t.status, t.expiresAt, t.createdAt),

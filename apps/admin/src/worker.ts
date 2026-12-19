@@ -2,6 +2,7 @@ import server from "@tanstack/react-start/server-entry";
 import { FEATURED_CRON } from "@tgbox/core";
 import { SEARCH_CRON } from "@tgbox/search-analytics";
 import { probeFeaturedConfirmationAccess } from "./server/home-featured-access-probe.ts";
+import { confirmAdminFeatured } from "./server/home-featured-confirmation.ts";
 import {
   type FeaturedAdminRuntime,
   refreshAdminFeatured,
@@ -14,6 +15,13 @@ export default {
     return server.fetch(request);
   },
   scheduled(controller, env, ctx) {
+    if (controller.cron === FEATURED_CRON && env.HOME_FEATURED_CONFIRM_ENABLED === "1") {
+      ctx.waitUntil(
+        confirmAdminFeatured(env).then((result) =>
+          console.log("home-featured-confirmation", JSON.stringify(result)),
+        ),
+      );
+    }
     if (controller.cron === FEATURED_CRON && env.HOME_FEATURED_CONFIRM_PROBE_ENABLED === "1") {
       ctx.waitUntil(probeFeaturedConfirmationAccess(env));
     }
