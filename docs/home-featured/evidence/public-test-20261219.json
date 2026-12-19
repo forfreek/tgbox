@@ -84,5 +84,20 @@
       "validUntil": 1797676138205,
       "colo": "SJC"
     }
-  ]
+  ],
+  "mobile": {
+    "reportedDate": "2026-12-19",
+    "source": "user-reported physical device testing",
+    "device": "iPhone 12",
+    "os": "iOS 26",
+    "browser": "Chrome",
+    "locales": [
+      "zh",
+      "zh-hant",
+      "en"
+    ],
+    "result": "No issues encountered so far",
+    "individualChecklistResults": "not separately reported",
+    "performanceMeasurements": "not provided"
+  }
 }
