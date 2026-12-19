@@ -1,5 +1,8 @@
 # 首页精选项目记忆
 
+2026-12-19 草稿 [PR #203](https://github.com/forfreek/tgbox/pull/203)，base=codex/home-featured-final-acceptance（#202），实现22bc276；线上精选及JOBS已持续开启，三语30张冒烟通过。配置源码同步1待合并；不自动关闭，实机结果待用户反馈。
+
+
 2026-12-19 用户授权持续公开测试，替代此前短期自动收尾：线上精选enabled=true/revision23、已发布generation12，三语首页均200/可见30张；JOBS1/CONFIRM1/诊断0保持，既有Cron持续刷新，不主动定时关闭。实机结果仍待用户反馈。源码同步JOBS1避免后续Admin部署覆盖线上设置，待PR合并；无额外全站构建。独立工作树home-featured-public-test/tgbox，codex/home-featured-public-test，依赖#202；恢复 [PUBLIC-TEST](PUBLIC-TEST.md)。
 
 
