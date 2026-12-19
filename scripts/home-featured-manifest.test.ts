@@ -26,6 +26,7 @@ import {
   parseManifest,
   probeFeaturedBuild,
   pruneFeaturedSql,
+  stageCandidateSql,
   stageChangedManifestSql,
   stageManifestSql,
   verifyManifestFiles,
@@ -34,6 +35,85 @@ import {
 
 const now = 1_800_000_000_000;
 const revision = "a".repeat(40);
+test("candidate CLI refuses disabled or conflicting flags before reading files or contacting D1", async () => {
+  for (const flags of [
+    { HOME_FEATURED_MANIFEST_ENABLED: "1", HOME_FEATURED_CANDIDATES_ENABLED: "1" },
+    { HOME_FEATURED_MANIFEST_ENABLED: "0", HOME_FEATURED_CANDIDATES_ENABLED: "0" },
+  ])
+    await assert.rejects(
+      promisify(execFile)(
+        process.execPath,
+        [
+          path.resolve(import.meta.dirname, "home-featured-confirm.ts"),
+          "--remote",
+          "--stage-only",
+          "--manifest",
+          "missing",
+          "--receipt",
+          "unused",
+        ],
+        { env: { ...process.env, ...flags } },
+      ),
+      /mutually exclusive|requires remote opt-in/,
+    );
+});
+test("candidate staging is fenced, immutable, small and never activates a deployment", async () => {
+  const { dir, manifest } = await fixture("https://tgsearch.app");
+  const db = new DatabaseSync(":memory:");
+  try {
+    for (const file of readdirSync(path.resolve(import.meta.dirname, "../packages/db/migrations"))
+      .filter((f) => f.endsWith(".sql"))
+      .sort())
+      db.exec(
+        readFileSync(path.resolve(import.meta.dirname, "../packages/db/migrations", file), "utf8"),
+      );
+    db.exec("PRAGMA foreign_keys=ON");
+    db.exec(stageManifestSql(manifest));
+    const rows = db.prepare(manifestReadSql(manifest)).all();
+    const input = {
+      workerVersion: "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+      manifestSha256: "a".repeat(64),
+      rows,
+      revision: 0,
+      active: null,
+      now,
+    };
+    const c = stageCandidateSql(manifest, input);
+    db.exec(c.statement);
+    assert.ok(Buffer.byteLength(c.evidence) < 8192);
+    assert.equal(
+      JSON.parse(c.evidence).projectionSha256,
+      JSON.parse(stageCandidateSql(manifest, { ...input, rows: [...rows].reverse() }).evidence)
+        .projectionSha256,
+    );
+    assert.equal(
+      db.prepare("SELECT active_deployment FROM home_featured_control").get()?.active_deployment,
+      null,
+    );
+    assert.equal(db.prepare(deploymentReadSql(manifest)).get()?.confirmed_at, null);
+    db.exec(stageCandidateSql(manifest, { ...input, manifestSha256: "b".repeat(64) }).statement);
+    assert.equal(db.prepare(c.read).get()?.evidence_json, c.evidence);
+    db.exec(pruneFeaturedSql);
+    assert.ok(db.prepare(c.read).get());
+    db.exec("UPDATE home_featured_candidates SET expires_at=2,created_at=1");
+    db.exec(pruneFeaturedSql);
+    assert.equal(db.prepare(c.read).get(), undefined);
+    const stale = structuredClone(manifest);
+    stale.deployment.id = "stale-candidate";
+    db.exec(stageManifestSql(stale));
+    db.exec("UPDATE home_featured_control SET revision=1");
+    const conflict = stageCandidateSql(stale, input);
+    db.exec(conflict.statement);
+    assert.equal(db.prepare(conflict.read).get(), undefined);
+    assert.throws(
+      () => stageCandidateSql(manifest, { ...input, workerVersion: "local-rehearsal" }),
+      /Invalid/,
+    );
+  } finally {
+    db.close();
+    await rm(dir, { recursive: true, force: true });
+  }
+});
 test("delta sets update only changes, retain removals and compact at a bounded depth", async () => {
   const { dir, manifest } = await fixture();
   const db = new DatabaseSync(":memory:");
@@ -521,6 +601,13 @@ test("workflow confirmation is opt-in, follows deploy and smoke, and precedes di
     "utf8",
   );
   assert.match(yaml, /HOME_FEATURED_MANIFEST_ENABLED:.*\|\| '0'/);
+  assert.match(yaml, /HOME_FEATURED_CANDIDATES_ENABLED:.*\|\| '0'/);
+  const candidateStep = yaml
+    .split("      - name: Stage trusted featured candidate")[1]
+    ?.split("      - name:")[0];
+  assert.ok(candidateStep);
+  assert.match(candidateStep, /!inputs\.verify_only.*HOME_FEATURED_CANDIDATES_ENABLED/);
+  assert.match(candidateStep, /--remote --stage-only/);
   const input = yaml.split("      export_featured_evidence:")[1]?.split("\n#")[0];
   assert.ok(input);
   assert.match(input, /type: boolean\s+default: false/);

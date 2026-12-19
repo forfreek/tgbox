@@ -1,6 +1,7 @@
 import { sql } from "drizzle-orm";
 import {
   check,
+  index,
   integer,
   primaryKey,
   sqliteTable,
@@ -68,6 +69,37 @@ export const homeFeaturedDeployments = sqliteTable(
     pageParentId: text("page_parent_id"),
   },
   (t) => [check("featured_page_count", sql`${t.expectedCount} BETWEEN 0 AND 20000`)],
+);
+
+export const homeFeaturedCandidates = sqliteTable(
+  "home_featured_candidates",
+  {
+    deploymentId: text("deployment_id")
+      .primaryKey()
+      .notNull()
+      .references(() => homeFeaturedDeployments.id, { onDelete: "cascade" }),
+    evidenceJson: text("evidence_json").notNull(),
+    expectedRevision: integer("expected_revision").notNull(),
+    expectedActive: text("expected_active"),
+    createdAt: integer("created_at").notNull(),
+    expiresAt: integer("expires_at").notNull(),
+    status: text().notNull().default("pending"),
+    attempts: integer().notNull().default(0),
+  },
+  (t) => [
+    index("featured_candidates_pending").on(t.status, t.expiresAt, t.createdAt),
+    check(
+      "featured_candidate_evidence",
+      sql`json_valid(${t.evidenceJson}) AND length(CAST(${t.evidenceJson} AS BLOB))<=8192`,
+    ),
+    check("featured_candidate_revision", sql`${t.expectedRevision}>=0`),
+    check(
+      "featured_candidate_expiry",
+      sql`${t.expiresAt}>${t.createdAt} AND ${t.expiresAt}<=${t.createdAt}+1800000`,
+    ),
+    check("featured_candidate_status", sql`${t.status} IN ('pending','confirmed','rejected')`),
+    check("featured_candidate_attempts", sql`${t.attempts} BETWEEN 0 AND 3`),
+  ],
 );
 
 export const homeFeaturedPageRemovals = sqliteTable(

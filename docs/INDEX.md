@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-19 候选暂存入口：home-featured-candidate/tgbox，codex/home-featured-candidate，依赖#191；恢复 [STATE](home-featured/STATE.md) / [CANDIDATE](home-featured/CANDIDATE.md)。仅默认关闭的CI生产者，0040及Admin消费者未上线，精选关闭。
+
 2026-12-19 草稿 [PR #191](https://github.com/forfreek/tgbox/pull/191)，base=codex/home-featured-delta-release（#190），实现b2bf00d；真实三语可达性通过，探针/任务0独立读回，自动确认闭环待开发。
 
 2026-12-19 Admin可达性实测：home-featured-access-check/tgbox，codex/home-featured-access-check，依赖#190；恢复 [STATE](home-featured/STATE.md) / [ACCESS-CHECK](home-featured/ACCESS-CHECK.md)。真实三语探针通过并已恢复0，精选关闭；确认闭环待开发。

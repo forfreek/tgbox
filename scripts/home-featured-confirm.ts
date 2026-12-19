@@ -16,6 +16,7 @@ import {
   parseManifest,
   probeFeaturedBuild,
   pruneFeaturedSql,
+  stageCandidateSql,
   stageChangedManifestSql,
   stageManifestSql,
   verifyManifestFiles,
@@ -33,11 +34,25 @@ const { values } = parseArgs({
     "deployment-output": { type: "string" },
     receipt: { type: "string" },
     "full-snapshot": { type: "boolean", default: false },
+    "stage-only": { type: "boolean", default: false },
   },
 });
+if (
+  values.remote &&
+  process.env.HOME_FEATURED_MANIFEST_ENABLED === "1" &&
+  process.env.HOME_FEATURED_CANDIDATES_ENABLED === "1"
+)
+  throw new Error("Candidate and direct confirmation flags are mutually exclusive");
 if (!values.manifest || !values.receipt || values.remote === values.local)
   throw new Error("Specify --manifest, --receipt and exactly one of --local / --remote");
-if (values.remote && process.env.HOME_FEATURED_MANIFEST_ENABLED !== "1")
+if (
+  values["stage-only"] &&
+  (!values.remote ||
+    process.env.HOME_FEATURED_CANDIDATES_ENABLED !== "1" ||
+    process.env.HOME_FEATURED_MANIFEST_ENABLED === "1")
+)
+  throw new Error("Candidate staging requires remote opt-in and direct confirmation disabled");
+if (values.remote && !values["stage-only"] && process.env.HOME_FEATURED_MANIFEST_ENABLED !== "1")
   throw new Error("Manifest confirmation is not enabled");
 if (values.local && !values["persist-to"])
   throw new Error("Local rehearsal requires explicit --persist-to");
@@ -55,6 +70,8 @@ if (values.remote) {
   const generated = JSON.parse(
     await readFile(path.resolve(values.client, "../server/wrangler.json"), "utf8"),
   ) as { name: string };
+  if (values["stage-only"] && generated.name !== "tgbox-web")
+    throw new Error("Unexpected candidate Worker");
   workerVersion = deployedVersion(
     await readFile(values["deployment-output"], "utf8"),
     generated.name,
@@ -63,7 +80,7 @@ if (values.remote) {
   );
 }
 // This check happens before any D1 write, including inactive staging.
-await probeFeaturedBuild(manifest);
+if (!values["stage-only"]) await probeFeaturedBuild(manifest);
 const work = await mkdtemp(path.join(tmpdir(), "tgbox-featured-confirm-"));
 try {
   const wrangler = path.join(repoRoot, "apps/bot/node_modules/wrangler/bin/wrangler.js");
@@ -132,45 +149,82 @@ try {
   await apply(stageSql);
   const stored = execute(["--command", deploymentReadSql(manifest) + manifestReadSql(manifest)]);
   verifyStoredManifest(manifest, stored[0], stored.slice(1));
-  // A delayed uploader must prove the current live build again immediately before the CAS.
-  await probeFeaturedBuild(manifest);
-  const now = Date.now();
-  await apply(
-    `${confirmManifestSql(
-      manifest,
-      { revision: before.revision, active: before.active_deployment },
-      now,
-      randomUUID(),
-    )}\n${pruneFeaturedSql};`,
-  );
-  const after = execute([
-    "--command",
-    "SELECT revision,active_deployment FROM home_featured_control WHERE id=1",
-  ])[0];
-  if (after?.active_deployment !== manifest.deployment.id)
-    throw new Error("Deployment changed concurrently; no activation");
-  // Pruning protects the current active pointer even if the confirmation CAS lost a race.
-  await writeFile(
-    path.resolve(values.receipt),
-    JSON.stringify(
-      {
-        version: 1,
-        mode: values.remote ? "remote" : "local-rehearsal",
-        deploymentId: manifest.deployment.id,
-        buildRevision: manifest.deployment.buildRevision,
-        manifestSha256: digest(raw),
-        workerVersion,
-        siteOrigin: manifest.siteOrigin,
-        confirmedAt: now,
-        revision: after.revision,
-      },
-      null,
-      2,
-    ),
-  );
-  console.log(
-    `Featured manifest confirmed: ${manifest.deployment.id}; pages=${manifest.pages.length}; mode=${values.remote ? "remote" : "local-rehearsal"}`,
-  );
+  if (values["stage-only"]) {
+    const candidate = stageCandidateSql(manifest, {
+      workerVersion,
+      manifestSha256: digest(raw),
+      rows: stored.slice(1),
+      revision: before.revision,
+      active: before.active_deployment as string | null,
+      now: Date.now(),
+    });
+    await apply(candidate.statement);
+    const saved = execute(["--command", candidate.read])[0];
+    if (
+      saved?.evidence_json !== candidate.evidence ||
+      saved.expected_revision !== before.revision ||
+      saved.expected_active !== before.active_deployment ||
+      saved.status !== "pending" ||
+      typeof saved.expires_at !== "number" ||
+      saved.expires_at <= Date.now()
+    )
+      throw new Error("Candidate staging mismatch/conflict/expiry");
+    await writeFile(
+      path.resolve(values.receipt),
+      JSON.stringify(
+        {
+          version: 1,
+          mode: "candidate-staged",
+          deploymentId: manifest.deployment.id,
+          workerVersion,
+          expiresAt: saved.expires_at,
+        },
+        null,
+        2,
+      ),
+    );
+    console.log(`Featured candidate staged, not activated: ${manifest.deployment.id}`);
+  } else {
+    // A delayed uploader must prove the current live build again immediately before the CAS.
+    await probeFeaturedBuild(manifest);
+    const now = Date.now();
+    await apply(
+      `${confirmManifestSql(
+        manifest,
+        { revision: before.revision, active: before.active_deployment },
+        now,
+        randomUUID(),
+      )}\n${pruneFeaturedSql};`,
+    );
+    const after = execute([
+      "--command",
+      "SELECT revision,active_deployment FROM home_featured_control WHERE id=1",
+    ])[0];
+    if (after?.active_deployment !== manifest.deployment.id)
+      throw new Error("Deployment changed concurrently; no activation");
+    // Pruning protects the current active pointer even if the confirmation CAS lost a race.
+    await writeFile(
+      path.resolve(values.receipt),
+      JSON.stringify(
+        {
+          version: 1,
+          mode: values.remote ? "remote" : "local-rehearsal",
+          deploymentId: manifest.deployment.id,
+          buildRevision: manifest.deployment.buildRevision,
+          manifestSha256: digest(raw),
+          workerVersion,
+          siteOrigin: manifest.siteOrigin,
+          confirmedAt: now,
+          revision: after.revision,
+        },
+        null,
+        2,
+      ),
+    );
+    console.log(
+      `Featured manifest confirmed: ${manifest.deployment.id}; pages=${manifest.pages.length}; mode=${values.remote ? "remote" : "local-rehearsal"}`,
+    );
+  }
 } finally {
   await rm(work, { recursive: true, force: true });
 }
