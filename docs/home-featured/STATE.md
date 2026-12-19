@@ -1,5 +1,7 @@
 # 首页精选状态
 
+2026-12-19 发布记录草稿 [PR #195](https://github.com/forfreek/tgbox/pull/195)，base=main ca1e7b0，实现d01852e；真实CI→Admin严格确认首次成功，revision8/active/同次证据一致，所有演练开关0、精选false，完整三语HTML复核通过。
+
 2026-12-19 首次真实CI→Admin严格确认成功：#194合并main ca1e7b0，Admin50444217786/CI50444511038实际发布，候选ca7be7d1的6267条投影首次Cron confirmed/attempts1，revision7→8且active与同次Web/manifest一致。确认开启约99秒后恢复0，其余绑定不变，CI/直接确认/诊断/推荐任务均0，精选false；确认后完整三语HTML/隐藏状态复核通过。独立记录树home-featured-confirm-verified/tgbox，codex/home-featured-confirm-verified，恢复 [CONFIRM-VERIFIED](CONFIRM-VERIFIED.md)。性能、三端、撤销与小变化样本等待办保留，不是正式启用。
 
 2026-12-19 草稿 [PR #194](https://github.com/forfreek/tgbox/pull/194)，base=main e745630，实现53e12b4。合法头像v契约修补20项/Admin类型通过，修补未部署；0040/0041/Admin/CI暂存实际已完成但消费未启用，所有开关0，真实确认未验收。

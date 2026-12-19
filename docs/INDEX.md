@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-19 发布记录草稿 [PR #195](https://github.com/forfreek/tgbox/pull/195)，base=main ca1e7b0，实现d01852e；真实CI→Admin严格确认首次成功，revision8/active/同次证据一致，所有演练开关0、精选false，完整三语HTML复核通过。
+
 2026-12-19 首次严格确认真实贯通：home-featured-confirm-verified/tgbox，codex/home-featured-confirm-verified，main ca1e7b0；恢复 [STATE](home-featured/STATE.md) / [CONFIRM-VERIFIED](home-featured/CONFIRM-VERIFIED.md)。CI/Admin/D1/HTML独立一致、revision8，演练开关已恢复0，精选保持关闭。
 
 2026-12-19 草稿 [PR #194](https://github.com/forfreek/tgbox/pull/194)，base=main e745630，实现53e12b4。合法头像v契约修补20项/Admin类型通过，修补未部署；0040/0041/Admin/CI暂存实际已完成但消费未启用，所有开关0，真实确认未验收。
