@@ -31,9 +31,10 @@
   "kv_namespaces": [{ "binding": "PUBLIC_CACHE", "id": "6fa85752b8364d6fbbede7f024b1f162" }],
   "vars": {
     "SEARCH_JOBS_ENABLED": "1",
-    "HOME_FEATURED_JOBS_ENABLED": "0",
+    // Authorized for ongoing public testing; D1 enabled controls homepage visibility.
+    "HOME_FEATURED_JOBS_ENABLED": "1",
     "HOME_FEATURED_CONFIRM_PROBE_ENABLED": "0",
-    // Authorized for continuous build confirmation; recommendation publication stays off.
+    // Authorized for continuous build confirmation.
     "HOME_FEATURED_CONFIRM_ENABLED": "1",
     // e.g. "myteam.cloudflareaccess.com"
     "CF_ACCESS_TEAM_DOMAIN": "authacs.cloudflareaccess.com",
