@@ -1,5 +1,8 @@
 # 首页精选项目记忆
 
+2026-12-19 草稿 [PR #199](https://github.com/forfreek/tgbox/pull/199)，base=main ba1dfea，实现233635d；持续确认线上已授权开启，源码配置固化待合并，必要5项/JSONC/Biome/链接/diff通过。推荐任务及展示仍关闭，下一正常发布确认尚待观察。
+
+
 2026-12-19 用户授权长期确认：CI CANDIDATES=1，Admin CONFIRM=1已实际开启/独立读回；MANIFEST=0、诊断/推荐任务0、D1精选false保持。源码确认配置同步1待合并，已有Worker5项/目标JSONC/Biome通过；不额外构建，下一自然发布的自动确认尚待观察。工作树home-featured-confirm-always/tgbox，codex/home-featured-confirm-always，恢复 [CONTINUOUS-CONFIRM](CONTINUOUS-CONFIRM.md)。
 
 
