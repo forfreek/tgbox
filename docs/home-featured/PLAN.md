@@ -1,5 +1,7 @@
 # 首页精选实施计划
 
+2026-12-19 已授权发布：#184/#185/#187/#188按序合并，main3dde049；主库备份本地恢复验证通过，0038/0039迁移并API读回成功。Admin50353242245及最终Web50353815873实际部署成功，API版本/真实回执一致；精选/任务/探针/仓库确认仍关闭。原活动revision7/generation0保持，无新清单导入。恢复 [RELEASE-DELTA](RELEASE-DELTA.md)，工作树home-featured-delta-release/tgbox，codex/home-featured-delta-release。只核验实际发布，不重跑上游41项；线上HTTP最终补记另列。
+
 2026-12-19 变化增量节点：工作树 C:/Users/123/.codex/worktrees/home-featured-delta/tgbox，分支 codex/home-featured-delta，依赖 #187/c76f0ec。新增/改卡写变化行，撤下写删除标记，不原地改旧快照；16层上限后压实。必要41项/scripts及db类型通过，规模/生产演练留待办；未迁移部署。恢复 [DELTA](DELTA.md)。
 
 当前节点：无变化部署复用不可变详情清单，见 [REUSE](REUSE.md)。工作树 C:/Users/123/.codex/worktrees/home-featured-reuse/tgbox，分支 codex/home-featured-reuse，依赖 #185；必要验证40项及scripts/db类型通过，未迁移/部署。来源保护与新部署证明保留；有变化时仍全量，逐条增量和扩大验证列待办。
@@ -70,3 +72,5 @@
 - 性能硬约束：新第三方依赖/Worker/KV Namespace/访客 D1/推荐客户端 API/动画推荐请求/轮换触发构建均为 0；首页至多 1 个 KV key；第一版不用 Cache API。
 - 实测：同条件基线与改动 TTFB、LCP、CLS、INP、Worker CPU、KV 读写及包体；320/375/390/768/1024/1440/1920px 截图与交互。支持环境按实际验证列出，真实 iOS/Android 触摸不能由桌面模拟代替。
 - 最终报告按附件 16 项逐项提供证据；局部通过不等于整体生产验收通过。
+
+2026-12-19 三语完整HTTP/canonical/新构建标记/精选隐藏验证通过，补记见RELEASE-DELTA；移除该项网络阻塞，后台真实认证及现有Admin执行位置的探针仍待验证。未改生产开关。

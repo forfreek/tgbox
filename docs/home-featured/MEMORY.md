@@ -1,5 +1,9 @@
 # 首页精选项目记忆
 
+2026-12-19 发布记录草稿 [PR #190](https://github.com/forfreek/tgbox/pull/190)，base=main，实现ce9d228；实际生产迁移/部署已完成，精选保持关闭，HTTP完整正文核验因网络超时待办。
+
+2026-12-19 已授权发布：#184/#185/#187/#188按序合并，main3dde049；主库备份本地恢复验证通过，0038/0039迁移并API读回成功。Admin50353242245及最终Web50353815873实际部署成功，API版本/真实回执一致；精选/任务/探针/仓库确认仍关闭。原活动revision7/generation0保持，无新清单导入。恢复 [RELEASE-DELTA](RELEASE-DELTA.md)，工作树home-featured-delta-release/tgbox，codex/home-featured-delta-release。只核验实际发布，不重跑上游41项；线上HTTP最终补记另列。
+
 2026-12-19 草稿 [PR #188](https://github.com/forfreek/tgbox/pull/188)，base=codex/home-featured-reuse（#187），实现c678340。必要41项/类型/格式/76专题链接/diff通过；未迁移部署，CI由用户反馈。
 
 2026-12-19 变化增量节点：工作树 C:/Users/123/.codex/worktrees/home-featured-delta/tgbox，分支 codex/home-featured-delta，依赖 #187/c76f0ec。新增/改卡写变化行，撤下写删除标记，不原地改旧快照；16层上限后压实。必要41项/scripts及db类型通过，规模/生产演练留待办；未迁移部署。恢复 [DELTA](DELTA.md)。
@@ -200,3 +204,7 @@
 - 交付补验：候选JSON在SQL按BLOB长度限制UTF-8字节；本地KV测试在beforeEach取当前epoch，避免固定日期到期。修正后core230（发布专项17）与core/scripts类型通过，最终Admin构建确认打包UTF-8限制。06447c5的完整CI48482589815已通过；补验提交再按新头核验。
 
 - 最终交付状态：本地验收完成；CI以PR #171/checks最新提交为准，不将创建时的排队状态或旧头通过结果固化为当前状态。最终Admin包已确认包含UTF-8字节限制，执行开关仍为0。
+
+2026-12-19 最终HTTP限制：Node直连超时；curl正常及压缩下载均未完整收齐正文（根首页收到200，Admin现有保护302）。不能声称三语完整HTML/隐藏标记/真实认证验收通过；发布步骤与版本/schema核验已完成，精选继续关闭，完整HTTP核验保留下一节点。
+
+2026-12-19 补充HTTP完整复核通过：curl使用IPv4/HTTP1.1/压缩后三语GET均完整结束且退出0，HTTP200、HTML、无cf-mitigated，canonical均正确；唯一精选section隐藏，build均为featured-0cde355e-0c3c-48d8-821a-522018adedbc，与最终同次manifest一致。Admin302为现有登录保护，未绕过且不代表登录后验收。先前超时记录保留为历史，本项完整三语正文限制现已解除。HOME_FEATURED_CONFIRM_PROBE_ENABLED/JOBS均读回0；短时探针授权已询问，未收到前不修改生产。
