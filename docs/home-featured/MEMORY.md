@@ -1,5 +1,8 @@
 # 首页精选项目记忆
 
+2026-12-20 草稿 [PR #218](https://github.com/forfreek/tgbox/pull/218)，base=main cd73464，实现edf553a；已打开页面保持显示修复，三语定向Edge夹具/Biome/diff通过，无新增请求或依赖；完整端到端和生产发布未执行，切换空窗另列待办。
+
+
 2026-12-20 按用户确认修复已打开页面到期消失：移除浏览器端有效期隐藏及计时器，已渲染卡片保持至刷新/导航，包含后台切回及BFCache恢复；服务端过期/禁用/版本校验保持，新请求仍最多一次KV、无D1。旧页面不保证15分钟内撤销或自动更新，优先于先前浏览器到期隐藏约定。无新增依赖/轮询/Cloudflare请求及调度变更。三语系统Edge定向夹具通过（16分钟模拟、pageshow、暂停、移除、请求0/运行异常0）；Biome/diff通过，完整Astro端到端及线上发布未执行，交CI/后续授权。发布切换空窗仍待单独修复。独立工作树home-featured-retain-open/tgbox，分支codex/home-featured-retain-open，base main cd73464。
 
 
