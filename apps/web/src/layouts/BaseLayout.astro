@@ -154,7 +154,7 @@ const pagefindUrl = locale === "zh-hant" ? `${pagefindBase}/zh-hant` : pagefindB
       ))}
     {!sponsored && announcement && <Announcement locale={locale} announcement={announcement} />}
     {paidBars.length > 1 && <script is:inline set:html={rotatePaidBars} />}
-    <main id="main" class="flex-1">
+    <main id="main" tabindex="-1" class="flex-1">
       <slot />
     </main>
     <Footer locale={locale} path={path} availableLocales={alternateLocales} />

@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-20本批发布前核对及浏览器修补，见[核对](search-quality/PREFLIGHT.md)、[状态](search-quality/STATE.md)、[记忆](search-quality/MEMORY.md)。树C:/Users/123/.codex/worktrees/tgsearch-release-preflight/tgbox，codex/tgsearch-release-preflight，父#215/cf80e4f；六个PR已有CI成功，合并预演与首轮浏览器发现的平板/加粗/焦点问题正在修补复验，未部署。
+
 2026-12-20 C6 [草稿PR #215](https://github.com/forfreek/tgbox/pull/215)，实现c81aac4，依赖#214/066d660，现有找频道指南三语修订已推送。恢复[交付](search-quality/CHANNEL-GUIDE.md)、[状态](search-quality/STATE.md)，未合并部署；C5按用户确认已有指南跳过重复新增。
 
 2026-12-20 C6现有找频道指南三语修订，见[来源及交付](search-quality/CHANNEL-GUIDE.md)、[状态](search-quality/STATE.md)、[记忆](search-quality/MEMORY.md)。工作树 C:/Users/123/.codex/worktrees/tgsearch-channel-guide/tgbox，codex/tgsearch-channel-guide，依赖C4 #214/066d660。C5按用户确认已有指南跳过重复新增，不覆盖原文或摘要；C6繁中/构建127项及类型检查通过，未部署。

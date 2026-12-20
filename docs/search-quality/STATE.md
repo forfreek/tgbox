@@ -1,5 +1,11 @@
 # TGsearch 收录与内容质量状态
 
+## 2026-12-20 · 本批发布前核对与修补
+
+树C:/Users/123/.codex/worktrees/tgsearch-release-preflight/tgbox，codex/tgsearch-release-preflight，父C6 #215/cf80e4f。实时main=cd73464，#210–#215六个草稿PR均未合并，各head CI均成功。合并预演只有INDEX/STATE两处文档冲突，保留两边记录后广告/排行/繁中/构建172项及pnpm check 11项通过，详见[本批核对](PREFLIGHT.md)。
+
+浏览器首轮108视口发现768导航溢出、群管两稿加粗标记未解析及跳转正文未转焦点，独立修补中并将复验断点。A1仅临时合入验证，不重复纳入本PR；无生产操作、不等待新CI。C7/C8/A2/A3仍未交付，本批不等同全计划或AdSense复审就绪。下方为父分支节点历史。
+
 ## 2026-12-20 · C6 当前节点
 
 [草稿PR #215](https://github.com/forfreek/tgbox/pull/215)，实现c81aac4，base=#214/066d660，已提交推送。下方“PR待创建”为实现提交时历史，现已创建；未合并部署。

@@ -2002,6 +2002,12 @@ describe("site build from snapshot data", () => {
     expect(html(`zh-hant/guides/${slug}/`)).toContain('data-guide-locale="zh-hant"');
     expect(html(`zh-hant/guides/${slug}/`)).toContain("以一般成員身分加入");
     expect(html(`en/guides/${slug}/`)).toContain("does not report live group tests");
+    expect(html(`guides/${slug}/`)).toContain(
+      "<strong>Rose 入门文档建议授予全部管理员权限</strong>",
+    );
+    expect(html(`zh-hant/guides/${slug}/`)).toContain(
+      "<strong>Rose 入門文件建議開放所有管理員權限</strong>",
+    );
   });
 
   test("each zh guide pairs with the en guide of the same slug through canonical and hreflang", () => {
