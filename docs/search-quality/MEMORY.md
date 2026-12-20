@@ -70,3 +70,5 @@
 
 代码与验证入口见 [交付](ADSENSE.md)。lib/adsense.ts 默认关闭，由 HomePage/GuidePage 明确启用，BaseLayout 对无内容路由和 noindex 强制关闭，验证 meta 独立保留。24 单测、103 构建及12浏览器场景通过，pnpm check通过。AdSense 后台只读核实 ads.txt 已授权，未配置本站自动广告，未改后台。
 用户明确允许最多50次公开机器人查询，后续C1使用。CI后台运行，开发不等待，发布仍核验结果。
+
+A1 独立交付 [PR #210](https://github.com/forfreek/tgbox/pull/210)，未部署，CI后台运行。
