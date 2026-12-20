@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-20用户授权本批正常合并部署，见[发布记录](search-quality/BATCH-RELEASE.md)、[状态](search-quality/STATE.md)、[记忆](search-quality/MEMORY.md)。#211–#217已合并且内容Web发布成功，独立A1 #210在新树 C:/Users/123/.codex/worktrees/tgsearch-ad-release-resolution/tgbox、codex/tgsearch-ad-release-resolution合main82e05ec，173项回归及全仓检查通过，待最终发布。原任务与原A1树未提交修改保留。
+
 2026-12-20 草稿 [PR #218](https://github.com/forfreek/tgbox/pull/218)，base=main cd73464，实现edf553a；已打开页面保持显示修复，三语定向Edge夹具/Biome/diff通过，无新增请求或依赖；完整端到端和生产发布未执行，切换空窗另列待办。
 
 
@@ -40,6 +42,8 @@
 2026-12-20 C1 #211追加访客版终稿“在 Telegram 找频道和群组，试试这几个搜索机器人”，按用户反馈改用具体情境自然讲述，去掉报告表格和编号教程。恢复[交付修订](search-quality/SEARCH-BOTS.md)、[状态](search-quality/STATE.md)。工作树和分支沿用下条，精简稿107项构建通过，终稿纯文案单独做同步及链接检查；尚未部署。
 
 2026-12-20 C1 搜索机器人比较文章[草稿 PR #211](https://github.com/forfreek/tgbox/pull/211)，见[交付](search-quality/SEARCH-BOTS.md)、[状态](search-quality/STATE.md)。工作树 C:/Users/123/.codex/worktrees/tgsearch-search-bots-review/tgbox，codex/tgsearch-search-bots-review。依据用户提供的60次实测，快搜优先、你搜其次，机器人链接站内化；海搜404暂不链接。check及107项构建回归通过，尚未部署，不等待CI；A1 #210 为独立节点。
+
+2026-12-20 A1 广告资格与验证分离见[交付](search-quality/ADSENSE.md)、[状态](search-quality/STATE.md)。工作树 C:/Users/123/.codex/worktrees/tgsearch-ad-eligibility/tgbox，codex/tgsearch-ad-eligibility。24单测、103构建与12浏览器场景通过，尚未部署。
 
 2026-12-20 S3 已完成上线、GSC提交切换与旧路由生产退役。恢复[状态](search-quality/STATE.md)、[发布](search-quality/RELEASE.md)、[清理](search-quality/CLEANUP.md)。PR #207/#208 已合并，复用工作树当前分支 codex/tgsearch-sitemap-verified。
 

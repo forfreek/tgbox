@@ -1916,6 +1916,55 @@ describe("site build from snapshot data", () => {
     expect(html("app")).toContain('<link rel="icon" href="/favicon.ico">');
   });
 
+  test("AdSense verification remains while only reviewed content loads the network", () => {
+    const adUrl =
+      "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1797920702200847";
+    for (const prefix of ["", "en/", "zh-hant/"]) {
+      for (const route of ["", "guides/find-telegram-channels", "guides/channels-groups-bots"]) {
+        const page = html(prefix + route);
+        expect(page).toContain(
+          '<meta name="google-adsense-account" content="ca-pub-1797920702200847">',
+        );
+        expect(page.split(adUrl)).toHaveLength(2);
+        expect(page).toMatch(
+          /<script[^>]*async[^>]*src="https:\/\/pagead2\.googlesyndication\.com[^>]*crossorigin="anonymous"/,
+        );
+      }
+      for (const route of [
+        "go",
+        "random",
+        "enroll",
+        "advertise",
+        "links",
+        "about",
+        "donate",
+        "privacy-policy",
+        "detail/techdaily",
+        "tag/programming",
+        "channel/games",
+        "rank",
+        "guides",
+      ]) {
+        const page = html(prefix + route);
+        expect(page, prefix + route).not.toContain("adsbygoogle.js");
+        expect(page).toContain(
+          '<meta name="google-adsense-account" content="ca-pub-1797920702200847">',
+        );
+      }
+    }
+    expect(readFileSync(path.join(client, "404.html"), "utf8")).not.toContain("adsbygoogle.js");
+    for (const prefix of ["", "en/"]) {
+      expect(html(prefix + "app")).not.toContain("adsbygoogle.js");
+    }
+    for (const route of [
+      "help/telegram-chinese-language-pack",
+      "zh-hant/help/telegram-chinese-language-pack",
+    ]) {
+      expect(html(route)).toContain(adUrl);
+    }
+    expect(html("en/help/telegram-chinese-language-pack")).not.toContain("adsbygoogle.js");
+  });
+
   test("ads.txt is a root static file so AdSense can crawl it", () => {
     expect(readFileSync(path.join(client, "ads.txt"), "utf8").replaceAll("\r\n", "\n")).toBe(
       "google.com, pub-1797920702200847, DIRECT, f08c47fec0942fa0\n",
