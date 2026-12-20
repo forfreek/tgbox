@@ -1,5 +1,7 @@
 # C6 现有找频道指南修订
 
+[草稿PR #215](https://github.com/forfreek/tgbox/pull/215)，实现c81aac4，base=#214/066d660。提交推送完成，原入口补恢复位置；未合并或部署。
+
 2026-12-20。工作树 C:/Users/123/.codex/worktrees/tgsearch-channel-guide/tgbox，分支codex/tgsearch-channel-guide，base=codex/tgsearch-group-admin-guide（C4 #214/066d660）。用户指出C5中文设置已经在指南内，明确跳过重复新增；没有将此视为C5实机验收通过。C5隔离树未修改文件、未提交。本节点只修订已有 /guides/find-telegram-channels/，不新增同主题URL，不覆盖条目摘要。
 
 ## 内容增量
