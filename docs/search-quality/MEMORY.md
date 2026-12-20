@@ -2,6 +2,8 @@
 
 ## 2026-12-20 · 用户授权本批部署
 
+- main发布中出现并行#218/428f794，A1首次merge405不是代码问题而是新增INDEX冲突。另同步main并保留双方文档/已有首页精选功能；并行CI50633862686成功，2文件Biome和24项广告资格单测通过。173项完整回归是此前版本，不伪称已重跑并行UI全部端到端；最终正常构建再验完整main。
+
 - 用户明确要求推送部署这部分，授权正常合并已交付A1及内容链并发布Web，不包括AdSense复审、C8/A2/A3或Admin/Bot/云资源/配额调整。内容#211–#217先依次merge，独立A1最后解决一次文档冲突，避免污染父子PR差异。
 - 原A1树存在未提交内容，另树tgsearch-ad-release-resolution/tgbox、codex/tgsearch-ad-release-resolution从03aef7f合main82e05ec，INDEX/STATE保留双方，原树不动。预期tree247d8c04与解决态ebd38d14的apps/packages/scripts等值。合并后173项回归（202.31秒）、pnpm check11任务通过，Astro379文件零错误/警告2提示。
 - 内容部署50632593286成功，版本92dea7b0-ef05-4d80-966d-d8dddf3c3c22；匿名首页有任务入口，Google地图440及9个新增三语指南地址确认，ads.txt保留。A1最终合并部署仍待完成，不能把内容版本冒充广告资格已生效。完整记录与后续入口见[发布](BATCH-RELEASE.md)。

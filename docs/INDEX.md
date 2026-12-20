@@ -2,6 +2,11 @@
 
 2026-12-20用户授权本批正常合并部署，见[发布记录](search-quality/BATCH-RELEASE.md)、[状态](search-quality/STATE.md)、[记忆](search-quality/MEMORY.md)。#211–#217已合并且内容Web发布成功，独立A1 #210在新树 C:/Users/123/.codex/worktrees/tgsearch-ad-release-resolution/tgbox、codex/tgsearch-ad-release-resolution合main82e05ec，173项回归及全仓检查通过，待最终发布。原任务与原A1树未提交修改保留。
 
+2026-12-20 草稿 [PR #218](https://github.com/forfreek/tgbox/pull/218)，base=main cd73464，实现edf553a；已打开页面保持显示修复，三语定向Edge夹具/Biome/diff通过，无新增请求或依赖；完整端到端和生产发布未执行，切换空窗另列待办。
+
+
+2026-12-20 按用户确认修复已打开页面到期消失：移除浏览器端有效期隐藏及计时器，已渲染卡片保持至刷新/导航，包含后台切回及BFCache恢复；服务端过期/禁用/版本校验保持，新请求仍最多一次KV、无D1。旧页面不保证15分钟内撤销或自动更新，优先于先前浏览器到期隐藏约定。无新增依赖/轮询/Cloudflare请求及调度变更。三语系统Edge定向夹具通过（16分钟模拟、pageshow、暂停、移除、请求0/运行异常0）；Biome/diff通过，完整Astro端到端及线上发布未执行，交CI/后续授权。发布切换空窗仍待单独修复。独立工作树home-featured-retain-open/tgbox，分支codex/home-featured-retain-open，base main cd73464。
+
 2026-12-20 C7 [草稿PR #217](https://github.com/forfreek/tgbox/pull/217)，实现55424f0，base=#216/66b7425，首页及相关页三语指南入口已推送；恢复[交付](search-quality/GUIDE-LINKS.md)、[状态](search-quality/STATE.md)。128项回归、全仓检查、168视口及无JS/键盘通过，未合并部署，下一C8。
 
 2026-12-20 C7首页与内链实现及验收，见[交付](search-quality/GUIDE-LINKS.md)、[状态](search-quality/STATE.md)、[记忆](search-quality/MEMORY.md)。树C:/Users/123/.codex/worktrees/tgsearch-guide-links/tgbox，codex/tgsearch-guide-links，依赖#216/66b7425；三语任务入口、总览及相关详情指南，英文缺译用真实译文替代，128项回归、全仓检查、168视口及无JS/键盘通过，未部署。

@@ -2,11 +2,8 @@
 const modulo = (value: number, size: number) => ((value % size) + size) % size;
 
 function setupFeatured(section: HTMLElement): () => void {
-  const validUntil = Number(section.dataset.featuredValidUntil);
-  if (!Number.isSafeInteger(validUntil) || validUntil <= Date.now()) {
-    section.hidden = true;
-    return () => undefined;
-  }
+  // Expiry is enforced on new server responses. Keep an already rendered page
+  // stable until navigation; no polling or client recommendation fetches.
   const events = new AbortController();
   const { signal } = events;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -27,7 +24,6 @@ function setupFeatured(section: HTMLElement): () => void {
   let manual = section.dataset.featuredPaused === "true";
   let inView = false;
   let disposed = false;
-  let expiry: ReturnType<typeof setTimeout>;
   const rows: Array<{ rebuild(): void; sync(): void; destroy(): void }> = [];
 
   function sync() {
@@ -37,19 +33,6 @@ function setupFeatured(section: HTMLElement): () => void {
       toggle.textContent = (manual ? toggle.dataset.resume : toggle.dataset.pause) ?? "";
     }
   }
-  function checkExpiry() {
-    if (Date.now() >= validUntil) {
-      section.hidden = true;
-      destroy();
-      return false;
-    }
-    return true;
-  }
-  function armExpiry() {
-    clearTimeout(expiry);
-    if (checkExpiry()) expiry = setTimeout(armExpiry, Math.min(validUntil - Date.now(), 60_000));
-  }
-
   if (supported && settingsValid) {
     for (const original of section.querySelectorAll<HTMLUListElement>("[data-featured-row]")) {
       const beltNode = original.parentElement;
@@ -309,7 +292,7 @@ function setupFeatured(section: HTMLElement): () => void {
   }
   const intersection = new IntersectionObserver((entries) => {
     inView = entries.some((entry) => entry.isIntersecting);
-    if (checkExpiry()) sync();
+    sync();
   });
   intersection.observe(section);
   toggle?.addEventListener(
@@ -339,14 +322,14 @@ function setupFeatured(section: HTMLElement): () => void {
   document.addEventListener(
     "visibilitychange",
     () => {
-      if (checkExpiry()) sync();
+      sync();
     },
     { signal },
   );
   window.addEventListener(
     "pageshow",
     () => {
-      if (checkExpiry()) sync();
+      sync();
     },
     { signal },
   );
@@ -354,7 +337,6 @@ function setupFeatured(section: HTMLElement): () => void {
     if (disposed) return;
     disposed = true;
     events.abort();
-    clearTimeout(expiry);
     intersection.disconnect();
     removal.disconnect();
     for (const row of rows) row.destroy();
@@ -363,7 +345,6 @@ function setupFeatured(section: HTMLElement): () => void {
     if (!section.isConnected) destroy();
   });
   if (section.parentElement) removal.observe(section.parentElement, { childList: true });
-  armExpiry();
   sync();
   return destroy;
 }
