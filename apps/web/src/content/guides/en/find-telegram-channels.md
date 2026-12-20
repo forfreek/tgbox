@@ -7,7 +7,7 @@ keywords:
   - choosing telegram channels
   - telegram channel views
 publishedAt: 2026-09-15
-updatedAt: 2026-11-15
+updatedAt: 2026-12-20
 locale: en
 slug: "find-telegram-channels"
 faq:
@@ -21,7 +21,7 @@ faq:
 
 Start by writing down what you want from a channel. You might want to learn a Telegram feature each week, follow software releases or read original reporting. That purpose gives you specific things to check when several channels look promising.
 
-This workflow uses TGsearch's categories, entry pages and rankings to build a repeatable shortlist. The two directory examples were checked on November 15, 2026. Entry information can change as public profiles are updated.
+Use TGsearch's categories, entry pages and rankings to narrow your choices. The two examples below were checked again on December 20, 2026. Their dates and figures describe the directory records visible then, which can change as information is updated.
 
 ## Build a small shortlist
 
@@ -45,13 +45,17 @@ An automatic translation can help you understand the topic. Verify usernames, UR
 
 ### Learning Telegram features
 
-The Telegram Tips entry has an English-language description about Telegram features. If you want practical guidance, choose recent posts relevant to your device or task. Open the original post, check its instructions and scope, and record whether you could complete the task. That gives you a concrete reason to follow the channel. [Telegram Tips entry](/en/detail/telegramtips/)
+The [Telegram Tips entry](/en/detail/telegramtips/) includes a March 10, 2026 post about adding captions to GIFs and an April 14 post about polls in groups or channels. Those examples tell a prospective reader more than a broad promise of useful tips. Choose a task you need, then open its original post from the entry to check the device, instructions and limitations.
 
-### An entry with an empty source description
+Check the dates of the sample too. The 20 posts listed during this review ran from March 7 to October 16, 2026. They show what the directory recorded, not that the channel stopped publishing after October. They cannot establish its posting frequency over the past week.
 
-When checked for this guide, Cocoon had an empty original description. Its name, category and member count provided some context. To establish whether it fits your purpose, open the original channel and review its recent posts and linked project information. Mark the candidate as awaiting verification until you have enough evidence to decide. [Cocoon entry](/en/detail/cocoon/)
+### Follow the source beyond an edited introduction
 
-These examples provide a checking path for both available and missing descriptions. Keep notes of what you have confirmed and what still needs evidence.
+The [Cocoon entry](/en/detail/cocoon/) now has a project introduction, but did not display a separate original Telegram description when checked. A sampled post dated November 30, 2025 mentions `cocoon.org`, and the [project website](https://cocoon.org/) links back to `@cocoon`. Matching links give you a better basis for checking that relationship than a shared name or an “official” tag alone. For related candidates, browse the [AI channels category](/en/channel/ai/).
+
+There are two gaps to keep separate. One of the three sampled messages has no text body, which does not establish that its original post is empty or spam. Open the original to investigate. The 30-day member change is shown as a dash; treat it as unavailable growth data, rather than zero growth.
+
+The entry also displayed a 776.1% view rate. That is not the percentage of subscribers who read those posts. View counts can include forwarded copies, and cumulative views on historical posts are not measured over the same period as the current subscriber count. Use the figure as a reason to inspect the underlying data, rather than a quality ranking.
 
 ## Compare posts within a consistent observation window
 
@@ -73,3 +77,5 @@ Copy this checklist and write a short answer for each candidate.
 - After an observation period, is this channel still worth following?
 
 Save the shortlist and revisit it using the same criteria. If you need conversation or automated tools, explore how groups and bots work alongside channels. [Channels, groups and bots guide](/en/guides/channels-groups-bots/)
+
+If a username points to different content or a link no longer opens, use “Report unavailable” below the entry's description. For a data issue, choose “Another issue” and include the username, what you observed and the date you checked it, so administrators can investigate.

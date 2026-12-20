@@ -937,7 +937,7 @@ describe("site build from snapshot data", () => {
     expect(page).toContain("/pagefind/zh-hant");
     // External links keep their exact bytes.
     expect(page).toContain(`href="${upstreamRepoUrl}"`);
-    // Every zh page has a Traditional copy; guides read the zh articles.
+    // Every zh page has a Traditional copy; guides prefer authored Traditional when available.
     for (const route of ["zh-hant", "zh-hant/channel", "zh-hant/tags", "zh-hant/links"]) {
       expect(existsSync(path.join(client, route, "index.html")), route).toBe(true);
     }
@@ -1769,7 +1769,7 @@ describe("site build from snapshot data", () => {
       expect(page, route).toContain(tocLabel);
       // Published and updated dates are machine-readable and differ, as the frontmatter says.
       expect(page, route).toContain('<time datetime="2026-09-15T00:00:00.000Z">');
-      expect(page, route).toContain('<time datetime="2026-11-15T00:00:00.000Z">');
+      expect(page, route).toContain('<time datetime="2026-12-20T00:00:00.000Z">');
       // Every markdown h2 has an id and a matching entry in the table of contents.
       const ids = [...page.matchAll(/<h2 id="([^"]+)"/g)].map((match) => match[1] ?? "");
       expect(ids.length, route).toBeGreaterThanOrEqual(5);
@@ -1787,6 +1787,41 @@ describe("site build from snapshot data", () => {
     const en = html("en/guides/find-telegram-channels");
     const enProse = en.split('class="prose-tg')[1]?.split("</article>")[0] ?? "";
     expect(enProse).toContain('href="/en/guides/channels-groups-bots/"');
+  });
+
+  test("channel selection examples preserve sampled-data limits across three authored versions", () => {
+    const slug = "find-telegram-channels";
+    const sitemap = readFileSync(path.join(client, "sitemap-guides.xml"), "utf8");
+    for (const [prefix, locale] of [
+      ["", "zh"],
+      ["zh-hant/", "zh-hant"],
+      ["en/", "en"],
+    ]) {
+      const page = html(`${prefix}guides/${slug}/`);
+      expect(page).toContain(`data-guide-locale="${locale}"`);
+      expect(page).toContain("776.1%");
+      for (const route of ["detail/telegramtips/", "detail/cocoon/", "channel/ai/", "rank/"]) {
+        expect(page).toContain(`href="/${prefix}${route}"`);
+      }
+      expect(page).toContain('href="https://cocoon.org/"');
+      expect(jsonLd(page)[0]).toMatchObject({
+        datePublished: "2026-09-15T00:00:00.000Z",
+        dateModified: "2026-12-20T00:00:00.000Z",
+      });
+      expect(sitemap).toContain(
+        `<loc>${siteUrl}/${prefix}guides/${slug}/</loc><lastmod>2026-12-20T00:00:00.000Z</lastmod>`,
+      );
+      expect(
+        html(`${prefix}guides/`).match(/data-guide-card="find-telegram-channels"/g),
+      ).toHaveLength(1);
+    }
+    expect(html(`guides/${slug}/`)).toContain("不能记成零增长");
+    expect(html(`zh-hant/guides/${slug}/`)).toContain("不能記成零成長");
+    expect(html(`zh-hant/guides/${slug}/`)).toContain("回報失效");
+    expect(html(`en/guides/${slug}/`)).toContain(
+      "unavailable growth data, rather than zero growth",
+    );
+    expect(html(`en/guides/${slug}/`)).toContain("Another issue");
   });
 
   test("the tab icon and the bookmark icon are both linked", () => {
@@ -1855,7 +1890,7 @@ describe("site build from snapshot data", () => {
         "@id": `${siteUrl}/en/guides/find-telegram-channels/`,
       },
       datePublished: "2026-09-15T00:00:00.000Z",
-      dateModified: "2026-11-15T00:00:00.000Z",
+      dateModified: "2026-12-20T00:00:00.000Z",
       inLanguage: "en",
       author: { "@type": "Organization", "@id": `${siteUrl}/#organization`, name: "TGsearch" },
       publisher: { "@type": "Organization", "@id": `${siteUrl}/#organization` },
@@ -2076,7 +2111,7 @@ describe("site build from snapshot data", () => {
         `<loc>${siteUrl}/${prefix}guides/channels-groups-bots/</loc><lastmod>2026-11-15T00:00:00.000Z</lastmod>`,
       );
       expect(sitemap).toContain(
-        `<loc>${siteUrl}/${prefix}guides/find-telegram-channels/</loc><lastmod>2026-11-15T00:00:00.000Z</lastmod>`,
+        `<loc>${siteUrl}/${prefix}guides/find-telegram-channels/</loc><lastmod>2026-12-20T00:00:00.000Z</lastmod>`,
       );
       expect(sitemap).toContain(
         `<loc>${siteUrl}/${prefix}guides/listing-requirements/</loc><lastmod>2026-11-15T00:00:00.000Z</lastmod>`,
