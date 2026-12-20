@@ -68,17 +68,15 @@ describe("index baseline inventory", () => {
     ).toBeNull();
     expect(report.googleSitemap).toBe("sitemap-google.xml");
     expect(report.issues).toEqual([]);
-    const legacy = new Set<string>();
-    for (const file of allFiles(client).filter(
-      (file) =>
-        /sitemap-core-(?:pages|(?:channel|group|bot)-(?:zh|en|zh-hant))\.xml$/.test(file) ||
-        file.endsWith("sitemap-guides.xml"),
-    )) {
-      for (const match of readFileSync(file, "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)) {
-        if (match[1]) legacy.add(match[1]);
-      }
-    }
-    expect(report.googleUrls).toEqual([...legacy].sort());
+    const indexable = new Set(
+      report.pages
+        .filter((page: { googleIndexable: boolean }) => page.googleIndexable)
+        .map((page: { url: string }) => page.url),
+    );
+    expect(report.googleUrls).toEqual(report.fullUrls.filter((url: string) => indexable.has(url)));
+    expect(
+      allFiles(client).filter((file) => /^sitemap-core.*\.xml$/.test(path.basename(file))),
+    ).toEqual([]);
   }, 120_000);
 });
 
@@ -1949,7 +1947,7 @@ describe("site build from snapshot data", () => {
   });
 
   test("sitemaps omit unverified listing dates and retain source-backed dates", () => {
-    for (const shard of ["pages", "core-pages", "core-channel-zh"]) {
+    for (const shard of ["pages"]) {
       expect(readFileSync(path.join(client, `sitemap-${shard}.xml`), "utf8")).not.toContain(
         "<lastmod>",
       );
@@ -2080,17 +2078,13 @@ describe("site build from snapshot data", () => {
       expect(robots).toContain(rule);
     }
 
-    const coreIndex = readFileSync(path.join(client, "sitemap-core.xml"), "utf8");
-    expect(coreIndex).toContain(`${siteUrl}/sitemap-core-pages.xml`);
-    expect(coreIndex).toContain(`${siteUrl}/sitemap-guides.xml`);
-    expect(coreIndex).toContain(`${siteUrl}/sitemap-core-channel-zh.xml`);
-    expect(coreIndex).not.toContain("/sitemap-pages.xml");
-    expect(coreIndex).not.toContain("/sitemap-channel-zh.xml");
+    const google = readFileSync(path.join(client, "sitemap-google.xml"), "utf8");
+    expect(google).toContain("<urlset");
+    expect(google).not.toContain("<sitemapindex");
     const fullIndex = readFileSync(path.join(client, "sitemap-index.xml"), "utf8");
     expect(fullIndex).not.toContain("sitemap-core");
     expect(fullIndex).toContain(`${siteUrl}/sitemap-channel-zh.xml`);
 
-    const corePages = readFileSync(path.join(client, "sitemap-core-pages.xml"), "utf8");
     for (const route of [
       "/",
       "/en/",
@@ -2108,10 +2102,10 @@ describe("site build from snapshot data", () => {
       "/en/privacy-policy/",
       "/zh-hant/privacy-policy/",
     ]) {
-      expect(corePages).toContain(`<loc>${siteUrl}${route}</loc>`);
+      expect(google).toContain(`<loc>${siteUrl}${route}</loc>`);
     }
     for (const excluded of ["/enroll/", "/advertise/", "/links/", "/random/", "/tag/movies/"]) {
-      expect(corePages).not.toContain(excluded);
+      expect(google).not.toContain(excluded);
     }
 
     const guides = readFileSync(path.join(client, "sitemap-guides.xml"), "utf8");
@@ -2119,20 +2113,15 @@ describe("site build from snapshot data", () => {
     expect(guides).toContain(`<loc>${siteUrl}/zh-hant/help/telegram-chinese-language-pack/</loc>`);
     expect(guides).not.toContain(`<loc>${siteUrl}/en/help/telegram-chinese-language-pack/</loc>`);
 
-    const coreChannels = readFileSync(path.join(client, "sitemap-core-channel-zh.xml"), "utf8");
-    expect(coreChannels).toContain(`<loc>${siteUrl}/channel/</loc>`);
-    expect(coreChannels).toContain(`<loc>${siteUrl}/channel/games/</loc>`);
-    expect(coreChannels).toContain(`<loc>${siteUrl}/channel/games/2/</loc>`);
-    expect(coreChannels).not.toContain("/latest/");
-    expect(coreChannels).not.toContain("/channel/tech/");
-    expect(coreChannels).not.toContain("/detail/");
+    expect(google).toContain(`<loc>${siteUrl}/channel/</loc>`);
+    expect(google).toContain(`<loc>${siteUrl}/channel/games/</loc>`);
+    expect(google).toContain(`<loc>${siteUrl}/channel/games/2/</loc>`);
+    expect(google).not.toContain("/latest/");
+    expect(google).not.toContain("/channel/tech/");
+    expect(google).not.toContain("/detail/");
     expect(readFileSync(path.join(client, "sitemap-channel-zh.xml"), "utf8")).toContain(
       `<loc>${siteUrl}/detail/techdaily/</loc>`,
     );
-
-    for (const file of allFiles(client).filter((name) => name.includes("sitemap-core"))) {
-      expect(readFileSync(file, "utf8"), file).not.toContain("/detail/");
-    }
 
     for (const prefix of ["", "en/", "zh-hant/"]) {
       for (const route of ["enroll", "advertise", "links", "random"]) {

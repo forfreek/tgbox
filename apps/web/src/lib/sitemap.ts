@@ -58,7 +58,7 @@ const STATIC_PAGES = [
 ];
 
 /** Static URLs Google should be asked to index; excludes utility pages. */
-const CORE_STATIC_PAGES = ["/", "/rank/", "/tags/", "/about/", "/donate/", "/privacy-policy/"];
+const GOOGLE_STATIC_PAGES = ["/", "/rank/", "/tags/", "/about/", "/donate/", "/privacy-policy/"];
 
 function shardNames() {
   return [
@@ -81,19 +81,6 @@ export function sitemapIndex() {
   return sitemapIndexBody(shardNames());
 }
 
-/**
- * Google-only core sitemap index. Kind listing shards omit detail pages, thin lists and /latest/;
- * the pages shard is a filtered copy so enroll/advertise/links/random stay out.
- * Do not advertise this file (or sitemap-index.xml) in robots.txt.
- */
-export function coreSitemapIndex() {
-  return sitemapIndexBody([
-    "core-pages",
-    "guides",
-    ...entryKinds.flatMap((kind) => siteLocales.map((locale) => `core-${kind}-${locale}`)),
-  ]);
-}
-
 function pageItems(staticPages: string[]) {
   const data = getSiteData();
   // Tags below the threshold are noindexed (see MIN_INDEXED_LISTING_ENTRIES), so don't advertise them.
@@ -110,11 +97,6 @@ function pagesSitemapFrom(staticPages: string[]) {
 /** Home, content pages and tag listings in every locale. */
 export function pagesSitemap() {
   return pagesSitemapFrom(STATIC_PAGES);
-}
-
-/** Core static pages and indexable tag listings, for the Google core sitemap index. */
-export function corePagesSitemap() {
-  return pagesSitemapFrom(CORE_STATIC_PAGES);
 }
 
 /** The guides index and every article, each dated by its own `updatedAt`. */
@@ -165,19 +147,14 @@ export function kindSitemap(kind: EntryKind, locale: SiteLocale) {
   return urlset(urls([...kindListingItems(kind), ...kindDetailItems(kind)], locale));
 }
 
-/** Kind index and indexable category listings only, for the Google core sitemap. */
-export function coreKindListingsSitemap(kind: EntryKind, locale: SiteLocale) {
-  return urlset(urls(kindListingItems(kind), locale));
-}
-
 export async function guidesSitemap() {
   return urlset(await guideItems());
 }
 
-/** Same eligibility and paths as the legacy core shards, with HTML managing language links. */
+/** Google submission URL set; HTML manages language links. */
 export async function googleSitemap() {
   const items = siteLocales.flatMap((locale) =>
-    urls([...pageItems(CORE_STATIC_PAGES), ...entryKinds.flatMap(kindListingItems)], locale),
+    urls([...pageItems(GOOGLE_STATIC_PAGES), ...entryKinds.flatMap(kindListingItems)], locale),
   );
   const all = [...items, ...(await guideItems())];
   return urlset(all.map(({ loc, lastmod }) => ({ loc, lastmod })));
