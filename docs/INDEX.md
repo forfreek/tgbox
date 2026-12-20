@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-19 S3 Google 地图已发布及提交，GSC 成功读取431，两条旧提交已移除。恢复[状态](search-quality/STATE.md)、[发布记录](search-quality/RELEASE.md)。工作树 C:/Users/123/.codex/worktrees/tgsearch-sitemap-release/tgbox。旧文件清理与收录观察尚待后续。
+
 2026-12-19 S2 单文件 Google 地图与语言关联见[交付](search-quality/SITEMAP.md)、[状态](search-quality/STATE.md)。工作树 C:/Users/123/.codex/worktrees/tgsearch-google-sitemap/tgbox，codex/tgsearch-google-sitemap，依赖 #205。未部署或修改 GSC。
 
 2026-12-19 TGsearch 收录、内容质量与 AdSense 新方案见[状态](search-quality/STATE.md)、[计划](search-quality/PLAN.md)、[记忆](search-quality/MEMORY.md)。S1 实施见[交付](search-quality/BASELINE.md)，工作树 C:/Users/123/.codex/worktrees/tgsearch-index-baseline/tgbox。旧 Google 核心地图记录保留为历史。

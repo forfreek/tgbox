@@ -1,19 +1,19 @@
 # TGsearch 收录与内容质量状态
 
-2026-12-19 · 工作树 C:/Users/123/.codex/worktrees/tgsearch-google-sitemap/tgbox · 分支 codex/tgsearch-google-sitemap。
-依赖 S1 [PR #205](https://github.com/forfreek/tgbox/pull/205)，基线 ae1fa70，S2 [草稿 PR #206](https://github.com/forfreek/tgbox/pull/206)，目标 codex/tgsearch-index-baseline。先按 #204、#205、本节点顺序交付。S1 的 GitHub CI 已核验成功。
+2026-12-19 · 工作树 C:/Users/123/.codex/worktrees/tgsearch-sitemap-release/tgbox · 分支 codex/tgsearch-sitemap-release，基于 main 6d33ef1。S3 记录[草稿 PR #207](https://github.com/forfreek/tgbox/pull/207)，目标 main。
 
-## 当前交付
+## 实际状态
 
-S1 已完成。S2 实现[单文件地图和语言关联](SITEMAP.md)，新增 /sitemap-google.xml，保留旧地图作迁移兼容。未执行生产部署或 S3 的 GSC 切换。广告配置仍等待正常构建生效，不修改广告、AI 配额、生产数据或资源。
+#204、#205、#206 已依次正常合并 main，PR CI 与 main CI 均通过。S3 Web 发布 50506928422 成功，Worker 版本 8a5b9a7b-2372-4e2d-8497-c3a13bc14725。详见[发布记录](RELEASE.md)。
 
-## 验证
+新 sitemap-google.xml 已上线并向 Google 提交成功。GSC 刷新后成功、431，两个旧核心提交已移除。旧专属文件仍暂留，随后单独清理。完整地图包含 6,563 个网址，新旧核心集合均 431，集合检查通过。
 
-- sitemap XML 与现有 SEO 定向测试 2 文件共 64 项通过。
-- pnpm check 通过，11 个工作区类型任务成功，保留既有警告和提示。
-- 同一固定样本含 806 个 HTML、完整地图 458 个网址、Google 核心 68 个。与 S1 URL 集合无增减，S1 检查器报告零问题，原四条教程关联错误已清零。
-- 第一轮构建回归 101 项通过，1 项因测试误把普通语言切换链接视为头部语言声明而失败。已限定 head，串行重跑 102 项全部通过，耗时 109.08 秒。包含新 Google 与所有旧地图跨构建字节稳定性验证。
-- 新路由与页面头部已做源码审阅及构建验证，尚未核验线上 HTTP、Google 读取或实际索引。
-- 私有基线和扫描报表不入库。原工作树用户修改保留。
+## 验证与限制
 
-下一节点 S3 需要本节点实际部署后才执行提交和切换。后续操作按授权推进。
+- S2 定向 64 项、构建 102 项和 pnpm check 已通过，S3 复核 GitHub CI 成功。
+- 新 XML 200/application/xml，核心和完整集合关系正确。主要页面及教程语言验证通过。部分匿名连接超时后地图重试恢复，详情样本重试后 200，googlebot noindex 与规范地址正确。
+- 首页已是新构建，但仍有 4 张站内赞助卡片，无招租占位，未操作广告设置。
+- 仅新地图提交记录保留不等于全部已收录。未变更防护、AI 配额、Admin/Bot、Secret 或新增云资源。发布流程依照已有逻辑维护构建及确认状态。
+- 文档记录和私有线上证据分开保存，原工作树修改保留。
+
+下一步为独立 PR 清理旧 Google 专属路由，并继续读取与索引观察。A1 后续按具体广告功能核对。
