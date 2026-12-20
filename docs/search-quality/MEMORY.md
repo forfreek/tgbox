@@ -49,3 +49,11 @@
 - 公开地图集合稳定不代表收录全部完成。旧专属路由清理另立 PR，保留通用完整地图。首页新构建仍有 4 个赞助卡片，未改推广配置。不得把此观察自行解释为用户未执行设置。
 
 - S3 发布记录见草稿 [PR #207](https://github.com/forfreek/tgbox/pull/207)。详情样本连接超时经重试恢复，确认 Google 专属 noindex 与规范地址。文档相对链接及 diff 检查通过。
+
+## 2026-12-20 · 旧路由清理
+
+- 复用记录工作树切到独立分支 codex/tgsearch-sitemap-cleanup，记录分支保留在 ae0bc6f。移除三个 core 路由源和三个生成函数，共享完整地图不变。Google 集合从完整地图与实际 HTML 索引指令求交进行独立验证。说明见 [清理](CLEANUP.md)。本轮未部署清理。
+
+- 清理验证通过 pnpm check、102 项构建回归（129.37 秒），新 Google/完整集合相对 S2 无增减，S1 检查零问题。
+
+清理节点为 [PR #208](https://github.com/forfreek/tgbox/pull/208)，待 CI 完成后发布，记录 PR #207 已合并。
