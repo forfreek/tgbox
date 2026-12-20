@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-20 C1 #211按用户手稿删标记并排版：删除验证FAQ，海搜已由用户确认站内启用并补链接，顺序快搜/海搜/你搜/中文索引/Argo。见[状态](search-quality/STATE.md)、[交付](search-quality/SEARCH-BOTS.md)。用户新增补充来源区别记录于[编辑审核](search-quality/SEARCH-BOTS-EDITORIAL.md)，未部署。
+
 2026-12-20 C1 #211按正式写作要求重写“Telegram 搜索机器人怎么选？快搜、你搜与 Argo 实测对比”，SEO信息及非发布审核见[编辑审核](search-quality/SEARCH-BOTS-EDITORIAL.md)，恢复[状态](search-quality/STATE.md)。保留实际差异、条件与异常，纯内容追加，未上线。工作树与分支沿用下条。
 
 2026-12-20 C1 #211追加访客版终稿“在 Telegram 找频道和群组，试试这几个搜索机器人”，按用户反馈改用具体情境自然讲述，去掉报告表格和编号教程。恢复[交付修订](search-quality/SEARCH-BOTS.md)、[状态](search-quality/STATE.md)。工作树和分支沿用下条，精简稿107项构建通过，终稿纯文案单独做同步及链接检查；尚未部署。

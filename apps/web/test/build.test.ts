@@ -174,7 +174,7 @@ const hiddenPosts = [{ id: 7, date: "2026-08-29T12:00:00.000Z", text: "被隐藏
 
 // Entries referenced by the guide's worked examples must exist in the built snapshot too.
 const guideEntries: FixtureEntry[] = [
-  ...["kuai", "nisou", "teletop123bot", "argo"].map(
+  ...["kuai", "haisou", "nisou", "teletop123bot", "argo"].map(
     (username): FixtureEntry => ({
       username,
       kind: "bot",
