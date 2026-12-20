@@ -1,0 +1,52 @@
+---
+import type { SiteLocale } from "@tgbox/shared";
+import EntryListRow from "@/components/EntryListRow.astro";
+import { localizePath } from "@/i18n/locale.ts";
+import { rankExamplesUi } from "@/i18n/ui-rank-examples.ts";
+import { fill, formatDate, formatNumber } from "@/lib/format.ts";
+import { formatGrowth, type GrowthExample } from "@/lib/rankings.ts";
+
+interface Props {
+  locale: SiteLocale;
+  examples: GrowthExample[];
+}
+const { locale, examples } = Astro.props;
+const strings = rankExamplesUi(locale);
+---
+
+{examples.length > 0 && (
+  <section class="mt-5 border-t border-border pt-4" aria-labelledby="rank-examples-title" data-rank-examples>
+    <h2 id="rank-examples-title" class="font-semibold text-foreground">{strings.title}</h2>
+    <p class="mt-2 text-xs leading-relaxed">{strings.intro}</p>
+    <div class="mt-3 grid min-w-0 gap-3 sm:grid-cols-2">
+      {examples.map((example) => (
+        <div class="min-w-0 rounded-xl border border-border p-3" data-growth-example={example.period} data-example-username={example.entry.username}>
+          <p class="text-xs font-medium text-foreground">{strings.period[example.period]}</p>
+          <EntryListRow entry={example.entry} locale={locale}>
+            <span slot="meta" class="max-w-28 shrink-0 text-right text-[0.7rem]">{strings.metric[example.entry.kind]}</span>
+          </EntryListRow>
+          <dl class="mt-2 grid grid-cols-2 gap-3 text-xs">
+            <div>
+              <dt>{strings.baseline}</dt>
+              <dd class="mt-1 font-mono text-sm text-foreground tabular-nums" data-baseline-count={example.baseline.members}>{formatNumber(example.baseline.members, locale)}</dd>
+              <dd class="mt-1"><time datetime={example.baseline.t}>{formatDate(example.baseline.t, locale)}</time></dd>
+            </div>
+            <div>
+              <dt>{strings.current}</dt>
+              <dd class="mt-1 font-mono text-sm text-foreground tabular-nums" data-current-count={example.current}>{formatNumber(example.current, locale)}</dd>
+            </div>
+          </dl>
+          <p class="mt-3 break-words font-mono text-xs text-foreground tabular-nums" data-growth-equation>
+            {formatNumber(example.current, locale)} − {formatNumber(example.baseline.members, locale)} = {formatGrowth(example.growth, example.growthPct, locale)}
+          </p>
+          <p class="mt-2 text-xs">{fill(strings.age, { days: formatNumber(example.baselineAgeDays, locale) })}</p>
+          {example.baselineOlderThanPeriod && <p class="mt-2 text-xs" data-earlier-baseline>{strings.earlier}</p>}
+          {example.baseline.members === 0 && <p class="mt-2 text-xs" data-zero-baseline>{strings.zero}</p>}
+          <a class="mt-3 inline-flex min-h-9 items-center text-xs text-primary-accent hover:underline" href={localizePath(`/detail/${example.entry.username}/#detail-trend-title`, locale)}>{strings.history}</a>
+        </div>
+      ))}
+    </div>
+    <p class="mt-3 text-xs leading-relaxed">{strings.metricNote}</p>
+    <p class="mt-2 text-xs leading-relaxed">{strings.caution}</p>
+  </section>
+)}
