@@ -1,5 +1,25 @@
 # 收录与内容质量项目记忆
 
+2026-12-20站主已配置CMP，本轮独立Edge实测弹窗/同意/拒绝/页脚重新选择撤回均有真实TCF状态证据；Google自动注入撤回入口，不另加重复按钮。但正式Consent Mode四项仍为NOT_CONFIGURED，且全新预览未选择即有GA4 page_view及_ga Cookie。需站主核对AdSense广告/数据分析用途同意模式，再复测网站默认状态与GTM联动；A3未完成，未修改Google后台、源码、资源或部署。证据见[最新核验](ANALYTICS-PRIVACY.md)，继续现有#222。
+
+2026-12-20 A3站内修订已提交[草稿PR #222](https://github.com/forfreek/tgbox/pull/222)，实现c544b6e，依赖#221/fa691ae。恢复 C:/Users/123/.codex/worktrees/tgsearch-analytics-privacy/tgbox、codex/tgsearch-analytics-privacy，读该树docs/search-quality/ANALYTICS-PRIVACY.md、STATE.md、MEMORY.md。三语独立隐私与关于页说明，129项构建/繁体、8项共享回归、Web类型及6份产物核验通过；Google配置、CMP与同意四路径仍待授权验证，A3整体未完成，未合并部署、不等待CI。
+
+## 2026-12-20 · A3 披露与采集边界
+
+- 依赖#221/fa691ae，新增ui-privacy三语独立稿；PrivacyPage/AboutPage修正Google已接入、独立搜索台账、反馈及小程序存储。旧inline不留统计表述与源码不符；Bot开启时记录规范化词和派生身份。搜索台账不存明文IP/TelegramID不等于完全匿名，也不代表基础设施不处理IP。见[ANALYTICS-PRIVACY](ANALYTICS-PRIVACY.md)。
+- 公开GTM快照包含站内搜索参数、表单测量及自动邮箱/电话/地址用户数据能力；只是配置证据，未捕获实际敏感数据发送。用户不确定AdSense CMP配置，未改Google生产配置。拒绝/同意/撤回均未真实验收，A3整体未完成，不以文案或disabled单测代替。
+- 129项实际构建/繁体、8项共享统计、Web类型380文件零错误警告/2旧提示，6份三语HTML及目标Biome通过。未新增事件、无运行时配置改动、未部署，私有证据在该树.scratch/a3。Google后续配置及回退范围在A3文档，账号级选项涉及其他站点须先确认范围。
+- 原GA4的20,282为活跃用户报表值，不能减去某天约7,000得去重真人；峰值沿站主归因，其余仍未确定。保持原附件，未新增重复采集或用合成词污染公开热搜。
+
+2026-12-20 A2已提交[草稿PR #221](https://github.com/forfreek/tgbox/pull/221)，实现6353dbd，依赖#220/e294347。恢复 C:/Users/123/.codex/worktrees/tgsearch-feedback-review/tgbox、codex/tgsearch-feedback-review，读该树docs/search-quality/FEEDBACK-REVIEW.md、STATE.md、MEMORY.md。推广/横幅按站主已处理，仅保留一个公告；剩余反馈63项单元/集成、15项Edge和4项生产只读检查通过。仅文档，未改公告或部署，未发送真实反馈/通知，不等待CI，下一A3。
+
+## 2026-12-20 · A2 按最新确认收尾
+
+- 站主明确推广与首页横幅已处理，仅保留一个公告；此确认覆盖旧计划的“待重建/再查推广”工作，不重复关闭或调查开关，不删除公告。
+- 复用详情ReportEntry、“其他问题”和页脚机器人/邮箱链路，管理员处理记录不会自动下架。本轮25项Core、31项Web接口、7项客户端/加载器、15项本地Edge交互通过，见[FEEDBACK-REVIEW](FEEDBACK-REVIEW.md)。本记录树依赖#220/e294347，apps/packages无差异，测试在已安装依赖的父树执行。
+- 2026-12-20T14:43:24–14:43:34Z三语kuai详情与公开配置GET均200，按钮/邮箱存在；反馈enabled=true、turnstileEnabled=false、no-store，不沿用旧开启快照。生产只读，本地provider/API模拟，未发真实报告或通知，不改配额/公告/资源/部署。
+- A2剩余反馈复核完成；全面推广内容审计、真实供应商令牌或生产提交不冒充本轮结果。下一A3检查既有统计与披露，不重复异常峰值溯源或Cloudflare防护设置。
+
 2026-12-20 C8已提交[草稿PR #220](https://github.com/forfreek/tgbox/pull/220)，实现7942ab6，base=main7840e92。恢复 C:/Users/123/.codex/worktrees/tgsearch-tag-pagination/tgbox、codex/tgsearch-tag-pagination，读该树docs/search-quality/TAG-PAGINATION.md、STATE.md、MEMORY.md。10对17列表21页集合及三语21项边界通过，保留原URL/索引/内链；6项新工具、11项基线与6项分页回归通过。未合并部署，不等待CI，下一A2；GSC重抓仍待观察，原树用户修改保留。
 
 2026-12-20 C8最终线上结果：主集合21页及三语21项边界全部通过；正常分页自指canonical且入图，薄标签/latest为noindex，越界与/1/返回404，响应头无额外索引排除。Google地图440，未改变生产规则。

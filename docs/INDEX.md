@@ -1,5 +1,15 @@
 # 项目资料索引
 
+2026-12-20 [PR #222](https://github.com/forfreek/tgbox/pull/222)追加CMP实测：窗口、同意/拒绝/撤回TCF变化有效，Google已有自动页脚入口；Consent Mode四项仍未配置、未选择已有GA4请求/Cookie，A3仍待联动。恢复tgsearch-analytics-privacy/tgbox、codex/tgsearch-analytics-privacy的docs/search-quality/ANALYTICS-PRIVACY.md与STATE.md。本轮仅核验记录，未改生产配置或部署。
+
+2026-12-20 A3站内修订已提交[草稿PR #222](https://github.com/forfreek/tgbox/pull/222)，实现c544b6e，依赖#221/fa691ae。恢复 C:/Users/123/.codex/worktrees/tgsearch-analytics-privacy/tgbox、codex/tgsearch-analytics-privacy，读该树docs/search-quality/ANALYTICS-PRIVACY.md、STATE.md、MEMORY.md。三语独立隐私与关于页说明，129项构建/繁体、8项共享回归、Web类型及6份产物核验通过；Google配置、CMP与同意四路径仍待授权验证，A3整体未完成，未合并部署、不等待CI。
+
+2026-12-20 A3站内隐私披露与统计数据流核对，见[A3](search-quality/ANALYTICS-PRIVACY.md)、[状态](search-quality/STATE.md)。树C:/Users/123/.codex/worktrees/tgsearch-analytics-privacy/tgbox，codex/tgsearch-analytics-privacy，依赖#221/fa691ae。三语独立隐私稿、关于页说明，129项构建/繁体与8项统计回归、Web类型及6份产物核验通过。Google自动采集/CMP配置与四路径仍待授权验证，A3未整体完成，未合并部署。
+
+2026-12-20 A2已提交[草稿PR #221](https://github.com/forfreek/tgbox/pull/221)，实现6353dbd，依赖#220/e294347。恢复 C:/Users/123/.codex/worktrees/tgsearch-feedback-review/tgbox、codex/tgsearch-feedback-review，读该树docs/search-quality/FEEDBACK-REVIEW.md、STATE.md、MEMORY.md。推广/横幅按站主已处理，仅保留一个公告；剩余反馈63项单元/集成、15项Edge和4项生产只读检查通过。仅文档，未改公告或部署，未发送真实反馈/通知，不等待CI，下一A3。
+
+2026-12-20 A2按站主确认收尾：推广/首页横幅已处理，仅保留一个公告；只回归现有反馈链路。见[A2记录](search-quality/FEEDBACK-REVIEW.md)、[状态](search-quality/STATE.md)。树C:/Users/123/.codex/worktrees/tgsearch-feedback-review/tgbox，codex/tgsearch-feedback-review，依赖#220/e294347。63项单元/集成、15项Edge交互与4项生产只读入口通过；未改公告、配置或部署。下一A3。
+
 2026-12-20 C8已提交[草稿PR #220](https://github.com/forfreek/tgbox/pull/220)，实现7942ab6，base=main7840e92。恢复 C:/Users/123/.codex/worktrees/tgsearch-tag-pagination/tgbox、codex/tgsearch-tag-pagination，读该树docs/search-quality/TAG-PAGINATION.md、STATE.md、MEMORY.md。10对17列表21页集合及三语21项边界通过，保留原URL/索引/内链；6项新工具、11项基线与6项分页回归通过。未合并部署，不等待CI，下一A2；GSC重抓仍待观察，原树用户修改保留。
 
 2026-12-20 C8最终线上结果：主集合21页及三语21项边界全部通过；正常分页自指canonical且入图，薄标签/latest为noindex，越界与/1/返回404，响应头无额外索引排除。Google地图440，未改变生产规则。
