@@ -4,6 +4,7 @@ import { type SiteLocale, siteLocales } from "@tgbox/shared";
 import Announcement from "@/components/layout/Announcement.astro";
 import BackToTop from "@/components/layout/BackToTop.astro";
 import Footer from "@/components/layout/Footer.astro";
+import GoogleConsent from "@/components/layout/GoogleConsent.astro";
 import LangSuggest from "@/components/layout/LangSuggest.astro";
 import MobileTabBar from "@/components/layout/MobileTabBar.astro";
 import Seo from "@/components/layout/Seo.astro";
@@ -91,21 +92,7 @@ const pagefindUrl = locale === "zh-hant" ? `${pagefindBase}/zh-hant` : pagefindB
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-5VXM285L"></script>
-    <script is:inline>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag("js", new Date());
-    </script>
     <meta name="google-adsense-account" content={ADSENSE_CLIENT}>
-    {loadAds && <script
-      is:inline
-      async
-      src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
-      crossorigin="anonymous"
-    ></script>}
     <Seo
       locale={locale}
       title={title}
@@ -119,6 +106,7 @@ const pagefindUrl = locale === "zh-hant" ? `${pagefindBase}/zh-hant` : pagefindB
       googleNoindex={googleNoindex}
       alternateLocales={alternateLocales}
     />
+    <GoogleConsent advertising={loadAds} />
     <meta name="theme-color" content="#f5f8fb" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#0e1621" media="(prefers-color-scheme: dark)">
     <link rel="icon" href="/favicon.ico">
