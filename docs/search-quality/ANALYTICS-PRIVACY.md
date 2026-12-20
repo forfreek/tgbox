@@ -1,0 +1,69 @@
+# A3 统计、隐私披露与同意管理复核
+
+2026-12-20，工作树 `C:/Users/123/.codex/worktrees/tgsearch-analytics-privacy/tgbox`，分支 `codex/tgsearch-analytics-privacy`，依赖 A2 [PR #221](https://github.com/forfreek/tgbox/pull/221) 的 `fa691ae`。站内披露修订与已有采集核对已完成；Google后台配置、同意管理接入及完整四路径验证尚未完成，**A3整体保持进行中**。
+
+## 本轮已完成的改动
+
+- `views/PrivacyPage.astro` 使用 `i18n/ui-privacy.ts` 中的简中、台湾繁中、英文独立稿。日期更新为2026-12-20，补全Google统计/广告、站内搜索、反馈、浏览器存储、小程序会话、公开条目、服务商和删除联系渠道。
+- 去掉“以后投放广告才更新”“只用无Cookie统计”及inline查询不产生关联记录的误导表述；区分搜索台账不存明文身份与基础设施仍处理IP，派生标识不宣称完全匿名。
+- 关于页补充搜索统计与Google浏览统计的区别，以及反馈交由管理员核查的说明。没有把GA4用户数写成真实用户或网站受欢迎程度。
+- 本轮未改BaseLayout、GTM加载、AdSense资格、统计采集器、服务端记录、配额或生产配置，也没有新增事件。仅准确披露，不把文案更新当作已解决Google侧配置。
+
+## 实际数据流与证据
+
+| 环节 | 已核对事实 | 入口及限制 |
+| --- | --- | --- |
+| Google标签 | BaseLayout直接异步加载GTM；公开容器对应GA4 G-W1HK1VPSV1 | `BaseLayout.astro`；[公开GTM](https://www.googletagmanager.com/gtm.js?id=GTM-5VXM285L)，仅下载读取、未执行或提交表单 |
+| 自动测量 | 公开配置包含站内搜索参数q/s/search/query/keyword、表单测量，以及开启的自动邮箱/电话/地址用户数据能力 | 原始JS及脱敏配置摘要保留`.scratch/a3/`；说明能力和设置存在，不等于已观察到这些数据实际发出 |
+| 站内搜索 | 独立采集器发送eventId、keyword、trigger、locale、reportedResult；独立防抖并合并快速选择，同事件不重复上报 | `use-search-analytics.ts`、共享`client.ts`；没有向dataLayer追加本站搜索词 |
+| 服务端搜索 | 服务端校验、规范化、身份派生、限流、幂等、规则和结果复核；搜索台账不存明文IP或Telegram ID | `search-analytics-api.ts`与共享`writer.ts`、`normalize.ts`；不代表基础设施不处理原始请求 |
+| Cookie | 网页搜索会话Cookie为Secure/HttpOnly/SameSite=Lax；反馈另有独立会话 | 沿用原实现，不调整有效期、Secret或配额 |
+| Bot/Mini App | 通过已认证Telegram请求处理身份；inline-search开启时将词及派生身份用于独立统计 | `apps/bot/src/bot/inline-search.ts`、共享`bot.ts`；不再描述为绝不保存搜索统计 |
+| 本机存储 | theme、locale、公告关闭状态，以及Mini App的短期登录/账户会话缓存 | `BaseLayout.astro`、app/telegram.ts、app/use-me.ts；清除浏览器不等于删除服务器记录 |
+| 生产旧隐私页 | 正常GET最终200/完整HTML，仍有“日后如投放广告”和inline查询旧表述，且包含GTM | `.scratch/a3/live-privacy.html`；首次超时取得的部分HTML未作为有效核验 |
+
+公开GTM文件SHA256：`a4e49206aa957e95511a1d615267bb7dc945494488aa18fdc232ffe7c93b35e4`。公开资源的内部schema version不是GTM后台发布版本，不据此编造版本号。账号内部GA4属性设置、实际网络事件与CMP发布状态未核验。
+
+## 爬虫与使用口径
+
+沿用站主已确认的Cloudflare AI机器人峰值归因及已完成防护，保留一个公告，不重复调查、改WAF或开关。
+
+原GA4文件的2026-11-21至12-18汇总为20,282活跃用户、20,089新用户、128,340事件。这些是报表原值，不能当作真人规模。文件没有可将已知爬虫逐行剔除的请求明细/分类维度，也不能用总用户数减去某天约7,000直接得到去重真人数。没有修改原文件或生成虚构的净化后流量。
+
+本轮将“已由站主归因的峰值”和“其余未能确定性质的访问”分开描述，后者不自动算真人。没有已验证的逐会话比较到直达转化数据，不编造该指标。评估产品使用优先观察既有服务端接受/复核/去重搜索记录、公开搜索展示及明确的实际测试；各自保留其匿名身份和缓存漏采等限制，不新增重复采集。
+
+## 同意四路径目前的状态
+
+用户答复AdSense欧洲法规消息“尚未配置或不确定”。源码及已下载的GTM资源没有可验证的统一同意门禁；账户状态仍需读回。
+
+| 路径 | 本轮结果 |
+| --- | --- |
+| 拒绝统计/广告 | 未完成真实CMP接入与网络验证，不记通过 |
+| 明确同意 | 未完成真实CMP信号及Cookie验证，不记通过 |
+| 撤回 | 未核得真实可用的重新选择入口，不把浏览器删除Cookie冒充撤回同意 |
+| 关闭站内搜索统计 | 共享采集器已有disabled不发送回归通过；未修改生产开关，也不能据此声称GA4同时关闭 |
+
+Google提供的Consent Mode不是同意界面本身，默认denied的高级模式也可能发送无Cookie信号。后续应明确采用的模式和门禁，再分别验收CMP、Google统计、广告与本站搜索，不把它们混为一个开关。[Consent Mode设置](https://developers.google.com/tag-platform/security/guides/consent?consentmode=basic)
+
+## 待授权的Google生产配置及配套步骤
+
+以下是待实施清单，不是已执行结果。先读回已有设置、保存可回退版本，仅处理本站；若账号级选项同时影响其他站点，应先列出影响范围再确认。
+
+1. 核对GTM-5VXM285L、GA4 G-W1HK1VPSV1及本站数据流归属，保留页面浏览等必要产品统计。关闭站内搜索、表单自动测量，并在Google标签和GA4属性两个位置关闭自动用户数据采集，不新增同类GA4搜索事件。
+2. 预览并检查页面地址、来源和外链事件参数。页面地址使用本站已知规范地址，去掉查询参数和片段；没有规范地址的工具/错误页使用固定安全路径。来源最多保留来源站点；关闭或同样清理可能携带原始目标参数的自动外链/下载事件。未经网络确认不宣称已经杜绝敏感参数。
+3. 使用AdSense自带的Google认证CMP准备本站欧洲法规消息，目标网站为tgsearch.app，隐私链接用本站有效三语页面；按后台可用语言配置，不虚构支持范围。先检查是否已有消息和发布范围，避免重复CMP。实际消息和账号级影响范围准备好后再发布。
+4. 按需启用Google CMP的广告与analytics consent mode关联，默认信号和地区行为显式设置；在站内加载顺序中接入同意信号。Google统计采用同意后才加载的门禁，拒绝与未选择时不把高级模式信号误记成“零请求”。广告的CMP加载与广告投放脚本保持分离，保留A1的无内容页禁投规则。
+5. 取得后台实际提供的CMP集成方式后，在适用页面提供可访问的“隐私与Cookie设置”重新选择入口，通过Google正式callbackQueue/API调用；不先放一个无效按钮。本站独立搜索统计的选择应单独说明及接入，不自动视同Google授权。
+6. 在独立浏览器验证未选择、拒绝、同意、撤回、返回访问及关闭统计。保存GA4/广告实际请求参数、Cookie和存储变化；只用非敏感夹具，不向真实报告链路发通知，不用合成词污染公开热搜。出现不符暂停发布或关闭对应新配置，不恢复不必要的用户数据采集。
+
+官方依据：[关闭用户提供的数据收集](https://support.google.com/analytics/answer/14077171?hl=en)、[Google标签设置](https://support.google.com/analytics/answer/12131703?hl=en)、[认证CMP要求](https://support.google.com/adsense/answer/13554116)、[AdSense同意模式设置](https://support.google.com/adsense/answer/16053245?hl=en)、[撤回API](https://developers.google.com/funding-choices/fc-api-docs)。这些设置与修正文案是不同工作，未以Google未收录或AdSense低价值反馈推断其具体拒绝原因。
+
+## 本轮验证与交付边界
+
+- 实际构建与繁体处理129项回归通过，202.68秒；共享统计已有8项回归通过，7.11秒。不是四条CMP路径验收。
+- Web类型380文件，0错误/0警告，2条原有提示；三份改动文件Biome通过。
+- 已取得并核验简繁英隐私页和关于页共6份实际构建HTML：规范地址自指，隐私正文locale正确，服务商和邮箱链接有效，旧广告与inline说法已移除。产物保留`.scratch/a3/rendered/`。
+- 未增加镜像文案测试；复用真实构建、既有索引/语言/广告资格回归，页面仍使用原PageLayout。没有运行时采集、广告资格或Google默认行为的变化。
+- 原始附件、公开JS、页面和摘要均在本地私有目录；不公开完整GA4导出。不向生产提交搜索或反馈，不发消息，不改账号、资源或配额，不合并部署或提交AdSense复审。
+
+下一步为获取Google生产配置授权及核验账号范围，实施上述同意管理与数据最小化后，补齐四路径证据并再次审阅三语政策；现阶段不能宣称A3或整站复审准备全部完成。

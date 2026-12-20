@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-20 A3站内隐私披露与统计数据流核对，见[A3](search-quality/ANALYTICS-PRIVACY.md)、[状态](search-quality/STATE.md)。树C:/Users/123/.codex/worktrees/tgsearch-analytics-privacy/tgbox，codex/tgsearch-analytics-privacy，依赖#221/fa691ae。三语独立隐私稿、关于页说明，129项构建/繁体与8项统计回归、Web类型及6份产物核验通过。Google自动采集/CMP配置与四路径仍待授权验证，A3未整体完成，未合并部署。
+
 2026-12-20 A2已提交[草稿PR #221](https://github.com/forfreek/tgbox/pull/221)，实现6353dbd，依赖#220/e294347。恢复 C:/Users/123/.codex/worktrees/tgsearch-feedback-review/tgbox、codex/tgsearch-feedback-review，读该树docs/search-quality/FEEDBACK-REVIEW.md、STATE.md、MEMORY.md。推广/横幅按站主已处理，仅保留一个公告；剩余反馈63项单元/集成、15项Edge和4项生产只读检查通过。仅文档，未改公告或部署，未发送真实反馈/通知，不等待CI，下一A3。
 
 2026-12-20 A2按站主确认收尾：推广/首页横幅已处理，仅保留一个公告；只回归现有反馈链路。见[A2记录](search-quality/FEEDBACK-REVIEW.md)、[状态](search-quality/STATE.md)。树C:/Users/123/.codex/worktrees/tgsearch-feedback-review/tgbox，codex/tgsearch-feedback-review，依赖#220/e294347。63项单元/集成、15项Edge交互与4项生产只读入口通过；未改公告、配置或部署。下一A3。

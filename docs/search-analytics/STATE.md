@@ -1,5 +1,7 @@
 # 当前状态
 
+2026-12-20 A3隐私复核入口：见[当前记录](../search-quality/ANALYTICS-PRIVACY.md)及[状态](../search-quality/STATE.md)，树tgsearch-analytics-privacy/tgbox、codex/tgsearch-analytics-privacy，依赖#221/fa691ae。复用既有采集，无运行时、开关、配额或生产资源改动；三语披露已修订，Google配置及CMP四路径尚待授权验证，不替代下方历史发布状态。
+
 ## 生产发布进行中：2026-11-28
 
 用户已授权合并、必要资源/Secrets/迁移配置及验收启用。当前分支codex/search-analytics-release，仍在verification工作树；见[生产发布记录](PRODUCTION-RELEASE.md)。D1/KV/widget和新Secrets已配置，迁移与部署待完成。历史默认关闭状态见下方，不再作为当前资源不存在的判断。

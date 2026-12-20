@@ -1,5 +1,12 @@
 # 收录与内容质量项目记忆
 
+## 2026-12-20 · A3 披露与采集边界
+
+- 依赖#221/fa691ae，新增ui-privacy三语独立稿；PrivacyPage/AboutPage修正Google已接入、独立搜索台账、反馈及小程序存储。旧inline不留统计表述与源码不符；Bot开启时记录规范化词和派生身份。搜索台账不存明文IP/TelegramID不等于完全匿名，也不代表基础设施不处理IP。见[ANALYTICS-PRIVACY](ANALYTICS-PRIVACY.md)。
+- 公开GTM快照包含站内搜索参数、表单测量及自动邮箱/电话/地址用户数据能力；只是配置证据，未捕获实际敏感数据发送。用户不确定AdSense CMP配置，未改Google生产配置。拒绝/同意/撤回均未真实验收，A3整体未完成，不以文案或disabled单测代替。
+- 129项实际构建/繁体、8项共享统计、Web类型380文件零错误警告/2旧提示，6份三语HTML及目标Biome通过。未新增事件、无运行时配置改动、未部署，私有证据在该树.scratch/a3。Google后续配置及回退范围在A3文档，账号级选项涉及其他站点须先确认范围。
+- 原GA4的20,282为活跃用户报表值，不能减去某天约7,000得去重真人；峰值沿站主归因，其余仍未确定。保持原附件，未新增重复采集或用合成词污染公开热搜。
+
 2026-12-20 A2已提交[草稿PR #221](https://github.com/forfreek/tgbox/pull/221)，实现6353dbd，依赖#220/e294347。恢复 C:/Users/123/.codex/worktrees/tgsearch-feedback-review/tgbox、codex/tgsearch-feedback-review，读该树docs/search-quality/FEEDBACK-REVIEW.md、STATE.md、MEMORY.md。推广/横幅按站主已处理，仅保留一个公告；剩余反馈63项单元/集成、15项Edge和4项生产只读检查通过。仅文档，未改公告或部署，未发送真实反馈/通知，不等待CI，下一A3。
 
 ## 2026-12-20 · A2 按最新确认收尾

@@ -1,5 +1,7 @@
 # 可复用决策与证据
 
+2026-12-20 A3隐私复核入口：见[当前记录](../search-quality/ANALYTICS-PRIVACY.md)及[状态](../search-quality/STATE.md)，树tgsearch-analytics-privacy/tgbox、codex/tgsearch-analytics-privacy，依赖#221/fa691ae。复用既有采集，无运行时、开关、配额或生产资源改动；三语披露已修订，Google配置及CMP四路径尚待授权验证，不替代下方历史发布状态。
+
 ## 2026-11-28：阶段四
 
 - 草稿PR #93依赖#92，实现3e41929；CI 46121763628状态查STATE，未合并/迁移/部署。
