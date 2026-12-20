@@ -1,5 +1,7 @@
 # TGsearch 收录与内容质量状态
 
+2026-12-20 Consent Mode双向映射复测交付[草稿PR #223](https://github.com/forfreek/tgbox/pull/223)，依赖父分支d4483b4（#222已合入该父分支，尚非main发布）。恢复 C:/Users/123/.codex/worktrees/tgsearch-consent-retest/tgbox、codex/tgsearch-consent-retest，读docs/search-quality/ANALYTICS-PRIVACY.md与STATE.md；同意四项GRANTED、撤回/不同意四项DENIED。网站默认状态与GTM自动采集仍待办，A3整体未完，未部署。原始证据在前核验树tgsearch-analytics-privacy/tgbox的.scratch/a3/cmp2-*。
+
 2026-12-20 20:37–20:41 UTC，站主设置后独立Edge复测：Consent Mode同意四项GRANTED、重新选择不同意后四项DENIED，Google标签update同步true→false，映射已生效。首次CMP脚本ORB失败后正常重载恢复，异常保留；初始未选择阶段仍有GA4 Cookie/请求，默认状态/加载顺序与自动采集控制尚待处理，A3未整体完成。继续#222，源码/生产配置未改，详见[最新复测](ANALYTICS-PRIVACY.md)。
 
 2026-12-20站主已配置CMP，本轮独立Edge实测弹窗/同意/拒绝/页脚重新选择撤回均有真实TCF状态证据；Google自动注入撤回入口，不另加重复按钮。但正式Consent Mode四项仍为NOT_CONFIGURED，且全新预览未选择即有GA4 page_view及_ga Cookie。需站主核对AdSense广告/数据分析用途同意模式，再复测网站默认状态与GTM联动；A3未完成，未修改Google后台、源码、资源或部署。证据见[最新核验](ANALYTICS-PRIVACY.md)，继续现有#222。

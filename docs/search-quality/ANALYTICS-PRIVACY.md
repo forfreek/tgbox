@@ -1,5 +1,7 @@
 # A3 统计、隐私披露与同意管理复核
 
+2026-12-20 Consent Mode双向映射复测交付[草稿PR #223](https://github.com/forfreek/tgbox/pull/223)，依赖父分支d4483b4（#222已合入该父分支，尚非main发布）。恢复 C:/Users/123/.codex/worktrees/tgsearch-consent-retest/tgbox、codex/tgsearch-consent-retest，读docs/search-quality/ANALYTICS-PRIVACY.md与STATE.md；同意四项GRANTED、撤回/不同意四项DENIED。网站默认状态与GTM自动采集仍待办，A3整体未完，未部署。原始证据在前核验树tgsearch-analytics-privacy/tgbox的.scratch/a3/cmp2-*。
+
 ## 2026-12-20 20:37–20:41 UTC · Consent Mode设置后复测
 
 站主完成广告/分析用途同意模式设置后，新的独立Edge会话使用官方GDPR预览实测：同意后正式API四项均为1（GRANTED），TCF用途1–11为true；从Google页脚入口重新打开消息并点不同意后，四项均为2（DENIED），TCF用途1–11为false。Google标签内部对应四项update也由true转false，仅作辅助证据。之前“四项未配置”的阻塞已解除，不再要求站主重复配置这两个开关。
