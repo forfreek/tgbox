@@ -1,5 +1,7 @@
 # C4 群管理机器人使用指南
 
+[草稿PR #214](https://github.com/forfreek/tgbox/pull/214)，实现93a6f28，依赖#213。2026-12-20已提交推送，未合并或部署；原工作树索引补恢复入口，已有修改保留。
+
 2026-12-20。工作树 C:/Users/123/.codex/worktrees/tgsearch-group-admin-guide/tgbox，分支 codex/tgsearch-group-admin-guide，base=codex/tgsearch-rank-review（C3 #213/89f0764）。独立草稿PR沿#211→#212→#213顺序堆叠。未合并、未部署。
 
 ## 内容位置与增量

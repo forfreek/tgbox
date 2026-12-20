@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-20 C4 [草稿PR #214](https://github.com/forfreek/tgbox/pull/214)，实现93a6f28，base=#213/89f0764，三语指南与分类入口已推送，来源和边界见[交付](search-quality/GROUP-ADMIN.md)，未合并或部署。下条为创建PR前记录。
+
 2026-12-20 C4 群管理机器人三语独立指南，见[交付及来源](search-quality/GROUP-ADMIN.md)、[状态](search-quality/STATE.md)、[记忆](search-quality/MEMORY.md)。工作树 C:/Users/123/.codex/worktrees/tgsearch-group-admin-guide/tgbox，codex/tgsearch-group-admin-guide，依赖#213/89f0764；不覆盖既有摘要，无授权测试群按官方文档对照。146项单元/构建及类型检查通过，未部署。
 
 2026-12-20 C3 排行可复算变化示例三语[草稿PR #213](https://github.com/forfreek/tgbox/pull/213)，见[交付](search-quality/RANK-REVIEW.md)、[状态](search-quality/STATE.md)、[记忆](search-quality/MEMORY.md)。工作树 C:/Users/123/.codex/worktrees/tgsearch-rank-review/tgbox，codex/tgsearch-rank-review，沿交付链堆叠#212/09f0c13；两条公开数据复算一致，143项单元/构建及类型检查通过，未部署。
