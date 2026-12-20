@@ -1,5 +1,7 @@
 # TGsearch 收录与内容质量状态
 
+2026-12-20 A2已提交[草稿PR #221](https://github.com/forfreek/tgbox/pull/221)，实现6353dbd，依赖#220/e294347。恢复 C:/Users/123/.codex/worktrees/tgsearch-feedback-review/tgbox、codex/tgsearch-feedback-review，读该树docs/search-quality/FEEDBACK-REVIEW.md、STATE.md、MEMORY.md。推广/横幅按站主已处理，仅保留一个公告；剩余反馈63项单元/集成、15项Edge和4项生产只读检查通过。仅文档，未改公告或部署，未发送真实反馈/通知，不等待CI，下一A3。
+
 ## 2026-12-20 · A2 范围确认与反馈复核完成
 
 用户确认推广与首页横幅已处理，仅一个公告保留，不再重复开发、关闭或删除。现有反馈链路本轮63项单元/接口/管理员回归、15项系统Edge端到端及4项生产只读GET全部通过，见[A2](FEEDBACK-REVIEW.md)。生产反馈开启、验证码关闭，仅记录现状，未修改。

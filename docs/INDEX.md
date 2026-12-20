@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-20 A2已提交[草稿PR #221](https://github.com/forfreek/tgbox/pull/221)，实现6353dbd，依赖#220/e294347。恢复 C:/Users/123/.codex/worktrees/tgsearch-feedback-review/tgbox、codex/tgsearch-feedback-review，读该树docs/search-quality/FEEDBACK-REVIEW.md、STATE.md、MEMORY.md。推广/横幅按站主已处理，仅保留一个公告；剩余反馈63项单元/集成、15项Edge和4项生产只读检查通过。仅文档，未改公告或部署，未发送真实反馈/通知，不等待CI，下一A3。
+
 2026-12-20 A2按站主确认收尾：推广/首页横幅已处理，仅保留一个公告；只回归现有反馈链路。见[A2记录](search-quality/FEEDBACK-REVIEW.md)、[状态](search-quality/STATE.md)。树C:/Users/123/.codex/worktrees/tgsearch-feedback-review/tgbox，codex/tgsearch-feedback-review，依赖#220/e294347。63项单元/集成、15项Edge交互与4项生产只读入口通过；未改公告、配置或部署。下一A3。
 
 2026-12-20 C8已提交[草稿PR #220](https://github.com/forfreek/tgbox/pull/220)，实现7942ab6，base=main7840e92。恢复 C:/Users/123/.codex/worktrees/tgsearch-tag-pagination/tgbox、codex/tgsearch-tag-pagination，读该树docs/search-quality/TAG-PAGINATION.md、STATE.md、MEMORY.md。10对17列表21页集合及三语21项边界通过，保留原URL/索引/内链；6项新工具、11项基线与6项分页回归通过。未合并部署，不等待CI，下一A2；GSC重抓仍待观察，原树用户修改保留。

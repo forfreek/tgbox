@@ -1,5 +1,7 @@
 # A2 现有反馈链路复核与范围收尾
 
+2026-12-20 A2已提交[草稿PR #221](https://github.com/forfreek/tgbox/pull/221)，实现6353dbd，依赖#220/e294347。恢复 C:/Users/123/.codex/worktrees/tgsearch-feedback-review/tgbox、codex/tgsearch-feedback-review，读该树docs/search-quality/FEEDBACK-REVIEW.md、STATE.md、MEMORY.md。推广/横幅按站主已处理，仅保留一个公告；剩余反馈63项单元/集成、15项Edge和4项生产只读检查通过。仅文档，未改公告或部署，未发送真实反馈/通知，不等待CI，下一A3。
+
 2026-12-20，用户确认推广、去重和首页横幅已经处理，目前只保留一个公告。本轮沿用该确认，不重复关闭、重做或删除公告，也不重新开发举报系统。
 
 工作树 `C:/Users/123/.codex/worktrees/tgsearch-feedback-review/tgbox`，分支 `codex/tgsearch-feedback-review`，依赖 C8 [PR #220](https://github.com/forfreek/tgbox/pull/220) 的 `e294347`。本节点仅更新项目记录，无网站运行时代码、配置、资源或生产数据变更。

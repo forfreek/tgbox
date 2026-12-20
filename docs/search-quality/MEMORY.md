@@ -1,5 +1,7 @@
 # 收录与内容质量项目记忆
 
+2026-12-20 A2已提交[草稿PR #221](https://github.com/forfreek/tgbox/pull/221)，实现6353dbd，依赖#220/e294347。恢复 C:/Users/123/.codex/worktrees/tgsearch-feedback-review/tgbox、codex/tgsearch-feedback-review，读该树docs/search-quality/FEEDBACK-REVIEW.md、STATE.md、MEMORY.md。推广/横幅按站主已处理，仅保留一个公告；剩余反馈63项单元/集成、15项Edge和4项生产只读检查通过。仅文档，未改公告或部署，未发送真实反馈/通知，不等待CI，下一A3。
+
 ## 2026-12-20 · A2 按最新确认收尾
 
 - 站主明确推广与首页横幅已处理，仅保留一个公告；此确认覆盖旧计划的“待重建/再查推广”工作，不重复关闭或调查开关，不删除公告。
