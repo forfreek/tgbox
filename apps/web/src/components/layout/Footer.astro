@@ -14,8 +14,9 @@ import Logo from "./Logo.astro";
 interface Props {
   locale: SiteLocale;
   path: string;
+  availableLocales?: SiteLocale[] | undefined;
 }
-const { locale, path } = Astro.props;
+const { locale, path, availableLocales } = Astro.props;
 const strings = ui(locale);
 const columns = [
   {
@@ -68,7 +69,7 @@ const chip =
       <p class="max-w-xs text-sm leading-relaxed text-muted-foreground">
         {strings.footer.tagline}
       </p>
-      <LangSwitch locale={locale} path={path} class="-ml-2.5" />
+      <LangSwitch locale={locale} path={path} availableLocales={availableLocales} class="-ml-2.5" />
     </div>
     {columns.map((column) => (
         <div>

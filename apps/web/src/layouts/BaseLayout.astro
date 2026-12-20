@@ -64,7 +64,7 @@ const dismissKey = announcement && !sponsored ? announcementKey(announcement) : 
 // This page in the other locales; a 404 has none, so it neither redirects nor suggests.
 const otherLocales = isNotFoundPath(path)
   ? []
-  : siteLocales
+  : (alternateLocales ?? siteLocales)
       .filter((other) => other !== locale)
       .map((other) => ({ locale: other, href: alternatePaths(path)[other] }));
 // Offer the preferred language before first paint; every URL keeps its own language.
@@ -148,7 +148,7 @@ const pagefindUrl = locale === "zh-hant" ? `${pagefindBase}/zh-hant` : pagefindB
     {otherLocales.map((other) => (
         <LangSuggest target={other.locale} href={other.href} locale={locale} />
       ))}
-    <SiteHeader locale={locale} path={path} />
+    <SiteHeader locale={locale} path={path} availableLocales={alternateLocales} />
     {paidBars.map((bar, index) => (
         <Announcement locale={locale} announcement={bar} sponsored rotation={index > 0 ? "hidden" : "shown"} />
       ))}
@@ -157,7 +157,7 @@ const pagefindUrl = locale === "zh-hant" ? `${pagefindBase}/zh-hant` : pagefindB
     <main id="main" class="flex-1">
       <slot />
     </main>
-    <Footer locale={locale} path={path} />
+    <Footer locale={locale} path={path} availableLocales={alternateLocales} />
     <MobileTabBar locale={locale} path={path} />
     <BackToTop locale={locale} />
     <SearchDialog

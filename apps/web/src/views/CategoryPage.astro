@@ -133,6 +133,14 @@ const jsonLd = [
           <p>{aiStrings.filters}</p>
         </div>
       )}
+      {category.kind === "bot" && category.slug === "search" && page === 1 && sort !== "latest" && (
+        <p class="mt-4 text-sm leading-relaxed text-muted-foreground">
+          <a class="text-primary-accent hover:underline" href={localizePath("/guides/telegram-search-bots-review/", locale)}>
+            {locale === "en" ? "Telegram search bots: comparison and guide" : locale === "zh-hant" ? "Telegram 搜尋機器人推薦與使用指南" : "Telegram 搜索机器人推荐与使用指南"}
+          </a>
+          {locale === "en" ? ": Start with Kuai and Haisou, then explore the alternatives." : locale === "zh-hant" ? "：先了解快搜、海搜，再按需要選擇其他入口。" : "：先了解快搜、海搜，再按需要选择其他入口。"}
+        </p>
+      )}
       <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-border pt-4">
         <KindSortTabs locale={locale} kind={category.kind} slug={category.slug} sort={sort} />
         {langs.length > 1 && (

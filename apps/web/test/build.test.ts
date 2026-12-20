@@ -174,6 +174,18 @@ const hiddenPosts = [{ id: 7, date: "2026-08-29T12:00:00.000Z", text: "被隐藏
 
 // Entries referenced by the guide's worked examples must exist in the built snapshot too.
 const guideEntries: FixtureEntry[] = [
+  ...["kuai", "haisou", "nisou", "teletop123bot", "argo"].map(
+    (username): FixtureEntry => ({
+      username,
+      kind: "bot",
+      category: "search",
+      tags: [],
+      title: username,
+      description: "Search bot referenced by the comparison guide.",
+      lang: "zh",
+      listedDaysAgo: 1,
+    }),
+  ),
   {
     username: "ai_group_en",
     kind: "group",
@@ -1343,7 +1355,7 @@ describe("site build from snapshot data", () => {
             `<meta name="twitter:description" content="${escaped(expected.description)}">`,
           );
           expect(page.match(/<h1\b/g), route).toHaveLength(1);
-          if (order === "latest/" || (slug !== "" && slug !== "group-admin")) {
+          if (order === "latest/" || (slug !== "" && slug !== "group-admin" && slug !== "search")) {
             expect(page, route).toContain('<meta name="robots" content="noindex, follow">');
           } else {
             expect(page, route).not.toContain('<meta name="robots"');
@@ -1786,6 +1798,7 @@ describe("site build from snapshot data", () => {
       const page = html(route);
       const slugs = [...page.matchAll(/data-guide-card="([^"]+)"/g)].map((match) => match[1] ?? "");
       expect(slugs, route).toEqual([
+        "telegram-search-bots-review",
         ...(route === "guides" ? ["telegram-chinese-language-pack"] : []),
         "listing-requirements",
         "find-telegram-channels",
@@ -1826,6 +1839,55 @@ describe("site build from snapshot data", () => {
       { position: 2, item: `${siteUrl}/en/guides/` },
       { position: 3, name: "How to find Telegram channels worth following" },
     ]);
+  });
+
+  test("the search bot guide has three language versions with matching evidence and entry points", () => {
+    const slug = "telegram-search-bots-review";
+    for (const prefix of ["", "zh-hant/", "en/"]) {
+      const route = `${prefix}guides/${slug}/`;
+      const page = html(route);
+      expect(page).toContain(`href="${siteUrl}/${route}"`);
+      for (const value of ["41.11%", "25.81%", "11.00%", "9.00%", "28.00%", "31.40%"]) {
+        expect(page, route).toContain(value);
+      }
+      for (const target of ["", "zh-hant/", "en/"]) {
+        expect(page, route).toContain(`href="${siteUrl}/${target}guides/${slug}/"`);
+      }
+      for (const username of ["kuai", "haisou", "nisou", "teletop123bot", "argo"]) {
+        expect(page, route).toContain(`href="/${prefix}detail/${username}/"`);
+      }
+      expect(html(`${prefix}bot/search/`)).toContain(`href="/${route}"`);
+      expect(html(`${prefix}bot/search/latest/`)).not.toContain(`href="/${route}"`);
+    }
+    const hant = html(`zh-hant/guides/${slug}/`);
+    expect(hant).toContain("十組關鍵字的整體搜尋準確度");
+    expect(hant).toContain("先調整語言偏好設定");
+    expect(hant).toContain("<code>Python 学习</code>");
+    expect(hant).toContain('data-guide-locale="zh-hant"');
+    expect(hant).not.toContain("十个搜索词的整体准确度");
+    expect(html("zh-hant/guides/")).toContain("Telegram 搜尋機器人怎麼選？");
+    expect(
+      html("zh-hant/guides/").match(/data-guide-card="telegram-search-bots-review"/g),
+    ).toHaveLength(1);
+    const en = html(`en/guides/${slug}/`);
+    expect(en).toContain("Which Telegram search bot should you use?");
+    expect(en).toContain("Python 学习");
+    expect(en).toContain("weather notifications");
+    expect(en).not.toContain('href="/detail/');
+    expect(types(en)).toEqual(["Article", "FAQPage", "BreadcrumbList"]);
+    const sitemap = readFileSync(path.join(client, "sitemap-google.xml"), "utf8");
+    for (const prefix of ["", "zh-hant/", "en/"]) {
+      expect(sitemap).toContain(`<loc>${siteUrl}/${prefix}guides/${slug}/</loc>`);
+    }
+  });
+
+  test("a guide without an English translation omits unavailable language switches", () => {
+    for (const prefix of ["", "zh-hant/"]) {
+      const page = html(`${prefix}help/telegram-chinese-language-pack/`);
+      expect(page).not.toContain('data-lang-switch="en"');
+      expect(page).not.toContain('data-lang-suggest-bar="en"');
+      expect(page).not.toContain('hreflang="en"');
+    }
   });
 
   test("each zh guide pairs with the en guide of the same slug through canonical and hreflang", () => {

@@ -1,5 +1,21 @@
 # 项目资料索引
 
+2026-12-20 C1 #211补齐完整英文与台湾繁中独立稿，见[三语交付](search-quality/LANGUAGES.md)、[状态](search-quality/STATE.md)。119项单元/构建及类型检查通过，未部署。C2另树tgsearch-ai-group-guide/tgbox、codex/tgsearch-ai-group-guide复用此原生本地化能力，依赖#211堆叠交付，原始公开资料已部分核对，未验证内容保留边界。
+
+2026-12-20 C1 #211按最终澄清改为十个中文搜索词的全组汇总表，单词例子移除，实际分母及未知数保留，Argo英文另列。见[交付](search-quality/SEARCH-BOTS.md)、[状态](search-quality/STATE.md)。60份记录重算一致，纯内容改动未上线。
+
+2026-12-20 C1 #211数据段按澄清精简为查询结果相关分布和本次准确度百分比，去掉附加解读。口径及结果见[交付](search-quality/SEARCH-BOTS.md)、[状态](search-quality/STATE.md)，纯文字调整未上线。
+
+2026-12-20 C1 #211补少量搜索质量数据，六份单项回读核对，在五个工具段落给查询实例，保留未知和语言条件，不写整体准确率。见[交付](search-quality/SEARCH-BOTS.md)、[状态](search-quality/STATE.md)。仅内容追加，未上线。
+
+2026-12-20 C1 #211按用户手稿删标记并排版：删除验证FAQ，海搜已由用户确认站内启用并补链接，顺序快搜/海搜/你搜/中文索引/Argo。见[状态](search-quality/STATE.md)、[交付](search-quality/SEARCH-BOTS.md)。用户新增补充来源区别记录于[编辑审核](search-quality/SEARCH-BOTS-EDITORIAL.md)，未部署。
+
+2026-12-20 C1 #211按正式写作要求重写“Telegram 搜索机器人怎么选？快搜、你搜与 Argo 实测对比”，SEO信息及非发布审核见[编辑审核](search-quality/SEARCH-BOTS-EDITORIAL.md)，恢复[状态](search-quality/STATE.md)。保留实际差异、条件与异常，纯内容追加，未上线。工作树与分支沿用下条。
+
+2026-12-20 C1 #211追加访客版终稿“在 Telegram 找频道和群组，试试这几个搜索机器人”，按用户反馈改用具体情境自然讲述，去掉报告表格和编号教程。恢复[交付修订](search-quality/SEARCH-BOTS.md)、[状态](search-quality/STATE.md)。工作树和分支沿用下条，精简稿107项构建通过，终稿纯文案单独做同步及链接检查；尚未部署。
+
+2026-12-20 C1 搜索机器人比较文章[草稿 PR #211](https://github.com/forfreek/tgbox/pull/211)，见[交付](search-quality/SEARCH-BOTS.md)、[状态](search-quality/STATE.md)。工作树 C:/Users/123/.codex/worktrees/tgsearch-search-bots-review/tgbox，codex/tgsearch-search-bots-review。依据用户提供的60次实测，快搜优先、你搜其次，机器人链接站内化；海搜404暂不链接。check及107项构建回归通过，尚未部署，不等待CI；A1 #210 为独立节点。
+
 2026-12-20 S3 已完成上线、GSC提交切换与旧路由生产退役。恢复[状态](search-quality/STATE.md)、[发布](search-quality/RELEASE.md)、[清理](search-quality/CLEANUP.md)。PR #207/#208 已合并，复用工作树当前分支 codex/tgsearch-sitemap-verified。
 
 2026-12-20 Google 旧专属地图路由清理见[说明](search-quality/CLEANUP.md)、[状态](search-quality/STATE.md)。复用工作树 C:/Users/123/.codex/worktrees/tgsearch-sitemap-release/tgbox，当前分支 codex/tgsearch-sitemap-cleanup。新地图已上线及成功读取，清理代码待发布。
