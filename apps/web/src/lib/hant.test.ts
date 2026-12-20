@@ -4,6 +4,20 @@ import path from "node:path";
 import { expect, test } from "vitest";
 import { convertTraditionalPages, toTraditionalPage } from "./hant.ts";
 
+test("authored Traditional guides retain local prose and literal test queries with localized links", () => {
+  const body = '<p>搜尋設定與資訊：<code>Python 学习</code></p><a href="/detail/kuai/">快搜</a>';
+  const page = toTraditionalPage(
+    `<title>频道</title><article data-guide-content data-guide-locale="zh-hant">${body}</article>`,
+  );
+  expect(page).toContain("<title>頻道</title>");
+  expect(page).toContain("搜尋設定與資訊：<code>Python 学习</code>");
+  expect(page).toContain('href="/zh-hant/detail/kuai/"');
+  expect(page).not.toContain("TGBOX_PRESERVED_TEXT");
+  expect(
+    toTraditionalPage('<article data-guide-content data-guide-locale="zh"><p>学习</p></article>'),
+  ).toContain("學習");
+});
+
 test("only the plain-text approved AI paragraph is kept byte-for-byte", () => {
   const paragraph =
     '<p data-ai-summary data-pagefind-ignore data-ai-summary-preserve="true">「后台」品牌 &amp; &lt;script&gt;\nhttps://example.com/电报 😀</p>';

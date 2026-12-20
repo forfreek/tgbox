@@ -23,6 +23,11 @@ export interface Growth {
   growthPct: number | null;
 }
 
+function growthBaseline(history: MemberPoint[], now: Date, days: number) {
+  const cutoff = now.getTime() - days * DAY_MS;
+  return history.findLast((point) => Date.parse(point.t) <= cutoff);
+}
+
 /** Change of `members` against the latest history point at least `days` older than `now`. */
 export function memberGrowth(
   members: number | null,
@@ -31,12 +36,62 @@ export function memberGrowth(
   days: number,
 ): Growth | null {
   if (members === null) return null;
-  const cutoff = now.getTime() - days * DAY_MS;
-  const base = history.findLast((point) => Date.parse(point.t) <= cutoff);
+  const base = growthBaseline(history, now, days);
   if (!base) return null;
   const growth = members - base.members;
   const growthPct = base.members > 0 ? Math.round((growth / base.members) * 1000) / 10 : null;
   return { growth, growthPct };
+}
+
+export interface GrowthExample extends Growth {
+  period: "weekly" | "monthly";
+  entry: EntryView;
+  baseline: MemberPoint;
+  current: number;
+  baselineAgeDays: number;
+  baselineOlderThanPeriod: boolean;
+}
+
+/** At most one reproducible example per growth list, in its existing order. No ranking mutations. */
+export function growthExamples(data: SiteData, rankings: RankingsData): GrowthExample[] {
+  const now = new Date(rankings.generatedAt);
+  if (!Number.isFinite(now.getTime()) || Date.parse(data.generatedAt) !== now.getTime()) return [];
+  const entries = new Map(data.entries.map((entry) => [entry.username, entry]));
+  const examples: GrowthExample[] = [];
+  for (const [period, items, days, nominalDays] of [
+    ["weekly", rankings.weeklyGrowth, WEEK_BASE_DAYS, 7],
+    ["monthly", rankings.monthlyGrowth, MONTH_BASE_DAYS, 30],
+  ] as const) {
+    for (const item of items) {
+      const entry = entries.get(item.username);
+      if (!entry || entry.members === null || entry.members < 0) continue;
+      const baseline = growthBaseline(entry.memberHistory, now, days);
+      const growth = memberGrowth(entry.members, entry.memberHistory, now, days);
+      if (
+        !baseline ||
+        baseline.members < 0 ||
+        !growth ||
+        growth.growth <= 0 ||
+        item.kind !== entry.kind ||
+        item.members !== entry.members ||
+        item.growth !== growth.growth ||
+        item.growthPct !== growth.growthPct
+      )
+        continue;
+      const age = (now.getTime() - Date.parse(baseline.t)) / DAY_MS;
+      examples.push({
+        period,
+        entry,
+        baseline,
+        current: entry.members,
+        ...growth,
+        baselineAgeDays: Math.round(age * 10) / 10,
+        baselineOlderThanPeriod: age > nominalDays,
+      });
+      break;
+    }
+  }
+  return examples;
 }
 
 function rankItem(entry: EntryView, growth: Growth | null): RankItem {

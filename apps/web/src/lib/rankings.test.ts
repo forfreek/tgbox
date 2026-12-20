@@ -7,6 +7,7 @@ import {
   formatGrowth,
   growthCoverage,
   growthEmptyReason,
+  growthExamples,
   MONTH_BASE_DAYS,
   memberGrowth,
   RANK_LIMIT,
@@ -45,7 +46,7 @@ function entry(username: string, overrides: Partial<EntryView> = {}): EntryView 
 }
 
 function site(entries: EntryView[]): SiteData {
-  return { ...devSiteData, entries };
+  return { ...devSiteData, generatedAt: now.toISOString(), entries };
 }
 
 const history = (...points: [days: number, members: number][]) =>
@@ -80,6 +81,93 @@ describe("memberGrowth", () => {
       growthPct: 11.1,
     });
     expect(memberGrowth(50, history([8, 0]), now, 6)).toEqual({ growth: 50, growthPct: null });
+  });
+});
+
+describe("growth examples", () => {
+  test("weekly and monthly examples expose the exact baselines used by the lists", () => {
+    const data = site([
+      entry("sample", {
+        members: 1200,
+        memberHistory: history([35, 800], [7.1, 1000], [0.5, 1150]),
+      }),
+    ]);
+    const rankings = buildRankings(data, now);
+    const before = structuredClone(rankings);
+    const examples = growthExamples(data, rankings);
+    expect(examples).toMatchObject([
+      {
+        period: "weekly",
+        baseline: { t: daysAgo(7.1), members: 1000 },
+        current: 1200,
+        growth: 200,
+        growthPct: 20,
+        baselineAgeDays: 7.1,
+        baselineOlderThanPeriod: true,
+      },
+      {
+        period: "monthly",
+        baseline: { t: daysAgo(35), members: 800 },
+        current: 1200,
+        growth: 400,
+        growthPct: 50,
+        baselineAgeDays: 35,
+        baselineOlderThanPeriod: true,
+      },
+    ]);
+    expect(rankings).toEqual(before);
+    expect(
+      examples.every((example) => example.current - example.baseline.members === example.growth),
+    ).toBe(true);
+  });
+
+  test("zero baselines have no percentage and weekly tolerance is not an older-period warning", () => {
+    const data = site([entry("zero", { members: 50, memberHistory: history([6.8, 0]) })]);
+    const examples = growthExamples(data, buildRankings(data, now));
+    expect(examples).toMatchObject([
+      {
+        period: "weekly",
+        current: 50,
+        baseline: { members: 0 },
+        growth: 50,
+        growthPct: null,
+        baselineAgeDays: 6.8,
+        baselineOlderThanPeriod: false,
+      },
+    ]);
+  });
+
+  test("examples follow rank order without a promotion preference", () => {
+    const data = site([
+      entry("pinned", { promo: "pin", members: 1010, memberHistory: history([35, 1000]) }),
+      entry("grower", { members: 2000, memberHistory: history([35, 1000]) }),
+    ]);
+    const rankings = buildRankings(data, now);
+    expect(growthExamples(data, rankings).map((sample) => sample.entry.username)).toEqual([
+      "grower",
+      "grower",
+    ]);
+    const promoted = site(data.entries.map((row) => ({ ...row, promo: "pin" })));
+    expect(
+      growthExamples(promoted, buildRankings(promoted, now)).map((sample) => sample.entry.username),
+    ).toEqual(["grower", "grower"]);
+  });
+
+  test("missing or invalid baselines are not invented and changed list values are not explained", () => {
+    for (const row of [
+      entry("missing", { members: null }),
+      entry("no_history"),
+      entry("recent", { memberHistory: history([2, 100]) }),
+      entry("invalid", { members: 10, memberHistory: history([35, -1]) }),
+    ]) {
+      const data = site([row]);
+      expect(growthExamples(data, buildRankings(data, now))).toEqual([]);
+    }
+    const data = site([entry("stale", { members: 1200, memberHistory: history([35, 1000]) })]);
+    const rankings = buildRankings(data, now);
+    for (const item of [...rankings.weeklyGrowth, ...rankings.monthlyGrowth]) item.growth = 999;
+    expect(growthExamples(data, rankings)).toEqual([]);
+    expect(growthExamples(data, { ...rankings, generatedAt: daysAgo(1) })).toEqual([]);
   });
 });
 

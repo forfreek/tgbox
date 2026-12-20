@@ -5,6 +5,41 @@
 
 2026-12-20 按用户确认修复已打开页面到期消失：移除浏览器端有效期隐藏及计时器，已渲染卡片保持至刷新/导航，包含后台切回及BFCache恢复；服务端过期/禁用/版本校验保持，新请求仍最多一次KV、无D1。旧页面不保证15分钟内撤销或自动更新，优先于先前浏览器到期隐藏约定。无新增依赖/轮询/Cloudflare请求及调度变更。三语系统Edge定向夹具通过（16分钟模拟、pageshow、暂停、移除、请求0/运行异常0）；Biome/diff通过，完整Astro端到端及线上发布未执行，交CI/后续授权。发布切换空窗仍待单独修复。独立工作树home-featured-retain-open/tgbox，分支codex/home-featured-retain-open，base main cd73464。
 
+2026-12-20 C7 [草稿PR #217](https://github.com/forfreek/tgbox/pull/217)，实现55424f0，base=#216/66b7425，首页及相关页三语指南入口已推送；恢复[交付](search-quality/GUIDE-LINKS.md)、[状态](search-quality/STATE.md)。128项回归、全仓检查、168视口及无JS/键盘通过，未合并部署，下一C8。
+
+2026-12-20 C7首页与内链实现及验收，见[交付](search-quality/GUIDE-LINKS.md)、[状态](search-quality/STATE.md)、[记忆](search-quality/MEMORY.md)。树C:/Users/123/.codex/worktrees/tgsearch-guide-links/tgbox，codex/tgsearch-guide-links，依赖#216/66b7425；三语任务入口、总览及相关详情指南，英文缺译用真实译文替代，128项回归、全仓检查、168视口及无JS/键盘通过，未部署。
+
+2026-12-20本批核对修补[草稿PR #216](https://github.com/forfreek/tgbox/pull/216)，实现c99d49f/2bc9e87，base=#215/cf80e4f，恢复[核对](search-quality/PREFLIGHT.md)与[状态](search-quality/STATE.md)。172项合并态回归、最终全仓检查与189浏览器视口/12无JS正文通过，源码等值核验完成，未合并部署；C7等后续节点保留。
+
+2026-12-20本批发布前核对及浏览器修补完成，见[核对](search-quality/PREFLIGHT.md)、[状态](search-quality/STATE.md)、[记忆](search-quality/MEMORY.md)。树C:/Users/123/.codex/worktrees/tgsearch-release-preflight/tgbox，codex/tgsearch-release-preflight，父#215/cf80e4f；六个PR已有CI成功，172项单元/构建、最终pnpm check与189视口/12篇无JS正文通过，修正平板/加粗/焦点，未部署。C7/C8/A2/A3仍待交付。
+
+2026-12-20 C6 [草稿PR #215](https://github.com/forfreek/tgbox/pull/215)，实现c81aac4，依赖#214/066d660，现有找频道指南三语修订已推送。恢复[交付](search-quality/CHANNEL-GUIDE.md)、[状态](search-quality/STATE.md)，未合并部署；C5按用户确认已有指南跳过重复新增。
+
+2026-12-20 C6现有找频道指南三语修订，见[来源及交付](search-quality/CHANNEL-GUIDE.md)、[状态](search-quality/STATE.md)、[记忆](search-quality/MEMORY.md)。工作树 C:/Users/123/.codex/worktrees/tgsearch-channel-guide/tgbox，codex/tgsearch-channel-guide，依赖C4 #214/066d660。C5按用户确认已有指南跳过重复新增，不覆盖原文或摘要；C6繁中/构建127项及类型检查通过，未部署。
+
+2026-12-20 C4 [草稿PR #214](https://github.com/forfreek/tgbox/pull/214)，实现93a6f28，base=#213/89f0764，三语指南与分类入口已推送，来源和边界见[交付](search-quality/GROUP-ADMIN.md)，未合并或部署。下条为创建PR前记录。
+
+2026-12-20 C4 群管理机器人三语独立指南，见[交付及来源](search-quality/GROUP-ADMIN.md)、[状态](search-quality/STATE.md)、[记忆](search-quality/MEMORY.md)。工作树 C:/Users/123/.codex/worktrees/tgsearch-group-admin-guide/tgbox，codex/tgsearch-group-admin-guide，依赖#213/89f0764；不覆盖既有摘要，无授权测试群按官方文档对照。146项单元/构建及类型检查通过，未部署。
+
+2026-12-20 C3 排行可复算变化示例三语[草稿PR #213](https://github.com/forfreek/tgbox/pull/213)，见[交付](search-quality/RANK-REVIEW.md)、[状态](search-quality/STATE.md)、[记忆](search-quality/MEMORY.md)。工作树 C:/Users/123/.codex/worktrees/tgsearch-rank-review/tgbox，codex/tgsearch-rank-review，沿交付链堆叠#212/09f0c13；两条公开数据复算一致，143项单元/构建及类型检查通过，未部署。
+
+2026-12-20 C2 AI交流群选择指南三语[草稿PR #212](https://github.com/forfreek/tgbox/pull/212)，见[交付](search-quality/AI-GROUPS.md)、[状态](search-quality/STATE.md)、[记忆](search-quality/MEMORY.md)。工作树 C:/Users/123/.codex/worktrees/tgsearch-ai-group-guide/tgbox，codex/tgsearch-ai-group-guide，依赖#211/1856ac8的原生繁中能力；三项公开来源有界核对，123项单元/构建及类型检查通过，未部署。
+
+2026-12-20 C1 #211补齐完整英文与台湾繁中独立稿，见[三语交付](search-quality/LANGUAGES.md)、[状态](search-quality/STATE.md)。119项单元/构建及类型检查通过，未部署。C2另树tgsearch-ai-group-guide/tgbox、codex/tgsearch-ai-group-guide复用此原生本地化能力，依赖#211堆叠交付，原始公开资料已部分核对，未验证内容保留边界。
+
+2026-12-20 C1 #211按最终澄清改为十个中文搜索词的全组汇总表，单词例子移除，实际分母及未知数保留，Argo英文另列。见[交付](search-quality/SEARCH-BOTS.md)、[状态](search-quality/STATE.md)。60份记录重算一致，纯内容改动未上线。
+
+2026-12-20 C1 #211数据段按澄清精简为查询结果相关分布和本次准确度百分比，去掉附加解读。口径及结果见[交付](search-quality/SEARCH-BOTS.md)、[状态](search-quality/STATE.md)，纯文字调整未上线。
+
+2026-12-20 C1 #211补少量搜索质量数据，六份单项回读核对，在五个工具段落给查询实例，保留未知和语言条件，不写整体准确率。见[交付](search-quality/SEARCH-BOTS.md)、[状态](search-quality/STATE.md)。仅内容追加，未上线。
+
+2026-12-20 C1 #211按用户手稿删标记并排版：删除验证FAQ，海搜已由用户确认站内启用并补链接，顺序快搜/海搜/你搜/中文索引/Argo。见[状态](search-quality/STATE.md)、[交付](search-quality/SEARCH-BOTS.md)。用户新增补充来源区别记录于[编辑审核](search-quality/SEARCH-BOTS-EDITORIAL.md)，未部署。
+
+2026-12-20 C1 #211按正式写作要求重写“Telegram 搜索机器人怎么选？快搜、你搜与 Argo 实测对比”，SEO信息及非发布审核见[编辑审核](search-quality/SEARCH-BOTS-EDITORIAL.md)，恢复[状态](search-quality/STATE.md)。保留实际差异、条件与异常，纯内容追加，未上线。工作树与分支沿用下条。
+
+2026-12-20 C1 #211追加访客版终稿“在 Telegram 找频道和群组，试试这几个搜索机器人”，按用户反馈改用具体情境自然讲述，去掉报告表格和编号教程。恢复[交付修订](search-quality/SEARCH-BOTS.md)、[状态](search-quality/STATE.md)。工作树和分支沿用下条，精简稿107项构建通过，终稿纯文案单独做同步及链接检查；尚未部署。
+
+2026-12-20 C1 搜索机器人比较文章[草稿 PR #211](https://github.com/forfreek/tgbox/pull/211)，见[交付](search-quality/SEARCH-BOTS.md)、[状态](search-quality/STATE.md)。工作树 C:/Users/123/.codex/worktrees/tgsearch-search-bots-review/tgbox，codex/tgsearch-search-bots-review。依据用户提供的60次实测，快搜优先、你搜其次，机器人链接站内化；海搜404暂不链接。check及107项构建回归通过，尚未部署，不等待CI；A1 #210 为独立节点。
 
 2026-12-20 S3 已完成上线、GSC提交切换与旧路由生产退役。恢复[状态](search-quality/STATE.md)、[发布](search-quality/RELEASE.md)、[清理](search-quality/CLEANUP.md)。PR #207/#208 已合并，复用工作树当前分支 codex/tgsearch-sitemap-verified。
 
