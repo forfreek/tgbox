@@ -1,5 +1,13 @@
 # 项目资料索引
 
+2026-12-20 C8已提交[草稿PR #220](https://github.com/forfreek/tgbox/pull/220)，实现7942ab6，base=main7840e92。恢复 C:/Users/123/.codex/worktrees/tgsearch-tag-pagination/tgbox、codex/tgsearch-tag-pagination，读该树docs/search-quality/TAG-PAGINATION.md、STATE.md、MEMORY.md。10对17列表21页集合及三语21项边界通过，保留原URL/索引/内链；6项新工具、11项基线与6项分页回归通过。未合并部署，不等待CI，下一A2；GSC重抓仍待观察，原树用户修改保留。
+
+2026-12-20 C8最终线上结果：主集合21页及三语21项边界全部通过；正常分页自指canonical且入图，薄标签/latest为noindex，越界与/1/返回404，响应头无额外索引排除。Google地图440，未改变生产规则。
+
+
+2026-12-20 C8首批标签与分页复核，恢复[C8记录](search-quality/TAG-PAGINATION.md)、[状态](search-quality/STATE.md)、[记忆](search-quality/MEMORY.md)。树C:/Users/123/.codex/worktrees/tgsearch-tag-pagination/tgbox，codex/tgsearch-tag-pagination，基于main7840e92；10对17列表21页真实集合，全部保留原URL与索引，不做批量跳转。新增离线工具6项/旧基线11项/分页6项通过，未部署，下一A2；Google重抓另待观察。
+
+
 2026-12-20 发布记录 [PR #219](https://github.com/forfreek/tgbox/pull/219)，文档分支 codex/tgsearch-batch-release，恢复树 C:/Users/123/.codex/worktrees/tgsearch-batch-release/tgbox。本批 #210–#217 已合并上线，生产源码 ed2dcff，部署与 main CI 成功；42 项线上检查及 21 个浏览器场景通过。详见该树 docs/search-quality/BATCH-RELEASE.md、STATE.md、MEMORY.md。未提交 AdSense 复审；原工作树用户修改保留。
 
 2026-12-20本批8个PR #211–#217/#210已正常合并部署，最终源码ed2dcff，Web50634509027与main CI50634508920成功，Worker2121f79d-59cb-4062-9097-53dd715e20db。42项HTTP/21线上网络场景及三语导航通过，Google地图440。恢复[发布](search-quality/BATCH-RELEASE.md)、[状态](search-quality/STATE.md)、[记忆](search-quality/MEMORY.md)，树C:/Users/123/.codex/worktrees/tgsearch-batch-release/tgbox、codex/tgsearch-batch-release；C8/A2/A3仍待交付，未申请AdSense复审。
