@@ -63,3 +63,5 @@
 清理 PR #208 的 GitHub CI 50572324259 成功，已正常合并 main 1cc28ce。Web 发布 50572790060 已启动。复用工作树转到独立记录分支 codex/tgsearch-sitemap-verified，保留先前分支历史。
 
 2026-12-20 最终核验，Web 发布 50572790060 成功，旧地图样本 404，新 Google 地图 200 且 431 个唯一地址，共享地图 200。PR #208 CI 成功。后续按首次新版抓取观察收录与搜索效果。
+
+最终核验记录见[草稿 PR #209](https://github.com/forfreek/tgbox/pull/209)，仅文档。清理版 main CI 50572790059 成功。
