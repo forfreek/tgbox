@@ -1,5 +1,7 @@
 # 可复用决策与证据
 
+2026-12-20站主已配置CMP，本轮独立Edge实测弹窗/同意/拒绝/页脚重新选择撤回均有真实TCF状态证据；Google自动注入撤回入口，不另加重复按钮。但正式Consent Mode四项仍为NOT_CONFIGURED，且全新预览未选择即有GA4 page_view及_ga Cookie。需站主核对AdSense广告/数据分析用途同意模式，再复测网站默认状态与GTM联动；A3未完成，未修改Google后台、源码、资源或部署。证据见[最新核验](../search-quality/ANALYTICS-PRIVACY.md)，继续现有#222。
+
 2026-12-20 A3站内修订已提交[草稿PR #222](https://github.com/forfreek/tgbox/pull/222)，实现c544b6e，依赖#221/fa691ae。恢复 C:/Users/123/.codex/worktrees/tgsearch-analytics-privacy/tgbox、codex/tgsearch-analytics-privacy，读该树docs/search-quality/ANALYTICS-PRIVACY.md、STATE.md、MEMORY.md。三语独立隐私与关于页说明，129项构建/繁体、8项共享回归、Web类型及6份产物核验通过；Google配置、CMP与同意四路径仍待授权验证，A3整体未完成，未合并部署、不等待CI。
 
 2026-12-20 A3隐私复核入口：见[当前记录](../search-quality/ANALYTICS-PRIVACY.md)及[状态](../search-quality/STATE.md)，树tgsearch-analytics-privacy/tgbox、codex/tgsearch-analytics-privacy，依赖#221/fa691ae。复用既有采集，无运行时、开关、配额或生产资源改动；三语披露已修订，Google配置及CMP四路径尚待授权验证，不替代下方历史发布状态。

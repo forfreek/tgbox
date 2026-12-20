@@ -1,5 +1,29 @@
 # A3 统计、隐私披露与同意管理复核
 
+## 2026-12-20 · 站主完成CMP配置后的真实浏览器复核
+
+站主明确AdSense同意管理由其配置，现已完成。未进入或修改其Google后台；仅使用两个独立系统Edge会话核验浏览器端选择。没有使用日常浏览器Cookie，不点广告、不向生产提交搜索/反馈或发消息。
+
+普通首页在本环境未自动弹窗，不据此推断真实地区或配置失败。使用[Google官方预览参数](https://support.google.com/adsense/answer/10924669?hl=en-GB) `?fc=alwaysshow&fctype=gdpr` 后，已发布的TGSearch同意窗口实际出现，API显示gdprApplies=true、CMP loaded。预览忽略地区，不冒充真实EEA线路测试。
+
+| 实际操作 | 浏览器证据 | 结果边界 |
+| --- | --- | --- |
+| 全新会话、未选择 | CMP为cmpuishown；GA4已有page_view，写入_ga及_ga_W1HK1VPSV1 | 显示CMP不等于Google统计已等候选择 |
+| 点击同意 | TCF为useractioncomplete，可同意用途1–11全部true，FCCDCF存在 | 同意选择生效，不宣称所有供应商后续处理都已审计 |
+| 管理选项后不授权并确认 | 独立会话TCF用途1–11全部false | 验证拒绝同意，不把合法权益和必要处理统一称为全部停用 |
+| 同意后点击页脚“隐私和Cookie设置”，再选不同意 | 实际重新打开窗口，TCF用途1–11由true转false | 撤回入口及状态变化生效；Google自动注入该入口，不能另造重复按钮 |
+
+四个阶段读取Google正式callbackQueue/getGoogleConsentModeValues，ad storage、ad user data、ad personalization、analytics storage全部返回4。官方定义4为[NOT_CONFIGURED](https://developers.google.com/funding-choices/fc-api-docs)，不是拒绝或已同意。内部google_tag_data只作辅助，结论依据正式API与实际请求/Cookie，不从未文档化字段推断授权。
+
+全新会话尚未选择时，实际GA4请求包含page_view及本次官方预览URL（包括fc/fctype参数）；没有输入或发送敏感测试内容。没有把既有Cookie仍存在直接当作拒绝后的新写入，也没有伪称捕获了拒绝后的新page_view。当前证实的是未选择时已发送统计和写Cookie，Consent Mode映射仍显示未配置。
+
+下一步请站主在AdSense“隐私权和消息→欧洲法规→设置”核对“为广告用途启用意见征求模式”和“为数据分析用途启用意见征求模式”。后者在前者勾选后才显示；这些设置会同步作用于同账号已配置消息的网站/应用，保留账号范围检查。[Google官方设置说明](https://support.google.com/adsense/answer/16053245?hl=zh-Hans)
+
+开启映射后仍需复测默认状态与GTM加载先后、Google统计Cookie/参数、拒绝及撤回后的行为；网站默认同意/数据最小化待办未因此自动完成。GTM自动采集调整也未获得新的生产操作授权，本轮不改。A3整体仍进行中。
+
+实测时间2026-12-20约15:26–15:39 UTC。原始浏览器快照、请求与仅含Cookie名称的状态读回在本树.playwright-cli及.scratch/a3/cmp-*；脱敏汇总cmp-verification-summary.json保留本地，不公开会话标识或Cookie值。CLI旧network命令已变更为requests，按实际帮助修正；最终两会话检查完成并关闭。此次仅补记录，不重跑未变动源码的旧构建测试，文档链接及diff另验。
+
+
 2026-12-20 A3站内修订已提交[草稿PR #222](https://github.com/forfreek/tgbox/pull/222)，实现c544b6e，依赖#221/fa691ae。恢复 C:/Users/123/.codex/worktrees/tgsearch-analytics-privacy/tgbox、codex/tgsearch-analytics-privacy，读该树docs/search-quality/ANALYTICS-PRIVACY.md、STATE.md、MEMORY.md。三语独立隐私与关于页说明，129项构建/繁体、8项共享回归、Web类型及6份产物核验通过；Google配置、CMP与同意四路径仍待授权验证，A3整体未完成，未合并部署、不等待CI。
 
 2026-12-20，工作树 `C:/Users/123/.codex/worktrees/tgsearch-analytics-privacy/tgbox`，分支 `codex/tgsearch-analytics-privacy`，依赖 A2 [PR #221](https://github.com/forfreek/tgbox/pull/221) 的 `fa691ae`。站内披露修订与已有采集核对已完成；Google后台配置、同意管理接入及完整四路径验证尚未完成，**A3整体保持进行中**。
