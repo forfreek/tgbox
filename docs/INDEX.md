@@ -1,5 +1,8 @@
 # 项目资料索引
 
+2026-12-20 按用户确认修复已打开页面到期消失：移除浏览器端有效期隐藏及计时器，已渲染卡片保持至刷新/导航，包含后台切回及BFCache恢复；服务端过期/禁用/版本校验保持，新请求仍最多一次KV、无D1。旧页面不保证15分钟内撤销或自动更新，优先于先前浏览器到期隐藏约定。无新增依赖/轮询/Cloudflare请求及调度变更。三语系统Edge定向夹具通过（16分钟模拟、pageshow、暂停、移除、请求0/运行异常0）；Biome/diff通过，完整Astro端到端及线上发布未执行，交CI/后续授权。发布切换空窗仍待单独修复。独立工作树home-featured-retain-open/tgbox，分支codex/home-featured-retain-open，base main cd73464。
+
+
 2026-12-20 S3 已完成上线、GSC提交切换与旧路由生产退役。恢复[状态](search-quality/STATE.md)、[发布](search-quality/RELEASE.md)、[清理](search-quality/CLEANUP.md)。PR #207/#208 已合并，复用工作树当前分支 codex/tgsearch-sitemap-verified。
 
 2026-12-20 Google 旧专属地图路由清理见[说明](search-quality/CLEANUP.md)、[状态](search-quality/STATE.md)。复用工作树 C:/Users/123/.codex/worktrees/tgsearch-sitemap-release/tgbox，当前分支 codex/tgsearch-sitemap-cleanup。新地图已上线及成功读取，清理代码待发布。

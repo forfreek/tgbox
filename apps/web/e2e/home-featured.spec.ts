@@ -292,7 +292,7 @@ test("reduced motion is a native static scroller; resize preserves phase", async
   for (const value of phase) expect(value).toBeCloseTo(0.4, 2);
 });
 
-test("offscreen and hidden tabs pause; expired content and removed components clean up", async ({
+test("offscreen tabs pause; admitted content survives expiry and removed components clean up", async ({
   page,
 }) => {
   await ready(page);
@@ -313,9 +313,15 @@ test("offscreen and hidden tabs pause; expired content and removed components cl
   const expiry = await page.locator(section).getAttribute("data-featured-valid-until");
   await page.clock.setFixedTime(Number(expiry) + 1);
   await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
-  await expect(page.locator(section)).toBeHidden();
-  expect(await states(page)).toEqual(["none", "none"]);
-  await expect(page.locator("[data-featured-clone]")).toHaveCount(0);
+  await expect(page.locator(section)).toBeVisible();
+  await expect.poll(() => states(page)).toEqual(["running", "running"]);
+  await page.evaluate(() =>
+    window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })),
+  );
+  await expect(page.locator(section)).toBeVisible();
+  await expect(page.locator(`${originals} a`)).toHaveCount(30);
+  await page.locator(section).evaluate((element) => element.remove());
+  await expect(page.locator(section)).toHaveCount(0);
 });
 
 test.describe("Chromium touch emulation (not a physical device)", () => {
