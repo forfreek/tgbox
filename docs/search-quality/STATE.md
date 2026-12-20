@@ -2,7 +2,9 @@
 
 ## 2026-12-20 · C1 文章节点
 
-独立工作树 C:/Users/123/.codex/worktrees/tgsearch-search-bots-review/tgbox，分支 codex/tgsearch-search-bots-review，基于 main cd73464（#209 已合并）。新增五个搜索机器人的 60 次查询比较，数据来自用户附件并逐项重算。文章快搜优先、你搜其次、Argo 最后；机器人链接站内化，海搜直接 404 暂不链接。中文、繁中及搜索分类入口沿用现有内容架构，英文无正文不建立替代页。验证进行中，待独立草稿 PR；未部署。详见 [C1 交付](SEARCH-BOTS.md)。
+独立工作树 C:/Users/123/.codex/worktrees/tgsearch-search-bots-review/tgbox，分支 codex/tgsearch-search-bots-review，基于 main cd73464（#209 已合并），[草稿 PR #211](https://github.com/forfreek/tgbox/pull/211)，实现 137469a。新增五个搜索机器人的 60 次查询比较，数据来自用户附件并逐项重算。文章快搜优先、你搜其次、Argo 最后；机器人链接站内化，海搜直接 404 暂不链接。中文、繁中及搜索分类入口沿用现有内容架构，英文无正文不建立替代页，并修复共用语言按钮与建议的缺译链接。
+
+pnpm check 通过，11 项任务；构建回归 107 项通过，含全站内部链接及地图关系；正文19个链接均站内，项目文档336个相对链接无缺失。没有重新发送测试词，未合并或部署；按用户指示不等待CI。下一步在正常交付发布流程核对后上线，海搜条目恢复后补站内入口，图片与地点工具仍需独立测试。详见 [C1 交付](SEARCH-BOTS.md)。
 
 A1 广告资格仍是独立草稿 #210，不在本分支中。下面保留 S3 原交付边界。
 

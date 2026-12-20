@@ -1,6 +1,6 @@
 # C1 搜索机器人实测文章
 
-2026-12-20。工作树 C:/Users/123/.codex/worktrees/tgsearch-search-bots-review/tgbox，分支 codex/tgsearch-search-bots-review，基于 main cd73464。与 A1 草稿 #210 独立，未包含其广告代码。本文档记录交付证据，不代表已上线。
+2026-12-20。工作树 C:/Users/123/.codex/worktrees/tgsearch-search-bots-review/tgbox，分支 codex/tgsearch-search-bots-review，基于 main cd73464。[草稿 PR #211](https://github.com/forfreek/tgbox/pull/211)，实现 137469a。与 A1 草稿 #210 独立，未包含其广告代码。本文档记录交付证据，不代表已上线。
 
 ## 来源与处理
 
@@ -33,6 +33,11 @@
 
 ## 验证与后续
 
-验证进行中。交付前补实际结果。没有合并或部署，没有提交 AdSense 复审，没有声称文章能保证收录、排名或审核通过。原工作树已有用户修改保持。
+- pnpm check 通过，11 项任务成功，Astro 零错误及零警告、2 条既有提示；Biome 保留既有警告与信息，无错误。
+- pnpm --filter @tgbox/web exec vitest run test/build.test.ts --maxWorkers=1 --testTimeout=30000：107 项通过，191.51 秒；含地图集合/语言关系、全站内链及新中文独有文章入口回归。首轮两项失败及修复原因已在上文记录。
+- 60 份逐项统计与总报告一致，包内外总报告字节一致；正文 19 个 Markdown 链接均为站内，四个机器人详情目标无 Telegram 外跳链接；项目文档 336 个相对链接无缺失，git diff --check 通过。
+- 构建产物抽核包含 Article、569 位次及快搜优先的开头，无不存在的英文文章链接。没有单独进行真实手机视觉验收或上线验证。发布前极小文案修订不改变链接、统计或结构。
+
+没有合并或部署，没有提交 AdSense 复审，没有声称文章能保证收录、排名或审核通过。原工作树已有用户修改保持。按用户要求不等待 CI，CI 状态不作为本次已完成的验证结果。
 
 本次只完成 C1 的资源搜索比较；图片、地点搜索工具尚无实测，不以公交关键词测试冒充地点功能测试。后续按需要补独立类型和同口径复测。文章统计、关联语言、普通内链和地图正确后，按正常发布流程交付；上线后再观察实际抓取及读者使用。

@@ -1,6 +1,6 @@
 # 项目资料索引
 
-2026-12-20 C1 搜索机器人比较文章见[交付](search-quality/SEARCH-BOTS.md)、[状态](search-quality/STATE.md)。工作树 C:/Users/123/.codex/worktrees/tgsearch-search-bots-review/tgbox，codex/tgsearch-search-bots-review。依据用户提供的60次实测，快搜优先、你搜其次，机器人链接站内化；海搜404暂不链接。尚未部署，A1 #210 为独立节点。
+2026-12-20 C1 搜索机器人比较文章[草稿 PR #211](https://github.com/forfreek/tgbox/pull/211)，见[交付](search-quality/SEARCH-BOTS.md)、[状态](search-quality/STATE.md)。工作树 C:/Users/123/.codex/worktrees/tgsearch-search-bots-review/tgbox，codex/tgsearch-search-bots-review。依据用户提供的60次实测，快搜优先、你搜其次，机器人链接站内化；海搜404暂不链接。check及107项构建回归通过，尚未部署，不等待CI；A1 #210 为独立节点。
 
 2026-12-20 S3 已完成上线、GSC提交切换与旧路由生产退役。恢复[状态](search-quality/STATE.md)、[发布](search-quality/RELEASE.md)、[清理](search-quality/CLEANUP.md)。PR #207/#208 已合并，复用工作树当前分支 codex/tgsearch-sitemap-verified。
 
