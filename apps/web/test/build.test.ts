@@ -174,6 +174,18 @@ const hiddenPosts = [{ id: 7, date: "2026-08-29T12:00:00.000Z", text: "被隐藏
 
 // Entries referenced by the guide's worked examples must exist in the built snapshot too.
 const guideEntries: FixtureEntry[] = [
+  ...["kuai", "nisou", "teletop123bot", "argo"].map(
+    (username): FixtureEntry => ({
+      username,
+      kind: "bot",
+      category: "search",
+      tags: [],
+      title: username,
+      description: "Search bot referenced by the comparison guide.",
+      lang: "zh",
+      listedDaysAgo: 1,
+    }),
+  ),
   {
     username: "ai_group_en",
     kind: "group",
@@ -1343,7 +1355,7 @@ describe("site build from snapshot data", () => {
             `<meta name="twitter:description" content="${escaped(expected.description)}">`,
           );
           expect(page.match(/<h1\b/g), route).toHaveLength(1);
-          if (order === "latest/" || (slug !== "" && slug !== "group-admin")) {
+          if (order === "latest/" || (slug !== "" && slug !== "group-admin" && slug !== "search")) {
             expect(page, route).toContain('<meta name="robots" content="noindex, follow">');
           } else {
             expect(page, route).not.toContain('<meta name="robots"');
@@ -1786,7 +1798,9 @@ describe("site build from snapshot data", () => {
       const page = html(route);
       const slugs = [...page.matchAll(/data-guide-card="([^"]+)"/g)].map((match) => match[1] ?? "");
       expect(slugs, route).toEqual([
-        ...(route === "guides" ? ["telegram-chinese-language-pack"] : []),
+        ...(route === "guides"
+          ? ["telegram-search-bots-review", "telegram-chinese-language-pack"]
+          : []),
         "listing-requirements",
         "find-telegram-channels",
         "channels-groups-bots",
@@ -1826,6 +1840,26 @@ describe("site build from snapshot data", () => {
       { position: 2, item: `${siteUrl}/en/guides/` },
       { position: 3, name: "How to find Telegram channels worth following" },
     ]);
+  });
+
+  test("a Chinese-only guide has working switches and localized directory entry points", () => {
+    const slug = "telegram-search-bots-review";
+    for (const prefix of ["", "zh-hant/"]) {
+      const route = `${prefix}guides/${slug}/`;
+      const page = html(route);
+      expect(page).toContain(`href="${siteUrl}/${route}"`);
+      expect(page).not.toContain(`/en/guides/${slug}/`);
+      expect(page).not.toContain('data-lang-switch="en"');
+      expect(page).not.toContain('data-lang-target="en"');
+      expect(html(`${prefix}bot/search/`)).toContain(`href="/${route}"`);
+      expect(html(`${prefix}bot/search/latest/`)).not.toContain(`href="/${route}"`);
+    }
+    expect(existsSync(path.join(client, "en/guides", slug, "index.html"))).toBe(false);
+    expect(html("en/bot/search/")).not.toContain(`/guides/${slug}/`);
+    const page = html(`guides/${slug}/`);
+    expect(page).toContain('data-lang-switch="zh-hant"');
+    expect(html(`zh-hant/guides/${slug}/`)).toContain('data-lang-switch="zh"');
+    expect(types(page)).toEqual(["Article", "FAQPage", "BreadcrumbList"]);
   });
 
   test("each zh guide pairs with the en guide of the same slug through canonical and hreflang", () => {

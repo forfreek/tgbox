@@ -133,6 +133,14 @@ const jsonLd = [
           <p>{aiStrings.filters}</p>
         </div>
       )}
+      {category.kind === "bot" && category.slug === "search" && page === 1 && sort !== "latest" && locale !== "en" && (
+        <p class="mt-4 text-sm leading-relaxed text-muted-foreground">
+          <a class="text-primary-accent hover:underline" href={localizePath("/guides/telegram-search-bots-review/", locale)}>
+            {locale === "zh-hant" ? "5 個搜尋機器人、60 次查詢實測" : "5 个搜索机器人、60 次查询实测"}
+          </a>
+          {locale === "zh-hant" ? "：比較中文結果、驗證門檻與 Argo 英文搜尋，按用途選擇入口。" : "：比较中文结果、验证门槛与 Argo 英文搜索，按用途选择入口。"}
+        </p>
+      )}
       <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-border pt-4">
         <KindSortTabs locale={locale} kind={category.kind} slug={category.slug} sort={sort} />
         {langs.length > 1 && (

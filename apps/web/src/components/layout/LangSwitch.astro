@@ -13,11 +13,18 @@ import { ui } from "@/i18n/ui.ts";
 interface Props {
   locale: SiteLocale;
   path: string;
+  availableLocales?: SiteLocale[] | undefined;
   class?: string | undefined;
   /** Without the language icon, for the crowded header. */
   compact?: boolean | undefined;
 }
-const { locale, path, class: className, compact = false } = Astro.props;
+const {
+  locale,
+  path,
+  availableLocales = siteLocales,
+  class: className,
+  compact = false,
+} = Astro.props;
 // A 404 page has no counterpart URL (`/en/404/` is not a page): switch to the other home pages.
 const hrefs = alternatePaths(isNotFoundPath(path) ? "/" : path);
 ---
@@ -27,7 +34,7 @@ const hrefs = alternatePaths(isNotFoundPath(path) ? "/" : path);
   class:list={["inline-flex h-9 items-center gap-1 text-sm text-muted-foreground", className]}
 >
   {!compact && <Language class="mx-1 size-4 shrink-0" aria-hidden="true" />}
-  {siteLocales.map((target) =>
+  {availableLocales.map((target) =>
     target === locale ? (
       <span
         aria-current="true"

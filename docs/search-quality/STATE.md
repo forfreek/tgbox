@@ -1,5 +1,11 @@
 # TGsearch 收录与内容质量状态
 
+## 2026-12-20 · C1 文章节点
+
+独立工作树 C:/Users/123/.codex/worktrees/tgsearch-search-bots-review/tgbox，分支 codex/tgsearch-search-bots-review，基于 main cd73464（#209 已合并）。新增五个搜索机器人的 60 次查询比较，数据来自用户附件并逐项重算。文章快搜优先、你搜其次、Argo 最后；机器人链接站内化，海搜直接 404 暂不链接。中文、繁中及搜索分类入口沿用现有内容架构，英文无正文不建立替代页。验证进行中，待独立草稿 PR；未部署。详见 [C1 交付](SEARCH-BOTS.md)。
+
+A1 广告资格仍是独立草稿 #210，不在本分支中。下面保留 S3 原交付边界。
+
 2026-12-20（Asia/Shanghai，发布动作 UTC 12 月 19 日）· 工作树 C:/Users/123/.codex/worktrees/tgsearch-sitemap-release/tgbox · 分支 codex/tgsearch-sitemap-verified，基于 main 1cc28ce。S3 记录[已合并 PR #207](https://github.com/forfreek/tgbox/pull/207)，目标 main。
 
 ## 实际状态
