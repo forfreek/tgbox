@@ -1,5 +1,7 @@
 # Google 同意控制发布与线上验收
 
+2026-12-21（Asia/Shanghai，核验窗口UTC 12月20日21:56起）：Google同意控制已正式发布。#225补丁合入main为ae8d02ca2ec7962df38fb25a4237ed21c708c4b6，Web部署50684824175成功，Worker版本6b8953dc-8071-405d-bc92-b2ff1fdbeda8；PR与main CI均成功。最终160项本地、23项线上HTTP及三语12个同意流程状态通过；5个普通地域/排除页的本站广告资格符合，但CMP广告拦截检测偶尔加载广告脚本，不能宣称排除页零供应商请求。CMP受控故障时保持拒绝且搜索可打开。后台三项自动采集关闭/GTM版本2已核验。非EEA官方预览不等于真实EEA/跨访问保存验证，A3主体工程已发布，探测请求和地区补验仍待，A3不整体完成，未提交AdSense复审。恢复树 C:/Users/123/.codex/worktrees/tgsearch-consent-release/tgbox，最终记录分支codex/tgsearch-consent-release-record。下方“补丁发布中”及旧未部署段落为历史。
+
 2026-12-21（Asia/Shanghai；部署 UTC 12 月 20 日）。用户授权合并发布并核验真实同意、拒绝和撤回。工作树 `C:/Users/123/.codex/worktrees/tgsearch-consent-release/tgbox`，分支 `codex/tgsearch-consent-release`。
 
 ## 已核验与发布
@@ -25,3 +27,28 @@
 证据保存在本树 `.scratch/` 和 `output/playwright/`，不公开 Cookie 值、账号邮箱或用户级分析。后续若出错优先保持拒绝，不能恢复不必要的自动采集作为回退。
 
 技术依据：[Google Privacy & Messaging API](https://developers.google.com/funding-choices/fc-api-docs)，包括官方预览参数与受支持回调队列。
+
+## 最终正式站点验收
+
+[补丁 PR #225](https://github.com/forfreek/tgbox/pull/225)已合并，生产源码 ae8d02ca2ec7962df38fb25a4237ed21c708c4b6，[Web部署50684824175](https://github.com/forfreek/tgbox/actions/runs/50684824175)成功，2026-12-20T21:55:54Z发布Worker版本6b8953dc-8071-405d-bc92-b2ff1fdbeda8。补丁head CI50684789381及main CI50684824156成功。预检中的本地HTML替换已移除，以下结果来自实际生产HTML与真实Google响应。
+
+- 简中、台湾繁中、英文首页各测未选择、默认拒绝、同意、撤回，共12个状态：未选择只有CMP及FCCDCF，无GA Cookie；在管理选项保留默认关闭的同意选项并确认，四项Consent Mode均2，无GTM/广告；重新选择同意后四项1，各一个GTM/广告请求，GA4页面事件204，页面地址分别为三语无参数canonical；撤回后刷新一次，新文档只加载CMP，无新增GTM/广告/GA4请求，GA停用。
+- 非适用地区普通访问5场景：首页、关于、真实详情、go及不存在页面。四项3时分析可加载，只有合格首页由本站门禁加载广告；4个排除页面的本站广告入口均未开启，但Google CMP的广告拦截检测可自行请求adsbygoogle.js，严格零供应商广告脚本请求未满足。全部无页面JS异常。
+- CMP受控网络失败1场景在首发84b49dd线上完成：只有CMP请求失败，无GTM/广告/GA4、无Cookie，GA停用；既有搜索懒加载首次点击触发初始化，再次点击可打开站内搜索对话框，没有发送测试搜索词或反馈。#225未修改故障分支，但未将此场景冒充最终补丁后的故障重跑。故障注入的ERR_FAILED不当成正常供应商可用性问题。
+- 正式补丁HTML 23项HTTP检查通过，三语首页/隐私/关于/指南/分类/排行、首页真实详情、go、缺失页、ads.txt及Google地图。全部正常页面200，真正缺失地址404；literal /404.html是静态文件200，不将其错误当作缺失路由契约。所有页面有独立CMP、默认门禁及补丁标记，广告候选仅首页/正文指南，外部统计/广告没有静态直接src加载。Google地图437项，未重提GSC，也不据此声称收录。
+
+初版浏览器自动化错误假定初始管理页有“不同意”按钮；按真实界面改为保留默认关闭选项并点击“确认已选择完毕”，实际回读四项2。撤回界面确有“不同意”按钮。修订的是验收操作，未为配合测试更改用户CMP配置。
+
+撤回不删除之前同意期间已产生的GA Cookie；本轮证明停用及后续请求阻断，不能宣称清空或回溯删除数据。当前非适用出口的强制预览在刷新后又报告3并重新显示预览UI，门禁仍拒绝；这不等于真实EEA保存拒绝的返回访问。当前地区普通页面不会展示适用于EEA的自动页脚入口，本轮预览通过Google官方队列showRevocationMessage重开；此前真实自动入口观察作为历史，不将本轮API重开冒充页脚点击。真实EEA/英国/瑞士的初访、保存选择后返回及可见撤回入口仍需实际地区补验。
+
+Google SDK对自定义data-google-consent-tag属性给出一条广告标签警告；脚本200、实际页面事件204、无页面JS异常，未验证真实广告填充或收入。该标记仅本站观测，不改变广告配置。
+
+## CMP探测请求的未完成边界
+
+最初复用页面的结果发现详情页有adsbygoogle.js请求而无本站advertising脚本，曾怀疑为前页延迟；后续每页新建浏览器上下文仍复现。CDP发起者堆栈明确来自Google CMP的ad_blocking_detection_executable（资源类型Script），不是本站load/refresh广告入口，也不能把它假称为零请求或仅fetch。一次独立详情追踪无该请求，说明它存在间歇性，不能用一次通过否定复现证据。最终5页新上下文中关于页出现此请求，其他排除样本未出现。
+
+按Google官方controlledMessagingFunction仅抑制AD_BLOCKING消息的方案做过本地HTML替换实验；真实SDK在go与404等页面仍有检测请求，证实该接口不可靠阻止检测。实验源码及单测已全部撤销，未提交或部署；相应运行中的实验检查不算发布版本测试。生产仍为#225源码。A1“排除页无广告请求”的旧结论不能涵盖新独立CMP引入的检测，A3及复审清单不整体打勾。
+
+保留CMP正常同意能力，不使用未公开参数或网络拦截伪造通过。若后续要求严格零请求，需单独确定独立CMP接入方式，或评估排除页面不加载Google组件对分析完整性的影响；本轮未擅自牺牲统计覆盖、改Google后台、禁用CMP或恢复直载。
+
+证据：.scratch/final-matrix-result.txt、normal-matrix-result.txt、normal-patched-result.txt、excluded-trace.txt、final-initial.txt、http-results.json、offline-result.txt、offline-search-ready.yml。结果不包含Cookie值或Google账号邮箱。不等待新CI开展后续工作；本次既有结果已自然完成，未发布Admin/Bot、调整资源或配额。
