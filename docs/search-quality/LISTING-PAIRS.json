@@ -1,0 +1,12 @@
+[
+  ["/tag/crypto/", "/channel/crypto/"],
+  ["/tag/crypto/", "/group/crypto/"],
+  ["/tag/games/", "/channel/games/"],
+  ["/tag/games/", "/group/games/"],
+  ["/tag/ios/", "/group/ios/"],
+  ["/tag/cloud-drive/", "/channel/cloud-drive/"],
+  ["/tag/vpn/", "/channel/vpn/"],
+  ["/tag/vpn/", "/group/vpn/"],
+  ["/tag/vps/", "/group/vps/"],
+  ["/tag/daily-news/", "/channel/news/"]
+]

@@ -1,5 +1,15 @@
 # TGsearch 收录与内容质量状态
 
+2026-12-20 C8最终线上结果：主集合21页及三语21项边界全部通过；正常分页自指canonical且入图，薄标签/latest为noindex，越界与/1/返回404，响应头无额外索引排除。Google地图440，未改变生产规则。
+
+
+## 2026-12-20 · C8 首批标签与分页复核
+
+工作树 C:/Users/123/.codex/worktrees/tgsearch-tag-pagination/tgbox，分支 codex/tgsearch-tag-pagination，基于 main 7840e92。首批 10 对、17 个列表的全部 21 页真实公开 HTML 集合已复核，交集/并集 3.70%–34.62%，均有独有资源，全部保留原 URL、索引及内链，不设跳转。详细结果与复算工具见 [C8](TAG-PAGINATION.md)。
+
+新增离线复核工具6项回归、原索引基线11项、分页6项通过，配置格式及diff检查通过；CI接入新增工具回归。生产三语边界检查另记交付结果，不将网络超时计为网页错误或Google阻塞。现有GSC附件只提供历史效果，未列URL不是零流量，缺少最近抓取及Google规范地址，重抓归因仍待只读观察。未改Web模板或生产资源，未部署、未提交复审。下一独立节点A2（现有反馈、推广去重与关闭横幅的实际页面复核），A3仍待。
+
+
 2026-12-20 发布记录 [PR #219](https://github.com/forfreek/tgbox/pull/219)，文档分支 codex/tgsearch-batch-release，恢复树 C:/Users/123/.codex/worktrees/tgsearch-batch-release/tgbox。本批 #210–#217 已合并上线，生产源码 ed2dcff，部署与 main CI 成功；42 项线上检查及 21 个浏览器场景通过。详见该树 docs/search-quality/BATCH-RELEASE.md、STATE.md、MEMORY.md。未提交 AdSense 复审；原工作树用户修改保留。
 
 ## 2026-12-20 · 本批已上线并验收

@@ -28,6 +28,8 @@ jobs:
           python-version: '3.13'
       - name: Index baseline regression
         run: python3 -m unittest discover -s scripts -p test_index_baseline.py -v
+      - name: Listing overlap regression
+        run: python3 -m unittest discover -s scripts -p test_listing_overlap.py -v
       - name: Lint + typecheck
         run: pnpm check
       - name: Test

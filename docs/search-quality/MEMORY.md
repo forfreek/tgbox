@@ -1,5 +1,16 @@
 # 收录与内容质量项目记忆
 
+2026-12-20 C8最终线上结果：主集合21页及三语21项边界全部通过；正常分页自指canonical且入图，薄标签/latest为noindex，越界与/1/返回404，响应头无额外索引排除。Google地图440，未改变生产规则。
+
+
+## 2026-12-20 · C8 集合与分页决策
+
+- 首批10对按同名或近义主题选定，不冒充全站最高重合；以公开article[data-entry-card]收集全部分页，17列表21页无跨页重复。交集/并集3.70%–34.62%，独有资源与限定类型不同，保留URL/索引/内链；没有真实等价替代不做永久跳转。见[TAG-PAGINATION](TAG-PAGINATION.md)和[配置](LISTING-PAIRS.json)。
+- 工具scripts/listing-overlap.py只读保存的HTML，拒绝截断、缺页及无卡片响应；用户名不区分大小写，报告保留独有清单、逐页meta及原始GSC行，缺失URL保持null。6项新回归接入CI；11项旧基线与6项分页通过，无Web运行时或数据变更。
+- 2026-12-19导出中新闻第3页有14展示、iOS群分类3展示、VPN群分类1展示，均0点击；不能由其余未列推断零流量，不能把效果导出冒充重抓/规范地址报告。保留独立分页，不统一canonical到第一页。原始数据保留该树.scratch/c8，公开文档只记汇总。
+- 这是技术与集合复核，不证明每条标签标注准确或Google已重抓。后续先A2/A3；C8抓取归因保留观察项，未授权新的生产变更或AdSense复审。
+
+
 2026-12-20 发布记录 [PR #219](https://github.com/forfreek/tgbox/pull/219)，文档分支 codex/tgsearch-batch-release，恢复树 C:/Users/123/.codex/worktrees/tgsearch-batch-release/tgbox。本批 #210–#217 已合并上线，生产源码 ed2dcff，部署与 main CI 成功；42 项线上检查及 21 个浏览器场景通过。详见该树 docs/search-quality/BATCH-RELEASE.md、STATE.md、MEMORY.md。未提交 AdSense 复审；原工作树用户修改保留。
 
 ## 2026-12-20 · 本批发布完成
