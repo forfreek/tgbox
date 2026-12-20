@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-20 C1 #211按最终澄清改为十个中文搜索词的全组汇总表，单词例子移除，实际分母及未知数保留，Argo英文另列。见[交付](search-quality/SEARCH-BOTS.md)、[状态](search-quality/STATE.md)。60份记录重算一致，纯内容改动未上线。
+
 2026-12-20 C1 #211数据段按澄清精简为查询结果相关分布和本次准确度百分比，去掉附加解读。口径及结果见[交付](search-quality/SEARCH-BOTS.md)、[状态](search-quality/STATE.md)，纯文字调整未上线。
 
 2026-12-20 C1 #211补少量搜索质量数据，六份单项回读核对，在五个工具段落给查询实例，保留未知和语言条件，不写整体准确率。见[交付](search-quality/SEARCH-BOTS.md)、[状态](search-quality/STATE.md)。仅内容追加，未上线。
