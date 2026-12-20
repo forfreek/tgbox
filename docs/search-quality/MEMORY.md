@@ -6,7 +6,7 @@
 - GuideLinks按listGuides(locale)真实slug过滤并复用guidePath，繁中独立词条；详情只频道/AI群/搜索bot/群管bot显示相关指南。新链接区域Pagefind忽略，避免把导读文本重复加入资源全文索引；普通锚点仍供访客与网页搜索抓取。
 - 不改排序、推广、精选撤销、分类返回、报告、索引资格或生产数据，不增加浏览器脚本或运行时D1/R2查询。测试入口及范围见[C7](GUIDE-LINKS.md)，两跳可达按构建实际锚点遍历。
 - 树tgsearch-guide-links/tgbox，codex/tgsearch-guide-links，父#216/66b7425交付前仍open draft。繁中/构建128项通过（135.95秒），pnpm check11项成功、Astro377文件零错误/警告2条提示，diff及407个文档链接通过。24页/168视口无溢出，三语首页12个连续键盘停靠点无遮挡，无JS Enter进入三语指南且15个目标访问200。
-- 浏览器固定fixture中showAdSlots=true与media.example.org图片占位不证明生产推广状态，未操作线上配置；桌面模拟不冒充真实手机。无新增资料事实/账号操作，草稿PR待创建，未部署、不等待CI；下一C8，A2/A3仍未交付。
+- 浏览器固定fixture中showAdSlots=true与media.example.org图片占位不证明生产推广状态，未操作线上配置；桌面模拟不冒充真实手机。无新增资料事实/账号操作。[草稿PR #217](https://github.com/forfreek/tgbox/pull/217)已推送，实现55424f0，base=#216/66b7425；A1预检仍仅INDEX/STATE历史文档冲突，无页面源码冲突。未部署、不等待CI；下一C8，A2/A3仍未交付。
 
 ## 2026-12-20 · 合并预演与平板修补
 
