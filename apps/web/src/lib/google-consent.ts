@@ -68,6 +68,13 @@ export function installGoogleConsent(
     }
   };
   const loaded = new Set<string>();
+  const parameters = new URL(document.location.origin + (document.location.search || ""))
+    .searchParams;
+  // A forced GDPR preview can initially report the visitor's real, inapplicable region.
+  // Wait for a real grant in that preview instead of loading tags before its dialog opens.
+  const gdprPreview =
+    parameters.get("fc") === "alwaysshow" && parameters.get("fctype")?.split(",").includes("gdpr");
+  let choosing = false;
   let stopped = false;
   let previous: Record<string, string> = denied;
   const load = (src: string, kind: string) => {
@@ -88,11 +95,16 @@ export function installGoogleConsent(
     try {
       const mode = fc.getGoogleConsentModeValues?.();
       if (!mode) throw new Error("consent-unavailable");
+      if (choosing) {
+        browser[disableKey] = true;
+        tag("consent", "update", denied);
+        return;
+      }
       // Google: 1=granted, 3=not applicable. Unknown/denied/unconfigured never grant.
       const current = Object.fromEntries(
         Object.entries(fields).map(([key, field]) => [
           key,
-          mode[field] === 1 || mode[field] === 3 ? "granted" : "denied",
+          mode[field] === 1 || (mode[field] === 3 && !gdprPreview) ? "granted" : "denied",
         ]),
       );
       browser[disableKey] = current.analytics_storage !== "granted";
@@ -142,9 +154,11 @@ export function installGoogleConsent(
           return;
         }
         if (data.eventStatus === "cmpuishown") {
+          choosing = true;
           browser[disableKey] = true;
           tag("consent", "update", denied);
         } else {
+          choosing = false;
           // Read after Google's own consent event handlers, through the supported queue.
           setTimeout(() => fc.callbackQueue?.push({ CONSENT_MODE_DATA_READY: refresh }), 0);
         }

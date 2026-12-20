@@ -9,11 +9,11 @@ const fields = [
   "analyticsStoragePurposeConsentStatus",
 ];
 const mode = (value: number) => Object.fromEntries(fields.map((key) => [key, value]));
-function fixture(advertising = true) {
+function fixture(advertising = true, search = "") {
   const scripts: { src: string; dataset: Record<string, string> }[] = [];
   const reload = vi.fn();
   const doc = {
-    location: { origin: "https://tgsearch.app", reload },
+    location: { origin: "https://tgsearch.app", search, reload },
     referrer: "https://example.org/private?q=secret#fragment",
     querySelector: () => ({ href: "https://tgsearch.app/guides/test/?q=secret#fragment" }),
     createElement: () => ({ src: "", async: false, dataset: {} }),
@@ -106,6 +106,27 @@ test("analytics-only consent does not authorize advertising", () => {
   f.set({ ...mode(2), analyticsStoragePurposeConsentStatus: 1 });
   f.ready();
   expect(f.scripts.map((s) => s.src)).toEqual([f.config.cmpSrc, f.config.gtmSrc]);
+});
+test("forced GDPR preview cannot grant from the visitor's real inapplicable region", () => {
+  const f = fixture(true, "?fc=alwaysshow&fctype=gdpr");
+  f.set(mode(3));
+  f.ready();
+  expect(f.scripts.every((s) => s.src === f.config.cmpSrc)).toBe(true);
+  f.set(mode(1));
+  f.ready();
+  expect(f.scripts.filter((s) => s.src === f.config.gtmSrc)).toHaveLength(1);
+});
+test("a delayed data-ready callback cannot reopen collection while choices are visible", () => {
+  const f = fixture();
+  f.apiReady();
+  f.event("cmpuishown");
+  f.set(mode(1));
+  f.ready();
+  expect(f.scripts).toHaveLength(1);
+  expect(f.browser["ga-disable-G-TEST"]).toBe(true);
+  f.event("useractioncomplete");
+  f.ready();
+  expect(f.scripts).toHaveLength(3);
 });
 test("ad-only consent does not authorize analytics, and excluded views never load ads", () => {
   const f = fixture(false);
