@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-20 20:41 UTC [PR #222](https://github.com/forfreek/tgbox/pull/222)追加复测：站主配置后的Consent Mode同意四项GRANTED、重新选择不同意后四项DENIED，映射已生效。恢复tgsearch-analytics-privacy/tgbox的docs/search-quality/ANALYTICS-PRIVACY.md、STATE.md；剩余网站默认状态与自动采集控制，A3仍进行中，未改源码或部署。
+
 2026-12-20 [PR #222](https://github.com/forfreek/tgbox/pull/222)追加CMP实测：窗口、同意/拒绝/撤回TCF变化有效，Google已有自动页脚入口；Consent Mode四项仍未配置、未选择已有GA4请求/Cookie，A3仍待联动。恢复tgsearch-analytics-privacy/tgbox、codex/tgsearch-analytics-privacy的docs/search-quality/ANALYTICS-PRIVACY.md与STATE.md。本轮仅核验记录，未改生产配置或部署。
 
 2026-12-20 A3站内修订已提交[草稿PR #222](https://github.com/forfreek/tgbox/pull/222)，实现c544b6e，依赖#221/fa691ae。恢复 C:/Users/123/.codex/worktrees/tgsearch-analytics-privacy/tgbox、codex/tgsearch-analytics-privacy，读该树docs/search-quality/ANALYTICS-PRIVACY.md、STATE.md、MEMORY.md。三语独立隐私与关于页说明，129项构建/繁体、8项共享回归、Web类型及6份产物核验通过；Google配置、CMP与同意四路径仍待授权验证，A3整体未完成，未合并部署、不等待CI。
