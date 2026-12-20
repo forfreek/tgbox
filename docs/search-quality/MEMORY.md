@@ -1,5 +1,12 @@
 # 收录与内容质量项目记忆
 
+## 2026-12-20 · A2 按最新确认收尾
+
+- 站主明确推广与首页横幅已处理，仅保留一个公告；此确认覆盖旧计划的“待重建/再查推广”工作，不重复关闭或调查开关，不删除公告。
+- 复用详情ReportEntry、“其他问题”和页脚机器人/邮箱链路，管理员处理记录不会自动下架。本轮25项Core、31项Web接口、7项客户端/加载器、15项本地Edge交互通过，见[FEEDBACK-REVIEW](FEEDBACK-REVIEW.md)。本记录树依赖#220/e294347，apps/packages无差异，测试在已安装依赖的父树执行。
+- 2026-12-20T14:43:24–14:43:34Z三语kuai详情与公开配置GET均200，按钮/邮箱存在；反馈enabled=true、turnstileEnabled=false、no-store，不沿用旧开启快照。生产只读，本地provider/API模拟，未发真实报告或通知，不改配额/公告/资源/部署。
+- A2剩余反馈复核完成；全面推广内容审计、真实供应商令牌或生产提交不冒充本轮结果。下一A3检查既有统计与披露，不重复异常峰值溯源或Cloudflare防护设置。
+
 2026-12-20 C8已提交[草稿PR #220](https://github.com/forfreek/tgbox/pull/220)，实现7942ab6，base=main7840e92。恢复 C:/Users/123/.codex/worktrees/tgsearch-tag-pagination/tgbox、codex/tgsearch-tag-pagination，读该树docs/search-quality/TAG-PAGINATION.md、STATE.md、MEMORY.md。10对17列表21页集合及三语21项边界通过，保留原URL/索引/内链；6项新工具、11项基线与6项分页回归通过。未合并部署，不等待CI，下一A2；GSC重抓仍待观察，原树用户修改保留。
 
 2026-12-20 C8最终线上结果：主集合21页及三语21项边界全部通过；正常分页自指canonical且入图，薄标签/latest为noindex，越界与/1/返回404，响应头无额外索引排除。Google地图440，未改变生产规则。
