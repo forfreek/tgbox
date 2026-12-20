@@ -1,5 +1,15 @@
 # TGsearch 收录与内容质量状态
 
+2026-12-20站主已配置CMP，本轮独立Edge实测弹窗/同意/拒绝/页脚重新选择撤回均有真实TCF状态证据；Google自动注入撤回入口，不另加重复按钮。但正式Consent Mode四项仍为NOT_CONFIGURED，且全新预览未选择即有GA4 page_view及_ga Cookie。需站主核对AdSense广告/数据分析用途同意模式，再复测网站默认状态与GTM联动；A3未完成，未修改Google后台、源码、资源或部署。证据见[最新核验](ANALYTICS-PRIVACY.md)，继续现有#222。
+
+2026-12-20 A3站内修订已提交[草稿PR #222](https://github.com/forfreek/tgbox/pull/222)，实现c544b6e，依赖#221/fa691ae。恢复 C:/Users/123/.codex/worktrees/tgsearch-analytics-privacy/tgbox、codex/tgsearch-analytics-privacy，读该树docs/search-quality/ANALYTICS-PRIVACY.md、STATE.md、MEMORY.md。三语独立隐私与关于页说明，129项构建/繁体、8项共享回归、Web类型及6份产物核验通过；Google配置、CMP与同意四路径仍待授权验证，A3整体未完成，未合并部署、不等待CI。
+
+## 2026-12-20 · A3 站内披露完成，Google配置与同意路径待办
+
+工作树C:/Users/123/.codex/worktrees/tgsearch-analytics-privacy/tgbox，codex/tgsearch-analytics-privacy，依赖A2 #221/fa691ae。修正三语隐私页旧广告/无Cookie/inline说法，繁中独立台湾稿，关于页补充搜索统计及反馈区别。实际构建/繁体129项（202.68秒）、共享8项、Web类型380文件零错误警告/2旧提示、6份三语产物核验通过。见[A3](ANALYTICS-PRIVACY.md)。
+
+公开GTM含站内搜索/表单自动测量及自动用户数据能力，记录配置存在而非已证实敏感信息发出；用户不确定CMP是否配置。拒绝/同意/撤回未完成，关闭统计仅既有客户端回归，不冒充生产关闭。A3整体仍进行中，下一步待明确授权Google生产配置及账号范围，随后接入并验证四路径。未改采集事件、生产开关/配额、公告/防护、广告资格；未合并部署/提交复审。
+
 2026-12-20 A2已提交[草稿PR #221](https://github.com/forfreek/tgbox/pull/221)，实现6353dbd，依赖#220/e294347。恢复 C:/Users/123/.codex/worktrees/tgsearch-feedback-review/tgbox、codex/tgsearch-feedback-review，读该树docs/search-quality/FEEDBACK-REVIEW.md、STATE.md、MEMORY.md。推广/横幅按站主已处理，仅保留一个公告；剩余反馈63项单元/集成、15项Edge和4项生产只读检查通过。仅文档，未改公告或部署，未发送真实反馈/通知，不等待CI，下一A3。
 
 ## 2026-12-20 · A2 范围确认与反馈复核完成

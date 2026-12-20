@@ -27,7 +27,7 @@ const jsonLd = [faqJsonLd(faq)];
   metaDescription={seo.description}
   keywords={seo.keywords}
   eyebrow="About"
-  updated="2026-11-15"
+  updated="2026-12-20"
   description={zh
       ? "TGsearch 按主题整理公开的 Telegram 频道、群组和机器人，提供简体中文、繁体中文和英文浏览入口。这里说明资料来源、收录方式和反馈渠道。"
       : "TGsearch organizes public Telegram channels, groups and bots by topic, with browsing in Simplified Chinese, Traditional Chinese and English. Learn where entry information comes from and how to submit or correct it."}
@@ -49,6 +49,7 @@ const jsonLd = [faqJsonLd(faq)];
         <h2>收录与推广</h2>
         <p>普通收录免费。打开<a href={localizePath("/enroll/", locale)}>提交收录说明</a>，使用本站机器人提交公开链接并确认资料，审核结果通过私信通知。审核通过的条目随网站构建发布。</p>
         <p>付费或合作展示带有“推广”标记。选择条目时，请结合实际内容、公开资料和使用条件作判断。浏览目录无需注册本站账号，相关数据处理说明见<a href={localizePath("/privacy-policy/", locale)}>隐私政策</a>。</p>
+        <p>{locale === "zh-hant" ? "搜尋統計與 Google 瀏覽統計是不同的系統；使用「回報失效」提供的原因與說明會交由管理員查核。相關資料用途與聯絡方式，請參閱隱私權政策。" : "站内搜索统计与 Google 访问统计是不同的系统；使用“报告失效”提供的原因和说明会交由管理员核查。具体数据用途和联系方式请参阅隐私政策。"}</p>
         <h2>关于本项目</h2>
         <p>TGsearch 基于 tgbox 开源项目维护，站点、收录机器人和管理后台代码位于<a href={repoUrl} rel="noopener" target="_blank">TGsearch 源码仓库</a>，以 <a href={licence.url} rel="noopener" target="_blank">{licence.name}</a> 许可证发布。你可以在本站仓库提交问题或改进建议。原始项目与来源署名见<a href={upstreamRepoUrl} rel="noopener" target="_blank">tgbox 上游仓库</a>。</p>
         <h2>联系我们</h2>
@@ -72,6 +73,7 @@ const jsonLd = [faqJsonLd(faq)];
         <h2>Listings and promotion</h2>
         <p>Regular listing is free. Open the <a href={localizePath("/enroll/", locale)}>submission guide</a>, use this site's bot to submit a public link and confirm the fetched details. Review results arrive by private message, and approved entries are published with a site build.</p>
         <p>Paid or partner placements carry a “Promoted” label. Review the content, public information and usage conditions when choosing an entry. Browsing requires no site account. See the <a href={localizePath("/privacy-policy/", locale)}>privacy policy</a> for information about data processing.</p>
+        <p>The site's search statistics are separate from Google browsing statistics. Reasons and details submitted through “Report unavailable” are reviewed by an administrator. The privacy policy explains these data uses and how to contact us.</p>
         <h2>About this project</h2>
         <p>TGsearch is based on tgbox. The website, submission bot and admin code are maintained in the <a href={repoUrl} rel="noopener" target="_blank">TGsearch source repository</a> under the <a href={licence.url} rel="noopener" target="_blank">{licence.name}</a> licence. Submit issues and improvements to this site's repository. The original project is credited in the <a href={upstreamRepoUrl} rel="noopener" target="_blank">tgbox upstream repository</a>.</p>
         <h2>Contact</h2>
