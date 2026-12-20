@@ -1,6 +1,6 @@
 # C2 AI 交流群选择指南
 
-2026-12-20，按用户“按照计划下一步，记得繁体和英文”实施。工作树 C:/Users/123/.codex/worktrees/tgsearch-ai-group-guide/tgbox，分支 codex/tgsearch-ai-group-guide。依赖C1 #211的原生繁中能力，基线1856ac8；独立堆叠PR，待创建。未部署。
+2026-12-20，按用户“按照计划下一步，记得繁体和英文”实施。工作树 C:/Users/123/.codex/worktrees/tgsearch-ai-group-guide/tgbox，分支 codex/tgsearch-ai-group-guide。[草稿PR #212](https://github.com/forfreek/tgbox/pull/212)，实现5f77568，base=codex/tgsearch-search-bots-review，依赖C1 #211/1856ac8的原生繁中能力。未部署。
 
 ## 交付范围
 

@@ -2,7 +2,7 @@
 
 ## 2026-12-20 · C2 当前节点
 
-工作树 C:/Users/123/.codex/worktrees/tgsearch-ai-group-guide/tgbox，分支codex/tgsearch-ai-group-guide，基于C1 #211/1856ac8，依赖原生繁中能力，待独立堆叠PR。新增AI交流群选择指南三份独立源文与AI分类三语首屏入口，使用Cherry Studio/CLIProxyAPI/OpenClaw三项公开来源，未验证事项在正文及[交付](AI-GROUPS.md)保留边界。
+工作树 C:/Users/123/.codex/worktrees/tgsearch-ai-group-guide/tgbox，分支codex/tgsearch-ai-group-guide，[草稿PR #212](https://github.com/forfreek/tgbox/pull/212)，实现5f77568，base=codex/tgsearch-search-bots-review（C1 #211/1856ac8），依赖原生繁中能力。新增AI交流群选择指南三份独立源文与AI分类三语首屏入口，使用Cherry Studio/CLIProxyAPI/OpenClaw三项公开来源，未验证事项在正文及[交付](AI-GROUPS.md)保留边界。
 
 繁中按台湾使用习惯编写，英文自然本地化；未进群、发消息或虚构群内质量。hant单元+构建回归123项通过（154.26秒），Astro373文件零错误/警告、2条既有提示，目标Biome/diff通过、文档链接无缺失。未做真实手机视觉验收或部署，不等待CI。后续C3独立推进；下方C1记录是父分支历史。
 
