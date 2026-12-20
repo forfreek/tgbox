@@ -88,8 +88,8 @@
 | C2 [AI 交流群](https://tgsearch.app/group/ai/) | 提问、接口开发或找项目支持该去哪里 | 逐项查简介、规则和项目主页，按用途、语言、加入方式和适合人群展示。无法观察的群内气氛或质量不下结论 |
 | C3 [排行](https://tgsearch.app/rank/) | 哪些资源近期变化值得关注 | 从既有周月榜提取可复算变化，区分机器人月活、成员、订阅。展示基线、跨度、缺测、异常、小基数和更新记录。可复算两条示例并验证推广不改变排名 |
 | C4 [群管机器人](https://tgsearch.app/bot/group-admin/) | 验证与反垃圾要给什么权限 | 2026-12-20完成三语独立指南及分类入口；无授权测试群，按官方文档对照，不改已编辑摘要。最低权限、误拦与卸载交互仍未实测，见[C4](GROUP-ADMIN.md) |
-| C5 [中文设置](https://tgsearch.app/help/telegram-chinese-language-pack/) | 如何设置并恢复语言 | 核查来源、平台与版本，补恢复原语言及安装失败路径。真实设备有记录才标验证，检查缺译回退 |
-| C6 [找频道指南](https://tgsearch.app/guides/find-telegram-channels/) | 如何从一批候选中选出值得订阅的频道 | 用两条可核实记录演示读采样、核对来源及处理空数据，链接相关分类、排行及反馈入口 |
+| C5 [中文设置](https://tgsearch.app/help/telegram-chinese-language-pack/) | 如何设置并恢复语言 | 2026-12-20用户确认已有指南，跳过重复新增；未做本节点实机验证，也不将已有文章视为所有验收通过 |
+| C6 [找频道指南](https://tgsearch.app/guides/find-telegram-channels/) | 如何从一批候选中选出值得订阅的频道 | 2026-12-20原文修订两个实录例子，简繁英独立稿，保留样本日期、来源互链及缺失/阅读率边界，复用分类、排行、反馈；见[C6](CHANNEL-GUIDE.md) |
 
 ### C1 统一测试记录
 
