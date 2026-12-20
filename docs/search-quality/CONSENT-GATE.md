@@ -1,5 +1,7 @@
 # A3 网站端 Google 同意门禁
 
+2026-12-20 网站端Google同意门禁已交付[草稿PR #224](https://github.com/forfreek/tgbox/pull/224)，实现3950cb0，依赖#223/870c042。恢复 C:/Users/123/.codex/worktrees/tgsearch-consent-gate/tgbox、codex/tgsearch-consent-gate，读该树docs/search-quality/CONSENT-GATE.md、STATE.md、MEMORY.md。158项、Web类型及最终本地Edge8场景通过；默认拒绝、按用途加载、撤回停用并刷新，保留A1广告资格。未合并部署，不等待CI；Google后台自动采集与实际发布核验仍待，A3未整体完成。
+
 2026-12-20，树 `C:/Users/123/.codex/worktrees/tgsearch-consent-gate/tgbox`，分支 `codex/tgsearch-consent-gate`，依赖 #223 / 870c042。站主已完成Google CMP和Consent Mode设置，前次真实浏览器已确认GRANTED/DENIED双向信号；本节点修正本站加载行为，不修改Google后台。
 
 ## 变更
