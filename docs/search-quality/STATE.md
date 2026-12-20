@@ -2,7 +2,7 @@
 
 ## 2026-12-20 · C3 当前节点
 
-工作树 C:/Users/123/.codex/worktrees/tgsearch-rank-review/tgbox，分支codex/tgsearch-rank-review，基于C2 #212/09f0c13，独立堆叠PR待创建。排行榜方法展开区增加周/月各一条可复算变化示例，显示真实基线日期/数值、当次榜单值、等式、比例和时间间隔。简体、台湾繁中、英文独立词条，区分订阅/成员/月活，旧基线及零基线有提示。默认榜单位置、计算及推广排名不变。
+工作树 C:/Users/123/.codex/worktrees/tgsearch-rank-review/tgbox，分支codex/tgsearch-rank-review，[草稿PR #213](https://github.com/forfreek/tgbox/pull/213)，实现2eda85c，base=codex/tgsearch-ai-group-guide（C2 #212/09f0c13）。排行榜方法展开区增加周/月各一条可复算变化示例，显示真实基线日期/数值、当次榜单值、等式、比例和时间间隔。简体、台湾繁中、英文独立词条，区分订阅/成员/月活，旧基线及零基线有提示。默认榜单位置、计算及推广排名不变。
 
 两条公开JSON+历史数据复算一致；排行/繁中单元及完整构建143项通过（157.40秒），Astro375文件零错误/警告、2条既有提示，目标Biome/diff通过、372个文档相对链接无缺失。见[C3交付](RANK-REVIEW.md)。未进行生产部署或真实手机/浏览器视觉验收，不等待CI。下方C2/C1为父分支历史；下一计划节点C4。
 

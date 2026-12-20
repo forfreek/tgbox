@@ -1,6 +1,6 @@
 # 项目资料索引
 
-2026-12-20 C3 排行可复算变化示例三语实施，见[交付](search-quality/RANK-REVIEW.md)、[状态](search-quality/STATE.md)、[记忆](search-quality/MEMORY.md)。工作树 C:/Users/123/.codex/worktrees/tgsearch-rank-review/tgbox，codex/tgsearch-rank-review，沿交付链堆叠#212/09f0c13，待独立PR；两条公开数据复算一致，143项单元/构建及类型检查通过，未部署。
+2026-12-20 C3 排行可复算变化示例三语[草稿PR #213](https://github.com/forfreek/tgbox/pull/213)，见[交付](search-quality/RANK-REVIEW.md)、[状态](search-quality/STATE.md)、[记忆](search-quality/MEMORY.md)。工作树 C:/Users/123/.codex/worktrees/tgsearch-rank-review/tgbox，codex/tgsearch-rank-review，沿交付链堆叠#212/09f0c13；两条公开数据复算一致，143项单元/构建及类型检查通过，未部署。
 
 2026-12-20 C2 AI交流群选择指南三语[草稿PR #212](https://github.com/forfreek/tgbox/pull/212)，见[交付](search-quality/AI-GROUPS.md)、[状态](search-quality/STATE.md)、[记忆](search-quality/MEMORY.md)。工作树 C:/Users/123/.codex/worktrees/tgsearch-ai-group-guide/tgbox，codex/tgsearch-ai-group-guide，依赖#211/1856ac8的原生繁中能力；三项公开来源有界核对，123项单元/构建及类型检查通过，未部署。
 

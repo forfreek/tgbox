@@ -2,6 +2,7 @@
 
 ## 2026-12-20 · C3 排行可复算展示
 
+- [草稿PR #213](https://github.com/forfreek/tgbox/pull/213)，实现2eda85c，base为codex/tgsearch-ai-group-guide，按#211→#212→#213顺序交付。文档/PR与源码及验证一致，未部署，不等待CI。
 - 用户确认C2后授权下一步，独立工作树tgsearch-rank-review/tgbox，codex/tgsearch-rank-review，按交付顺序堆叠#212/09f0c13。新增证据放既有方法展开区，默认排名首屏不下移，无数据不凑示例。
 - 共享原有6/27天基线选择，memberGrowth及RankingsData输出不变。每榜按现有顺序选首条同快照/数值一致且可复算项，最多两条，不按推广加权；使用EntryListRow保留推广标记。缺失/负基线/数值或时间不一致跳过，不在此节点改排名算法。
 - EntryView没有统计采集时间；内容updatedAt与快照时间均不能冒充它。例子明确历史日期、榜单值及基线距更新时间，旧于名义周期有提示。机器人是月活变化而非新增用户；小基数和突然变化只提示核对，不猜作弊或内容质量。

@@ -1,6 +1,6 @@
 # C3 排行变化与可复算示例
 
-2026-12-20，用户确认C2后要求下一步。工作树 C:/Users/123/.codex/worktrees/tgsearch-rank-review/tgbox，分支 codex/tgsearch-rank-review，基于C2 #212/09f0c13，沿交付顺序堆叠独立PR。当前待创建，未部署。
+2026-12-20，用户确认C2后要求下一步。工作树 C:/Users/123/.codex/worktrees/tgsearch-rank-review/tgbox，分支 codex/tgsearch-rank-review。[草稿PR #213](https://github.com/forfreek/tgbox/pull/213)，实现2eda85c，base=codex/tgsearch-ai-group-guide（C2 #212/09f0c13），沿交付顺序堆叠。未部署。
 
 ## 访客看到的变化
 
