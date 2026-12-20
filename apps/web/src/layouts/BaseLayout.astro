@@ -11,6 +11,7 @@ import SiteHeader from "@/components/layout/SiteHeader.astro";
 import SearchDialog from "@/components/search/SearchDialog.tsx";
 import { alternatePaths, htmlLang, isNotFoundPath } from "@/i18n/locale.ts";
 import { ui } from "@/i18n/ui.ts";
+import { ADSENSE_CLIENT, adsenseEligible } from "@/lib/adsense.ts";
 import { announcementKey, paidAnnouncement } from "@/lib/announcement.ts";
 import { langChoice } from "@/lib/lang-pref.ts";
 import { telegramSearchUrl } from "@/lib/search.ts";
@@ -27,6 +28,8 @@ interface Props {
   type?: "website" | "article" | undefined;
   noindex?: boolean | undefined;
   googleNoindex?: boolean | undefined;
+  /** Only audited content views opt into loading the ad network. */
+  adsEnabled?: boolean | undefined;
   alternateLocales?: SiteLocale[] | undefined;
   /** Slots: default (page body), "head" (extra head tags, e.g. JSON-LD). */
   /** Hide the announcement bar (e.g. on the 404 page). */
@@ -43,10 +46,12 @@ const {
   type,
   noindex,
   googleNoindex,
+  adsEnabled = false,
   alternateLocales,
   announcement: showAnnouncement = true,
 } = Astro.props;
 const path = Astro.url.pathname;
+const loadAds = adsenseEligible(path, adsEnabled, noindex, googleNoindex);
 const strings = ui(locale);
 const data = getSiteData();
 // Paid announcement bars take the admin's place while they run; several take turns (below).
@@ -94,12 +99,13 @@ const pagefindUrl = locale === "zh-hant" ? `${pagefindBase}/zh-hant` : pagefindB
     }
     gtag("js", new Date());
     </script>
-    <script
+    <meta name="google-adsense-account" content={ADSENSE_CLIENT}>
+    {loadAds && <script
       is:inline
       async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1797920702200847"
+      src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
       crossorigin="anonymous"
-    ></script>
+    ></script>}
     <Seo
       locale={locale}
       title={title}

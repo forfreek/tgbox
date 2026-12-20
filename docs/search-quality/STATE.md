@@ -1,25 +1,9 @@
 # TGsearch 收录与内容质量状态
 
-2026-12-20（Asia/Shanghai，发布动作 UTC 12 月 19 日）· 工作树 C:/Users/123/.codex/worktrees/tgsearch-sitemap-release/tgbox · 分支 codex/tgsearch-sitemap-verified，基于 main 1cc28ce。S3 记录[已合并 PR #207](https://github.com/forfreek/tgbox/pull/207)，目标 main。
+2026-12-20 · 工作树 C:/Users/123/.codex/worktrees/tgsearch-ad-eligibility/tgbox · 分支 codex/tgsearch-ad-eligibility，基于 e3aaa04，A1 PR 待创建。
 
-## 实际状态
+S3 已完成生产发布、GSC 新地图成功读取431、旧提交和旧路由退役，实际记录见 RELEASE.md 和 CLEANUP.md。最终记录 PR #209 尚独立保留。
 
-#204、#205、#206 已依次正常合并 main，PR CI 与 main CI 均通过。S3 Web 发布 50506928422 成功，Worker 版本 8a5b9a7b-2372-4e2d-8497-c3a13bc14725。详见[发布记录](RELEASE.md)。
+A1 已实现广告脚本按页面明确启用，验证与加载分离，见[交付](ADSENSE.md)。保留首页和正文指南，其余模板默认关闭。24 项单测、103 项构建、pnpm check 和 12 场景独立浏览器网络验证通过。源码未部署，未操作 AdSense 后台或提交复审。
 
-新 sitemap-google.xml 已上线并向 Google 提交成功。GSC 刷新后成功、431，两个旧核心提交已移除。旧专属文件已从生产退役，代码清理已合并发布，见 [清理说明](CLEANUP.md)，[已合并 PR #208](https://github.com/forfreek/tgbox/pull/208)，目标 main。完整地图包含 6,563 个网址，新旧核心集合均 431，集合检查通过。
-
-## 验证与限制
-
-- S2 定向 64 项、构建 102 项和 pnpm check 已通过，S3 复核 GitHub CI 成功。
-- 新 XML 200/application/xml，核心和完整集合关系正确。主要页面及教程语言验证通过。部分匿名连接超时后地图重试恢复，详情样本重试后 200，googlebot noindex 与规范地址正确。
-- 首页已是新构建，但仍有 4 张站内赞助卡片，无招租占位，未操作广告设置。
-- 仅新地图提交记录保留不等于全部已收录。未变更防护、AI 配额、Admin/Bot、Secret 或新增云资源。发布流程依照已有逻辑维护构建及确认状态。
-- 文档记录和私有线上证据分开保存，原工作树修改保留。
-
-清理分支删除三个路由源及对应导出，更新构建断言。类型检查 11 项任务通过，构建回归 102 项通过（129.37 秒），固定样本与 S2 的 Google/完整网址集合精确相等且检查零冲突。清理 CI 50572324259 成功，已正常合并 main 1cc28ce，Web 发布 50572790060 成功，版本 28a73ddb-3215-4003-81c5-6a65d9cb8c22。后续继续 Google 读取与索引观察，A1 按具体广告功能核对。
-
-清理节点 #208 和记录 #207 均已合并，最终线上核验通过。
-
-2026-12-20 最终核验，Web 发布 50572790060 成功，旧地图样本 404，新 Google 地图 200 且 431 个唯一地址，共享地图 200。PR #208 CI 成功。后续按首次新版抓取观察收录与搜索效果。
-
-最终核验记录见[草稿 PR #209](https://github.com/forfreek/tgbox/pull/209)，仅文档。清理版 main CI 50572790059 成功。
+CI 不阻塞后续开发，合并发布仍核对对应结果。下一步推进 A2 与 C1 实测。用户已授权通过 Telegram 向 5 个公开机器人发送 10 个公开测试词，共最多 50 次查询，不发群消息或上传文件。记录公开结果，遵守限流与验证，不虚构失败或缺失样本。

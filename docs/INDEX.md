@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-20 A1 广告资格与验证分离见[交付](search-quality/ADSENSE.md)、[状态](search-quality/STATE.md)。工作树 C:/Users/123/.codex/worktrees/tgsearch-ad-eligibility/tgbox，codex/tgsearch-ad-eligibility。24单测、103构建与12浏览器场景通过，尚未部署。
+
 2026-12-20 S3 已完成上线、GSC提交切换与旧路由生产退役。恢复[状态](search-quality/STATE.md)、[发布](search-quality/RELEASE.md)、[清理](search-quality/CLEANUP.md)。PR #207/#208 已合并，复用工作树当前分支 codex/tgsearch-sitemap-verified。
 
 2026-12-20 Google 旧专属地图路由清理见[说明](search-quality/CLEANUP.md)、[状态](search-quality/STATE.md)。复用工作树 C:/Users/123/.codex/worktrees/tgsearch-sitemap-release/tgbox，当前分支 codex/tgsearch-sitemap-cleanup。新地图已上线及成功读取，清理代码待发布。
