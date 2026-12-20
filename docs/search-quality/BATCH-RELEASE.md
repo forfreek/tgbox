@@ -1,5 +1,7 @@
 # 本批内容、导航与广告资格发布
 
+2026-12-20 发布记录 [PR #219](https://github.com/forfreek/tgbox/pull/219)，文档分支 codex/tgsearch-batch-release，恢复树 C:/Users/123/.codex/worktrees/tgsearch-batch-release/tgbox。本批 #210–#217 已合并上线，生产源码 ed2dcff，部署与 main CI 成功；42 项线上检查及 21 个浏览器场景通过。详见该树 docs/search-quality/BATCH-RELEASE.md、STATE.md、MEMORY.md。未提交 AdSense 复审；原工作树用户修改保留。
+
 2026-12-20，本批已合并部署并通过线上核验。生产源码ed2dcffd23235c24aa999975ec50d0b9ebf99c10，Worker版本2121f79d-59cb-4062-9097-53dd715e20db，[最终Web发布50634509027](https://github.com/forfreek/tgbox/actions/runs/50634509027)与[main CI50634508920](https://github.com/forfreek/tgbox/actions/runs/50634508920)均成功。
 
 用户明确授权范围为A1 #210及内容/导航#211–#217，沿用现有流程发布tgbox-web。未执行AdSense复审、C8/A2/A3、Admin/Bot发布、生产迁移、配额或防护调整。原任务树及原A1工作树用户修改保留。

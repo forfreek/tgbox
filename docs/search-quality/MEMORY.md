@@ -1,5 +1,7 @@
 # 收录与内容质量项目记忆
 
+2026-12-20 发布记录 [PR #219](https://github.com/forfreek/tgbox/pull/219)，文档分支 codex/tgsearch-batch-release，恢复树 C:/Users/123/.codex/worktrees/tgsearch-batch-release/tgbox。本批 #210–#217 已合并上线，生产源码 ed2dcff，部署与 main CI 成功；42 项线上检查及 21 个浏览器场景通过。详见该树 docs/search-quality/BATCH-RELEASE.md、STATE.md、MEMORY.md。未提交 AdSense 复审；原工作树用户修改保留。
+
 ## 2026-12-20 · 本批发布完成
 
 - 用户授权的8个PR #211–#217及#210已按依赖普通合并，最终源码ed2dcff；发布50634509027/main CI50634508920成功，Worker2121f79d-59cb-4062-9097-53dd715e20db（14:03:24Z）。记录恢复树tgsearch-batch-release/tgbox、codex/tgsearch-batch-release，详见[BATCH-RELEASE](BATCH-RELEASE.md)。
