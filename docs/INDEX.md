@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-20 C2 AI交流群选择指南三语[草稿PR #212](https://github.com/forfreek/tgbox/pull/212)，见[交付](search-quality/AI-GROUPS.md)、[状态](search-quality/STATE.md)、[记忆](search-quality/MEMORY.md)。工作树 C:/Users/123/.codex/worktrees/tgsearch-ai-group-guide/tgbox，codex/tgsearch-ai-group-guide，依赖#211/1856ac8的原生繁中能力；三项公开来源有界核对，123项单元/构建及类型检查通过，未部署。
+
 2026-12-20 C1 #211补齐完整英文与台湾繁中独立稿，见[三语交付](search-quality/LANGUAGES.md)、[状态](search-quality/STATE.md)。119项单元/构建及类型检查通过，未部署。C2另树tgsearch-ai-group-guide/tgbox、codex/tgsearch-ai-group-guide复用此原生本地化能力，依赖#211堆叠交付，原始公开资料已部分核对，未验证内容保留边界。
 
 2026-12-20 C1 #211按最终澄清改为十个中文搜索词的全组汇总表，单词例子移除，实际分母及未知数保留，Argo英文另列。见[交付](search-quality/SEARCH-BOTS.md)、[状态](search-quality/STATE.md)。60份记录重算一致，纯内容改动未上线。
