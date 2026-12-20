@@ -1,5 +1,6 @@
 ---
 import { type EntryKind, type SiteLocale, t } from "@tgbox/shared";
+import GuideLinks from "@/components/GuideLinks.astro";
 import KindListingShell from "@/components/kind/KindListingShell.astro";
 import KindPageHeader from "@/components/kind/KindPageHeader.astro";
 import KindSection from "@/components/kind/KindSection.astro";
@@ -64,6 +65,7 @@ const tags = listingTags(rendered);
           </div>
         )}
     </KindPageHeader>
+    <GuideLinks locale={locale} context="kind" kind={kind} />
     <div class="mt-8 space-y-10">
       {sections.length === 0 ? (
           <p class="rounded-2xl border border-dashed border-border p-10 text-center text-muted-foreground">
