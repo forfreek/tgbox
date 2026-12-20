@@ -12,18 +12,33 @@ export function guidePath(slug: string) {
 
 export const GUIDES_PATH = "/guides/";
 
-/** Traditional Chinese is rendered from the Chinese source; absent translations are not alternates. */
+/** Authored Traditional takes precedence; older guides can still fall back to the Chinese source. */
 export async function guideLocales(slug: string): Promise<SiteLocale[]> {
   const guides = await getCollection("guides", (guide) => guide.data.slug === slug);
   return siteLocales.filter((locale) =>
-    guides.some((guide) => guide.data.locale === textLocale(locale)),
+    guides.some(
+      (guide) => guide.data.locale === locale || guide.data.locale === textLocale(locale),
+    ),
   );
 }
 
 /** Newest first — an index that leads with stale copy is the thing search engines discount. */
 export async function listGuides(locale: SiteLocale): Promise<Guide[]> {
-  const guides = await getCollection("guides", (guide) => guide.data.locale === textLocale(locale));
-  return guides.sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
+  const guides = await getCollection(
+    "guides",
+    (guide) => guide.data.locale === locale || guide.data.locale === textLocale(locale),
+  );
+  const selected = new Map<string, Guide>();
+  for (const guide of guides) {
+    if (!selected.has(guide.data.slug) || guide.data.locale === locale) {
+      selected.set(guide.data.slug, guide);
+    }
+  }
+  return [...selected.values()].sort(
+    (a, b) =>
+      b.data.publishedAt.getTime() - a.data.publishedAt.getTime() ||
+      a.data.slug.localeCompare(b.data.slug),
+  );
 }
 
 /** getStaticPaths builder shared by `/guides/[slug]` and `/en/guides/[slug]`. */

@@ -1798,9 +1798,8 @@ describe("site build from snapshot data", () => {
       const page = html(route);
       const slugs = [...page.matchAll(/data-guide-card="([^"]+)"/g)].map((match) => match[1] ?? "");
       expect(slugs, route).toEqual([
-        ...(route === "guides"
-          ? ["telegram-search-bots-review", "telegram-chinese-language-pack"]
-          : []),
+        "telegram-search-bots-review",
+        ...(route === "guides" ? ["telegram-chinese-language-pack"] : []),
         "listing-requirements",
         "find-telegram-channels",
         "channels-groups-bots",
@@ -1842,24 +1841,53 @@ describe("site build from snapshot data", () => {
     ]);
   });
 
-  test("a Chinese-only guide has working switches and localized directory entry points", () => {
+  test("the search bot guide has three language versions with matching evidence and entry points", () => {
     const slug = "telegram-search-bots-review";
-    for (const prefix of ["", "zh-hant/"]) {
+    for (const prefix of ["", "zh-hant/", "en/"]) {
       const route = `${prefix}guides/${slug}/`;
       const page = html(route);
       expect(page).toContain(`href="${siteUrl}/${route}"`);
-      expect(page).not.toContain(`/en/guides/${slug}/`);
-      expect(page).not.toContain('data-lang-switch="en"');
-      expect(page).not.toContain('data-lang-target="en"');
+      for (const value of ["41.11%", "25.81%", "11.00%", "9.00%", "28.00%", "31.40%"]) {
+        expect(page, route).toContain(value);
+      }
+      for (const target of ["", "zh-hant/", "en/"]) {
+        expect(page, route).toContain(`href="${siteUrl}/${target}guides/${slug}/"`);
+      }
+      for (const username of ["kuai", "haisou", "nisou", "teletop123bot", "argo"]) {
+        expect(page, route).toContain(`href="/${prefix}detail/${username}/"`);
+      }
       expect(html(`${prefix}bot/search/`)).toContain(`href="/${route}"`);
       expect(html(`${prefix}bot/search/latest/`)).not.toContain(`href="/${route}"`);
     }
-    expect(existsSync(path.join(client, "en/guides", slug, "index.html"))).toBe(false);
-    expect(html("en/bot/search/")).not.toContain(`/guides/${slug}/`);
-    const page = html(`guides/${slug}/`);
-    expect(page).toContain('data-lang-switch="zh-hant"');
-    expect(html(`zh-hant/guides/${slug}/`)).toContain('data-lang-switch="zh"');
-    expect(types(page)).toEqual(["Article", "FAQPage", "BreadcrumbList"]);
+    const hant = html(`zh-hant/guides/${slug}/`);
+    expect(hant).toContain("十組關鍵字的整體搜尋準確度");
+    expect(hant).toContain("先調整語言偏好設定");
+    expect(hant).toContain("<code>Python 学习</code>");
+    expect(hant).toContain('data-guide-locale="zh-hant"');
+    expect(hant).not.toContain("十个搜索词的整体准确度");
+    expect(html("zh-hant/guides/")).toContain("Telegram 搜尋機器人怎麼選？");
+    expect(
+      html("zh-hant/guides/").match(/data-guide-card="telegram-search-bots-review"/g),
+    ).toHaveLength(1);
+    const en = html(`en/guides/${slug}/`);
+    expect(en).toContain("Which Telegram search bot should you use?");
+    expect(en).toContain("Python 学习");
+    expect(en).toContain("weather notifications");
+    expect(en).not.toContain('href="/detail/');
+    expect(types(en)).toEqual(["Article", "FAQPage", "BreadcrumbList"]);
+    const sitemap = readFileSync(path.join(client, "sitemap-google.xml"), "utf8");
+    for (const prefix of ["", "zh-hant/", "en/"]) {
+      expect(sitemap).toContain(`<loc>${siteUrl}/${prefix}guides/${slug}/</loc>`);
+    }
+  });
+
+  test("a guide without an English translation omits unavailable language switches", () => {
+    for (const prefix of ["", "zh-hant/"]) {
+      const page = html(`${prefix}help/telegram-chinese-language-pack/`);
+      expect(page).not.toContain('data-lang-switch="en"');
+      expect(page).not.toContain('data-lang-suggest-bar="en"');
+      expect(page).not.toContain('hreflang="en"');
+    }
   });
 
   test("each zh guide pairs with the en guide of the same slug through canonical and hreflang", () => {
