@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-20 C1 #211数据段按澄清精简为查询结果相关分布和本次准确度百分比，去掉附加解读。口径及结果见[交付](search-quality/SEARCH-BOTS.md)、[状态](search-quality/STATE.md)，纯文字调整未上线。
+
 2026-12-20 C1 #211补少量搜索质量数据，六份单项回读核对，在五个工具段落给查询实例，保留未知和语言条件，不写整体准确率。见[交付](search-quality/SEARCH-BOTS.md)、[状态](search-quality/STATE.md)。仅内容追加，未上线。
 
 2026-12-20 C1 #211按用户手稿删标记并排版：删除验证FAQ，海搜已由用户确认站内启用并补链接，顺序快搜/海搜/你搜/中文索引/Argo。见[状态](search-quality/STATE.md)、[交付](search-quality/SEARCH-BOTS.md)。用户新增补充来源区别记录于[编辑审核](search-quality/SEARCH-BOTS-EDITORIAL.md)，未部署。
