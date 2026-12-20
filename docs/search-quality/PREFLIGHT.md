@@ -1,5 +1,7 @@
 # 本批发布前核对
 
+[草稿PR #216](https://github.com/forfreek/tgbox/pull/216)，实现c99d49f/2bc9e87，base=#215/cf80e4f，已推送。正式分支与最终合并预演的apps/web/src及test等值比对通过；复现tree 28aad562c517aa2678e5ce631e4c2204d76f9a79相对已测ceee94f9没有源码差异。独立修补树399个项目文档相对链接无缺失（合并态402个）。原任务索引补该树恢复入口，用户修改保留。未合并部署，不等待新CI。
+
 2026-12-20，工作树 C:/Users/123/.codex/worktrees/tgsearch-release-preflight/tgbox，分支codex/tgsearch-release-preflight，父C6 #215/cf80e4f。只在隔离树做合并预演、修补和验证，未改main、生产资源、GSC或广告后台。
 
 ## 范围与依赖
