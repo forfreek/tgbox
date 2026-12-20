@@ -2394,6 +2394,31 @@ describe("ranking transparency HTML", () => {
       expect(page).toContain("data-rank-coverage");
       expect(page).not.toContain("每周更新");
       expect(page).not.toContain("updated weekly");
+      const examples = page.split("data-rank-examples")[1]?.split("</section>")[0] ?? "";
+      expect(examples.match(/data-growth-example=/g)).toHaveLength(2);
+      expect(
+        [...examples.matchAll(/data-baseline-count="(\d+)"/g)].map((match) => Number(match[1])),
+      ).toEqual([2900, 2000]);
+      expect(
+        [...examples.matchAll(/data-current-count="(\d+)"/g)].map((match) => Number(match[1])),
+      ).toEqual([3000, 3000]);
+      expect(examples).toContain("3,000 − 2,900 = +100 (+3.4%)");
+      expect(examples).toContain("3,000 − 2,000 = +1,000 (+50%)");
+      expect(examples).toContain(`href="/${prefix}detail/devnotes/#detail-trend-title"`);
+      expect(examples).toContain('datetime="2026-08-25T00:00:00.000Z"');
+      expect(examples).toContain('datetime="2026-07-28T00:00:00.000Z"');
+      expect(examples).toContain("data-earlier-baseline");
+      expect(examples).not.toContain("NaN");
+      expect(examples).not.toContain("Infinity");
+      expect(examples).toContain(
+        prefix === "en/" ? "Subscribers" : prefix ? "訂閱人數" : "订阅人数",
+      );
+      if (prefix === "zh-hant/") {
+        expect(examples).toContain("這次成長怎麼算");
+        expect(examples).toContain("查看歷史取樣");
+        expect(page).toContain("週成長");
+        expect(page).not.toContain("周漲粉");
+      }
     });
   }
 });
