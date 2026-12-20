@@ -1,5 +1,7 @@
 # 收录与内容质量项目记忆
 
+2026-12-20 A3站内修订已提交[草稿PR #222](https://github.com/forfreek/tgbox/pull/222)，实现c544b6e，依赖#221/fa691ae。恢复 C:/Users/123/.codex/worktrees/tgsearch-analytics-privacy/tgbox、codex/tgsearch-analytics-privacy，读该树docs/search-quality/ANALYTICS-PRIVACY.md、STATE.md、MEMORY.md。三语独立隐私与关于页说明，129项构建/繁体、8项共享回归、Web类型及6份产物核验通过；Google配置、CMP与同意四路径仍待授权验证，A3整体未完成，未合并部署、不等待CI。
+
 ## 2026-12-20 · A3 披露与采集边界
 
 - 依赖#221/fa691ae，新增ui-privacy三语独立稿；PrivacyPage/AboutPage修正Google已接入、独立搜索台账、反馈及小程序存储。旧inline不留统计表述与源码不符；Bot开启时记录规范化词和派生身份。搜索台账不存明文IP/TelegramID不等于完全匿名，也不代表基础设施不处理IP。见[ANALYTICS-PRIVACY](ANALYTICS-PRIVACY.md)。

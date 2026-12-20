@@ -1,5 +1,7 @@
 # TGsearch 收录与内容质量状态
 
+2026-12-20 A3站内修订已提交[草稿PR #222](https://github.com/forfreek/tgbox/pull/222)，实现c544b6e，依赖#221/fa691ae。恢复 C:/Users/123/.codex/worktrees/tgsearch-analytics-privacy/tgbox、codex/tgsearch-analytics-privacy，读该树docs/search-quality/ANALYTICS-PRIVACY.md、STATE.md、MEMORY.md。三语独立隐私与关于页说明，129项构建/繁体、8项共享回归、Web类型及6份产物核验通过；Google配置、CMP与同意四路径仍待授权验证，A3整体未完成，未合并部署、不等待CI。
+
 ## 2026-12-20 · A3 站内披露完成，Google配置与同意路径待办
 
 工作树C:/Users/123/.codex/worktrees/tgsearch-analytics-privacy/tgbox，codex/tgsearch-analytics-privacy，依赖A2 #221/fa691ae。修正三语隐私页旧广告/无Cookie/inline说法，繁中独立台湾稿，关于页补充搜索统计及反馈区别。实际构建/繁体129项（202.68秒）、共享8项、Web类型380文件零错误警告/2旧提示、6份三语产物核验通过。见[A3](ANALYTICS-PRIVACY.md)。

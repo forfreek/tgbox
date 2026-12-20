@@ -1,5 +1,7 @@
 # A3 统计、隐私披露与同意管理复核
 
+2026-12-20 A3站内修订已提交[草稿PR #222](https://github.com/forfreek/tgbox/pull/222)，实现c544b6e，依赖#221/fa691ae。恢复 C:/Users/123/.codex/worktrees/tgsearch-analytics-privacy/tgbox、codex/tgsearch-analytics-privacy，读该树docs/search-quality/ANALYTICS-PRIVACY.md、STATE.md、MEMORY.md。三语独立隐私与关于页说明，129项构建/繁体、8项共享回归、Web类型及6份产物核验通过；Google配置、CMP与同意四路径仍待授权验证，A3整体未完成，未合并部署、不等待CI。
+
 2026-12-20，工作树 `C:/Users/123/.codex/worktrees/tgsearch-analytics-privacy/tgbox`，分支 `codex/tgsearch-analytics-privacy`，依赖 A2 [PR #221](https://github.com/forfreek/tgbox/pull/221) 的 `fa691ae`。站内披露修订与已有采集核对已完成；Google后台配置、同意管理接入及完整四路径验证尚未完成，**A3整体保持进行中**。
 
 ## 本轮已完成的改动
