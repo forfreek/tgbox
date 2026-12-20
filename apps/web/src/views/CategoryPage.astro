@@ -131,6 +131,12 @@ const jsonLd = [
         <div class="mt-4 space-y-2 text-sm leading-relaxed text-muted-foreground" data-ai-introduction>
           <p>{aiStrings.sorts[sort]} {aiStrings.promotions}</p>
           <p>{aiStrings.filters}</p>
+          {page === 1 && sort !== "latest" && (
+            <p>
+              <a class="text-primary-accent hover:underline" href={localizePath("/guides/choose-ai-telegram-groups/", locale)}>{aiStrings.guideTitle}</a>
+              {" "}{aiStrings.guideSummary}
+            </p>
+          )}
         </div>
       )}
       {category.kind === "bot" && category.slug === "search" && page === 1 && sort !== "latest" && (

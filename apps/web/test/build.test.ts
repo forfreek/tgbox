@@ -174,6 +174,19 @@ const hiddenPosts = [{ id: 7, date: "2026-08-29T12:00:00.000Z", text: "被隐藏
 
 // Entries referenced by the guide's worked examples must exist in the built snapshot too.
 const guideEntries: FixtureEntry[] = [
+  ...["cliproxyapi", "openclaw_group", "cherrystudioai"].map(
+    (username, index): FixtureEntry => ({
+      username,
+      kind: "group",
+      category: "ai",
+      tags: [],
+      title: username,
+      description: "AI community referenced by the selection guide.",
+      lang: "zh",
+      members: 30 - index * 10,
+      listedDaysAgo: 6 - index,
+    }),
+  ),
   ...["kuai", "haisou", "nisou", "teletop123bot", "argo"].map(
     (username): FixtureEntry => ({
       username,
@@ -1798,6 +1811,7 @@ describe("site build from snapshot data", () => {
       const page = html(route);
       const slugs = [...page.matchAll(/data-guide-card="([^"]+)"/g)].map((match) => match[1] ?? "");
       expect(slugs, route).toEqual([
+        "choose-ai-telegram-groups",
         "telegram-search-bots-review",
         ...(route === "guides" ? ["telegram-chinese-language-pack"] : []),
         "listing-requirements",
@@ -1888,6 +1902,30 @@ describe("site build from snapshot data", () => {
       expect(page).not.toContain('data-lang-suggest-bar="en"');
       expect(page).not.toContain('hreflang="en"');
     }
+  });
+
+  test("the AI group guide has localized sources and an entry from the matching category", () => {
+    const slug = "choose-ai-telegram-groups";
+    for (const prefix of ["", "zh-hant/", "en/"]) {
+      const page = html(`${prefix}guides/${slug}/`);
+      expect(types(page)).toEqual(["Article", "FAQPage", "BreadcrumbList"]);
+      for (const username of ["cliproxyapi", "openclaw_group", "cherrystudioai"]) {
+        expect(page).toContain(`href="/${prefix}detail/${username}/"`);
+      }
+      expect(page).toContain('href="https://github.com/CherryHQ/"');
+      expect(html(`${prefix}group/ai/`)).toContain(`href="/${prefix}guides/${slug}/"`);
+      expect(html(`${prefix}group/ai/latest/`)).not.toContain(`/guides/${slug}/`);
+      expect(html(`${prefix}group/tech/`)).not.toContain(`/guides/${slug}/`);
+      expect(
+        html(`${prefix}guides/`).match(/data-guide-card="choose-ai-telegram-groups"/g),
+      ).toHaveLength(1);
+      expect(readFileSync(path.join(client, "sitemap-google.xml"), "utf8")).toContain(
+        `<loc>${siteUrl}/${prefix}guides/${slug}/</loc>`,
+      );
+    }
+    expect(html(`zh-hant/guides/${slug}/`)).toContain("軟體版本、作業系統");
+    expect(html(`zh-hant/guides/${slug}/`)).toContain('data-guide-locale="zh-hant"');
+    expect(html(`en/guides/${slug}/`)).toContain("How to choose a Telegram AI group");
   });
 
   test("each zh guide pairs with the en guide of the same slug through canonical and hreflang", () => {
@@ -2310,13 +2348,23 @@ describe("AI group category HTML", () => {
       expect(page).toContain(`href="/${prefix}bot/ai/"`);
       expect(types(page)).toContain("ItemList");
       const ordered = [...page.matchAll(/data-entry-card="([^"]+)"/g)].map((match) => match[1]);
-      expect(ordered).toEqual(["ai_group_en", "ai_group_zero", "ai_group_missing"]);
+      expect(ordered).toEqual([
+        "ai_group_en",
+        "cliproxyapi",
+        "openclaw_group",
+        "cherrystudioai",
+        "ai_group_zero",
+        "ai_group_missing",
+      ]);
       const latest = html(`${prefix}group/ai/latest`);
       expect(latest).toContain('content="noindex, follow"');
       expect([...latest.matchAll(/data-entry-card="([^"]+)"/g)].map((match) => match[1])).toEqual([
         "ai_group_missing",
         "ai_group_zero",
         "ai_group_en",
+        "cherrystudioai",
+        "openclaw_group",
+        "cliproxyapi",
       ]);
       expect(html(`${prefix}group/tech`)).not.toContain("data-detailed");
       expect(html(`${prefix}rank`)).not.toContain("data-ai-introduction");
