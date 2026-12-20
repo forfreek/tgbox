@@ -1,5 +1,7 @@
 # 当前状态
 
+2026-12-20 A3网站端同意门禁已实现，树C:/Users/123/.codex/worktrees/tgsearch-consent-gate/tgbox、codex/tgsearch-consent-gate，依赖#223/870c042。默认四项拒绝，独立CMP，按用途加载GTM/合格广告，未知/拒绝/未配置关闭，撤回停用GA并刷新一次；默认页面/来源去参数。最终158项、Web类型383文件零错误警告/2旧提示、本地Edge8场景通过。见[门禁](../search-quality/CONSENT-GATE.md)。未改Google后台/生产资源或部署；后台自动采集、真实发布验证仍待，A3未整体完成。
+
 2026-12-20 20:37–20:41 UTC，站主设置后独立Edge复测：Consent Mode同意四项GRANTED、重新选择不同意后四项DENIED，Google标签update同步true→false，映射已生效。首次CMP脚本ORB失败后正常重载恢复，异常保留；初始未选择阶段仍有GA4 Cookie/请求，默认状态/加载顺序与自动采集控制尚待处理，A3未整体完成。继续#222，源码/生产配置未改，详见[最新复测](../search-quality/ANALYTICS-PRIVACY.md)。
 
 2026-12-20站主已配置CMP，本轮独立Edge实测弹窗/同意/拒绝/页脚重新选择撤回均有真实TCF状态证据；Google自动注入撤回入口，不另加重复按钮。但正式Consent Mode四项仍为NOT_CONFIGURED，且全新预览未选择即有GA4 page_view及_ga Cookie。需站主核对AdSense广告/数据分析用途同意模式，再复测网站默认状态与GTM联动；A3未完成，未修改Google后台、源码、资源或部署。证据见[最新核验](../search-quality/ANALYTICS-PRIVACY.md)，继续现有#222。

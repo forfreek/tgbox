@@ -1,0 +1,20 @@
+---
+import { ADSENSE_CLIENT } from "@/lib/adsense.ts";
+import { installGoogleConsent } from "@/lib/google-consent.ts";
+
+interface Props {
+  advertising: boolean;
+}
+const { advertising } = Astro.props;
+const config = {
+  cmpSrc: `https://fundingchoicesmessages.google.com/i/${ADSENSE_CLIENT}`,
+  gtmSrc: "https://www.googletagmanager.com/gtm.js?id=GTM-5VXM285L",
+  adsenseSrc: advertising
+    ? `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`
+    : null,
+  measurementId: "G-W1HK1VPSV1",
+};
+const bootstrap = `(${installGoogleConsent.toString()})(window,document,${JSON.stringify(config)});`;
+---
+
+<script is:inline data-google-consent-bootstrap set:html={bootstrap} />

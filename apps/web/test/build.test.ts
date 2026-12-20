@@ -1926,9 +1926,9 @@ describe("site build from snapshot data", () => {
           '<meta name="google-adsense-account" content="ca-pub-1797920702200847">',
         );
         expect(page.split(adUrl)).toHaveLength(2);
-        expect(page).toMatch(
-          /<script[^>]*async[^>]*src="https:\/\/pagead2\.googlesyndication\.com[^>]*crossorigin="anonymous"/,
-        );
+        expect(page).toContain("data-google-consent-bootstrap");
+        expect(page).not.toMatch(/<script[^>]*src="https:\/\/pagead2\.googlesyndication\.com/);
+        expect(page).not.toMatch(/<script[^>]*src="https:\/\/www\.googletagmanager\.com/);
       }
       for (const route of [
         "go",
