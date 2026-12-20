@@ -1,5 +1,9 @@
 # 项目资料索引
 
+2026-12-20本批核对修补[草稿PR #216](https://github.com/forfreek/tgbox/pull/216)，实现c99d49f/2bc9e87，base=#215/cf80e4f，恢复[核对](search-quality/PREFLIGHT.md)与[状态](search-quality/STATE.md)。172项合并态回归、最终全仓检查与189浏览器视口/12无JS正文通过，源码等值核验完成，未合并部署；C7等后续节点保留。
+
+2026-12-20本批发布前核对及浏览器修补完成，见[核对](search-quality/PREFLIGHT.md)、[状态](search-quality/STATE.md)、[记忆](search-quality/MEMORY.md)。树C:/Users/123/.codex/worktrees/tgsearch-release-preflight/tgbox，codex/tgsearch-release-preflight，父#215/cf80e4f；六个PR已有CI成功，172项单元/构建、最终pnpm check与189视口/12篇无JS正文通过，修正平板/加粗/焦点，未部署。C7/C8/A2/A3仍待交付。
+
 2026-12-20 C6 [草稿PR #215](https://github.com/forfreek/tgbox/pull/215)，实现c81aac4，依赖#214/066d660，现有找频道指南三语修订已推送。恢复[交付](search-quality/CHANNEL-GUIDE.md)、[状态](search-quality/STATE.md)，未合并部署；C5按用户确认已有指南跳过重复新增。
 
 2026-12-20 C6现有找频道指南三语修订，见[来源及交付](search-quality/CHANNEL-GUIDE.md)、[状态](search-quality/STATE.md)、[记忆](search-quality/MEMORY.md)。工作树 C:/Users/123/.codex/worktrees/tgsearch-channel-guide/tgbox，codex/tgsearch-channel-guide，依赖C4 #214/066d660。C5按用户确认已有指南跳过重复新增，不覆盖原文或摘要；C6繁中/构建127项及类型检查通过，未部署。
