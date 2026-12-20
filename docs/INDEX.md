@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-20 C8已提交[草稿PR #220](https://github.com/forfreek/tgbox/pull/220)，实现7942ab6，base=main7840e92。恢复 C:/Users/123/.codex/worktrees/tgsearch-tag-pagination/tgbox、codex/tgsearch-tag-pagination，读该树docs/search-quality/TAG-PAGINATION.md、STATE.md、MEMORY.md。10对17列表21页集合及三语21项边界通过，保留原URL/索引/内链；6项新工具、11项基线与6项分页回归通过。未合并部署，不等待CI，下一A2；GSC重抓仍待观察，原树用户修改保留。
+
 2026-12-20 C8最终线上结果：主集合21页及三语21项边界全部通过；正常分页自指canonical且入图，薄标签/latest为noindex，越界与/1/返回404，响应头无额外索引排除。Google地图440，未改变生产规则。
 
 
