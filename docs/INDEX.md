@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-20 S3 已完成上线、GSC提交切换与旧路由生产退役。恢复[状态](search-quality/STATE.md)、[发布](search-quality/RELEASE.md)、[清理](search-quality/CLEANUP.md)。PR #207/#208 已合并，复用工作树当前分支 codex/tgsearch-sitemap-verified。
+
 2026-12-20 Google 旧专属地图路由清理见[说明](search-quality/CLEANUP.md)、[状态](search-quality/STATE.md)。复用工作树 C:/Users/123/.codex/worktrees/tgsearch-sitemap-release/tgbox，当前分支 codex/tgsearch-sitemap-cleanup。新地图已上线及成功读取，清理代码待发布。
 
 2026-12-19 S3 Google 地图已发布及提交，GSC 成功读取431，两条旧提交已移除。恢复[状态](search-quality/STATE.md)、[发布记录](search-quality/RELEASE.md)。工作树 C:/Users/123/.codex/worktrees/tgsearch-sitemap-release/tgbox。旧文件清理与收录观察尚待后续。
