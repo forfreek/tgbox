@@ -46,9 +46,10 @@ const name = localName(category, locale);
 const data = getSiteData();
 const isAiGroup = category.kind === "group" && category.slug === "ai";
 const aiStrings = aiCategoryUi(locale);
+const botCopy = category.kind === "bot" ? botCategoryUi(locale, category.slug) : undefined;
 const categoryCopy =
   category.kind === "bot"
-    ? botCategoryUi(locale, category.slug)
+    ? botCopy
     : category.kind === "channel"
       ? channelCategoryUi(locale, category.slug)
       : groupCategoryUi(locale, category.slug);
@@ -138,6 +139,12 @@ const jsonLd = [
             </p>
           )}
         </div>
+      )}
+      {category.kind === "bot" && category.slug === "group-admin" && page === 1 && sort !== "latest" && botCopy?.guideTitle && (
+        <p class="mt-4 text-sm leading-relaxed text-muted-foreground">
+          <a class="text-primary-accent hover:underline" href={localizePath("/guides/telegram-group-admin-bots/", locale)}>{botCopy.guideTitle}</a>
+          {" "}{botCopy.guideSummary}
+        </p>
       )}
       {category.kind === "bot" && category.slug === "search" && page === 1 && sort !== "latest" && (
         <p class="mt-4 text-sm leading-relaxed text-muted-foreground">

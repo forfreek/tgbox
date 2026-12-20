@@ -1,6 +1,12 @@
 import type { SiteLocale } from "@tgbox/shared";
 
-type BotPageCopy = { title: string; description: string; introduction: string };
+type BotPageCopy = {
+  title: string;
+  description: string;
+  introduction: string;
+  guideTitle?: string;
+  guideSummary?: string;
+};
 type BotDirectoryCopy = { directory: BotPageCopy; categories: Record<string, BotPageCopy> };
 
 const zh: BotDirectoryCopy = {
@@ -28,6 +34,8 @@ const zh: BotDirectoryCopy = {
     },
     "group-admin": {
       title: "Telegram 群组管理机器人 · 验证、反垃圾与自动回复",
+      guideTitle: "Rose、Shieldy 与入群验证设置指南",
+      guideSummary: "先了解用途、管理员权限和停用前要检查的事项。",
       description:
         "寻找 Telegram 群组管理机器人，按入群验证、反垃圾消息、自动回复和定时发送等需求挑选工具，了解适合自己社群的电报群管功能。",
       introduction:
@@ -159,6 +167,8 @@ const zhHant: BotDirectoryCopy = {
     },
     "group-admin": {
       title: "Telegram 群組管理機器人 · 入群驗證與自動回覆",
+      guideTitle: "Rose、Shieldy 與入群驗證設定指南",
+      guideSummary: "先了解功能用途、管理員權限，以及停用前的檢查事項。",
       description:
         "尋找 Telegram 群組管理機器人，依入群驗證、垃圾訊息攔截、自動回覆與排程發送等需求挑選工具，找到適合日常社群管理的電報小幫手。",
       introduction:
@@ -290,6 +300,8 @@ const en: BotDirectoryCopy = {
     },
     "group-admin": {
       title: "Telegram Group Management Bots · Moderation Tools",
+      guideTitle: "Rose, Shieldy and join verification settings",
+      guideSummary: "Understand their scope, administrator permissions and checks before removal.",
       description:
         "Find Telegram group management bots for spam filtering, join verification, automatic replies and scheduled messages. Explore tools for your community's needs.",
       introduction:
