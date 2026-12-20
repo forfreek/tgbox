@@ -1,5 +1,14 @@
 # 收录与内容质量项目记忆
 
+2026-12-20 发布记录 [PR #219](https://github.com/forfreek/tgbox/pull/219)，文档分支 codex/tgsearch-batch-release，恢复树 C:/Users/123/.codex/worktrees/tgsearch-batch-release/tgbox。本批 #210–#217 已合并上线，生产源码 ed2dcff，部署与 main CI 成功；42 项线上检查及 21 个浏览器场景通过。详见该树 docs/search-quality/BATCH-RELEASE.md、STATE.md、MEMORY.md。未提交 AdSense 复审；原工作树用户修改保留。
+
+## 2026-12-20 · 本批发布完成
+
+- 用户授权的8个PR #211–#217及#210已按依赖普通合并，最终源码ed2dcff；发布50634509027/main CI50634508920成功，Worker2121f79d-59cb-4062-9097-53dd715e20db（14:03:24Z）。记录恢复树tgsearch-batch-release/tgbox、codex/tgsearch-batch-release，详见[BATCH-RELEASE](BATCH-RELEASE.md)。
+- 42项生产HTTP全部通过，Google地图440、指南地图26，9个新增三语指南地址存在；英文教程缺译回退不入图。Edge21场景6允许页各1脚本/请求/200，15排除场景0脚本/请求，验证meta与ads.txt保留。7宽、繁中键盘及三语无JS正文访问通过，不冒充真实手机、广告填充或获批。
+- 发布中并行#218已在main，保留其首页精选逻辑及文档，只处理新增INDEX冲突；原A1脏树使用新隔离分支解决，不覆盖原工作树。最终流水线暂存可信candidate，不手动激活，不改变发布配置、资源、AI配额或防护。仅完成本批部署，没有GSC/复审操作，C8/A2/A3仍未完成。
+- 工具页noindex时可合法没有canonical；检查器不能按正文自指规则误判。最初连接超时与该错误预期已记，最终检查全部通过；不把200挑战响应当正常页面。保留原始证据在.scratch/release与output/playwright，仅汇总进入公开文档。
+
 ## 2026-12-20 · 用户授权本批部署
 
 - main发布中出现并行#218/428f794，A1首次merge405不是代码问题而是新增INDEX冲突。另同步main并保留双方文档/已有首页精选功能；并行CI50633862686成功，2文件Biome和24项广告资格单测通过。173项完整回归是此前版本，不伪称已重跑并行UI全部端到端；最终正常构建再验完整main。

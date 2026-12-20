@@ -1,5 +1,9 @@
 # 项目资料索引
 
+2026-12-20 发布记录 [PR #219](https://github.com/forfreek/tgbox/pull/219)，文档分支 codex/tgsearch-batch-release，恢复树 C:/Users/123/.codex/worktrees/tgsearch-batch-release/tgbox。本批 #210–#217 已合并上线，生产源码 ed2dcff，部署与 main CI 成功；42 项线上检查及 21 个浏览器场景通过。详见该树 docs/search-quality/BATCH-RELEASE.md、STATE.md、MEMORY.md。未提交 AdSense 复审；原工作树用户修改保留。
+
+2026-12-20本批8个PR #211–#217/#210已正常合并部署，最终源码ed2dcff，Web50634509027与main CI50634508920成功，Worker2121f79d-59cb-4062-9097-53dd715e20db。42项HTTP/21线上网络场景及三语导航通过，Google地图440。恢复[发布](search-quality/BATCH-RELEASE.md)、[状态](search-quality/STATE.md)、[记忆](search-quality/MEMORY.md)，树C:/Users/123/.codex/worktrees/tgsearch-batch-release/tgbox、codex/tgsearch-batch-release；C8/A2/A3仍待交付，未申请AdSense复审。
+
 2026-12-20用户授权本批正常合并部署，见[发布记录](search-quality/BATCH-RELEASE.md)、[状态](search-quality/STATE.md)、[记忆](search-quality/MEMORY.md)。#211–#217已合并且内容Web发布成功，独立A1 #210在新树 C:/Users/123/.codex/worktrees/tgsearch-ad-release-resolution/tgbox、codex/tgsearch-ad-release-resolution合main82e05ec，173项回归及全仓检查通过，待最终发布。原任务与原A1树未提交修改保留。
 
 2026-12-20 草稿 [PR #218](https://github.com/forfreek/tgbox/pull/218)，base=main cd73464，实现edf553a；已打开页面保持显示修复，三语定向Edge夹具/Biome/diff通过，无新增请求或依赖；完整端到端和生产发布未执行，切换空窗另列待办。
