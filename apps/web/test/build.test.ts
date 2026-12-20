@@ -174,6 +174,18 @@ const hiddenPosts = [{ id: 7, date: "2026-08-29T12:00:00.000Z", text: "被隐藏
 
 // Entries referenced by the guide's worked examples must exist in the built snapshot too.
 const guideEntries: FixtureEntry[] = [
+  ...["missrose_bot", "shieldy_bot"].map(
+    (username): FixtureEntry => ({
+      username,
+      kind: "bot",
+      category: "group-admin",
+      tags: [],
+      title: username,
+      description: "Moderation bot referenced by the documentation-based guide.",
+      lang: "en",
+      listedDaysAgo: 1,
+    }),
+  ),
   ...["cliproxyapi", "openclaw_group", "cherrystudioai"].map(
     (username, index): FixtureEntry => ({
       username,
@@ -1812,6 +1824,7 @@ describe("site build from snapshot data", () => {
       const slugs = [...page.matchAll(/data-guide-card="([^"]+)"/g)].map((match) => match[1] ?? "");
       expect(slugs, route).toEqual([
         "choose-ai-telegram-groups",
+        "telegram-group-admin-bots",
         "telegram-search-bots-review",
         ...(route === "guides" ? ["telegram-chinese-language-pack"] : []),
         "listing-requirements",
@@ -1926,6 +1939,34 @@ describe("site build from snapshot data", () => {
     expect(html(`zh-hant/guides/${slug}/`)).toContain("軟體版本、作業系統");
     expect(html(`zh-hant/guides/${slug}/`)).toContain('data-guide-locale="zh-hant"');
     expect(html(`en/guides/${slug}/`)).toContain("How to choose a Telegram AI group");
+  });
+
+  test("the moderation guide has native translations, internal bot links and an isolated category entry", () => {
+    const slug = "telegram-group-admin-bots";
+    const sitemap = readFileSync(path.join(client, "sitemap-google.xml"), "utf8");
+    for (const prefix of ["", "zh-hant/", "en/"]) {
+      const page = html(`${prefix}guides/${slug}/`);
+      expect(types(page)).toEqual(["Article", "FAQPage", "BreadcrumbList"]);
+      for (const username of ["missrose_bot", "shieldy_bot"]) {
+        expect(page).toContain(`href="/${prefix}detail/${username}/"`);
+      }
+      expect(page).not.toMatch(/href="https:\/\/t\.me\/(missrose_bot|shieldy_bot)/i);
+      expect(page).toContain('href="https://missrose.org/docs/anti-spam/captchas/"');
+      expect(page).toContain(`<link rel="canonical" href="${siteUrl}/${prefix}guides/${slug}/">`);
+      for (const languagePrefix of ["", "zh-hant/", "en/"]) {
+        expect(page).toContain(`href="${siteUrl}/${languagePrefix}guides/${slug}/"`);
+      }
+      expect(html(`${prefix}bot/group-admin/`)).toContain(`href="/${prefix}guides/${slug}/"`);
+      expect(html(`${prefix}bot/group-admin/latest/`)).not.toContain(`/guides/${slug}/`);
+      expect(html(`${prefix}bot/search/`)).not.toContain(`/guides/${slug}/`);
+      expect(
+        html(`${prefix}guides/`).match(/data-guide-card="telegram-group-admin-bots"/g),
+      ).toHaveLength(1);
+      expect(sitemap).toContain(`<loc>${siteUrl}/${prefix}guides/${slug}/</loc>`);
+    }
+    expect(html(`zh-hant/guides/${slug}/`)).toContain('data-guide-locale="zh-hant"');
+    expect(html(`zh-hant/guides/${slug}/`)).toContain("以一般成員身分加入");
+    expect(html(`en/guides/${slug}/`)).toContain("does not report live group tests");
   });
 
   test("each zh guide pairs with the en guide of the same slug through canonical and hreflang", () => {

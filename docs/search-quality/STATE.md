@@ -1,5 +1,13 @@
 # TGsearch 收录与内容质量状态
 
+## 2026-12-20 · C4 当前节点
+
+[草稿PR #214](https://github.com/forfreek/tgbox/pull/214)，实现93a6f28，base=#213/89f0764，按#211→#212→#213→#214顺序交付。本文下方“PR待创建”为实现提交时的历史状态，现已创建并推送，未合并或部署。
+
+工作树 C:/Users/123/.codex/worktrees/tgsearch-group-admin-guide/tgbox，分支codex/tgsearch-group-admin-guide，base=codex/tgsearch-rank-review（C3 #213/89f0764）。新增群管指南简体、台湾繁中、英文独立正文与群管分类默认第一页入口。用户提醒摘要已编辑，已复核公开摘要；本次不改摘要数据，只补独立指南的权限、配置前提及停用检查。见[C4交付](GROUP-ADMIN.md)。
+
+无授权测试群，按计划用官方文档对照，不宣称群内实测或最低权限已经核验。146项单元/构建通过（156.36秒），Astro375文件零错误/警告、2条既有提示。目标Biome及diff通过，有既有警告/信息；384个项目文档相对链接无缺失。未做真实手机视觉、群内测试或部署，不等待CI。草稿PR待创建，下一计划节点C5，下方C3/C2/C1为父分支历史。
+
 ## 2026-12-20 · C3 当前节点
 
 工作树 C:/Users/123/.codex/worktrees/tgsearch-rank-review/tgbox，分支codex/tgsearch-rank-review，[草稿PR #213](https://github.com/forfreek/tgbox/pull/213)，实现2eda85c，base=codex/tgsearch-ai-group-guide（C2 #212/09f0c13）。排行榜方法展开区增加周/月各一条可复算变化示例，显示真实基线日期/数值、当次榜单值、等式、比例和时间间隔。简体、台湾繁中、英文独立词条，区分订阅/成员/月活，旧基线及零基线有提示。默认榜单位置、计算及推广排名不变。
