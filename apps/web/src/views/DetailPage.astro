@@ -16,6 +16,7 @@ import DetailPromos from "@/components/DetailPromos.astro";
 import DetailStickyBar from "@/components/DetailStickyBar.astro";
 import DetailTrend from "@/components/DetailTrend.astro";
 import EntryCardCompact from "@/components/EntryCardCompact.astro";
+import GuideLinks from "@/components/GuideLinks.astro";
 import JsonLd from "@/components/layout/JsonLd.astro";
 import ReportEntry from "@/components/report/ReportEntry.tsx";
 import ShareButton from "@/components/ShareButton.astro";
@@ -411,6 +412,12 @@ const statCell =
               >
             </div>
           </section>
+          <GuideLinks
+            locale={locale}
+            context="detail"
+            kind={entry.kind}
+            category={entry.category}
+          />
         </article>
 
         <div

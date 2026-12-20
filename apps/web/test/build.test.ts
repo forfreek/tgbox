@@ -1824,6 +1824,86 @@ describe("site build from snapshot data", () => {
     expect(html(`en/guides/${slug}/`)).toContain("Another issue");
   });
 
+  test("task links connect the home, directories and matching details to localized guides", () => {
+    const links = (page: string, context: string) => {
+      const block =
+        page.match(
+          new RegExp(`<nav[^>]*data-guide-links="${context}"[^>]*>[\\s\\S]*?</nav>`),
+        )?.[0] ?? "";
+      expect(block).toContain("data-pagefind-ignore");
+      return [...block.matchAll(/href="([^"]+)"/g)].map((match) => match[1] ?? "");
+    };
+    for (const prefix of ["", "zh-hant/", "en/"]) {
+      const home = html(prefix);
+      const homeLinks = links(home, "home");
+      expect(homeLinks).toEqual([
+        `/${prefix}guides/telegram-search-bots-review/`,
+        `/${prefix}guides/choose-ai-telegram-groups/`,
+        `/${prefix}rank/`,
+        prefix === "en/"
+          ? "/en/guides/find-telegram-channels/"
+          : `/${prefix}help/telegram-chinese-language-pack/`,
+      ]);
+      expect(new Set(homeLinks).size).toBe(4);
+      expect(home.indexOf('data-guide-links="home"')).toBeLessThan(
+        home.indexOf("data-home-promos"),
+      );
+      expect(links(html(`${prefix}bot/`), "kind")).toEqual([
+        `/${prefix}guides/telegram-search-bots-review/`,
+        `/${prefix}guides/telegram-group-admin-bots/`,
+      ]);
+      expect(links(html(`${prefix}group/`), "kind")).toEqual([
+        `/${prefix}guides/choose-ai-telegram-groups/`,
+      ]);
+      expect(links(html(`${prefix}channel/`), "kind")).toEqual([
+        `/${prefix}guides/find-telegram-channels/`,
+        `/${prefix}rank/`,
+      ]);
+      for (const [username, slug, category] of [
+        ["kuai", "telegram-search-bots-review", "bot/search"],
+        ["missrose_bot", "telegram-group-admin-bots", "bot/group-admin"],
+        ["cherrystudioai", "choose-ai-telegram-groups", "group/ai"],
+        ["telegramtips", "find-telegram-channels", "channel/news"],
+      ]) {
+        const page = html(`${prefix}detail/${username}/`);
+        expect(links(page, "detail")).toEqual([`/${prefix}guides/${slug}/`]);
+        expect(page).toContain(`href="/${prefix}${category}/"`);
+      }
+      expect(html(`${prefix}detail/gptbot/`)).not.toContain('data-guide-links="detail"');
+      expect(html(`${prefix}detail/devchat/`)).not.toContain('data-guide-links="detail"');
+      // Follow actual static anchors for two hops, rather than assuming that a sitemap is navigation.
+      const localLinks = (page: string) =>
+        [...page.matchAll(/href="(\/[^"?#]*)[^"]*"/g)].map((m) => m[1] ?? "");
+      const direct = new Set(localLinks(home));
+      const reachable = new Set(direct);
+      for (const route of direct) {
+        const file = path.join(client, route.replace(/^\//, ""), "index.html");
+        if (existsSync(file))
+          for (const target of localLinks(readFileSync(file, "utf8"))) reachable.add(target);
+      }
+      for (const target of [
+        "guides/telegram-search-bots-review/",
+        "guides/choose-ai-telegram-groups/",
+        "guides/telegram-group-admin-bots/",
+        "guides/find-telegram-channels/",
+        "detail/kuai/",
+        "detail/haisou/",
+        "detail/nisou/",
+        "detail/teletop123bot/",
+        "detail/argo/",
+        "detail/cliproxyapi/",
+        "detail/openclaw_group/",
+        "detail/cherrystudioai/",
+      ])
+        expect(reachable, prefix + target).toContain(`/${prefix}${target}`);
+    }
+    expect(html("zh-hant/")).toContain("挑選 AI 交流群組");
+    const enHome =
+      html("en/").match(/<nav[^>]*data-guide-links="home"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? "";
+    expect(enHome).not.toContain("/en/help/");
+    expect(enHome).toContain("Find channels worth following");
+  });
+
   test("the tab icon and the bookmark icon are both linked", () => {
     const page = html("");
     expect(page).toContain('<link rel="icon" href="/favicon.ico">');
