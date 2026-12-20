@@ -2,6 +2,7 @@
 import SearchIcon from "@tabler/icons/outline/search.svg";
 import { type SiteLocale, t } from "@tgbox/shared";
 import CategoryIcon from "@/components/CategoryIcon.astro";
+import GuideLinks from "@/components/GuideLinks.astro";
 import { localizePath } from "@/i18n/locale.ts";
 import { ui } from "@/i18n/ui.ts";
 import { homeUi } from "@/i18n/ui-home.ts";
@@ -57,6 +58,8 @@ const chips = hotCategories(getSiteData().categories, 6);
         <SearchIcon class="size-[1.1rem]" />
       </span>
     </button>
+
+    <GuideLinks locale={locale} context="home" />
 
     {chips.length > 0 && (
         <nav aria-label={strings.hotCategories} class="mt-6 w-full">

@@ -14,8 +14,9 @@ import ThemeToggle from "./ThemeToggle.astro";
 interface Props {
   locale: SiteLocale;
   path: string;
+  availableLocales?: SiteLocale[] | undefined;
 }
-const { locale, path } = Astro.props;
+const { locale, path, availableLocales } = Astro.props;
 const items = navItems(locale, path);
 const randomLabel = t(locale, "site.random");
 const sourceLabel = t(locale, "site.source");
@@ -26,7 +27,7 @@ const sourceLabel = t(locale, "site.source");
   class="site-header sticky top-0 z-30 border-b border-transparent transition-[background-color,border-color,box-shadow] duration-200 data-scrolled:border-border/60 data-scrolled:bg-(--header-surface) data-scrolled:shadow-(--shadow-header) data-scrolled:backdrop-blur-xl data-scrolled:backdrop-saturate-150"
 >
   <div
-    class="mx-auto grid h-14 max-w-7xl grid-cols-[1fr_auto] items-center gap-3 px-4 sm:px-6 md:h-16 md:grid-cols-[1fr_auto_1fr]"
+    class="mx-auto grid h-14 max-w-7xl grid-cols-[1fr_auto] items-center gap-3 px-4 sm:px-6 md:h-16 lg:grid-cols-[1fr_auto_1fr]"
   >
     <a
       href={localizePath("/", locale)}
@@ -36,7 +37,7 @@ const sourceLabel = t(locale, "site.source");
       <span class="text-[1.05rem] font-bold tracking-tight">{t(locale, "site.title")}</span>
     </a>
 
-    <nav aria-label={ui(locale).nav.primary} class="hidden md:block">
+    <nav aria-label={ui(locale).nav.primary} class="hidden lg:block">
       <ul data-nav class="relative flex items-center gap-0.5 rounded-full p-1 text-[0.925rem]">
         <span
           data-nav-indicator
@@ -48,7 +49,7 @@ const sourceLabel = t(locale, "site.source");
               <a
                 href={item.href}
                 aria-current={item.active ? "page" : undefined}
-                class="nav-link flex items-center gap-1.5 rounded-full px-3.5 py-1.5 whitespace-nowrap text-muted-foreground transition-colors duration-200 outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-outline/40 aria-[current=page]:bg-primary-soft aria-[current=page]:font-semibold aria-[current=page]:text-primary-soft-foreground"
+                class="nav-link flex items-center gap-1.5 rounded-full px-3 py-1.5 whitespace-nowrap text-muted-foreground transition-colors duration-200 outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-outline/40 aria-[current=page]:bg-primary-soft aria-[current=page]:font-semibold aria-[current=page]:text-primary-soft-foreground"
               >
                 <item.icon class="size-[1.05rem]" aria-hidden="true" />
                 {item.label}
@@ -81,7 +82,9 @@ const sourceLabel = t(locale, "site.source");
         <span role="tooltip" class="tip">{sourceLabel}</span>
       </a>
       <ThemeToggle locale={locale} />
-      <div class="hidden xl:block"><LangSwitch locale={locale} path={path} compact /></div>
+      <div class="hidden xl:block">
+        <LangSwitch locale={locale} path={path} availableLocales={availableLocales} compact />
+      </div>
     </div>
   </div>
 </header>

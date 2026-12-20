@@ -50,6 +50,12 @@ export function toTraditionalPage(html: string): string {
       ) +
       close,
   );
+  // Authored Traditional prose already uses local vocabulary. Preserve it, including literal
+  // Simplified search queries, after localizing its site links above.
+  html = html.replace(
+    /<article\b(?=[^>]*\bdata-guide-content\b)(?=[^>]*\bdata-guide-locale="zh-hant")[^>]*>[\s\S]*?<\/article>/g,
+    protect,
+  );
   return convertChunk(html).replace(
     new RegExp(`\uE000${marker}(\\d+)\uE001`, "g"),
     (_match, index: string) => protectedText[Number(index)] ?? "",

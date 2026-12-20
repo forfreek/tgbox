@@ -1,5 +1,7 @@
 # A1 广告加载资格与站点验证
 
+2026-12-20用户授权本批上线。内容#211–#217已合并发布，A1在新隔离树tgsearch-ad-release-resolution/tgbox从03aef7f合入main82e05ec，原A1未提交修改保留。页面代码自动兼容，INDEX/STATE保留双边；合并173项回归、pnpm check11任务通过。当前待追加原#210并完成最终发布，实际线上生效结果见[本批发布](BATCH-RELEASE.md)，下文为原节点历史。
+
 2026-12-20，工作树 C:/Users/123/.codex/worktrees/tgsearch-ad-eligibility/tgbox，分支 codex/tgsearch-ad-eligibility，基于记录分支 e3aaa04。源码变更未部署。
 
 ## 实际核对
