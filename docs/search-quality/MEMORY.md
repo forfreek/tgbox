@@ -228,3 +228,5 @@
 A1 独立交付 [PR #210](https://github.com/forfreek/tgbox/pull/210)，未部署，CI后台运行。
 
 2026-12-21 删除你搜文章内容交付草稿PR #228：https://github.com/forfreek/tgbox/pull/228 。三语生成HTML含SEO/FAQ结构化数据无残留，更新既有测试后完整构建119项通过（146.90秒）。首次118通过、1条旧数据断言失败，已随用户删除要求更新为移除断言；没有重写其余正文或数据。改动diff检查通过。未合并部署，不等待CI。
+
+2026-12-21 发布记录草稿PR #229：https://github.com/forfreek/tgbox/pull/229 。生产变更已由#228发布；本PR仅记录回执与核验。
