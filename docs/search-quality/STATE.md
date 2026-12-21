@@ -1,5 +1,7 @@
 # TGsearch 收录与内容质量状态
 
+2026-12-21 按站主要求从搜索机器人比较文章移除你搜（Nisou），三语同步删除介绍段、开头推荐、FAQ推荐、数据行及关键词，标题改为快搜/海搜/Argo；四工具表述、跨段指代与更新日期同步。保留其他工具原始数据、既有slug及三语路径；不下架资源条目，不删除原始测试历史。本节点分支codex/tgsearch-remove-nisou，树 C:/Users/123/.codex/worktrees/tgsearch-remove-nisou/tgbox；构建验证结果另记，未部署。
+
 2026-12-21 最终发布记录 [PR #226](https://github.com/forfreek/tgbox/pull/226)，分支codex/tgsearch-consent-release-record，工作树 C:/Users/123/.codex/worktrees/tgsearch-consent-release/tgbox。#225生产源码ae8d02c已部署成功；160项本地、23项HTTP和三语12流程状态通过。CMP广告拦截检测的间歇脚本请求及真实EEA补验仍保留，A3不整体完成，未提交AdSense复审。
 
 2026-12-21（Asia/Shanghai，核验窗口UTC 12月20日21:56起）：Google同意控制已正式发布。#225补丁合入main为ae8d02ca2ec7962df38fb25a4237ed21c708c4b6，Web部署50684824175成功，Worker版本6b8953dc-8071-405d-bc92-b2ff1fdbeda8；PR与main CI均成功。最终160项本地、23项线上HTTP及三语12个同意流程状态通过；5个普通地域/排除页的本站广告资格符合，但CMP广告拦截检测偶尔加载广告脚本，不能宣称排除页零供应商请求。CMP受控故障时保持拒绝且搜索可打开。后台三项自动采集关闭/GTM版本2已核验。非EEA官方预览不等于真实EEA/跨访问保存验证，A3主体工程已发布，探测请求和地区补验仍待，A3不整体完成，未提交AdSense复审。恢复树 C:/Users/123/.codex/worktrees/tgsearch-consent-release/tgbox，最终记录分支codex/tgsearch-consent-release-record。下方“补丁发布中”及旧未部署段落为历史。 见[发布记录](CONSENT-RELEASE.md)。
@@ -153,3 +155,5 @@ A1 已实现广告脚本按页面明确启用，验证与加载分离，见[交�
 CI 不阻塞后续开发，合并发布仍核对对应结果。下一步推进 A2 与 C1 实测。用户已授权通过 Telegram 向 5 个公开机器人发送 10 个公开测试词，共最多 50 次查询，不发群消息或上传文件。记录公开结果，遵守限流与验证，不虚构失败或缺失样本。
 
 A1 独立交付 [PR #210](https://github.com/forfreek/tgbox/pull/210)，未部署，CI后台运行。
+
+2026-12-21 删除你搜文章内容交付草稿PR #228：https://github.com/forfreek/tgbox/pull/228 。三语生成HTML含SEO/FAQ结构化数据无残留，更新既有测试后完整构建119项通过（146.90秒）。首次118通过、1条旧数据断言失败，已随用户删除要求更新为移除断言；没有重写其余正文或数据。改动diff检查通过。未合并部署，不等待CI。

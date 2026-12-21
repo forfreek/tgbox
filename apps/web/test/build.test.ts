@@ -2038,15 +2038,16 @@ describe("site build from snapshot data", () => {
       const route = `${prefix}guides/${slug}/`;
       const page = html(route);
       expect(page).toContain(`href="${siteUrl}/${route}"`);
-      for (const value of ["41.11%", "25.81%", "11.00%", "9.00%", "28.00%", "31.40%"]) {
+      for (const value of ["41.11%", "25.81%", "9.00%", "28.00%", "31.40%"]) {
         expect(page, route).toContain(value);
       }
       for (const target of ["", "zh-hant/", "en/"]) {
         expect(page, route).toContain(`href="${siteUrl}/${target}guides/${slug}/"`);
       }
-      for (const username of ["kuai", "haisou", "nisou", "teletop123bot", "argo"]) {
+      for (const username of ["kuai", "haisou", "teletop123bot", "argo"]) {
         expect(page, route).toContain(`href="/${prefix}detail/${username}/"`);
       }
+      expect(page, route).not.toMatch(/你搜|nisou|11\.00%/i);
       expect(html(`${prefix}bot/search/`)).toContain(`href="/${route}"`);
       expect(html(`${prefix}bot/search/latest/`)).not.toContain(`href="/${route}"`);
     }
