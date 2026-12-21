@@ -224,3 +224,5 @@
 用户明确允许最多50次公开机器人查询，后续C1使用。CI后台运行，开发不等待，发布仍核验结果。
 
 A1 独立交付 [PR #210](https://github.com/forfreek/tgbox/pull/210)，未部署，CI后台运行。
+
+2026-12-21 本节点草稿PR #227：https://github.com/forfreek/tgbox/pull/227 。仅文档，真实地区及严格零探测保留待验证。
