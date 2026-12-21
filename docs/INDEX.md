@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-21 CMP后续复核：站主明确无真实EEA/英国/瑞士出口，选择保留地区待验证。当前独立引导的探测请求未找到可保证关闭的官方接口，消息抑制实验无效不重试；保留CMP及统计覆盖，不更换供应商或减少采集页面。严格零探测与真实地区返回/撤回仍未完成。见[CMP后续](search-quality/CMP-FOLLOWUP.md)。本节点仅文档，分支codex/tgsearch-cmp-followup，工作树tgsearch-consent-release/tgbox，未部署或申请复审。
+
 2026-12-21 最终发布记录 [PR #226](https://github.com/forfreek/tgbox/pull/226)，分支codex/tgsearch-consent-release-record，工作树 C:/Users/123/.codex/worktrees/tgsearch-consent-release/tgbox。#225生产源码ae8d02c已部署成功；160项本地、23项HTTP和三语12流程状态通过。CMP广告拦截检测的间歇脚本请求及真实EEA补验仍保留，A3不整体完成，未提交AdSense复审。
 
 2026-12-21（Asia/Shanghai，核验窗口UTC 12月20日21:56起）：Google同意控制已正式发布。#225补丁合入main为ae8d02ca2ec7962df38fb25a4237ed21c708c4b6，Web部署50684824175成功，Worker版本6b8953dc-8071-405d-bc92-b2ff1fdbeda8；PR与main CI均成功。最终160项本地、23项线上HTTP及三语12个同意流程状态通过；5个普通地域/排除页的本站广告资格符合，但CMP广告拦截检测偶尔加载广告脚本，不能宣称排除页零供应商请求。CMP受控故障时保持拒绝且搜索可打开。后台三项自动采集关闭/GTM版本2已核验。非EEA官方预览不等于真实EEA/跨访问保存验证，A3主体工程已发布，探测请求和地区补验仍待，A3不整体完成，未提交AdSense复审。恢复树 C:/Users/123/.codex/worktrees/tgsearch-consent-release/tgbox，最终记录分支codex/tgsearch-consent-release-record。下方“补丁发布中”及旧未部署段落为历史。 见[发布记录](search-quality/CONSENT-RELEASE.md)。
