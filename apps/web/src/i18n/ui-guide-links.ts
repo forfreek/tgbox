@@ -3,6 +3,7 @@ import type { SiteLocale } from "@tgbox/shared";
 const zh = {
   label: "使用指南",
   search: "比较搜索机器人",
+  safety: "Telegram 防诈骗指南",
   rank: "查看增长排行",
   language: "设置 Telegram 中文",
   channels: "挑选值得订阅的频道",
@@ -12,6 +13,7 @@ type Copy = Record<keyof typeof zh, string>;
 const zhHant: Copy = {
   label: "使用指南",
   search: "比較搜尋機器人",
+  safety: "Telegram 防詐騙指南",
   rank: "查看成長排行",
   language: "設定 Telegram 中文",
   channels: "挑選值得訂閱的頻道",
@@ -20,6 +22,7 @@ const zhHant: Copy = {
 const en: Copy = {
   label: "Practical guides",
   search: "Compare search bots",
+  safety: "Telegram scam prevention",
   rank: "Explore recent growth",
   language: "Set Telegram to Chinese",
   channels: "Find channels worth following",
