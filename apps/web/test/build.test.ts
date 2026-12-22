@@ -1838,13 +1838,12 @@ describe("site build from snapshot data", () => {
       const homeLinks = links(home, "home");
       expect(homeLinks).toEqual([
         `/${prefix}guides/telegram-search-bots-review/`,
-        `/${prefix}guides/choose-ai-telegram-groups/`,
         `/${prefix}rank/`,
         prefix === "en/"
           ? "/en/guides/find-telegram-channels/"
           : `/${prefix}help/telegram-chinese-language-pack/`,
       ]);
-      expect(new Set(homeLinks).size).toBe(4);
+      expect(new Set(homeLinks).size).toBe(3);
       expect(home.indexOf('data-guide-links="home"')).toBeLessThan(
         home.indexOf("data-home-promos"),
       );
@@ -1852,9 +1851,7 @@ describe("site build from snapshot data", () => {
         `/${prefix}guides/telegram-search-bots-review/`,
         `/${prefix}guides/telegram-group-admin-bots/`,
       ]);
-      expect(links(html(`${prefix}group/`), "kind")).toEqual([
-        `/${prefix}guides/choose-ai-telegram-groups/`,
-      ]);
+      expect(html(`${prefix}group/`)).not.toContain('data-guide-links="kind"');
       expect(links(html(`${prefix}channel/`), "kind")).toEqual([
         `/${prefix}guides/find-telegram-channels/`,
         `/${prefix}rank/`,
@@ -1862,7 +1859,6 @@ describe("site build from snapshot data", () => {
       for (const [username, slug, category] of [
         ["kuai", "telegram-search-bots-review", "bot/search"],
         ["missrose_bot", "telegram-group-admin-bots", "bot/group-admin"],
-        ["cherrystudioai", "choose-ai-telegram-groups", "group/ai"],
         ["telegramtips", "find-telegram-channels", "channel/news"],
       ]) {
         const page = html(`${prefix}detail/${username}/`);
@@ -1883,7 +1879,6 @@ describe("site build from snapshot data", () => {
       }
       for (const target of [
         "guides/telegram-search-bots-review/",
-        "guides/choose-ai-telegram-groups/",
         "guides/telegram-group-admin-bots/",
         "guides/find-telegram-channels/",
         "detail/kuai/",
@@ -1897,7 +1892,7 @@ describe("site build from snapshot data", () => {
       ])
         expect(reachable, prefix + target).toContain(`/${prefix}${target}`);
     }
-    expect(html("zh-hant/")).toContain("挑選 AI 交流群組");
+    expect(html("zh-hant/")).not.toContain("挑選 AI 交流群組");
     const enHome =
       html("en/").match(/<nav[^>]*data-guide-links="home"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? "";
     expect(enHome).not.toContain("/en/help/");
@@ -1987,7 +1982,6 @@ describe("site build from snapshot data", () => {
       const page = html(route);
       const slugs = [...page.matchAll(/data-guide-card="([^"]+)"/g)].map((match) => match[1] ?? "");
       expect(slugs, route).toEqual([
-        "choose-ai-telegram-groups",
         "telegram-group-admin-bots",
         "telegram-search-bots-review",
         ...(route === "guides" ? ["telegram-chinese-language-pack"] : []),
@@ -2082,28 +2076,19 @@ describe("site build from snapshot data", () => {
     }
   });
 
-  test("the AI group guide has localized sources and an entry from the matching category", () => {
+  test("the removed AI guide has no pages, links or sitemap entries", () => {
     const slug = "choose-ai-telegram-groups";
     for (const prefix of ["", "zh-hant/", "en/"]) {
-      const page = html(`${prefix}guides/${slug}/`);
-      expect(types(page)).toEqual(["Article", "FAQPage", "BreadcrumbList"]);
-      for (const username of ["cliproxyapi", "openclaw_group", "cherrystudioai"]) {
-        expect(page).toContain(`href="/${prefix}detail/${username}/"`);
+      expect(existsSync(path.join(client, `${prefix}guides/${slug}/index.html`))).toBe(false);
+      for (const route of ["", "guides/", "group/", "group/ai/", "detail/cherrystudioai/"]) {
+        expect(html(`${prefix}${route}`)).not.toContain(slug);
       }
-      expect(page).toContain('href="https://github.com/CherryHQ/"');
-      expect(html(`${prefix}group/ai/`)).toContain(`href="/${prefix}guides/${slug}/"`);
-      expect(html(`${prefix}group/ai/latest/`)).not.toContain(`/guides/${slug}/`);
-      expect(html(`${prefix}group/tech/`)).not.toContain(`/guides/${slug}/`);
-      expect(
-        html(`${prefix}guides/`).match(/data-guide-card="choose-ai-telegram-groups"/g),
-      ).toHaveLength(1);
-      expect(readFileSync(path.join(client, "sitemap-google.xml"), "utf8")).toContain(
-        `<loc>${siteUrl}/${prefix}guides/${slug}/</loc>`,
-      );
     }
-    expect(html(`zh-hant/guides/${slug}/`)).toContain("軟體版本、作業系統");
-    expect(html(`zh-hant/guides/${slug}/`)).toContain('data-guide-locale="zh-hant"');
-    expect(html(`en/guides/${slug}/`)).toContain("How to choose a Telegram AI group");
+    for (const file of readdirSync(client).filter(
+      (name) => name.startsWith("sitemap") && name.endsWith(".xml"),
+    )) {
+      expect(readFileSync(path.join(client, file), "utf8")).not.toContain(slug);
+    }
   });
 
   test("the moderation guide has native translations, internal bot links and an isolated category entry", () => {
