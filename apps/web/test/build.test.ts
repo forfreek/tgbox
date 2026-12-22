@@ -1838,12 +1838,13 @@ describe("site build from snapshot data", () => {
       const homeLinks = links(home, "home");
       expect(homeLinks).toEqual([
         `/${prefix}guides/telegram-search-bots-review/`,
+        `/${prefix}guides/telegram-scam-prevention/`,
         `/${prefix}rank/`,
         prefix === "en/"
           ? "/en/guides/find-telegram-channels/"
           : `/${prefix}help/telegram-chinese-language-pack/`,
       ]);
-      expect(new Set(homeLinks).size).toBe(3);
+      expect(new Set(homeLinks).size).toBe(4);
       expect(home.indexOf('data-guide-links="home"')).toBeLessThan(
         home.indexOf("data-home-promos"),
       );
@@ -1851,13 +1852,16 @@ describe("site build from snapshot data", () => {
         `/${prefix}guides/telegram-search-bots-review/`,
         `/${prefix}guides/telegram-group-admin-bots/`,
       ]);
-      expect(html(`${prefix}group/`)).not.toContain('data-guide-links="kind"');
+      expect(links(html(`${prefix}group/`), "kind")).toEqual([
+        `/${prefix}guides/telegram-scam-prevention/`,
+      ]);
       expect(links(html(`${prefix}channel/`), "kind")).toEqual([
         `/${prefix}guides/find-telegram-channels/`,
         `/${prefix}rank/`,
       ]);
       for (const [username, slug, category] of [
         ["kuai", "telegram-search-bots-review", "bot/search"],
+        ["cherrystudioai", "telegram-scam-prevention", "group/ai"],
         ["missrose_bot", "telegram-group-admin-bots", "bot/group-admin"],
         ["telegramtips", "find-telegram-channels", "channel/news"],
       ]) {
@@ -1982,6 +1986,7 @@ describe("site build from snapshot data", () => {
       const page = html(route);
       const slugs = [...page.matchAll(/data-guide-card="([^"]+)"/g)].map((match) => match[1] ?? "");
       expect(slugs, route).toEqual([
+        "telegram-scam-prevention",
         "telegram-group-admin-bots",
         "telegram-search-bots-review",
         ...(route === "guides" ? ["telegram-chinese-language-pack"] : []),
@@ -2073,6 +2078,33 @@ describe("site build from snapshot data", () => {
       expect(page).not.toContain('data-lang-switch="en"');
       expect(page).not.toContain('data-lang-suggest-bar="en"');
       expect(page).not.toContain('hreflang="en"');
+    }
+  });
+
+  test("scam prevention guide uses the supplied translations and replaces former AI guide entries", () => {
+    const slug = "telegram-scam-prevention";
+    const removed = [
+      "也欢迎大家在社区分享",
+      "也歡迎大家在社群分享",
+      "We also encourage community members",
+    ];
+    const sitemap = readFileSync(path.join(client, "sitemap-google.xml"), "utf8");
+    for (const prefix of ["", "zh-hant/", "en/"]) {
+      const page = html(`${prefix}guides/${slug}/`);
+      expect(types(page)).toEqual(["Article", "BreadcrumbList"]);
+      for (const text of removed) expect(page).not.toContain(text);
+      expect(page).toContain('href="https://free.drweb.cn/bots/"');
+      expect(page).toContain('href="https://telegram.org/tos/stars"');
+      expect(page).toContain("/paysupport");
+      expect(page).toContain("200 MB");
+      expect(sitemap).toContain(`<loc>${siteUrl}/${prefix}guides/${slug}/</loc>`);
+      for (const target of ["", "guides/", "group/", "group/ai/", "detail/cherrystudioai/"]) {
+        expect(html(`${prefix}${target}`)).toContain(`href="/${prefix}guides/${slug}/"`);
+      }
+      expect(html(`${prefix}group/ai/latest/`)).not.toContain(`/guides/${slug}/`);
+      for (const languagePrefix of ["", "zh-hant/", "en/"]) {
+        expect(page).toContain(`href="${siteUrl}/${languagePrefix}guides/${slug}/"`);
+      }
     }
   });
 

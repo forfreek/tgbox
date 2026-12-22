@@ -16,6 +16,7 @@ import { aiCategoryUi } from "@/i18n/ui-ai-category.ts";
 import { botCategoryUi } from "@/i18n/ui-bot-directory.ts";
 import { channelCategoryUi } from "@/i18n/ui-channel-directory.ts";
 import { groupCategoryUi } from "@/i18n/ui-group-directory.ts";
+import { guideLinksUi } from "@/i18n/ui-guide-links.ts";
 import { kindUi } from "@/i18n/ui-kind.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { aiCategoryResources } from "@/lib/ai-category.ts";
@@ -132,6 +133,9 @@ const jsonLd = [
         <div class="mt-4 space-y-2 text-sm leading-relaxed text-muted-foreground" data-ai-introduction>
           <p>{aiStrings.sorts[sort]} {aiStrings.promotions}</p>
           <p>{aiStrings.filters}</p>
+          {page === 1 && sort !== "latest" && (
+            <p><a class="text-primary-accent hover:underline" href={localizePath("/guides/telegram-scam-prevention/", locale)}>{guideLinksUi(locale).safety}</a></p>
+          )}
         </div>
       )}
       {category.kind === "bot" && category.slug === "group-admin" && page === 1 && sort !== "latest" && botCopy?.guideTitle && (
