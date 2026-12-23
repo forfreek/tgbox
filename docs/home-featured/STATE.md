@@ -1,5 +1,8 @@
 # 首页精选状态
 
+2026-12-23 发布切换修复：现有Cron先确认再发布；构建后把已验证语言详情路径写入静态容器，Web一次KV读取后按当前静态详情筛选跨构建包，移除仅编号不同造成的隐藏；过期/禁用/非法包仍隐藏。87项定向测试、四处类型检查、Biome/diff通过；无新增依赖/访客请求/调度或生产操作，CPU解析增量未线上量化。独立工作树home-featured-handoff/tgbox，codex/home-featured-handoff，base main529c7f2。恢复 [HANDOFF](HANDOFF.md)。Web需正常构建发布、Admin需现有runtime部署，尚未执行。
+
+
 2026-12-20 用户授权推送合并#218；同步main82e05ec，冲突仅docs/INDEX.md顶部并行记录，双方内容均保留，功能代码无冲突；已完成三语定向脚本/Biome验证，不重跑其他专题测试。新main CI/自动发布结果以GitHub为准，不沿用旧检查。
 
 

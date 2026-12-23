@@ -13,6 +13,7 @@ import {
   featuredPageDepthSql,
   MAX_FEATURED_DELTA_DEPTH,
 } from "../packages/db/src/home-featured-pages.ts";
+import { embedFeaturedPages } from "./lib/featured-home-pages.ts";
 import {
   buildFeaturedManifest,
   confirmManifestSql,
@@ -905,5 +906,26 @@ test("confirmation CLI uses actual local Wrangler D1 and a live HTTP proof, with
     server.closeAllConnections();
     await new Promise<void>((resolve) => server.close(() => resolve()));
     if (dir) await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test("home rollover metadata includes only verified emitted locale files", async () => {
+  const { dir, manifest } = await fixture();
+  try {
+    await embedFeaturedPages(dir, manifest);
+    for (const [locale, route] of Object.entries(featuredHomes)) {
+      const html = await readFile(path.join(dir, route, "index.html"), "utf8");
+      const expected = manifest.pages
+        .filter((p) => p.locale === locale)
+        .map((p) => p.username.toLowerCase())
+        .sort()
+        .join(",");
+      assert.ok(html.includes(`data-featured-pages="${expected}"`));
+      if (locale === "en") assert.equal(expected, "");
+    }
+    await verifyManifestFiles(manifest, dir);
+    await assert.rejects(embedFeaturedPages(dir, manifest), /Mismatched/);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
   }
 });
