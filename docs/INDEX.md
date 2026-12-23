@@ -5,6 +5,7 @@
 
 2026-12-23 发布切换修复：现有Cron先确认再发布；构建后把已验证语言详情路径写入静态容器，Web一次KV读取后按当前静态详情筛选跨构建包，移除仅编号不同造成的隐藏；过期/禁用/非法包仍隐藏。87项定向测试、四处类型检查、Biome/diff通过；无新增依赖/访客请求/调度或生产操作，CPU解析增量未线上量化。独立工作树home-featured-handoff/tgbox，codex/home-featured-handoff，base main529c7f2。恢复 [HANDOFF](home-featured/HANDOFF.md)。Web需正常构建发布、Admin需现有runtime部署，尚未执行。
 
+2026-12-23 按站主截图补齐快搜基础表格“机器人名称”和“主机器人 @kuai”的站内详情链接，简繁英均本地化至/detail/kuai/。分支codex/kuai-table-links，沿用工作树tgsearch-remove-ai-guide/tgbox；仅Markdown文字链接，按最新要求不跑测试、不等待CI，只核对diff。合并后手动触发现有Web发布（Markdown变更被push部署过滤）。[PR #237](https://github.com/forfreek/tgbox/pull/237)。
 
 2026-12-23 #234已按授权合并发布，源码d880f93，部署51222134358成功。线上22项核验仅繁体文章/列表摘要原文比较2项发现“占比”被OpenCC变为“佔比”，其余20项通过。现补原生繁体指南摘要保留标记及定向回归；简体SEO标题/描述/摘要均已确认。分支codex/tgsearch-kuai-release；补丁131项测试通过（完整构建120+繁体11，165.66秒），Web类型零错误警告/2项既有提示，diff通过；补丁待发布。
 

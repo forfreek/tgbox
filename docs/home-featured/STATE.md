@@ -1,5 +1,8 @@
 # 首页精选状态
 
+2026-12-23 用户明确授权推送发布#238，已同步main8ad81f1；仅资料索引并行冲突，双方记录保留。准备普通合并与现有Web/Admin工作流发布，不迁移、不改开关，实际结果待读回。
+
+
 2026-12-23 草稿 [PR #238](https://github.com/forfreek/tgbox/pull/238)，实现b89d1ae，base=main529c7f2；发布切换详情校验与Cron先后修复，87项/类型/格式通过，无生产部署。恢复HANDOFF.md；正常Web构建及Admin runtime发布后再验真实切换。
 
 
