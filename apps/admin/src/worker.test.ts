@@ -118,3 +118,47 @@ test("enabled daily trigger attaches the shared job and supplies the bounded cor
   expect(bind).toHaveBeenCalledWith(30);
   await waitUntil.mock.calls[0]?.[0];
 });
+
+test("confirmation finishes before the same Cron publishes recommendations", async () => {
+  let release!: () => void;
+  confirmation.mockImplementationOnce(
+    () =>
+      new Promise((resolve) => {
+        release = () => resolve({ status: "disabled" });
+      }),
+  );
+  featured.mockClear();
+  const tasks: Promise<unknown>[] = [];
+  const env = {
+    HOME_FEATURED_CONFIRM_ENABLED: "1",
+    HOME_FEATURED_JOBS_ENABLED: "1",
+    SEARCH_JOBS_ENABLED: "0",
+  };
+  Reflect.apply(worker.scheduled, worker, [
+    { cron: "*/5 * * * *" },
+    env,
+    { waitUntil: (p: Promise<unknown>) => tasks.push(p) },
+  ]);
+  expect(featured).not.toHaveBeenCalled();
+  release();
+  await Promise.all(tasks);
+  expect(featured).toHaveBeenCalledExactlyOnceWith(env, "cron");
+});
+
+test("a failed confirmation still refreshes the current safe recommendation package", async () => {
+  confirmation.mockRejectedValueOnce(new Error("temporary confirmation failure"));
+  featured.mockClear();
+  const tasks: Promise<unknown>[] = [];
+  const env = {
+    HOME_FEATURED_CONFIRM_ENABLED: "1",
+    HOME_FEATURED_JOBS_ENABLED: "1",
+    SEARCH_JOBS_ENABLED: "0",
+  };
+  Reflect.apply(worker.scheduled, worker, [
+    { cron: "*/5 * * * *" },
+    env,
+    { waitUntil: (p: Promise<unknown>) => tasks.push(p) },
+  ]);
+  await expect(Promise.all(tasks)).rejects.toThrow("temporary confirmation failure");
+  expect(featured).toHaveBeenCalledExactlyOnceWith(env, "cron");
+});
