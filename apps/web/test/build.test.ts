@@ -2040,6 +2040,13 @@ describe("site build from snapshot data", () => {
       expect(types(page)).toEqual(["Article", "BreadcrumbList"]);
       for (const value of ["43.3%", "26.7%", "6,713,049", "5.24"]) expect(page).toContain(value);
       expect(page).toContain(`href="/${prefix}detail/kuai/"`);
+      const source = readFileSync(
+        path.join(webRoot, `src/content/guides/${prefix.replace("/", "") || "zh"}/${slug}.md`),
+        "utf8",
+      );
+      const summary = JSON.parse(source.match(/^summary: (.+)$/m)?.[1] ?? '""');
+      expect(page).toContain(summary);
+      expect(html(`${prefix}guides/`)).toContain(summary);
       const article = page.match(/<article[^>]*>[\s\S]*?<\/article>/)?.[0] ?? "";
       expect(article).not.toBe("");
       expect(article).not.toMatch(/href="https?:\/\/(?!tgsearch\.app)/);

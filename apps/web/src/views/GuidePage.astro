@@ -98,6 +98,8 @@ const jsonLd = [
             {title}
           </h1>
           <p
+            data-guide-summary
+            data-guide-locale={guide.data.locale}
             class="mt-4 max-w-2xl text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg"
           >
             {guide.data.summary ?? description}
