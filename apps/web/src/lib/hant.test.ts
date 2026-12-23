@@ -130,3 +130,13 @@ test("phrases OpenCC gets wrong in the site's copy are corrected", () => {
     "<p>代價是只有管理員能發言，任何人都能加入並發言</p>",
   );
 });
+
+test("authored Traditional guide summaries preserve exact wording in pages and cards", () => {
+  const paragraph = '<p data-guide-summary data-guide-locale="zh-hant">廣告占比與使用者</p>';
+  expect(toTraditionalPage(`<title>频道</title>${paragraph}`)).toBe(
+    `<title>頻道</title>${paragraph}`,
+  );
+  expect(toTraditionalPage('<p data-guide-summary data-guide-locale="zh">广告占比</p>')).toContain(
+    "廣告佔比",
+  );
+});
