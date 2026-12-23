@@ -1,5 +1,7 @@
 # TGsearch 收录、内容质量与 AdSense 执行计划
 
+2026-12-23 按站主供稿新增快搜三语独立评测 telegram-kuai-search-review，删除旧比较文章 telegram-search-bots-review 三语正文并替换首页、机器人目录、搜索分类和搜索机器人详情入口。快搜链接改为对应语言/detail/kuai/，TGSearch首页链接本地化；删除公告频道、交流群字段及外部公告链接，不将公告冒充站内来源。保留测试表格、样本边界及结论。繁体/英文SEO标题、Meta Description、文章摘要按站主原文配置；新增可选summary供文章页和列表使用，其他文章仍回退description。沿用工作树 C:/Users/123/.codex/worktrees/tgsearch-remove-ai-guide/tgbox，分支codex/tgsearch-kuai-guide，独立PR待创建，未合并部署。完整构建120项通过（167.29秒），Web类型383文件零错误警告、2项既有提示，三语站外URL/公告字段检查及diff检查通过。详见[快搜评测替换](KUAI-GUIDE.md)。
+
 2026-12-22 新增站主提供的三语 Telegram 防诈骗指南，slug telegram-scam-prevention，仅删除各稿末尾邀请社区分享的一段；原H1交由页面标题渲染，补充元数据和可点击来源链接，其余正文已逐字比对。替换原 AI 指南首页、群目录、AI分类及AI群详情入口，简繁英独立文案。沿用工作树 C:/Users/123/.codex/worktrees/tgsearch-remove-ai-guide/tgbox，新分支 codex/tgsearch-scam-guide，依赖删除节点草稿PR #231/1568d9d，独立[草稿PR #232](https://github.com/forfreek/tgbox/pull/232)；未合并部署。完整构建120项通过（167.43秒），Web类型383文件零错误警告、2项既有提示，三语正文逐字比对及diff检查通过。详见[防诈骗指南](SCAM-GUIDE.md)。
 
 2026-12-22 按站主要求删除缺乏实质内容的 AI 交流群选择指南：简体、繁体、英文正文及首页、群目录、AI分类和详情入口一并移除，指南列表与地图随内容集合自动移除；资源条目保留。工作树 C:/Users/123/.codex/worktrees/tgsearch-remove-ai-guide/tgbox，分支 codex/tgsearch-remove-ai-guide，独立[草稿PR #231](https://github.com/forfreek/tgbox/pull/231)，未合并部署。完整构建回归119项通过（122.69秒）；Web类型383文件零错误警告、2项既有提示，diff检查通过。首轮118通过、1条旧繁体入口断言失败，已修正并整轮重跑通过。

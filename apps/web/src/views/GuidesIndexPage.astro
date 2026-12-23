@@ -72,7 +72,7 @@ const jsonLd = [
                   </a>
                 </h2>
                 <p class="mt-2 text-sm leading-relaxed text-pretty text-muted-foreground">
-                  {guide.data.description}
+                  {guide.data.summary ?? guide.data.description}
                 </p>
                 <p class="mt-3 flex flex-wrap items-center gap-x-2 font-mono text-xs text-muted-foreground">
                   <span>{strings.page.updated}</span>
