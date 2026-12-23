@@ -1,5 +1,14 @@
 # 首页精选状态
 
+2026-12-23 用户明确授权推送发布#238，已同步main8ad81f1；仅资料索引并行冲突，双方记录保留。准备普通合并与现有Web/Admin工作流发布，不迁移、不改开关，实际结果待读回。
+
+
+2026-12-23 草稿 [PR #238](https://github.com/forfreek/tgbox/pull/238)，实现b89d1ae，base=main529c7f2；发布切换详情校验与Cron先后修复，87项/类型/格式通过，无生产部署。恢复HANDOFF.md；正常Web构建及Admin runtime发布后再验真实切换。
+
+
+2026-12-23 发布切换修复：现有Cron先确认再发布；构建后把已验证语言详情路径写入静态容器，Web一次KV读取后按当前静态详情筛选跨构建包，移除仅编号不同造成的隐藏；过期/禁用/非法包仍隐藏。87项定向测试、四处类型检查、Biome/diff通过；无新增依赖/访客请求/调度或生产操作，CPU解析增量未线上量化。独立工作树home-featured-handoff/tgbox，codex/home-featured-handoff，base main529c7f2。恢复 [HANDOFF](HANDOFF.md)。Web需正常构建发布、Admin需现有runtime部署，尚未执行。
+
+
 2026-12-20 用户授权推送合并#218；同步main82e05ec，冲突仅docs/INDEX.md顶部并行记录，双方内容均保留，功能代码无冲突；已完成三语定向脚本/Biome验证，不重跑其他专题测试。新main CI/自动发布结果以GitHub为准，不沿用旧检查。
 
 

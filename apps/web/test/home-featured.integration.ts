@@ -43,8 +43,9 @@ function runtime() {
   const get = vi.fn<NonNullable<FeaturedHomeRuntime["PUBLIC_CACHE"]>["get"]>((key, options) =>
     env.PUBLIC_CACHE.get(key, options),
   );
+  const assets: FeaturedHomeRuntime["ASSETS"] = env.ASSETS;
   const context = {
-    ASSETS: env.ASSETS,
+    ASSETS: assets,
     PUBLIC_CACHE: { get },
     R2_PUBLIC_URL: "https://media.example",
   };
@@ -389,4 +390,127 @@ test("missing build identities and unrelated HTML elements do not read KV", asyn
     await (await serveFeaturedHome(new Request("https://site.example/"), context, "zh")).text();
     expect(context.PUBLIC_CACHE.get).not.toHaveBeenCalled();
   }
+});
+
+test.each(["zh", "zh-hant", "en"] as const)(
+  "rollover serves only emitted %s detail routes with one KV read",
+  async (locale) => {
+    const p = payload();
+    p.deploymentId = "previous-build";
+    await put(JSON.stringify(p));
+    const context = runtime();
+    const original = context.ASSETS;
+    context.ASSETS = {
+      fetch: async (request) => {
+        const response = await original.fetch(request);
+        return new Response(
+          (await response.text()).replace(
+            "data-home-featured",
+            'data-home-featured data-featured-pages="test_bot"',
+          ),
+          response,
+        );
+      },
+    };
+    const route = locale === "zh" ? "/" : `/${locale}/`;
+    const response = await serveFeaturedHome(
+      new Request(`https://site.example${route}`),
+      context,
+      locale,
+    );
+    const html = await response.text();
+    expect(html).toContain('class="featured-card"');
+    expect(html).toContain(`${route}detail/test_bot/`);
+    expect(html).not.toContain("data-featured-pages");
+    expect(context.PUBLIC_CACHE.get).toHaveBeenCalledTimes(1);
+  },
+);
+
+test("rollover never links a resource missing from the serving static build", async () => {
+  const p = payload();
+  p.deploymentId = "previous-build";
+  await put(JSON.stringify(p));
+  const context = runtime();
+  const original = context.ASSETS;
+  context.ASSETS = {
+    fetch: async (request) =>
+      new Response(
+        (await (await original.fetch(request)).text()).replace(
+          "data-home-featured",
+          'data-home-featured data-featured-pages="other_bot"',
+        ),
+        { headers: { "content-type": "text/html" } },
+      ),
+  };
+  const html = await (
+    await serveFeaturedHome(new Request("https://site.example/"), context, "zh")
+  ).text();
+  expect(html).not.toContain('class="featured-card"');
+  expect(html).not.toContain("data-featured-pages");
+  expect(context.PUBLIC_CACHE.get).toHaveBeenCalledTimes(1);
+});
+
+test.each(["expired", "disabled", "malformed static proof"])(
+  "rollover still hides %s data",
+  async (fault) => {
+    const p = payload();
+    p.deploymentId = "previous-build";
+    if (fault === "expired") {
+      p.authorityCheckedAt -= 900001;
+      p.generatedAt -= 900001;
+      p.validUntil -= 900001;
+    }
+    if (fault === "disabled") {
+      p.enabled = false;
+      p.locales = { zh: [], "zh-hant": [], en: [] };
+    }
+    await put(JSON.stringify(p));
+    const context = runtime();
+    const original = context.ASSETS;
+    const names = fault === "malformed static proof" ? "test_bot,<unsafe>" : "test_bot";
+    context.ASSETS = {
+      fetch: async (request) =>
+        new Response(
+          (await (await original.fetch(request)).text()).replace(
+            "data-home-featured",
+            `data-home-featured data-featured-pages="${names}"`,
+          ),
+          { headers: { "content-type": "text/html" } },
+        ),
+    };
+    const html = await (
+      await serveFeaturedHome(new Request("https://site.example/"), context, "zh")
+    ).text();
+    expect(html).not.toContain('class="featured-card"');
+    expect(html).not.toContain("data-featured-pages");
+    expect(context.PUBLIC_CACHE.get).toHaveBeenCalledTimes(
+      fault === "malformed static proof" ? 0 : 1,
+    );
+  },
+);
+
+test("a production-sized static route list survives native rewriting without leaking to clients", async () => {
+  const p = payload();
+  p.deploymentId = "previous-build";
+  await put(JSON.stringify(p));
+  const names = ["test_bot", ...Array.from({ length: 3000 }, (_, i) => `resource_${i}`)].join(",");
+  const context = runtime();
+  const original = context.ASSETS;
+  context.ASSETS = {
+    fetch: async (request) =>
+      new Response(
+        (await (await original.fetch(request)).text()).replace(
+          "data-home-featured",
+          `data-home-featured data-featured-pages="${names}"`,
+        ),
+        { headers: { "content-type": "text/html" } },
+      ),
+  };
+  const html = await (
+    await serveFeaturedHome(new Request("https://site.example/"), context, "zh")
+  ).text();
+  expect(html).toContain('class="featured-card"');
+  expect(html).not.toContain("resource_2999");
+  expect(html).not.toContain("data-featured-pages");
+  expect(context.PUBLIC_CACHE.get).toHaveBeenCalledTimes(1);
 });
