@@ -33,8 +33,8 @@ slug: "telegram-kuai-search-review"
 
 | 項目 | 詳細資訊 |
 |---|---|
-| 機器人名稱 | 快搜🔍資源搜索 |
-| 主機器人 | @kuai |
+| 機器人名稱 | [快搜🔍資源搜索](/zh-hant/detail/kuai/) |
+| 主機器人 | [@kuai](/zh-hant/detail/kuai/) |
 | 帳號別名 | @kuaisou00bot |
 | 月活躍使用者 | 6,713,049 |
 | 基礎搜尋 | 本次實測免費 |

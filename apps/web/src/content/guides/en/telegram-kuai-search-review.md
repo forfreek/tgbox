@@ -33,8 +33,8 @@ Here is the basic information collected during our investigation:
 
 | Item | Details |
 |---|---|
-| Bot name | 快搜🔍资源搜索 |
-| Main bot | @kuai |
+| Bot name | [快搜🔍资源搜索](/en/detail/kuai/) |
+| Main bot | [@kuai](/en/detail/kuai/) |
 | Account alias | @kuaisou00bot |
 | Monthly active users | 6,713,049 |
 | Basic search | Free during testing |
