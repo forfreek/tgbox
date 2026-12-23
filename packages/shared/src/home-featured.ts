@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { EntryKind } from "./domain.ts";
+import { EntryKind, type SiteLocale } from "./domain.ts";
 
 export const HOME_FEATURED_KEY = "home:discover:v1";
 export const HOME_FEATURED_MAX_AGE_MS = 15 * 60_000;
@@ -100,7 +100,7 @@ export const FeaturedPayload = z
     configRevision: integer,
     generation: integer.positive(),
     enabled: z.boolean(),
-    /** Must match the build identity embedded in the static home container. */
+    /** Originating confirmed deployment; serving builds may additionally prove emitted routes. */
     deploymentId: z
       .string()
       .regex(/^[A-Za-z0-9_-]{1,128}$/)
@@ -135,12 +135,13 @@ export const FeaturedPayload = z
   });
 export type FeaturedPayload = z.infer<typeof FeaturedPayload>;
 
-/** One bounded JSON record, with consumer-specific media policy and no fallback to old data. */
+/** One bounded, unexpired authority record; optional serving-build routes fence rollover cards. */
 export function parseFeaturedPayload(
   raw: string,
   now: number,
   mediaOrigin: string,
   deploymentId: string,
+  published?: { locale: SiteLocale; usernames: ReadonlySet<string> },
 ): FeaturedPayload | null {
   if (
     !Number.isSafeInteger(now) ||
@@ -151,7 +152,7 @@ export function parseFeaturedPayload(
     return null;
   try {
     const p = FeaturedPayload.parse(JSON.parse(raw));
-    if (!deploymentId || p.deploymentId !== deploymentId) return null;
+    if (!deploymentId || (p.deploymentId !== deploymentId && !published)) return null;
     if (!p.enabled || p.authorityCheckedAt > now || p.generatedAt > now || p.validUntil <= now)
       return null;
     const origin = new URL(mediaOrigin);
@@ -163,6 +164,11 @@ export function parseFeaturedPayload(
         if (url.origin !== mediaOrigin || !/^\/avatars\/[A-Za-z0-9_]+\.jpg$/.test(url.pathname))
           return null;
       }
+    }
+    if (published) {
+      p.locales[published.locale] = p.locales[published.locale].filter((card) =>
+        published.usernames.has(card.username.toLowerCase()),
+      );
     }
     return p;
   } catch {

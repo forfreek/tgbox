@@ -14,7 +14,7 @@ const { locale, context } = props;
 const copy = guideLinksUi(locale);
 const available = new Set((await listGuides(locale)).map((guide) => guide.data.slug));
 const targets = {
-  search: "telegram-search-bots-review",
+  search: "telegram-kuai-search-review",
   safety: "telegram-scam-prevention",
   language: "telegram-chinese-language-pack",
   channels: "find-telegram-channels",
