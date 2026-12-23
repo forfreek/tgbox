@@ -9,6 +9,7 @@ import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { parseArgs } from "node:util";
 import { summaryEntryIds } from "../packages/snapshot/src/summary-options.ts";
+import { embedFeaturedPages } from "./lib/featured-home-pages.ts";
 import { buildFeaturedManifest } from "./lib/featured-manifest.ts";
 import { repoRoot, run, wrangler } from "./lib/run.ts";
 import { optionalSummaryExport } from "./lib/summary-export.ts";
@@ -179,6 +180,7 @@ const manifest = await buildFeaturedManifest({
   siteOrigin: new URL(process.env.SITE_URL ?? "http://localhost:4321").origin,
   mediaOrigin: new URL(values["media-base-url"] ?? "https://media.invalid").origin,
 });
+await embedFeaturedPages(client, manifest);
 await writeFile(path.join(dataDir, "home-featured-manifest.json"), JSON.stringify(manifest));
 const isDetail = (file: string) => /[/\\]detail[/\\][^/\\]+[/\\]index\.html$/.test(file);
 console.log(
