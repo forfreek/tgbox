@@ -1837,8 +1837,8 @@ describe("site build from snapshot data", () => {
       const home = html(prefix);
       const homeLinks = links(home, "home");
       expect(homeLinks).toEqual([
-        `/${prefix}guides/telegram-search-bots-review/`,
-        `/${prefix}guides/choose-ai-telegram-groups/`,
+        `/${prefix}guides/telegram-kuai-search-review/`,
+        `/${prefix}guides/telegram-scam-prevention/`,
         `/${prefix}rank/`,
         prefix === "en/"
           ? "/en/guides/find-telegram-channels/"
@@ -1849,20 +1849,20 @@ describe("site build from snapshot data", () => {
         home.indexOf("data-home-promos"),
       );
       expect(links(html(`${prefix}bot/`), "kind")).toEqual([
-        `/${prefix}guides/telegram-search-bots-review/`,
+        `/${prefix}guides/telegram-kuai-search-review/`,
         `/${prefix}guides/telegram-group-admin-bots/`,
       ]);
       expect(links(html(`${prefix}group/`), "kind")).toEqual([
-        `/${prefix}guides/choose-ai-telegram-groups/`,
+        `/${prefix}guides/telegram-scam-prevention/`,
       ]);
       expect(links(html(`${prefix}channel/`), "kind")).toEqual([
         `/${prefix}guides/find-telegram-channels/`,
         `/${prefix}rank/`,
       ]);
       for (const [username, slug, category] of [
-        ["kuai", "telegram-search-bots-review", "bot/search"],
+        ["kuai", "telegram-kuai-search-review", "bot/search"],
+        ["cherrystudioai", "telegram-scam-prevention", "group/ai"],
         ["missrose_bot", "telegram-group-admin-bots", "bot/group-admin"],
-        ["cherrystudioai", "choose-ai-telegram-groups", "group/ai"],
         ["telegramtips", "find-telegram-channels", "channel/news"],
       ]) {
         const page = html(`${prefix}detail/${username}/`);
@@ -1882,8 +1882,7 @@ describe("site build from snapshot data", () => {
           for (const target of localLinks(readFileSync(file, "utf8"))) reachable.add(target);
       }
       for (const target of [
-        "guides/telegram-search-bots-review/",
-        "guides/choose-ai-telegram-groups/",
+        "guides/telegram-kuai-search-review/",
         "guides/telegram-group-admin-bots/",
         "guides/find-telegram-channels/",
         "detail/kuai/",
@@ -1897,7 +1896,7 @@ describe("site build from snapshot data", () => {
       ])
         expect(reachable, prefix + target).toContain(`/${prefix}${target}`);
     }
-    expect(html("zh-hant/")).toContain("挑選 AI 交流群組");
+    expect(html("zh-hant/")).not.toContain("挑選 AI 交流群組");
     const enHome =
       html("en/").match(/<nav[^>]*data-guide-links="home"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? "";
     expect(enHome).not.toContain("/en/help/");
@@ -1987,9 +1986,9 @@ describe("site build from snapshot data", () => {
       const page = html(route);
       const slugs = [...page.matchAll(/data-guide-card="([^"]+)"/g)].map((match) => match[1] ?? "");
       expect(slugs, route).toEqual([
-        "choose-ai-telegram-groups",
+        "telegram-kuai-search-review",
+        "telegram-scam-prevention",
         "telegram-group-admin-bots",
-        "telegram-search-bots-review",
         ...(route === "guides" ? ["telegram-chinese-language-pack"] : []),
         "listing-requirements",
         "find-telegram-channels",
@@ -2032,45 +2031,38 @@ describe("site build from snapshot data", () => {
     ]);
   });
 
-  test("the search bot guide has three language versions with matching evidence and entry points", () => {
-    const slug = "telegram-search-bots-review";
-    for (const prefix of ["", "zh-hant/", "en/"]) {
-      const route = `${prefix}guides/${slug}/`;
-      const page = html(route);
-      expect(page).toContain(`href="${siteUrl}/${route}"`);
-      for (const value of ["41.11%", "25.81%", "9.00%", "28.00%", "31.40%"]) {
-        expect(page, route).toContain(value);
-      }
-      for (const target of ["", "zh-hant/", "en/"]) {
-        expect(page, route).toContain(`href="${siteUrl}/${target}guides/${slug}/"`);
-      }
-      for (const username of ["kuai", "haisou", "teletop123bot", "argo"]) {
-        expect(page, route).toContain(`href="/${prefix}detail/${username}/"`);
-      }
-      expect(page, route).not.toMatch(/你搜|nisou|11\.00%/i);
-      expect(html(`${prefix}bot/search/`)).toContain(`href="/${route}"`);
-      expect(html(`${prefix}bot/search/latest/`)).not.toContain(`href="/${route}"`);
-    }
-    const hant = html(`zh-hant/guides/${slug}/`);
-    expect(hant).toContain("十組關鍵字的整體搜尋準確度");
-    expect(hant).toContain("先調整語言偏好設定");
-    expect(hant).toContain("<code>Python 学习</code>");
-    expect(hant).toContain('data-guide-locale="zh-hant"');
-    expect(hant).not.toContain("十个搜索词的整体准确度");
-    expect(html("zh-hant/guides/")).toContain("Telegram 搜尋機器人怎麼選？");
-    expect(
-      html("zh-hant/guides/").match(/data-guide-card="telegram-search-bots-review"/g),
-    ).toHaveLength(1);
-    const en = html(`en/guides/${slug}/`);
-    expect(en).toContain("Which Telegram search bot should you use?");
-    expect(en).toContain("Python 学习");
-    expect(en).toContain("weather notifications");
-    expect(en).not.toContain('href="/detail/');
-    expect(types(en)).toEqual(["Article", "FAQPage", "BreadcrumbList"]);
+  test("Kuai review replaces the comparison guide with localized internal links and metadata", () => {
+    const slug = "telegram-kuai-search-review";
+    const old = "telegram-search-bots-review";
     const sitemap = readFileSync(path.join(client, "sitemap-google.xml"), "utf8");
     for (const prefix of ["", "zh-hant/", "en/"]) {
+      const page = html(`${prefix}guides/${slug}/`);
+      expect(types(page)).toEqual(["Article", "BreadcrumbList"]);
+      for (const value of ["43.3%", "26.7%", "6,713,049", "5.24"]) expect(page).toContain(value);
+      expect(page).toContain(`href="/${prefix}detail/kuai/"`);
+      const source = readFileSync(
+        path.join(webRoot, `src/content/guides/${prefix.replace("/", "") || "zh"}/${slug}.md`),
+        "utf8",
+      );
+      const summary = JSON.parse(source.match(/^summary: (.+)$/m)?.[1] ?? '""');
+      expect(page).toContain(summary);
+      expect(html(`${prefix}guides/`)).toContain(summary);
+      const article = page.match(/<article[^>]*>[\s\S]*?<\/article>/)?.[0] ?? "";
+      expect(article).not.toBe("");
+      expect(article).not.toMatch(/href="https?:\/\/(?!tgsearch\.app)/);
+      expect(page).not.toMatch(/kuaisoupd|kuaisouqz/);
+      expect(existsSync(path.join(client, `${prefix}guides/${old}/index.html`))).toBe(false);
+      for (const route of ["", "guides/", "bot/", "bot/search/", "detail/kuai/"]) {
+        const target = html(`${prefix}${route}`);
+        expect(target).toContain(`/guides/${slug}/`);
+        expect(target).not.toContain(old);
+      }
+      expect(html(`${prefix}bot/search/latest/`)).not.toContain(`/guides/${slug}/`);
       expect(sitemap).toContain(`<loc>${siteUrl}/${prefix}guides/${slug}/</loc>`);
+      for (const p of ["", "zh-hant/", "en/"])
+        expect(page).toContain(`${siteUrl}/${p}guides/${slug}/`);
     }
+    expect(sitemap).not.toContain(old);
   });
 
   test("a guide without an English translation omits unavailable language switches", () => {
@@ -2082,28 +2074,46 @@ describe("site build from snapshot data", () => {
     }
   });
 
-  test("the AI group guide has localized sources and an entry from the matching category", () => {
-    const slug = "choose-ai-telegram-groups";
+  test("scam prevention guide uses the supplied translations and replaces former AI guide entries", () => {
+    const slug = "telegram-scam-prevention";
+    const removed = [
+      "也欢迎大家在社区分享",
+      "也歡迎大家在社群分享",
+      "We also encourage community members",
+    ];
+    const sitemap = readFileSync(path.join(client, "sitemap-google.xml"), "utf8");
     for (const prefix of ["", "zh-hant/", "en/"]) {
       const page = html(`${prefix}guides/${slug}/`);
-      expect(types(page)).toEqual(["Article", "FAQPage", "BreadcrumbList"]);
-      for (const username of ["cliproxyapi", "openclaw_group", "cherrystudioai"]) {
-        expect(page).toContain(`href="/${prefix}detail/${username}/"`);
+      expect(types(page)).toEqual(["Article", "BreadcrumbList"]);
+      for (const text of removed) expect(page).not.toContain(text);
+      expect(page).toContain('href="https://free.drweb.cn/bots/"');
+      expect(page).toContain('href="https://telegram.org/tos/stars"');
+      expect(page).toContain("/paysupport");
+      expect(page).toContain("200 MB");
+      expect(sitemap).toContain(`<loc>${siteUrl}/${prefix}guides/${slug}/</loc>`);
+      for (const target of ["", "guides/", "group/", "group/ai/", "detail/cherrystudioai/"]) {
+        expect(html(`${prefix}${target}`)).toContain(`href="/${prefix}guides/${slug}/"`);
       }
-      expect(page).toContain('href="https://github.com/CherryHQ/"');
-      expect(html(`${prefix}group/ai/`)).toContain(`href="/${prefix}guides/${slug}/"`);
       expect(html(`${prefix}group/ai/latest/`)).not.toContain(`/guides/${slug}/`);
-      expect(html(`${prefix}group/tech/`)).not.toContain(`/guides/${slug}/`);
-      expect(
-        html(`${prefix}guides/`).match(/data-guide-card="choose-ai-telegram-groups"/g),
-      ).toHaveLength(1);
-      expect(readFileSync(path.join(client, "sitemap-google.xml"), "utf8")).toContain(
-        `<loc>${siteUrl}/${prefix}guides/${slug}/</loc>`,
-      );
+      for (const languagePrefix of ["", "zh-hant/", "en/"]) {
+        expect(page).toContain(`href="${siteUrl}/${languagePrefix}guides/${slug}/"`);
+      }
     }
-    expect(html(`zh-hant/guides/${slug}/`)).toContain("軟體版本、作業系統");
-    expect(html(`zh-hant/guides/${slug}/`)).toContain('data-guide-locale="zh-hant"');
-    expect(html(`en/guides/${slug}/`)).toContain("How to choose a Telegram AI group");
+  });
+
+  test("the removed AI guide has no pages, links or sitemap entries", () => {
+    const slug = "choose-ai-telegram-groups";
+    for (const prefix of ["", "zh-hant/", "en/"]) {
+      expect(existsSync(path.join(client, `${prefix}guides/${slug}/index.html`))).toBe(false);
+      for (const route of ["", "guides/", "group/", "group/ai/", "detail/cherrystudioai/"]) {
+        expect(html(`${prefix}${route}`)).not.toContain(slug);
+      }
+    }
+    for (const file of readdirSync(client).filter(
+      (name) => name.startsWith("sitemap") && name.endsWith(".xml"),
+    )) {
+      expect(readFileSync(path.join(client, file), "utf8")).not.toContain(slug);
+    }
   });
 
   test("the moderation guide has native translations, internal bot links and an isolated category entry", () => {

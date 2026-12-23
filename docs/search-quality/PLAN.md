@@ -1,5 +1,13 @@
 # TGsearch 收录、内容质量与 AdSense 执行计划
 
+2026-12-23 #234已按授权合并发布，源码d880f93，部署51222134358成功。线上22项核验仅繁体文章/列表摘要原文比较2项发现“占比”被OpenCC变为“佔比”，其余20项通过。现补原生繁体指南摘要保留标记及定向回归；简体SEO标题/描述/摘要均已确认。分支codex/tgsearch-kuai-release；补丁131项测试通过（完整构建120+繁体11，165.66秒），Web类型零错误警告/2项既有提示，diff通过；补丁待发布。
+
+2026-12-23 按站主供稿新增快搜三语独立评测 telegram-kuai-search-review，删除旧比较文章 telegram-search-bots-review 三语正文并替换首页、机器人目录、搜索分类和搜索机器人详情入口。快搜链接改为对应语言/detail/kuai/，TGSearch首页链接本地化；删除公告频道、交流群字段及外部公告链接，不将公告冒充站内来源。保留测试表格、样本边界及结论。繁体/英文SEO标题、Meta Description、文章摘要按站主原文配置；新增可选summary供文章页和列表使用，其他文章仍回退description。沿用工作树 C:/Users/123/.codex/worktrees/tgsearch-remove-ai-guide/tgbox，分支codex/tgsearch-kuai-guide，独立[草稿PR #234](https://github.com/forfreek/tgbox/pull/234)，未合并部署。完整构建120项通过（167.29秒），Web类型383文件零错误警告、2项既有提示，三语站外URL/公告字段检查及diff检查通过。详见[快搜评测替换](KUAI-GUIDE.md)。
+
+2026-12-22 新增站主提供的三语 Telegram 防诈骗指南，slug telegram-scam-prevention，仅删除各稿末尾邀请社区分享的一段；原H1交由页面标题渲染，补充元数据和可点击来源链接，其余正文已逐字比对。替换原 AI 指南首页、群目录、AI分类及AI群详情入口，简繁英独立文案。沿用工作树 C:/Users/123/.codex/worktrees/tgsearch-remove-ai-guide/tgbox，新分支 codex/tgsearch-scam-guide，依赖删除节点草稿PR #231/1568d9d，独立[草稿PR #232](https://github.com/forfreek/tgbox/pull/232)；未合并部署。完整构建120项通过（167.43秒），Web类型383文件零错误警告、2项既有提示，三语正文逐字比对及diff检查通过。详见[防诈骗指南](SCAM-GUIDE.md)。
+
+2026-12-22 按站主要求删除缺乏实质内容的 AI 交流群选择指南：简体、繁体、英文正文及首页、群目录、AI分类和详情入口一并移除，指南列表与地图随内容集合自动移除；资源条目保留。工作树 C:/Users/123/.codex/worktrees/tgsearch-remove-ai-guide/tgbox，分支 codex/tgsearch-remove-ai-guide，独立[草稿PR #231](https://github.com/forfreek/tgbox/pull/231)，未合并部署。完整构建回归119项通过（122.69秒）；Web类型383文件零错误警告、2项既有提示，diff检查通过。首轮118通过、1条旧繁体入口断言失败，已修正并整轮重跑通过。
+
 2026-12-20 C8最终线上结果：主集合21页及三语21项边界全部通过；正常分页自指canonical且入图，薄标签/latest为noindex，越界与/1/返回404，响应头无额外索引排除。Google地图440，未改变生产规则。
 
 
@@ -80,6 +88,8 @@
 
 ### A3 区分爬虫与用户行为，核对隐私说明
 
+2026-12-21 CMP后续复核：站主明确无真实EEA/英国/瑞士出口，选择保留地区待验证。当前独立引导的探测请求未找到可保证关闭的官方接口，消息抑制实验无效不重试；保留CMP及统计覆盖，不更换供应商或减少采集页面。严格零探测与真实地区返回/撤回仍未完成。见[CMP后续](CMP-FOLLOWUP.md)。本节点仅文档，分支codex/tgsearch-cmp-followup，工作树tgsearch-consent-release/tgbox，未部署或申请复审。
+
 2026-12-21（Asia/Shanghai，核验窗口UTC 12月20日21:56起）：Google同意控制已正式发布。#225补丁合入main为ae8d02ca2ec7962df38fb25a4237ed21c708c4b6，Web部署50684824175成功，Worker版本6b8953dc-8071-405d-bc92-b2ff1fdbeda8；PR与main CI均成功。最终160项本地、23项线上HTTP及三语12个同意流程状态通过；5个普通地域/排除页的本站广告资格符合，但CMP广告拦截检测偶尔加载广告脚本，不能宣称排除页零供应商请求。CMP受控故障时保持拒绝且搜索可打开。后台三项自动采集关闭/GTM版本2已核验。非EEA官方预览不等于真实EEA/跨访问保存验证，A3主体工程已发布，探测请求和地区补验仍待，A3不整体完成，未提交AdSense复审。恢复树 C:/Users/123/.codex/worktrees/tgsearch-consent-release/tgbox，最终记录分支codex/tgsearch-consent-release-record。下方“补丁发布中”及旧未部署段落为历史。 见[发布记录](CONSENT-RELEASE.md)。
 
 2026-12-21（Asia/Shanghai）后台网站搜索、表单互动及用户提供数据已由站主关闭，GTM版本2发布已只读核验。#220/#221/#223/#224按序合入main，84b49dd部署50682886290及CI成功。真实SDK预览发现地区3早于弹窗的时序问题，补丁对显式GDPR预览禁用3放行、弹窗可见期间阻断迟到回调；普通非适用地区规则保留。160项/类型通过，真实SDK预检初始拒绝与同意通过。补丁正式发布及最终线上验收仍进行中，A3暂不整体完成。恢复 C:/Users/123/.codex/worktrees/tgsearch-consent-release/tgbox、codex/tgsearch-consent-release。以下旧未发布/后台待办按日期保留。 见[发布记录](CONSENT-RELEASE.md)。
@@ -111,6 +121,8 @@
 | C6 [找频道指南](https://tgsearch.app/guides/find-telegram-channels/) | 如何从一批候选中选出值得订阅的频道 | 2026-12-20原文修订两个实录例子，简繁英独立稿，保留样本日期、来源互链及缺失/阅读率边界，复用分类、排行、反馈；见[C6](CHANNEL-GUIDE.md) |
 
 ### C1 统一测试记录
+
+2026-12-21 你搜文章删除已按授权发布：PR #228合入main，源码2ed6d88，Web部署50729425430成功，Worker版本e3f385ec-ce06-4657-82f6-b0e4a0e5c6bf。失败CI50728218513是旧head24eff2f的旧断言，修复head03fc509的CI50728686401成功。本地119项通过；正式三语文章及三语指南列表6项HTTP检查通过，含全文/SEO/FAQ结构化数据无你搜/nisou及原11.00%，其余数据、规范地址和语言入口保留。原用户修改保留，未动资源条目或Google后台。最新main CI仍后台运行，不等它继续。记录分支codex/tgsearch-nisou-removal-release，树C:/Users/123/.codex/worktrees/tgsearch-remove-nisou/tgbox；旧未部署段落为历史。
 
 2026-12-21 按站主要求从搜索机器人比较文章移除你搜（Nisou），三语同步删除介绍段、开头推荐、FAQ推荐、数据行及关键词，标题改为快搜/海搜/Argo；四工具表述、跨段指代与更新日期同步。保留其他工具原始数据、既有slug及三语路径；不下架资源条目，不删除原始测试历史。本节点分支codex/tgsearch-remove-nisou，树 C:/Users/123/.codex/worktrees/tgsearch-remove-nisou/tgbox；构建验证结果另记，未部署。
 

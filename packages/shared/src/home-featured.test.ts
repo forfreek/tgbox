@@ -157,3 +157,36 @@ describe("bounded input", () => {
     ).toBeNull();
   });
 });
+
+test("build rollover admits only cards whose locale detail exists in the serving build", () => {
+  const raw = JSON.stringify(payload());
+  expect(parseFeaturedPayload(raw, now, "https://media.example", "new-build")).toBeNull();
+  const proof = { locale: "zh" as const, usernames: new Set(["test_bot"]) };
+  expect(
+    parseFeaturedPayload(raw, now, "https://media.example", "new-build", proof)?.locales.zh,
+  ).toHaveLength(1);
+  expect(
+    parseFeaturedPayload(raw, now, "https://media.example", "new-build", {
+      ...proof,
+      usernames: new Set(),
+    })?.locales.zh,
+  ).toHaveLength(0);
+  expect(
+    parseFeaturedPayload(
+      raw,
+      now + HOME_FEATURED_MAX_AGE_MS,
+      "https://media.example",
+      "new-build",
+      proof,
+    ),
+  ).toBeNull();
+  expect(
+    parseFeaturedPayload(
+      JSON.stringify({ ...payload(), enabled: false, locales: { zh: [], "zh-hant": [], en: [] } }),
+      now,
+      "https://media.example",
+      "new-build",
+      proof,
+    ),
+  ).toBeNull();
+});

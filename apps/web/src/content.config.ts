@@ -22,6 +22,7 @@ const guides = defineCollection({
     title: z.string(),
     seoTitle: z.string().optional(),
     description: z.string(),
+    summary: z.string().optional(),
     keywords: z.array(z.string()),
     // Coerced: whether the YAML parser hands back a Date or an ISO string is not ours to rely on.
     publishedAt: z.coerce.date(),

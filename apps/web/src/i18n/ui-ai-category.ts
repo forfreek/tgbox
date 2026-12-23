@@ -15,8 +15,6 @@ type AiCategoryStrings = {
   related: string;
   topics: string;
   resources: string;
-  guideTitle: string;
-  guideSummary: string;
 };
 
 const dictionaries: Record<
@@ -37,8 +35,6 @@ const dictionaries: Record<
     related: "继续浏览 AI 资源",
     topics: "这些群组使用的标签",
     resources: "其他 AI 分类",
-    guideTitle: "AI 交流群怎么选",
-    guideSummary: "先按工具和问题找社群，再核对语言、群规和项目入口。",
   },
   "zh-hant": {
     sorts: {
@@ -54,8 +50,6 @@ const dictionaries: Record<
     related: "探索更多 AI 資源",
     topics: "此分類群組的標籤",
     resources: "其他 AI 資源分類",
-    guideTitle: "AI 討論群組怎麼找",
-    guideSummary: "從正在使用的工具出發，再確認語言、群組規範和專案連結。",
   },
   en: {
     sorts: {
@@ -73,8 +67,6 @@ const dictionaries: Record<
     related: "Explore related AI resources",
     topics: "Tags used by these groups",
     resources: "Other AI categories",
-    guideTitle: "How to choose an AI discussion group",
-    guideSummary: "Match your tool and question, then check the language, rules and project links.",
   },
 };
 

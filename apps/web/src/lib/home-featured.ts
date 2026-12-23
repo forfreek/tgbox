@@ -174,6 +174,14 @@ export async function serveFeaturedHome(
       }
       used = true;
       const build = element.getAttribute("data-featured-build") ?? "";
+      const pages = element.getAttribute("data-featured-pages");
+      element.removeAttribute("data-featured-pages");
+      const published =
+        pages !== null &&
+        pages.length <= HOME_FEATURED_MAX_BYTES &&
+        /^(?:[a-z0-9_]{1,64}(?:,[a-z0-9_]{1,64})*)?$/.test(pages)
+          ? { locale, usernames: new Set(pages ? pages.split(",") : []) }
+          : undefined;
       if (
         !/^[A-Za-z0-9_-]{1,128}$/.test(build) ||
         element.getAttribute("data-featured-locale") !== locale
@@ -188,11 +196,14 @@ export async function serveFeaturedHome(
         element.setInnerContent("");
       };
       hide();
+      if (pages !== null && !published) return;
       if (!env.PUBLIC_CACHE || !env.R2_PUBLIC_URL) return;
       try {
         const raw = await readFeaturedCache(env.PUBLIC_CACHE);
         const payload =
-          raw === null ? null : parseFeaturedPayload(raw, now(), env.R2_PUBLIC_URL, build);
+          raw === null
+            ? null
+            : parseFeaturedPayload(raw, now(), env.R2_PUBLIC_URL, build, published);
         if (!payload || payload.locales[locale].length === 0) {
           return;
         }
