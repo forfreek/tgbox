@@ -22,6 +22,10 @@ export function toTraditionalPage(html: string): string {
   const protect = (value: string) => `\uE000${marker}${protectedText.push(value) - 1}\uE001`;
   // Card excerpts preserve human hant without suppressing conversion of the host page's metadata.
   html = html.replace(CARD_INTRO_TEXT, protect);
+  html = html.replace(
+    /<p\b(?=[^>]*\bdata-guide-summary\b)(?=[^>]*\bdata-guide-locale="zh-hant")[^>]*>[^<]*<\/p>/g,
+    protect,
+  );
   if (html.match(APPROVED_TEXT)) {
     html = html.replace(APPROVED_TEXT, protect);
     html = html.replace(/<meta\b(?:[^>"']|"[^"]*"|'[^']*')*>/g, (tag) =>
