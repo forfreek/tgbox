@@ -1,6 +1,6 @@
 # TGsearch 收录、内容质量与 AdSense 执行计划
 
-2026-12-23 快搜三语评测发布完成：#234与摘要修补#235均已按授权普通合并，最终源码529c7f263f3e5e0a479dc6620061ff7af4ddb46c。Web部署51223811092成功（UTC02:02:41，Worker版本90dd54fa-9b36-495b-9dc6-da9a9baf1ab3），补丁PR CI51223503191成功，main CI51223810947仍运行（此时快照）。标准URL22项线上核验全部通过，含三语SEO标题/描述/摘要原文、正文仅站内链接、快搜详情本地化链接、15组测试数据、规范地址/语言互链、五类替换入口、旧比较文章三语404和Google地图。简体SEO标题为“Telegram 快搜（@kuai）使用指南与真实评测：15组关键词实测”，描述和摘要独立配置。发布记录分支codex/tgsearch-kuai-release-record，记录[草稿PR #236](https://github.com/forfreek/tgbox/pull/236)，工作树沿用 C:/Users/123/.codex/worktrees/tgsearch-remove-ai-guide/tgbox。下方未部署及首次失败记录为历史。
+2026-12-23 快搜三语评测发布完成：#234与摘要修补#235均已按授权普通合并，最终源码529c7f263f3e5e0a479dc6620061ff7af4ddb46c。Web部署51223811092成功（UTC02:02:41，Worker版本90dd54fa-9b36-495b-9dc6-da9a9baf1ab3），补丁PR CI51223503191成功，main CI51223810947最终成功。标准URL22项线上核验全部通过，含三语SEO标题/描述/摘要原文、正文仅站内链接、快搜详情本地化链接、15组测试数据、规范地址/语言互链、五类替换入口、旧比较文章三语404和Google地图。简体SEO标题为“Telegram 快搜（@kuai）使用指南与真实评测：15组关键词实测”，描述和摘要独立配置。发布记录分支codex/tgsearch-kuai-release-record，记录[草稿PR #236](https://github.com/forfreek/tgbox/pull/236)，工作树沿用 C:/Users/123/.codex/worktrees/tgsearch-remove-ai-guide/tgbox。下方未部署及首次失败记录为历史。
 
 2026-12-23 #234已按授权合并发布，源码d880f93，部署51222134358成功。线上22项核验仅繁体文章/列表摘要原文比较2项发现“占比”被OpenCC变为“佔比”，其余20项通过。现补原生繁体指南摘要保留标记及定向回归；简体SEO标题/描述/摘要均已确认。分支codex/tgsearch-kuai-release；补丁131项测试通过（完整构建120+繁体11，165.66秒），Web类型零错误警告/2项既有提示，diff通过；补丁待发布。
 
