@@ -1837,7 +1837,7 @@ describe("site build from snapshot data", () => {
       const home = html(prefix);
       const homeLinks = links(home, "home");
       expect(homeLinks).toEqual([
-        `/${prefix}guides/telegram-search-bots-review/`,
+        `/${prefix}guides/telegram-kuai-search-review/`,
         `/${prefix}guides/telegram-scam-prevention/`,
         `/${prefix}rank/`,
         prefix === "en/"
@@ -1849,7 +1849,7 @@ describe("site build from snapshot data", () => {
         home.indexOf("data-home-promos"),
       );
       expect(links(html(`${prefix}bot/`), "kind")).toEqual([
-        `/${prefix}guides/telegram-search-bots-review/`,
+        `/${prefix}guides/telegram-kuai-search-review/`,
         `/${prefix}guides/telegram-group-admin-bots/`,
       ]);
       expect(links(html(`${prefix}group/`), "kind")).toEqual([
@@ -1860,7 +1860,7 @@ describe("site build from snapshot data", () => {
         `/${prefix}rank/`,
       ]);
       for (const [username, slug, category] of [
-        ["kuai", "telegram-search-bots-review", "bot/search"],
+        ["kuai", "telegram-kuai-search-review", "bot/search"],
         ["cherrystudioai", "telegram-scam-prevention", "group/ai"],
         ["missrose_bot", "telegram-group-admin-bots", "bot/group-admin"],
         ["telegramtips", "find-telegram-channels", "channel/news"],
@@ -1882,7 +1882,7 @@ describe("site build from snapshot data", () => {
           for (const target of localLinks(readFileSync(file, "utf8"))) reachable.add(target);
       }
       for (const target of [
-        "guides/telegram-search-bots-review/",
+        "guides/telegram-kuai-search-review/",
         "guides/telegram-group-admin-bots/",
         "guides/find-telegram-channels/",
         "detail/kuai/",
@@ -1986,9 +1986,9 @@ describe("site build from snapshot data", () => {
       const page = html(route);
       const slugs = [...page.matchAll(/data-guide-card="([^"]+)"/g)].map((match) => match[1] ?? "");
       expect(slugs, route).toEqual([
+        "telegram-kuai-search-review",
         "telegram-scam-prevention",
         "telegram-group-admin-bots",
-        "telegram-search-bots-review",
         ...(route === "guides" ? ["telegram-chinese-language-pack"] : []),
         "listing-requirements",
         "find-telegram-channels",
@@ -2031,45 +2031,31 @@ describe("site build from snapshot data", () => {
     ]);
   });
 
-  test("the search bot guide has three language versions with matching evidence and entry points", () => {
-    const slug = "telegram-search-bots-review";
-    for (const prefix of ["", "zh-hant/", "en/"]) {
-      const route = `${prefix}guides/${slug}/`;
-      const page = html(route);
-      expect(page).toContain(`href="${siteUrl}/${route}"`);
-      for (const value of ["41.11%", "25.81%", "9.00%", "28.00%", "31.40%"]) {
-        expect(page, route).toContain(value);
-      }
-      for (const target of ["", "zh-hant/", "en/"]) {
-        expect(page, route).toContain(`href="${siteUrl}/${target}guides/${slug}/"`);
-      }
-      for (const username of ["kuai", "haisou", "teletop123bot", "argo"]) {
-        expect(page, route).toContain(`href="/${prefix}detail/${username}/"`);
-      }
-      expect(page, route).not.toMatch(/你搜|nisou|11\.00%/i);
-      expect(html(`${prefix}bot/search/`)).toContain(`href="/${route}"`);
-      expect(html(`${prefix}bot/search/latest/`)).not.toContain(`href="/${route}"`);
-    }
-    const hant = html(`zh-hant/guides/${slug}/`);
-    expect(hant).toContain("十組關鍵字的整體搜尋準確度");
-    expect(hant).toContain("先調整語言偏好設定");
-    expect(hant).toContain("<code>Python 学习</code>");
-    expect(hant).toContain('data-guide-locale="zh-hant"');
-    expect(hant).not.toContain("十个搜索词的整体准确度");
-    expect(html("zh-hant/guides/")).toContain("Telegram 搜尋機器人怎麼選？");
-    expect(
-      html("zh-hant/guides/").match(/data-guide-card="telegram-search-bots-review"/g),
-    ).toHaveLength(1);
-    const en = html(`en/guides/${slug}/`);
-    expect(en).toContain("Which Telegram search bot should you use?");
-    expect(en).toContain("Python 学习");
-    expect(en).toContain("weather notifications");
-    expect(en).not.toContain('href="/detail/');
-    expect(types(en)).toEqual(["Article", "FAQPage", "BreadcrumbList"]);
+  test("Kuai review replaces the comparison guide with localized internal links and metadata", () => {
+    const slug = "telegram-kuai-search-review";
+    const old = "telegram-search-bots-review";
     const sitemap = readFileSync(path.join(client, "sitemap-google.xml"), "utf8");
     for (const prefix of ["", "zh-hant/", "en/"]) {
+      const page = html(`${prefix}guides/${slug}/`);
+      expect(types(page)).toEqual(["Article", "BreadcrumbList"]);
+      for (const value of ["43.3%", "26.7%", "6,713,049", "5.24"]) expect(page).toContain(value);
+      expect(page).toContain(`href="/${prefix}detail/kuai/"`);
+      const article = page.match(/<article[^>]*>[\s\S]*?<\/article>/)?.[0] ?? "";
+      expect(article).not.toBe("");
+      expect(article).not.toMatch(/href="https?:\/\/(?!tgsearch\.app)/);
+      expect(page).not.toMatch(/kuaisoupd|kuaisouqz/);
+      expect(existsSync(path.join(client, `${prefix}guides/${old}/index.html`))).toBe(false);
+      for (const route of ["", "guides/", "bot/", "bot/search/", "detail/kuai/"]) {
+        const target = html(`${prefix}${route}`);
+        expect(target).toContain(`/guides/${slug}/`);
+        expect(target).not.toContain(old);
+      }
+      expect(html(`${prefix}bot/search/latest/`)).not.toContain(`/guides/${slug}/`);
       expect(sitemap).toContain(`<loc>${siteUrl}/${prefix}guides/${slug}/</loc>`);
+      for (const p of ["", "zh-hant/", "en/"])
+        expect(page).toContain(`${siteUrl}/${p}guides/${slug}/`);
     }
+    expect(sitemap).not.toContain(old);
   });
 
   test("a guide without an English translation omits unavailable language switches", () => {
