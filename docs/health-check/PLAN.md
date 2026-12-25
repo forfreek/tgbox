@@ -113,3 +113,8 @@ liveness/snapshot移除预览重定向判死路径；已有资源占位页unknow
 ## 2026-12-25 收录失败诊断节点
 
 核对已保留Workers日志、同checkId退避及D1通知；对200结构不识别补足结构诊断。验收覆盖空响应、HTML、容器变化和挑战标记，以及无正文/任意头值输出；既有冷却及身份规则保持。完成本地回归与独立PR，明确授权再发布并复测。上游响应原因及全局退避隔离另行修复，不因来源一次恢复而关闭排查。详见PROFILE-PARSE-DIAGNOSIS.md。
+
+
+## 2026-12-25 结构诊断发布回执
+
+#239已合并main8c4b363，三端发布及PR/main CI成功。后台原链接只读实时预览可识别，未改变原审核或条目资料，偶发上游原因仍待复现。三端bindings/observability/Cron与AI设置均保留；Bot发布曾覆盖控制台Issues，已PATCH恢复，今后发布须逐项核对。证据和限制见PROFILE-PARSE-RELEASE.md；记录分支codex/telegram-profile-diagnosis-release，仅文档不再部署。
