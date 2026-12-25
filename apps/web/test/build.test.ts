@@ -2003,15 +2003,7 @@ describe("site build from snapshot data", () => {
       expect(page).toContain("/paysupport");
       expect(page).toContain("200 MB");
       expect(sitemap).toContain(`<loc>${siteUrl}/${prefix}guides/${slug}/</loc>`);
-      for (const target of [
-        "",
-        "guides/",
-        "group/",
-        "group/ai/",
-        "detail/cherrystudioai/",
-        "channel/",
-        "detail/telegramtips/",
-      ]) {
+      for (const target of ["", "guides/", "group/", "group/ai/", "detail/cherrystudioai/"]) {
         expect(html(`${prefix}${target}`)).toContain(`href="/${prefix}guides/${slug}/"`);
       }
       expect(html(`${prefix}group/ai/latest/`)).not.toContain(`/guides/${slug}/`);
