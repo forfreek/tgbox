@@ -120,3 +120,8 @@
 
 
 2026-12-25 独立草稿[PR #239](https://github.com/forfreek/tgbox/pull/239)已提交，实现dc59798；Telegram111/core259项、四包类型及格式/diff检查通过。未合并部署，不等待CI，实际检查状态按PR最新头核验。生产结构采证及根因修复仍待，详见PROFILE-PARSE-DIAGNOSIS.md。
+
+
+## 2026-12-25 结构诊断发布回执
+
+#239已合并main8c4b363，三端发布及PR/main CI成功。后台原链接只读实时预览可识别，未改变原审核或条目资料，偶发上游原因仍待复现。三端bindings/observability/Cron与AI设置均保留；Bot发布曾覆盖控制台Issues，已PATCH恢复，今后发布须逐项核对。证据和限制见PROFILE-PARSE-RELEASE.md；记录分支codex/telegram-profile-diagnosis-release，仅文档不再部署。

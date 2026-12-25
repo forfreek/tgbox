@@ -1,5 +1,11 @@
 # 当前状态
 
+## 2026-12-25 结构诊断已合并部署
+
+按用户明确授权，#239已合并main8c4b363，Web51765320438/Bot51765329037/Admin51765718243及PR/main CI全部成功。三端100%流量且生产代码含新字段。原ioslitmit后台只读实时预览成功，未复现失败；不改原审核结果或已有资料。最终bindings/完整observability/Cron及AI设置与发布前一致；Bot Issues被发布覆盖后已恢复。详见 [PROFILE-PARSE-RELEASE](PROFILE-PARSE-RELEASE.md)。
+
+恢复分支`codex/telegram-profile-diagnosis-release`，工作树由原入口导航；发布记录独立草稿PR待登记。下一步查询新发生的结构异常，原上游原因仍未确认，不将诊断部署称为根因修复。下方未合并部署状态为历史。
+
 ## 2026-12-25 收录失败与主页结构诊断
 
 当前分支`codex/telegram-profile-diagnosis`，main基线8e87dc6；独立工作树恢复入口由原任务索引维护。先读 [PROFILE-PARSE-DIAGNOSIS](PROFILE-PARSE-DIAGNOSIS.md)。生产17:18:44 ioslitmit请求的HTTP200/parse_error与同checkId全局退避已核实，17:30:40其他条目成功解除来源冷却。此次失败日志已保留；旧诊断未记录响应结构，不能断言200正文的具体内容或排除软拦截。
