@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-25 三篇旧指南删除发布完成：#241/#242已合并，最终main8613c46，Web51790196885及main/PR CI成功，最终23项HTTP检查通过。发布回执分支codex/remove-three-guides-release-record，工作树tgsearch-remove-three-guides/tgbox，恢复[STATE](search-quality/STATE.md)及[MEMORY](search-quality/MEMORY.md)；生产删除已生效。
+
 2026-12-25 三篇旧指南删除已发布，#241已合并，Web51789310304成功，23项HTTP核验通过。测试断言修正与发布记录分支codex/remove-three-guides-release，工作树tgsearch-remove-three-guides/tgbox，[PR #242](https://github.com/forfreek/tgbox/pull/242)，恢复[STATE](search-quality/STATE.md)。
 
 2026-12-25 三篇旧指南删除：工作树 C:/Users/123/.codex/worktrees/tgsearch-remove-three-guides/tgbox，分支codex/remove-three-guides，草稿[PR #241](https://github.com/forfreek/tgbox/pull/241)。正文及相关入口三语同步移除，轻量检查通过，未合并部署。恢复 [内容状态](search-quality/STATE.md) 与 [项目记忆](search-quality/MEMORY.md)。
