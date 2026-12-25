@@ -1,6 +1,6 @@
 # 收录与内容质量项目记忆
 
-2026-12-25 三篇指南删除已按授权发布：#241普通合并main，源码5734a209a187e0c469f090bad6dfe9cd6d1b8e93，Web部署51789310304成功，Worker版本8f745508-de82-4175-89cc-b119536d2f5f。23项标准URL正式HTTP核验全部通过（9个三语旧文章404、三语首页/指南列表/频道目录/频道详情无旧slug残留、Google与指南地图无旧slug）。原PR CI51789108118发现1条测试断言错误：扩展删除检查时误将频道目录/详情也加入防诈骗文章正向推荐断言；本次仅删除这2项错误测试目标，保留删除检查覆盖，无运行源码修改。发布记录与测试修正分支codex/remove-three-guides-release，工作树C:/Users/123/.codex/worktrees/tgsearch-remove-three-guides/tgbox，PR_PENDING；修正CI待核验。原先“未发布”为历史，本轮未操作GSC或新增资源。
+2026-12-25 三篇指南删除已按授权发布：#241普通合并main，源码5734a209a187e0c469f090bad6dfe9cd6d1b8e93，Web部署51789310304成功，Worker版本8f745508-de82-4175-89cc-b119536d2f5f。23项标准URL正式HTTP核验全部通过（9个三语旧文章404、三语首页/指南列表/频道目录/频道详情无旧slug残留、Google与指南地图无旧slug）。原PR CI51789108118发现1条测试断言错误：扩展删除检查时误将频道目录/详情也加入防诈骗文章正向推荐断言；本次仅删除这2项错误测试目标，保留删除检查覆盖，无运行源码修改。发布记录与测试修正分支codex/remove-three-guides-release，工作树C:/Users/123/.codex/worktrees/tgsearch-remove-three-guides/tgbox，[PR #242](https://github.com/forfreek/tgbox/pull/242)；修正CI待核验。原先“未发布”为历史，本轮未操作GSC或新增资源。
 
 2026-12-25 按站主截图移除三篇文章：`find-telegram-channels`、`channels-groups-bots`、`grow-a-telegram-channel`。删除简体/英文各三稿及繁体独立一稿，共7个源文件；其余繁体原由简体回退生成，因此三语共9条文章路径均不再生成。移除英文首页回退推荐、频道目录推荐、频道详情推荐与三语对应文案；列表、语言关系及两类地图按现有内容集合自动收敛。保留其他指南、频道目录、排行榜和资源条目。独立工作树 C:/Users/123/.codex/worktrees/tgsearch-remove-three-guides/tgbox，分支 `codex/remove-three-guides`，草稿[PR #241](https://github.com/forfreek/tgbox/pull/241)。按用户“无需复杂测试”要求，仅执行源码删除/残留引用断言、4文件TypeScript语法检查、3文件Biome格式化及git diff --check，均通过；已同步旧构建测试的路径、列表、JSON-LD和地图断言，并将既有删除回归扩为四个slug。未运行完整构建、测试套件或浏览器验收，未合并部署，未操作GSC；线上生效及旧URL实际404待授权发布后核验。
 
