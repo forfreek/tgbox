@@ -108,3 +108,8 @@ liveness/snapshot移除预览重定向判死路径；已有资源占位页unknow
 用户授权触发部署后，#153/#154已合入main3c0bc94；Bot38fe88ed/Admin5341d02f/Web80d3e768均100%流量，最终main CI47503301602与Web47503301657、Admin47502857006、Bot47503134777均成功。三端代码含故障/恢复日志，6项HTTP检查通过，Web真实health请求持久日志可查；绑定/变量、Bot调度和AI设置配额保持。新Bot真实Cron在既有来源冷却下正常延期，没有提前解除退避。
 
 恢复 C:/Users/123/.codex/worktrees/health-source-logs/tgbox，记录分支codex/health-source-logs-release-records；详见 [SOURCE-DIAGNOSTICS-RELEASE](SOURCE-DIAGNOSTICS-RELEASE.md)。原未部署和Web配置保持描述由本次发布核对取代。完整自然失败/恢复日志字段待真实事件观察，历史抓取故障具体原因仍未确认。记录PR待登记，仅文档不部署。
+
+
+## 2026-12-25 收录失败诊断节点
+
+核对已保留Workers日志、同checkId退避及D1通知；对200结构不识别补足结构诊断。验收覆盖空响应、HTML、容器变化和挑战标记，以及无正文/任意头值输出；既有冷却及身份规则保持。完成本地回归与独立PR，明确授权再发布并复测。上游响应原因及全局退避隔离另行修复，不因来源一次恢复而关闭排查。详见PROFILE-PARSE-DIAGNOSIS.md。

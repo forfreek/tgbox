@@ -14,6 +14,7 @@ import { parseChannelPage, parseCreatedAt } from "./channel.ts";
 import { detectLanguage } from "./language.ts";
 import { classifyLiveness } from "./liveness.ts";
 import { type Profile, type ProfileKind, parseProfile } from "./profile.ts";
+import { responseMediaType, responseStructure } from "./response-diagnostics.ts";
 
 const USER_AGENT =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
@@ -30,6 +31,8 @@ export type SourceDiagnostic = {
   durationMs: number;
   errorName: "TimeoutError" | "AbortError" | "TypeError" | "Error" | null;
   errorCode: string | null;
+  responseMediaType?: ReturnType<typeof responseMediaType>;
+  responseStructure?: ReturnType<typeof responseStructure>;
 };
 export type SnapshotSourceResult = HealthSourceResult & { diagnostic?: SourceDiagnostic };
 export type SnapshotOptions = {
@@ -91,6 +94,7 @@ export async function fetchEntrySnapshot(
         signal: AbortSignal.timeout(TIMEOUT_MS),
       });
       diagnostic.httpStatus = res.status;
+      diagnostic.responseMediaType = responseMediaType(res.headers.get("content-type"));
       if (res.status === 429) rateLimited = true;
       const redirected = res.status >= 300 && res.status < 400;
       const header = res.headers.get("retry-after");
@@ -170,6 +174,7 @@ export async function fetchEntrySnapshot(
   });
   const shape = snapshot.profile?.pageShape ?? null;
   const sourceResult = (source: Source, page: Page, malformed = false): SnapshotSourceResult => {
+    if (page && malformed) diagnostic.responseStructure = responseStructure(page.html);
     const result: SnapshotSourceResult = {
       at,
       outcome: !page

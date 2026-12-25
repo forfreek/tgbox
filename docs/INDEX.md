@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-25 收录失败独立分支`codex/telegram-profile-diagnosis`：已核实HTTP200/parse_error及全局退避链路，补充结构诊断，尚未合并部署。恢复 [健康检查STATE](health-check/STATE.md) 与 [主页结构诊断](health-check/PROFILE-PARSE-DIAGNOSIS.md)。失败日志已留存，具体上游响应原因仍待复测。
+
 2026-12-23 草稿 [PR #238](https://github.com/forfreek/tgbox/pull/238)，实现b89d1ae，base=main529c7f2；发布切换详情校验与Cron先后修复，87项/类型/格式通过，无生产部署。恢复HANDOFF.md；正常Web构建及Admin runtime发布后再验真实切换。
 
 

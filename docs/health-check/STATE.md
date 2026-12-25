@@ -1,5 +1,11 @@
 # 当前状态
 
+## 2026-12-25 收录失败与主页结构诊断
+
+当前分支`codex/telegram-profile-diagnosis`，main基线8e87dc6；独立工作树恢复入口由原任务索引维护。先读 [PROFILE-PARSE-DIAGNOSIS](PROFILE-PARSE-DIAGNOSIS.md)。生产17:18:44 ioslitmit请求的HTTP200/parse_error与同checkId全局退避已核实，17:30:40其他条目成功解除来源冷却。此次失败日志已保留；旧诊断未记录响应结构，不能断言200正文的具体内容或排除软拦截。
+
+已补固定枚举/数值/布尔页面结构字段，不改变抓取、退避或发布规则。Telegram111项、core259项、Telegram/core/Bot/Admin四包类型及diff检查通过。独立草稿PR交付中，未合并部署；下一步授权发布后复测，生产发布须明确授权。本段优先于下方历史状态。
+
 ## 2026-12-02 通知链生产发布
 
 最新本地发布工作树（路径已脱敏），分支 codex/health-notifications-release，基线main e281b1a。用户已明确授权“pr推送部署”；PR #109已合并，0028生产迁移已完成，Bot新版本于16:23:30接100%流量，原Web自动发布成功。发布记录见NOTIFICATIONS-RELEASE.md。以下开发节保留上线前历史边界。
