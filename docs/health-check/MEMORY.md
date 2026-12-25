@@ -112,3 +112,11 @@
 
 
 2026-12-05 发布记录独立草稿 [PR #155](https://github.com/forfreek/tgbox/pull/155)，分支codex/health-source-logs-release-records，基于最终main3c0bc94。#153/#154已合并发布，#155仅记录，不触发生产部署；本地diff检查通过，记录PR最新CI按远端核验。
+
+
+## 2026-12-25 主页结构失败排查
+
+生产Bot/Admin获取共享tme_profile退避。已留存日志确认ioslitmit为HTTP200/parse_error/14ms，同checkId退避CAS成功。原诊断未保留响应结构，不能声称已排除软拦截。精确匹配tgme_page容器是候选脆弱点，尚未证实本次DOM变化。新增固定枚举、布尔及数字结构字段，不记录正文/任意头值，不改退避和额度。证据、限制及发布门禁见PROFILE-PARSE-DIAGNOSIS.md，测试与PR见STATE。
+
+
+2026-12-25 独立草稿[PR #239](https://github.com/forfreek/tgbox/pull/239)已提交，实现dc59798；Telegram111/core259项、四包类型及格式/diff检查通过。未合并部署，不等待CI，实际检查状态按PR最新头核验。生产结构采证及根因修复仍待，详见PROFILE-PARSE-DIAGNOSIS.md。
