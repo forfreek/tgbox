@@ -1,5 +1,7 @@
 # 收录与内容质量项目记忆
 
+2026-12-25 按站主截图移除三篇文章：`find-telegram-channels`、`channels-groups-bots`、`grow-a-telegram-channel`。删除简体/英文各三稿及繁体独立一稿，共7个源文件；其余繁体原由简体回退生成，因此三语共9条文章路径均不再生成。移除英文首页回退推荐、频道目录推荐、频道详情推荐与三语对应文案；列表、语言关系及两类地图按现有内容集合自动收敛。保留其他指南、频道目录、排行榜和资源条目。独立工作树 C:/Users/123/.codex/worktrees/tgsearch-remove-three-guides/tgbox，分支 `codex/remove-three-guides`，草稿[PR #241](https://github.com/forfreek/tgbox/pull/241)。按用户“无需复杂测试”要求，仅执行源码删除/残留引用断言、4文件TypeScript语法检查、3文件Biome格式化及git diff --check，均通过；已同步旧构建测试的路径、列表、JSON-LD和地图断言，并将既有删除回归扩为四个slug。未运行完整构建、测试套件或浏览器验收，未合并部署，未操作GSC；线上生效及旧URL实际404待授权发布后核验。
+
 2026-12-23 PR #236 合并收尾：同步main 331b521，解决纯文档并行冲突，保留主线最新记录及本PR历史验证/待办；无运行源码差异，不重复功能测试。以下按记录日期区分历史快照，最终合并状态以GitHub为准。
 
 
