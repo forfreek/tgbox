@@ -23,6 +23,15 @@
 
 首轮147项检查中146项通过，1项因既有测试仍匹配旧繁体首页简介而失败；已同步为新简介，完整重跑147项全部通过（27项广告资格单测、120项构建检查，2个测试文件通过）。广告排除、规则页正文与既有地图断言首轮均通过。
 
-## 交付边界
+## 初次交付边界（发布前历史快照）
 
-工作树 `C:/Users/123/.codex/worktrees/tgsearch-ad-policy-copy/tgbox`，分支 `codex/tgsearch-ad-policy-copy`，草稿 [PR #249](https://github.com/forfreek/tgbox/pull/249)。未合并、未部署，不申请AdSense复审。上线浏览器和生产HTML核验待授权发布。下一项为防诈骗指南来源核查，尚未实施；真实欧洲地区CMP验证继续保留待办。
+工作树 `C:/Users/123/.codex/worktrees/tgsearch-ad-policy-copy/tgbox`，分支 `codex/tgsearch-ad-policy-copy`，草稿 [PR #249](https://github.com/forfreek/tgbox/pull/249)。未合并、未部署，不申请AdSense复审。上线浏览器和生产HTML核验待授权发布。2026-12-26用户确认防诈骗指南来自亲身经历并已仔细审阅，取消来源核查待办，保留定稿；真实欧洲地区CMP验证继续保留待办。
+
+
+## 发布记录（2026-12-26）
+
+2026-12-26 PR #249已按用户确认合并至main，源码ecafd4690a5f6d5f21cd56f7ea06ea844ba0f4d2；PR CI 51944641528成功，Web发布51945141333成功。8项标准HTTP核验全部通过：三语首页新文案生效，三语收录规则页200、自canonical、无noindex、无本站adsbygoogle加载地址且保留AdSense验证元数据；Google与指南地图200且保留三语规则页。用户确认防诈骗指南来自亲身经历、已仔细审阅，取消来源核查待办并保留定稿。发布记录分支codex/tgsearch-ad-policy-release，工作树C:/Users/123/.codex/worktrees/tgsearch-ad-policy-copy/tgbox。
+
+本轮为生产标准URL的HTTP及原始HTML检查，未新增浏览器交互验收。不将广告候选关闭解释为第三方CMP零请求，也不代表Google已重新抓取或AdSense审核通过。未操作GSC或申请复审。
+
+Worker版本：`1e50c6bc-b415-42b0-be0f-92d700d8f9f5`。正式部署工作流与PR CI成功；main CI 51945141368在本次记录时仍运行中，未等待其完成。
