@@ -1141,7 +1141,7 @@ describe("site build from snapshot data", () => {
       }
       expect(page).toContain(`<link rel="canonical" href="${siteUrl}/${prefix}">`);
       if (prefix === "zh-hant/") {
-        expect(page).toContain(toHant("TG搜尋是專為 Telegram 打造的資源搜尋與導覽平台"));
+        expect(page).toContain(toHant("TG搜尋整理公開的 Telegram 頻道、群組與機器人"));
         expect(page).toContain('aria-label="搜尋頻道、群組或機器人…"');
         expect(page).toContain("最新收錄");
         expect(description).toContain("輕鬆探索電報精選內容");
@@ -1836,7 +1836,7 @@ describe("site build from snapshot data", () => {
     const adUrl =
       "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1797920702200847";
     for (const prefix of ["", "en/", "zh-hant/"]) {
-      for (const route of ["", "guides/listing-requirements", "guides/telegram-group-admin-bots"]) {
+      for (const route of ["", "guides/telegram-group-admin-bots"]) {
         const page = html(prefix + route);
         expect(page).toContain(
           '<meta name="google-adsense-account" content="ca-pub-1797920702200847">',
@@ -1860,6 +1860,7 @@ describe("site build from snapshot data", () => {
         "channel/games",
         "rank",
         "guides",
+        "guides/listing-requirements",
       ]) {
         const page = html(prefix + route);
         expect(page, prefix + route).not.toContain("adsbygoogle.js");

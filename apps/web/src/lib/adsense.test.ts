@@ -2,19 +2,23 @@ import { describe, expect, test } from "vitest";
 import { adsenseEligible } from "./adsense.ts";
 
 describe("AdSense page eligibility", () => {
-  test.each(["/", "/guides/find-telegram-channels/", "/help/telegram-chinese-language-pack/"])(
-    "requires explicit approval for %s and each language",
-    (route) => {
-      for (const prefix of ["", "/en", "/zh-hant"]) {
-        expect(adsenseEligible(prefix + route)).toBe(false);
-        expect(adsenseEligible(prefix + route, true)).toBe(true);
-        expect(adsenseEligible(prefix + route, true, true)).toBe(false);
-        expect(adsenseEligible(prefix + route, true, false, true)).toBe(false);
-      }
-    },
-  );
+  test.each([
+    "/",
+    "/guides/telegram-kuai-search-review/",
+    "/guides/telegram-group-admin-bots/",
+    "/guides/telegram-scam-prevention/",
+    "/help/telegram-chinese-language-pack/",
+  ])("requires explicit approval for %s and each language", (route) => {
+    for (const prefix of ["", "/en", "/zh-hant"]) {
+      expect(adsenseEligible(prefix + route)).toBe(false);
+      expect(adsenseEligible(prefix + route, true)).toBe(true);
+      expect(adsenseEligible(prefix + route, true, true)).toBe(false);
+      expect(adsenseEligible(prefix + route, true, false, true)).toBe(false);
+    }
+  });
 
   test.each([
+    "/guides/listing-requirements/",
     "/guides/",
     "/about/",
     "/privacy-policy/",
