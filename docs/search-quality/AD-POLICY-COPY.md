@@ -35,3 +35,5 @@
 本轮为生产标准URL的HTTP及原始HTML检查，未新增浏览器交互验收。不将广告候选关闭解释为第三方CMP零请求，也不代表Google已重新抓取或AdSense审核通过。未操作GSC或申请复审。
 
 Worker版本：`1e50c6bc-b415-42b0-be0f-92d700d8f9f5`。正式部署工作流与PR CI成功；main CI 51945141368在本次记录时仍运行中，未等待其完成。
+
+发布记录草稿 [PR #250](https://github.com/forfreek/tgbox/pull/250)，仅文档，尚未合并。
