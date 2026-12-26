@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-26 首批公开资源/反馈只读抽审：六组本站与Telegram资料页可访问，生产反馈仍有待复核项，不能仅凭200/active结案；Rose语言标签与当前简介存在需核对差异。未发消息、未处理反馈或下架。稳定ID及范围见RESOURCE-RISK-SAMPLE.md；不公开反馈者信息/内部待办与用户名关联，不宣称全站安全。树C:/Users/123/.codex/worktrees/tgsearch-resource-risk-sample/tgbox，分支codex/tgsearch-resource-risk-sample，仅文档。 见[抽审](search-quality/RESOURCE-RISK-SAMPLE.md)。
+
 2026-12-25 三篇旧指南删除已发布，#241已合并，Web51789310304成功，23项HTTP核验通过。测试断言修正与发布记录分支codex/remove-three-guides-release，工作树tgsearch-remove-three-guides/tgbox，[PR #242](https://github.com/forfreek/tgbox/pull/242)，恢复[STATE](search-quality/STATE.md)。
 
 2026-12-25 三篇旧指南删除：工作树 C:/Users/123/.codex/worktrees/tgsearch-remove-three-guides/tgbox，分支codex/remove-three-guides，草稿[PR #241](https://github.com/forfreek/tgbox/pull/241)。正文及相关入口三语同步移除，轻量检查通过，未合并部署。恢复 [内容状态](search-quality/STATE.md) 与 [项目记忆](search-quality/MEMORY.md)。
