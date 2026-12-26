@@ -194,6 +194,8 @@
 
 ## AdSense 复审清单与工程交付
 
+2026-12-26 反馈原意/语言复核：待办说明为不同目标的邀请链接、缺少故障描述，未打开或结案，私有说明不写入PR。Rose标签是抓取文本推断而非支持语言；公开长混合标识可复现英文误判fr。识别临时文本过滤长度32以上的混合字母数字标识，原始正文不变，四项回归修复前三失败，修复后Telegram模块115项/类型/Biome通过。未改生产数据、未部署Bot或Web。树C:/Users/123/.codex/worktrees/tgsearch-language-evidence/tgbox，分支codex/tgsearch-language-evidence。 见[复核](LANGUAGE-EVIDENCE.md)。
+
 2026-12-21 复审前内容核查完成首轮：4篇核心指南三语12项线上检查通过，确认已有实测/样本/官方文档解读增量。搜索比较中的综合评价、海搜治理及Argo审核因果来自站主补充，需补出处或确认限定表述，未擅改手稿。全目录/投诉风险未作全量审查，现有举报功能不重复建设；CMP/真实地区待办保留，尚不申请复审。仅文档，分支codex/tgsearch-review-readiness，树C:/Users/123/.codex/worktrees/tgsearch-review-readiness/tgbox。 见[核查](REVIEW-READINESS.md)。
 
 2026-12-20本批#210及#211–#215完成[发布前核对](PREFLIGHT.md)。六个head CI均成功，临时合并源码兼容、两处文档冲突保留双方。实际平板/键盘/Markdown问题已独立修补，172项单元/构建、最终pnpm check及189浏览器视口/12篇无JS正文复验通过；C7/C8/A2/A3仍待交付，禁止把本批工程通过记作全计划完成或复审就绪。未合并部署。
