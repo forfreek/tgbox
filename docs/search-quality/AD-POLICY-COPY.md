@@ -25,4 +25,4 @@
 
 ## 交付边界
 
-工作树 `C:/Users/123/.codex/worktrees/tgsearch-ad-policy-copy/tgbox`，分支 `codex/tgsearch-ad-policy-copy`。未合并、未部署，不申请AdSense复审。上线浏览器和生产HTML核验待授权发布。下一项为防诈骗指南来源核查，尚未实施；真实欧洲地区CMP验证继续保留待办。
+工作树 `C:/Users/123/.codex/worktrees/tgsearch-ad-policy-copy/tgbox`，分支 `codex/tgsearch-ad-policy-copy`，草稿 [PR #249](https://github.com/forfreek/tgbox/pull/249)。未合并、未部署，不申请AdSense复审。上线浏览器和生产HTML核验待授权发布。下一项为防诈骗指南来源核查，尚未实施；真实欧洲地区CMP验证继续保留待办。
