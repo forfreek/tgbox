@@ -16,4 +16,4 @@ Web随机页同步更新眉题、简介、再选按钮与加载提示，移除�
 
 ## 交付
 
-工作树C:/Users/123/.codex/worktrees/tgsearch-random-label/tgbox，分支codex/tgsearch-random-label。独立PR待创建，未合并部署，未操作GSC或云资源。
+工作树C:/Users/123/.codex/worktrees/tgsearch-random-label/tgbox，分支codex/tgsearch-random-label。独立草稿[PR #253](https://github.com/forfreek/tgbox/pull/253)，未合并部署，未操作GSC或云资源。
