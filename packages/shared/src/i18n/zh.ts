@@ -7,7 +7,7 @@ export const zh = {
     groups: "群组",
     bots: "机器人",
     search: "搜索",
-    random: "随机漂流瓶",
+    random: "随便看看",
     submit: "提交收录",
     notFound: "页面不存在",
     source: "开源代码",
