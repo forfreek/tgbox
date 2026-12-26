@@ -1,6 +1,6 @@
 # 项目资料索引
 
-2026-12-26 新增收录数量说明指南：按站主提供的简体、繁体及英文定稿新增why-fewer-listings，三语首页指南区增加入口，保留快搜优先；正文仅整理标题层级与空行，英文末句按中文原意修正增长与质量关系。工作树C:/Users/123/.codex/worktrees/tgsearch-listing-quality/tgbox，分支codex/tgsearch-listing-quality。121项构建检查、Web类型检查和修改文件Biome通过；未合并部署。详见[交付记录](search-quality/LISTING-QUALITY-GUIDE.md)。
+2026-12-26 新增收录数量说明指南：按站主提供的简体、繁体及英文定稿新增why-fewer-listings，三语首页指南区增加入口，保留快搜优先；正文仅整理标题层级与空行，英文末句按中文原意修正增长与质量关系。工作树C:/Users/123/.codex/worktrees/tgsearch-listing-quality/tgbox，分支codex/tgsearch-listing-quality，草稿[PR #251](https://github.com/forfreek/tgbox/pull/251)。121项构建检查、Web类型检查和修改文件Biome通过；未合并部署。详见[交付记录](search-quality/LISTING-QUALITY-GUIDE.md)。
 
 2026-12-26 广告候选与首页文案：三语收录规则页退出本站广告候选，仍保留正文、索引、canonical和地图；首页三语改为说明目录用途、维护与问题反馈，不保证资源质量或持续可用性。独立工作树 C:/Users/123/.codex/worktrees/tgsearch-ad-policy-copy/tgbox，分支 codex/tgsearch-ad-policy-copy，草稿 [PR #249](https://github.com/forfreek/tgbox/pull/249)。未合并、未部署。详见 [交付记录](search-quality/AD-POLICY-COPY.md)。
 

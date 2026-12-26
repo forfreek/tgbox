@@ -22,4 +22,4 @@
 
 ## 交付边界
 
-工作树 C:/Users/123/.codex/worktrees/tgsearch-listing-quality/tgbox，分支codex/tgsearch-listing-quality。独立PR待创建，未合并部署，未操作GSC或提交AdSense复审。生产HTML与浏览器验收待授权发布。本节点不涉及防诈骗指南修改，用户已明确保留其定稿。
+工作树 C:/Users/123/.codex/worktrees/tgsearch-listing-quality/tgbox，分支codex/tgsearch-listing-quality。独立草稿[PR #251](https://github.com/forfreek/tgbox/pull/251)，未合并部署，未操作GSC或提交AdSense复审。生产HTML与浏览器验收待授权发布。本节点不涉及防诈骗指南修改，用户已明确保留其定稿。
