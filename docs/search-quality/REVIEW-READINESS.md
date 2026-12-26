@@ -1,5 +1,7 @@
 # AdSense 复审前内容与证据核查
 
+2026-12-26：本报告为12月21日历史快照，旧文已替换或删除。当前结论以[现行复核](CURRENT-CONTENT-CHECK.md)为准，不继续执行已失效的旧正文整改建议。
+
 2026-12-21，基线 main 2ed6d88。工作树 C:/Users/123/.codex/worktrees/tgsearch-review-readiness/tgbox，分支 codex/tgsearch-review-readiness。本轮审查既有核心内容和证据，不改站主手稿、不提交复审、不修改生产配置。
 
 ## 判断

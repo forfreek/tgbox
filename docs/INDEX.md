@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-26 按最新main8613c46复核现行内容：旧比较文已被快搜专文替换，三篇旧指南已删除，旧审查对海搜/Argo评价的整改建议不再适用。现行快搜三语15行数据及合计一致，9项正式文章HTTP检查通过；不改正文、不恢复旧文。下一有界公开资源/反馈风险抽审，CMP/地区待办保留，未部署复审。恢复树C:/Users/123/.codex/worktrees/tgsearch-current-content-check/tgbox，分支codex/tgsearch-current-content-check。 见[现行复核](search-quality/CURRENT-CONTENT-CHECK.md)。
+
 2026-12-25 三篇旧指南删除已发布，#241已合并，Web51789310304成功，23项HTTP核验通过。测试断言修正与发布记录分支codex/remove-three-guides-release，工作树tgsearch-remove-three-guides/tgbox，[PR #242](https://github.com/forfreek/tgbox/pull/242)，恢复[STATE](search-quality/STATE.md)。
 
 2026-12-25 三篇旧指南删除：工作树 C:/Users/123/.codex/worktrees/tgsearch-remove-three-guides/tgbox，分支codex/remove-three-guides，草稿[PR #241](https://github.com/forfreek/tgbox/pull/241)。正文及相关入口三语同步移除，轻量检查通过，未合并部署。恢复 [内容状态](search-quality/STATE.md) 与 [项目记忆](search-quality/MEMORY.md)。
