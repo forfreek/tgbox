@@ -12,5 +12,10 @@ export default defineConfig({
     },
   },
   // e2e/*.spec.ts are Playwright tests (`test:e2e`).
-  test: { exclude: [...configDefaults.exclude, "e2e/**"] },
+  test: {
+    // Build suites share Astro's .astro state and Vite's dependency cache.
+    // Concurrent astro builds can race when renaming deps_ssr_temp to deps_ssr.
+    fileParallelism: false,
+    exclude: [...configDefaults.exclude, "e2e/**"],
+  },
 });
