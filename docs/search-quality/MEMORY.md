@@ -284,7 +284,7 @@ A1 独立交付 [PR #210](https://github.com/forfreek/tgbox/pull/210)，未部�
 
 ## 首页新近收录的展示依据
 
-2026-12-27 基于 `6cc958c`。用户要求把截图中的「新近收录」移到排行之前，额外增加 4 行。原桌面每行 4 条共 12 条，因此扩到 28 条。用户随后明确移动端保持原展示逻辑，额外内容点击后再显示，以控制初始负担。
+2026-12-27 基于 `6cc958c`，功能提交 `5c6c086`，独立草稿 [PR #256](https://github.com/forfreek/tgbox/pull/256)。用户要求把截图中的「新近收录」移到排行之前，额外增加 4 行。原桌面每行 4 条共 12 条，因此扩到 28 条。用户随后明确移动端保持原展示逻辑，额外内容点击后再显示，以控制初始负担。
 
 - [HomePage.astro](../../apps/web/src/views/HomePage.astro) 的三语共用区块位于 `HomePromos` 与 `HomeHotColumn` 之间。复用 [latestEntries](../../apps/web/src/lib/home.ts) 和已有快照，按 `listedAt` 降序，同时间按 `username` 升序。无额外列表接口或 D1 读取，独立 `/rank/` 页、收录范围、精选和推广不变。
 - 沿用 1／2／4 列断点及前 4 张头像优先加载。小于 `lg` 时默认 12 条，原生按钮在后 16 条之前以 `aria-expanded` 控制展开和收起。宽屏直接显示 28 条。新增卡片随 HTML 输出一次，头像沿用[懒加载](../../apps/web/src/components/Avatar.astro)。禁用脚本时隐藏按钮并显示所有链接。没有额外条目则不生成按钮和脚本。按钮文案见 [ui-home.ts](../../apps/web/src/i18n/ui-home.ts)。

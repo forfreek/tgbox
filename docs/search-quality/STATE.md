@@ -215,6 +215,6 @@ A1 独立交付 [PR #210](https://github.com/forfreek/tgbox/pull/210)，未部�
 
 ## 首页新近收录前移与扩容
 
-2026-12-27 在 `C:/Users/123/.codex/worktrees/tgsearch-home-latest/tgbox`、`codex/tgsearch-home-latest`，基于 `origin/main` 的 `6cc958c`，待提交独立草稿 PR。三语首页「新近收录」已移至三栏排行上方。桌面最多 28 条，窄屏保留原 12 条并可展开后 16 条。
+2026-12-27 在 `C:/Users/123/.codex/worktrees/tgsearch-home-latest/tgbox`、`codex/tgsearch-home-latest`，基于 `origin/main` 的 `6cc958c`，已提交独立草稿 [PR #256](https://github.com/forfreek/tgbox/pull/256)。三语首页「新近收录」已移至三栏排行上方。桌面最多 28 条，窄屏保留原 12 条并可展开后 16 条。
 
 已完成源码复核、125 项单元与构建检查、1 项本地 Worker 浏览器回归、9 组补充浏览器检查、Web 类型和修改文件 Biome 检查。详见[计划](PLAN.md#首页新近收录前移与扩容)和[项目记忆](MEMORY.md#首页新近收录的展示依据)。CI 未核验，不等待。未合并、部署或变更生产资源。下一步等用户明确确认后再合并、部署。
