@@ -273,3 +273,5 @@ A1 独立交付 [PR #210](https://github.com/forfreek/tgbox/pull/210)，未部�
 2026-12-21 发布记录草稿PR #229：https://github.com/forfreek/tgbox/pull/229 。生产变更已由#228发布；本PR仅记录回执与核验。
 
 2026-12-21 首轮复审核查草稿PR #230：https://github.com/forfreek/tgbox/pull/230 。12项正式页面检查、458个文档相对链接及diff检查通过；仅审查记录，无运行时变更。
+
+2026-12-26 现行内容证据复核草稿PR #244：https://github.com/forfreek/tgbox/pull/244 。三语表格/合计及9项线上检查通过，仅文档、未改正文或部署。
