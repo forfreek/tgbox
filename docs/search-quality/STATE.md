@@ -1,5 +1,7 @@
 # TGsearch 收录与内容质量状态
 
+2026-12-26 语言识别修复#246已按授权合并发布，main cab7a4a；PR CI51939149341、main CI51939797602、自动Web51939797558及Bot runtime51939801824均成功。Bot版本257cfe47-6f52-4808-afe2-7a2447f5651d。发布后只读观察Rose字段/网页标签尚未更新，待正常刷新后验证；不直接改库、强制刷新或处理反馈。记录分支codex/tgsearch-language-release-record，工作树C:/Users/123/.codex/worktrees/tgsearch-language-evidence/tgbox。 见[发布](LANGUAGE-RELEASE.md)。
+
 2026-12-26 反馈原意/语言复核：待办说明为不同目标的邀请链接、缺少故障描述，未打开或结案，私有说明不写入PR。Rose标签是抓取文本推断而非支持语言；公开长混合标识可复现英文误判fr。识别临时文本过滤长度32以上的混合字母数字标识，原始正文不变，四项回归修复前三失败，修复后Telegram模块115项/类型/Biome通过。未改生产数据、未部署Bot或Web。树C:/Users/123/.codex/worktrees/tgsearch-language-evidence/tgbox，分支codex/tgsearch-language-evidence。 见[复核](LANGUAGE-EVIDENCE.md)。
 
 2026-12-25 三篇指南删除已按授权发布：#241普通合并main，源码5734a209a187e0c469f090bad6dfe9cd6d1b8e93，Web部署51789310304成功，Worker版本8f745508-de82-4175-89cc-b119536d2f5f。23项标准URL正式HTTP核验全部通过（9个三语旧文章404、三语首页/指南列表/频道目录/频道详情无旧slug残留、Google与指南地图无旧slug）。原PR CI51789108118发现1条测试断言错误：扩展删除检查时误将频道目录/详情也加入防诈骗文章正向推荐断言；本次仅删除这2项错误测试目标，保留删除检查覆盖，无运行源码修改。发布记录与测试修正分支codex/remove-three-guides-release，工作树C:/Users/123/.codex/worktrees/tgsearch-remove-three-guides/tgbox，[PR #242](https://github.com/forfreek/tgbox/pull/242)；修正CI待核验。原先“未发布”为历史，本轮未操作GSC或新增资源。
