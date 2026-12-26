@@ -1,5 +1,7 @@
 # TGsearch 收录与内容质量状态
 
+2026-12-26 PR #251已按用户“推送部署”授权合并，main源码2e36a7ffea7f0dea0e0bd6ba57548b0552d0b69c；PR CI51952638445成功，Web51952825664成功，Worker版本c7060443-944f-4e2f-9b2c-e2ce1b1b6251。11项标准HTTP检查全部通过：三语首页/指南列表入口、三语文章正文/唯一H1/Article结构化数据/自canonical/hreflang/无noindex及Google与指南地图保留新三语URL。发布记录分支codex/tgsearch-listing-quality-release，工作树C:/Users/123/.codex/worktrees/tgsearch-listing-quality/tgbox。
+
 2026-12-26 新增收录数量说明指南：按站主提供的简体、繁体及英文定稿新增why-fewer-listings，三语首页指南区增加入口，保留快搜优先；正文仅整理标题层级与空行，英文末句按中文原意修正增长与质量关系。工作树C:/Users/123/.codex/worktrees/tgsearch-listing-quality/tgbox，分支codex/tgsearch-listing-quality，草稿[PR #251](https://github.com/forfreek/tgbox/pull/251)。121项构建检查、Web类型检查和修改文件Biome通过；未合并部署。详见[交付记录](LISTING-QUALITY-GUIDE.md)。
 
 2026-12-26 广告候选与首页文案：三语收录规则页退出本站广告候选，仍保留正文、索引、canonical和地图；首页三语改为说明目录用途、维护与问题反馈，不保证资源质量或持续可用性。独立工作树 C:/Users/123/.codex/worktrees/tgsearch-ad-policy-copy/tgbox，分支 codex/tgsearch-ad-policy-copy，草稿 [PR #249](https://github.com/forfreek/tgbox/pull/249)。147项广告资格/构建检查、11个类型检查任务及修改文件检查通过；全仓pnpm check受Windows CRLF格式阻塞。未合并、未部署。详见 [交付记录](AD-POLICY-COPY.md)。
