@@ -641,3 +641,5 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 2026-12-10：独立工作树 C:/Users/123/.codex/worktrees/home-featured/tgbox，分支 codex/home-featured。恢复先读 [STATE](home-featured/STATE.md)，任务拆分见 [PLAN](home-featured/PLAN.md)，架构与边界见 [ARCHITECTURE](home-featured/ARCHITECTURE.md)，决策见 [MEMORY](home-featured/MEMORY.md)。当前仅节点 1 文档，代码及生产变更尚未实施。
 
 2026-12-11 Telegram 固定机器人搜索入口草稿 [PR #186](https://github.com/forfreek/tgbox/pull/186)：恢复 [STATE](telegram-search-link/STATE.md)、[PLAN](telegram-search-link/PLAN.md)、[MEMORY](telegram-search-link/MEMORY.md)，独立工作树 C:/Users/123/.codex/worktrees/telegram-search-link/tgbox，分支 codex/telegram-search-link。三语固定按钮与64项测试、类型/构建/12组浏览器检查通过；尚未配置远端 Secret 或部署。
+
+2026-12-27 首页「新近收录」移到排行上方，桌面新增 4 行至 28 条，窄屏默认 12 条并支持原地展开。工作树 `C:/Users/123/.codex/worktrees/tgsearch-home-latest/tgbox`，分支 `codex/tgsearch-home-latest`，待提交独立草稿 PR。见[修改计划](search-quality/PLAN.md#首页新近收录前移与扩容)、[状态](search-quality/STATE.md#首页新近收录前移与扩容)和[项目记忆](search-quality/MEMORY.md#首页新近收录的展示依据)。

@@ -281,3 +281,14 @@ A1 独立交付 [PR #210](https://github.com/forfreek/tgbox/pull/210)，未部�
 2026-12-21 首轮复审核查草稿PR #230：https://github.com/forfreek/tgbox/pull/230 。12项正式页面检查、458个文档相对链接及diff检查通过；仅审查记录，无运行时变更。
 
 2026-12-26 反馈原意/语言识别修复草稿PR #246：https://github.com/forfreek/tgbox/pull/246 。115项与类型通过，未部署、未改生产标签或处理反馈。
+
+## 首页新近收录的展示依据
+
+2026-12-27 基于 `6cc958c`。用户要求把截图中的「新近收录」移到排行之前，额外增加 4 行。原桌面每行 4 条共 12 条，因此扩到 28 条。用户随后明确移动端保持原展示逻辑，额外内容点击后再显示，以控制初始负担。
+
+- [HomePage.astro](../../apps/web/src/views/HomePage.astro) 的三语共用区块位于 `HomePromos` 与 `HomeHotColumn` 之间。复用 [latestEntries](../../apps/web/src/lib/home.ts) 和已有快照，按 `listedAt` 降序，同时间按 `username` 升序。无额外列表接口或 D1 读取，独立 `/rank/` 页、收录范围、精选和推广不变。
+- 沿用 1／2／4 列断点及前 4 张头像优先加载。小于 `lg` 时默认 12 条，原生按钮在后 16 条之前以 `aria-expanded` 控制展开和收起。宽屏直接显示 28 条。新增卡片随 HTML 输出一次，头像沿用[懒加载](../../apps/web/src/components/Avatar.astro)。禁用脚本时隐藏按钮并显示所有链接。没有额外条目则不生成按钮和脚本。按钮文案见 [ui-home.ts](../../apps/web/src/i18n/ui-home.ts)。
+- [构建测试](../../apps/web/test/build.test.ts)和首页单测串行共 125 项通过。复用[本地 Worker 的 36 条样本](../../apps/web/e2e/home-featured-setup.ts)，[浏览器回归](../../apps/web/e2e/home-featured.spec.ts) 1 项通过。命令为 Web 包下 `pnpm exec vitest run src/lib/home.test.ts test/build.test.ts --no-file-parallelism --hookTimeout=300000` 及 `TGBOX_E2E_BROWSER_CHANNEL=msedge` 环境下的 `pnpm exec playwright test --config playwright.home-featured.config.ts --grep "recent listings"`。本机缺少对应 Chromium，使用已安装的 Edge。Web 类型 0 错误、0 警告、2 条既有提示，4 个改动文件 Biome 退出码 0，保留原有 1 条警告、3 条信息。
+- 本地 Playwright 另测 9 个场景。38 条快照中前 32 条使用独立模拟头像，320、390、768、1023 像素宽度展开前均未请求后 16 张头像，展开并滚动经过每一行后均加载 16 张。直接跳至最后一行可能跳过中间懒加载图片。1024、1440 像素为 4 列 7 行。禁用脚本时 28 条链接可见。6 条样本在手机和桌面均无按钮。三语展开、收起和键盘进详情通过，未见横向溢出。
+- 相同 38 条样本下，简／繁／英首页 HTML 经 Node gzip 压缩，旧版分别为 18386／18441／17617 字节，新版 19434／19503／18660 字节，各增加约 1 KiB。此为本地样本，标题和简介重复度会影响压缩率。没有测量生产延迟或真实用户性能。
+- Edge 在进入详情页时偶发 `ViewTransition opt-in disabled`。使用相同样本对照原版和新版，原版也复现，8 次导航均成功。未调整全站过渡动画。
