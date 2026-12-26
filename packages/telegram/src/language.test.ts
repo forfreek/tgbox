@@ -26,6 +26,13 @@ test.each([
   ["Hola, bienvenidos al canal de noticias de tecnología", "es"],
   ["", "und"],
   ["12345 !!! 🚀", "und"],
+  [
+    "Rose\nPowerful group mod bot.\nUpdates: @RoseNews.\nGet your own: @RoseClone_bot\n7b6dX3nE25xrfNViEKZHL9wVJFcBxQYuWPpmzHUxx28H",
+    "en",
+  ],
+  ["Bonjour à tous, voilà le café du coin\n7b6dX3nE25xrfNViEKZHL9wVJFcBxQYuWPpmzHUxx28H", "fr"],
+  ["科技资讯频道，每天分享开发工具\n7b6dX3nE25xrfNViEKZHL9wVJFcBxQYuWPpmzHUxx28H", "zh"],
+  ["7b6dX3nE25xrfNViEKZHL9wVJFcBxQYuWPpmzHUxx28H", "und"],
 ])("%s → %s", (text, expected) => {
   expect(detectLanguage(text)).toBe(expected);
 });
