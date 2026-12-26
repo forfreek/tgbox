@@ -277,3 +277,5 @@ A1 独立交付 [PR #210](https://github.com/forfreek/tgbox/pull/210)，未部�
 2026-12-21 首轮复审核查草稿PR #230：https://github.com/forfreek/tgbox/pull/230 。12项正式页面检查、458个文档相对链接及diff检查通过；仅审查记录，无运行时变更。
 
 2026-12-26 反馈原意/语言识别修复草稿PR #246：https://github.com/forfreek/tgbox/pull/246 。115项与类型通过，未部署、未改生产标签或处理反馈。
+
+2026-12-26 语言修复发布记录草稿PR #247：https://github.com/forfreek/tgbox/pull/247 。#246及Bot发布已成功，实际标签更新仍待正常刷新验证。
