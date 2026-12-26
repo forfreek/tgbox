@@ -30,3 +30,5 @@
 2026-12-26 PR #251已按用户“推送部署”授权合并，main源码2e36a7ffea7f0dea0e0bd6ba57548b0552d0b69c；PR CI51952638445成功，Web51952825664成功，Worker版本c7060443-944f-4e2f-9b2c-e2ce1b1b6251。11项标准HTTP检查全部通过：三语首页/指南列表入口、三语文章正文/唯一H1/Article结构化数据/自canonical/hreflang/无noindex及Google与指南地图保留新三语URL。发布记录分支codex/tgsearch-listing-quality-release，工作树C:/Users/123/.codex/worktrees/tgsearch-listing-quality/tgbox。
 
 正式URL核验为生产HTTP与原始HTML检查，未新增浏览器交互或视口截图验收。英文结尾修正亦已在线验证。未操作GSC或申请AdSense复审，不将上线等同于Google已抓取或收录。main CI51952825601在记录时仍运行中，未等待；本PR CI及正式部署均成功。
+
+发布记录草稿[PR #252](https://github.com/forfreek/tgbox/pull/252)，仅文档，尚未合并。
