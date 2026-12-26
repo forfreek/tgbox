@@ -1764,8 +1764,9 @@ describe("site build from snapshot data", () => {
         `/${prefix}guides/telegram-scam-prevention/`,
         `/${prefix}rank/`,
         ...(prefix === "en/" ? [] : [`/${prefix}help/telegram-chinese-language-pack/`]),
+        `/${prefix}guides/why-fewer-listings/`,
       ]);
-      expect(new Set(homeLinks).size).toBe(prefix === "en/" ? 3 : 4);
+      expect(new Set(homeLinks).size).toBe(prefix === "en/" ? 4 : 5);
       expect(home.indexOf('data-guide-links="home"')).toBeLessThan(
         home.indexOf("data-home-promos"),
       );
@@ -1904,6 +1905,7 @@ describe("site build from snapshot data", () => {
       const page = html(route);
       const slugs = [...page.matchAll(/data-guide-card="([^"]+)"/g)].map((match) => match[1] ?? "");
       expect(slugs, route).toEqual([
+        "why-fewer-listings",
         "telegram-kuai-search-review",
         "telegram-scam-prevention",
         "telegram-group-admin-bots",
@@ -1915,6 +1917,44 @@ describe("site build from snapshot data", () => {
     // Reachable from the footer of every page, and from the guides index breadcrumb.
     expect(html("")).toContain('href="/guides/"');
     expect(html("en/")).toContain('href="/en/guides/"');
+  });
+
+  test("the listing quality article uses each supplied locale and is linked from home and guides", () => {
+    const sitemap = readFileSync(path.join(client, "sitemap-guides.xml"), "utf8");
+    const googleSitemap = readFileSync(path.join(client, "sitemap-google.xml"), "utf8");
+    const slug = "why-fewer-listings";
+    for (const [prefix, title, section] of [
+      ["", "为什么 TGSearch 收录的条目并不多？", "我们更重视收录质量，而不是数量"],
+      ["zh-hant/", "為什麼 TGSearch 收錄的項目並不多？", "我們更重視收錄品質，而不是數量"],
+      ["en/", "Why Doesn't TGSearch Have More Listings?", "We Prioritize Quality Over Quantity"],
+    ] as const) {
+      const route = `${prefix}guides/${slug}/`;
+      const page = html(route);
+      const text = page.replaceAll("&#39;", "'").replaceAll("&#x27;", "'");
+      expect(text, route).toContain(title);
+      expect(text, route).toContain(section);
+      expect(page.match(/<h1\b/g), route).toHaveLength(1);
+      expect(page.match(/<h2\b/g)?.length, route).toBeGreaterThanOrEqual(3);
+      expect(types(page), route).toEqual(["Article", "BreadcrumbList"]);
+      expect(page, route).toContain(`<link rel="canonical" href="${siteUrl}/${route}">`);
+      expect(page.split("</head>")[0], route).not.toContain("noindex");
+      expect(html(prefix), route).toContain(`href="/${route}"`);
+      expect(html(`${prefix}guides`), route).toContain(`href="/${route}"`);
+      expect(sitemap, route).toContain(`<loc>${siteUrl}/${route}</loc>`);
+      expect(googleSitemap, route).toContain(`<loc>${siteUrl}/${route}</loc>`);
+      for (const [lang, localePrefix] of [
+        ["zh-CN", ""],
+        ["zh-Hant", "zh-hant/"],
+        ["en", "en/"],
+      ]) {
+        expect(page, route).toContain(
+          `hreflang="${lang}" href="${siteUrl}/${localePrefix}guides/${slug}/"`,
+        );
+      }
+    }
+    expect(html(`en/guides/${slug}`)).toContain(
+      "growth should never come at the expense of quality",
+    );
   });
 
   test("guide articles emit Article, FAQPage and BreadcrumbList JSON-LD", () => {
