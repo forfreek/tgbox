@@ -10,6 +10,7 @@ export function adsenseEligible(
 ) {
   if (!enabled || noindex || googleNoindex) return false;
   const route = path.replace(/^\/(?:en|zh-hant)(?=\/)/, "");
+  if (route === "/guides/listing-requirements/") return false;
   return (
     route === "/" ||
     /^\/guides\/[a-z0-9-]+\/$/.test(route) ||
