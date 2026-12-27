@@ -1,5 +1,7 @@
 # TGsearch 收录、内容质量与 AdSense 执行计划
 
+2026-12-25 发布收尾已完成：#241及仅测试修正/回执的#242均已合并，最终main8613c4647834d4607ceac75805a1ed8803bca02e；Web部署[51790196885](https://github.com/forfreek/tgbox/actions/runs/51790196885)成功，Worker版本c2b40881-572c-4df0-ade6-9d49344c3712。最终main CI51790196850及#242 head CI51790191705成功，旧#241失败已由测试断言修正解决。最终部署后再次23项HTTP核验全通过：三语9个旧文章404、三语首页/指南列表/频道目录/频道详情及两份地图无旧slug残留。未重复本地全套测试，未操作GSC。独立发布记录分支codex/remove-three-guides-release-record，工作树C:/Users/123/.codex/worktrees/tgsearch-remove-three-guides/tgbox；本节点仅文档，生产删除已完成。下方CI待核验和未发布均为历史快照。
+
 2026-12-25 三篇指南删除已按授权发布：#241普通合并main，源码5734a209a187e0c469f090bad6dfe9cd6d1b8e93，Web部署51789310304成功，Worker版本8f745508-de82-4175-89cc-b119536d2f5f。23项标准URL正式HTTP核验全部通过（9个三语旧文章404、三语首页/指南列表/频道目录/频道详情无旧slug残留、Google与指南地图无旧slug）。原PR CI51789108118发现1条测试断言错误：扩展删除检查时误将频道目录/详情也加入防诈骗文章正向推荐断言；本次仅删除这2项错误测试目标，保留删除检查覆盖，无运行源码修改。发布记录与测试修正分支codex/remove-three-guides-release，工作树C:/Users/123/.codex/worktrees/tgsearch-remove-three-guides/tgbox，[PR #242](https://github.com/forfreek/tgbox/pull/242)；修正CI待核验。原先“未发布”为历史，本轮未操作GSC或新增资源。
 
 2026-12-25 按站主截图移除三篇文章：`find-telegram-channels`、`channels-groups-bots`、`grow-a-telegram-channel`。删除简体/英文各三稿及繁体独立一稿，共7个源文件；其余繁体原由简体回退生成，因此三语共9条文章路径均不再生成。移除英文首页回退推荐、频道目录推荐、频道详情推荐与三语对应文案；列表、语言关系及两类地图按现有内容集合自动收敛。保留其他指南、频道目录、排行榜和资源条目。独立工作树 C:/Users/123/.codex/worktrees/tgsearch-remove-three-guides/tgbox，分支 `codex/remove-three-guides`，草稿[PR #241](https://github.com/forfreek/tgbox/pull/241)。按用户“无需复杂测试”要求，仅执行源码删除/残留引用断言、4文件TypeScript语法检查、3文件Biome格式化及git diff --check，均通过；已同步旧构建测试的路径、列表、JSON-LD和地图断言，并将既有删除回归扩为四个slug。未运行完整构建、测试套件或浏览器验收，未合并部署，未操作GSC；线上生效及旧URL实际404待授权发布后核验。
@@ -194,9 +196,21 @@
 
 ## AdSense 复审清单与工程交付
 
+2026-12-26 独立文案节点：全站随机入口改为“随便看看”，繁体与英文同步，配套随机页文案移除打捞隐喻；复用共享site.random键，不改/random/路径、随机逻辑、索引或广告资格。源码残留检查、现有实际构建回归与Web类型检查后交付独立PR，合并部署待用户明确授权。
+
+2026-12-26 独立内容节点：按用户三语定稿增加《为什么 TGSearch 收录的条目并不多？》，三语首页指南区增加入口，不改现有快搜优先顺序；既有列表/地图/语言关联自动接入。验收为实际构建的三语正文、首页/列表入口、自canonical、hreflang与双地图检查及Web类型检查。通过独立PR交付，未授权生产合并部署。
+
 2026-12-26 独立节点：收录规则页三语退出广告候选，保留索引；首页三语收敛质量及可用性承诺。验收涵盖资格单测、真实构建广告脚本门禁、既有canonical/地图断言及Web类型检查。2026-12-26已按用户确认合并部署，8项线上标准URL核验通过。用户于2026-12-26确认防诈骗指南来自亲身经历、已仔细审阅，取消来源核查待办并保留定稿。
 
+2026-12-26 语言识别修复#246已按授权合并发布，main cab7a4a；PR CI51939149341、main CI51939797602、自动Web51939797558及Bot runtime51939801824均成功。Bot版本257cfe47-6f52-4808-afe2-7a2447f5651d。发布后只读观察Rose字段/网页标签尚未更新，待正常刷新后验证；不直接改库、强制刷新或处理反馈。记录分支codex/tgsearch-language-release-record，工作树C:/Users/123/.codex/worktrees/tgsearch-language-evidence/tgbox。 见[发布](LANGUAGE-RELEASE.md)。
+
+2026-12-26 首页/广告候选内容核查：20项标准URL有明确响应；收录规则三语仍有广告候选，建议仅排除其广告资格；首页简中过强质量/可用性承诺需收敛；防诈骗指南部分具体陈述需补对应来源。中文教程help/guides重复怀疑已排除，不新增无必要文章。不改正文或配置，仅问题清单。树C:/Users/123/.codex/worktrees/tgsearch-ad-content-audit/tgbox，分支codex/tgsearch-ad-content-audit。 见[核查](AD-CONTENT-AUDIT.md)。
+
 2026-12-26 反馈原意/语言复核：待办说明为不同目标的邀请链接、缺少故障描述，未打开或结案，私有说明不写入PR。Rose标签是抓取文本推断而非支持语言；公开长混合标识可复现英文误判fr。识别临时文本过滤长度32以上的混合字母数字标识，原始正文不变，四项回归修复前三失败，修复后Telegram模块115项/类型/Biome通过。未改生产数据、未部署Bot或Web。树C:/Users/123/.codex/worktrees/tgsearch-language-evidence/tgbox，分支codex/tgsearch-language-evidence。 见[复核](LANGUAGE-EVIDENCE.md)。
+
+2026-12-26 按最新main8613c46复核现行内容：旧比较文已被快搜专文替换，三篇旧指南已删除，旧审查对海搜/Argo评价的整改建议不再适用。现行快搜三语15行数据及合计一致，9项正式文章HTTP检查通过；不改正文、不恢复旧文。下一有界公开资源/反馈风险抽审，CMP/地区待办保留，未部署复审。恢复树C:/Users/123/.codex/worktrees/tgsearch-current-content-check/tgbox，分支codex/tgsearch-current-content-check。 见[现行复核](CURRENT-CONTENT-CHECK.md)。
+
+2026-12-26 首批公开资源/反馈只读抽审：六组本站与Telegram资料页可访问，生产反馈仍有待复核项，不能仅凭200/active结案；Rose语言标签与当前简介存在需核对差异。未发消息、未处理反馈或下架。稳定ID及范围见RESOURCE-RISK-SAMPLE.md；不公开反馈者信息/内部待办与用户名关联，不宣称全站安全。树C:/Users/123/.codex/worktrees/tgsearch-resource-risk-sample/tgbox，分支codex/tgsearch-resource-risk-sample，仅文档。 见[抽审](RESOURCE-RISK-SAMPLE.md)。
 
 2026-12-21 复审前内容核查完成首轮：4篇核心指南三语12项线上检查通过，确认已有实测/样本/官方文档解读增量。搜索比较中的综合评价、海搜治理及Argo审核因果来自站主补充，需补出处或确认限定表述，未擅改手稿。全目录/投诉风险未作全量审查，现有举报功能不重复建设；CMP/真实地区待办保留，尚不申请复审。仅文档，分支codex/tgsearch-review-readiness，树C:/Users/123/.codex/worktrees/tgsearch-review-readiness/tgbox。 见[核查](REVIEW-READINESS.md)。
 
@@ -212,3 +226,13 @@
 首轮不引入生产迁移。合并、部署、调整云资源、GSC 提交或移除、外部测试、广告后台修改与复审按相应授权执行。避免公开用户级数据、私有分析明细和内部配置。时间与数量为内部安排，无收录、排名或审核保证。
 
 2026-12-20 最终核验，Web 发布 50572790060 成功，旧地图样本 404，新 Google 地图 200 且 431 个唯一地址，共享地图 200。PR #208 CI 成功。后续按首次新版抓取观察收录与搜索效果。
+
+## 首页新近收录前移与扩容
+
+2026-12-26 从 `origin/main` 的 `6cc958c` 核对现状，2026-12-27 按用户补充的移动端要求完成以下改动与本地验收。
+
+1. 在[三语首页](../../apps/web/src/views/HomePage.astro)中，将「新近收录」从排行之后移到推广之后、频道／群组／机器人三栏之前。排行入口仍跟在三栏后面，独立排行页不变。
+2. 桌面从 4 列 3 行增加到 4 列 7 行，最多 28 条。手机仍为单列，平板仍为两列，初始 12 条。点击「查看更多」在原地显示后 16 条，可再收起。数据不足则按实显示，最多 12 条时不显示按钮。
+3. 保留卡片、排序和头像策略。仅前 4 张头像优先加载，检查折叠时新增头像是否发起请求、展开后链接能否访问。使用已有站点快照，收录范围与后台不变。
+4. [构建测试](../../apps/web/test/build.test.ts)核对三语顺序、数量、排序、详情链接和新增头像加载设置。[浏览器回归](../../apps/web/e2e/home-featured.spec.ts)验证桌面及窄屏切换、展开、键盘访问和收起。另用本地样本核对 6 条、禁用脚本、窄屏网络请求与压缩体积，见[项目记忆](MEMORY.md#首页新近收录的展示依据)。
+5. 2026-12-27 用户明确确认合并、部署及三语验收后，[PR #256](https://github.com/forfreek/tgbox/pull/256) 已合并至 `b715136`，[Web 部署 52034190706](https://github.com/forfreek/tgbox/actions/runs/52034190706)成功。简体、繁体和英文首页各验证 390、768、1440 像素，9 组均通过。详见[发布状态](STATE.md#首页新近收录前移与扩容)和[验收记录](MEMORY.md#首页新近收录的展示依据)。

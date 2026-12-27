@@ -19,6 +19,8 @@ const zh = {
   shuffle: "换一换",
   latest: "新近收录",
   latestDescription: "查看刚加入目录的条目，按用途挑选感兴趣的内容",
+  latestMore: "查看更多",
+  latestLess: "收起",
   statsLabel: "收录统计",
   total: "已收录",
   ctaEyebrow: "免费收录",
@@ -46,6 +48,8 @@ const en: typeof zh = {
   shuffle: "Shuffle",
   latest: "Recently listed",
   latestDescription: "Explore recent additions and choose entries that fit your interests",
+  latestMore: "Show more",
+  latestLess: "Show less",
   statsLabel: "Directory stats",
   total: "Listed",
   ctaEyebrow: "Free listing",
@@ -72,6 +76,8 @@ const zhHant: typeof zh = {
   featuredPause: "暫停捲動",
   featuredResume: "繼續捲動",
   latest: "最新收錄",
+  latestMore: "查看更多",
+  latestLess: "收起",
 };
 
 const dictionaries: Record<SiteLocale, typeof zh> = { zh, "zh-hant": zhHant, en };

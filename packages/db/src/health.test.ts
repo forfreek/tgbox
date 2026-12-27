@@ -268,6 +268,50 @@ test("health pages and writes remain bounded with 2092 entries", async () => {
   );
 });
 
+test("v3 identity conflicts and explicit confirmations mark the site dirty without changing the publication", async () => {
+  await env.DB.prepare(
+    "INSERT INTO ai_summary_public(entry_id,zh,hant,en,fingerprint,contract_version) VALUES(?,'zh','hant','en',?,3)",
+  )
+    .bind(id, `sha256:${"a".repeat(64)}`)
+    .run();
+  const clear = () => env.DB.prepare("DELETE FROM site_state WHERE key='dirty_since'").run();
+  const dirty = () =>
+    env.DB.prepare("SELECT value FROM site_state WHERE key='dirty_since'").first("value");
+  await clear();
+  await recordHealthObservation(db, id, observation(T));
+  expect(await dirty()).toBeNull();
+  const conflict = observation(T + 1000, {
+    outcome: "identity_changed",
+    reason: "kind_mismatch",
+    detectedKind: "user",
+  });
+  await recordHealthObservation(db, id, conflict);
+  expect(await dirty()).toBe(String(conflict.completedAt));
+  await clear();
+  await recordHealthObservation(
+    db,
+    id,
+    observation(T + 2000, {
+      outcome: "identity_changed",
+      reason: "kind_mismatch",
+      detectedKind: "user",
+    }),
+  );
+  expect(await dirty()).toBeNull();
+  const { result: _result, ...review } = manual(T + 4000);
+  await recordIdentityReview(db, id, (await view())?.revision ?? 0, {
+    ...review,
+    expectedKind: "bot",
+    action: "confirm_identity",
+  });
+  expect(await dirty()).toBe(String(T + 4000));
+  expect(
+    await env.DB.prepare("SELECT COUNT(*) n FROM ai_summary_public WHERE entry_id=?")
+      .bind(id)
+      .first("n"),
+  ).toBe(1);
+});
+
 test("identity review stays pending until explicit confirmation, which fences older web results", async () => {
   await recordFunctionCheck(db, id, manual(T));
   await recordHealthObservation(
