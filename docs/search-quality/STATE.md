@@ -215,6 +215,6 @@ A1 独立交付 [PR #210](https://github.com/forfreek/tgbox/pull/210)，未部�
 
 ## 首页新近收录前移与扩容
 
-2026-12-27 在 `C:/Users/123/.codex/worktrees/tgsearch-home-latest/tgbox`、`codex/tgsearch-home-latest`，基于 `origin/main` 的 `6cc958c`，已提交独立草稿 [PR #256](https://github.com/forfreek/tgbox/pull/256)。三语首页「新近收录」已移至三栏排行上方。桌面最多 28 条，窄屏保留原 12 条并可展开后 16 条。
+2026-12-27 [PR #256](https://github.com/forfreek/tgbox/pull/256) 已经用户明确确认合并和部署。`main` 合并提交 `b7151366e37b06e4a3a19ebb051dfc7bb9c09104`，[Web 部署 52034190706](https://github.com/forfreek/tgbox/actions/runs/52034190706)成功，线上版本 `6653d1c7-d5b5-4829-ac12-659850b423ec`。三语 9 组首页布局与交互均通过，详情及排行页抽查通过。本节点已完成，无待执行的合并或部署。
 
-已完成源码复核、125 项单元与构建检查、1 项本地 Worker 浏览器回归、9 组补充浏览器检查、Web 类型和修改文件 Biome 检查。详见[计划](PLAN.md#首页新近收录前移与扩容)和[项目记忆](MEMORY.md#首页新近收录的展示依据)。CI 未核验，不等待。未合并、部署或变更生产资源。下一步等用户明确确认后再合并、部署。
+原功能分支 `codex/tgsearch-home-latest`，PR 最终提交 `1904f91`。工作树 `C:/Users/123/.codex/worktrees/tgsearch-home-latest/tgbox` 已切到 `codex/tgsearch-home-latest-release`，发布记录已提交独立文档草稿 [PR #257](https://github.com/forfreek/tgbox/pull/257)。详见[计划](PLAN.md#首页新近收录前移与扩容)和[项目记忆](MEMORY.md#首页新近收录的展示依据)。
