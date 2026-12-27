@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { EntryKind } from "./domain.ts";
 export const AI_SUMMARY_PUBLIC_VERSION = 1;
 const chinese = z
   .string()
@@ -39,3 +40,14 @@ export const ManualPublicIntroduction = PublicSummaryText.extend({
   fingerprint: z.string().regex(/^sha256:[a-f0-9]{64}$/),
   contractVersion: z.literal(3),
 });
+
+/** Build-only D1 decision. Never include this record in SiteData. */
+export const ManualIntroGate = z.strictObject({
+  entry_id: z.number().int().positive(),
+  username: z.string(),
+  kind: EntryKind,
+  fingerprint: z.string(),
+  edit_version: z.number().int().nullable(),
+  disposition: z.enum(["locked", "unlocked", "publication", "inactive", "identity", "visibility"]),
+});
+export type ManualIntroGate = z.infer<typeof ManualIntroGate>;

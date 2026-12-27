@@ -50,6 +50,18 @@ const evidenceSql = `INSERT INTO entry_health_evidence(entry_id,slot,observation
  observed_at=excluded.observed_at,source=excluded.source,evidence=excluded.evidence
  WHERE entry_health_evidence.observation_id IS NOT excluded.observation_id`;
 
+// Only a sampled identity conflict or explicit confirmation can change v3
+// visibility here. Keep ordinary refreshes at two statements.
+function markManualIdentityDirty(db: Db, entryId: number, token: string, now: number) {
+  return db.$client
+    .prepare(`INSERT INTO site_state(key,value)
+    SELECT 'dirty_since',? FROM entry_health h JOIN ai_summary_public p ON p.entry_id=h.entry_id
+    WHERE h.entry_id=? AND h.write_token=? AND h.evidence_token=? AND p.contract_version=3
+    ON CONFLICT(key) DO UPDATE SET value=excluded.value
+    WHERE CAST(site_state.value AS INTEGER)<CAST(excluded.value AS INTEGER)`)
+    .bind(String(now), entryId, token, token);
+}
+
 export async function recordHealthObservation(db: Db, entryId: number, input: HealthObservation) {
   const o = HealthObservation.parse(input);
   const state = publicHealthOf(o);
@@ -103,6 +115,9 @@ export async function recordHealthObservation(db: Db, entryId: number, input: He
         o.observationId,
         o.observationId,
       ),
+    ...(state === "identity_review"
+      ? [markManualIdentityDirty(db, entryId, o.observationId, o.completedAt)]
+      : []),
   ]);
   return {
     accepted: (result[0]?.meta.changes ?? 0) > 0,
@@ -111,7 +126,7 @@ export async function recordHealthObservation(db: Db, entryId: number, input: He
       : null,
     rowsRead: result.reduce((n: number, r: WriteResult) => n + r.meta.rows_read, 0),
     rowsWritten: result.reduce((n: number, r: WriteResult) => n + r.meta.rows_written, 0),
-    subrequests: 2,
+    subrequests: result.length,
   };
 }
 
@@ -300,12 +315,13 @@ export async function recordIdentityReview(
         o.observationId,
       ),
     manualHealthAudit(db, entryId, o, "entry.identity_review"),
+    markManualIdentityDirty(db, entryId, o.observationId, o.observedAt),
   ]);
   return {
     accepted: (result[0]?.meta.changes ?? 0) > 0,
     rowsRead: result.reduce((n: number, r: WriteResult) => n + r.meta.rows_read, 0),
     rowsWritten: result.reduce((n: number, r: WriteResult) => n + r.meta.rows_written, 0),
-    subrequests: 3,
+    subrequests: result.length,
   };
 }
 

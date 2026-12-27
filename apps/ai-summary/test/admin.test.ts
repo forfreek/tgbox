@@ -151,10 +151,103 @@ test("one manual command publishes with no source or revision, locks, and reject
   expect(after.source).toMatchObject({ locked: true, editVersion: 1 });
   expect(after.review).toMatchObject({ status: "approved", revision_id: null, hant: command.hant });
   expect(after.publicContract).toBe(3);
+  expect(after.manualDisposition).toBe("locked");
   expect(await getSummaryUsage(db, NOW)).toMatchObject({ calls: 0, neurons: 0 });
   await expect(summaryCommand(core, env.MEDIA, command, actor)).rejects.toThrow("编辑版本已变化");
   await summaryCommand(core, env.MEDIA, { action: "withdraw", ...(await base(id)) }, actor);
   expect((await summaryAdminDetail(db, id)).publicContract).toBeNull();
+});
+
+test("manual publication status reflects binding and moderation, while lock changes mark the build dirty", async () => {
+  const id = await entry();
+  const before = await summaryAdminDetail(db, id);
+  const command = {
+    action: "publish_manual",
+    entryId: id,
+    expectedVersion: 0,
+    observationToken: null,
+    sourceGuard: before.entry?.source_guard,
+    zh: "人工稿",
+    hant: "手寫稿",
+    en: "Manual.",
+  };
+  await summaryCommand(core, env.MEDIA, command, actor);
+  await env.DB.prepare(
+    "UPDATE entries SET description='',start_payload='new',category_id=25 WHERE id=?",
+  )
+    .bind(id)
+    .run();
+  const changed = await summaryAdminDetail(db, id);
+  expect(changed.entry?.source_guard).not.toBe(changed.source?.sourceGuard);
+  expect(changed.manualDisposition).toBe("locked");
+  await expect(
+    summaryCommand(core, env.MEDIA, { ...command, ...(await base(id)) }, actor),
+  ).rejects.toThrow("资源资料已变化");
+  for (const action of ["unlock", "lock"]) {
+    await env.DB.prepare("DELETE FROM site_state WHERE key='dirty_since'").run();
+    await summaryCommand(core, env.MEDIA, { action, ...(await base(id)) }, actor);
+    expect((await summaryAdminDetail(db, id)).manualDisposition).toBe(
+      action === "unlock" ? "unlocked" : "locked",
+    );
+    expect(
+      await env.DB.prepare("SELECT value FROM site_state WHERE key='dirty_since'").first("value"),
+    ).toBe(String(NOW));
+  }
+  // Publish the updated profile and taxonomy first. The next change is solely
+  // a moderation setting, which does not change a bot's model input.
+  await summaryCommand(
+    core,
+    env.MEDIA,
+    { ...command, ...(await base(id)), sourceGuard: changed.entry?.source_guard },
+    actor,
+  );
+  await env.DB.prepare("UPDATE entries SET hide_posts=1 WHERE id=?").bind(id).run();
+  const blocked = await summaryAdminDetail(db, id);
+  expect(blocked.manualDisposition).toBe("visibility");
+  await env.DB.prepare("DELETE FROM site_state WHERE key='dirty_since'").run();
+  await summaryCommand(
+    core,
+    env.MEDIA,
+    { ...command, ...(await base(id)), sourceGuard: blocked.entry?.source_guard },
+    actor,
+  );
+  const restored = await summaryAdminDetail(db, id);
+  expect(restored.source?.fingerprint).toBe(blocked.source?.fingerprint);
+  expect(restored.manualDisposition).toBe("locked");
+  expect(
+    await env.DB.prepare("SELECT value FROM site_state WHERE key='dirty_since'").first("value"),
+  ).toBe(String(NOW));
+  await env.DB.prepare("UPDATE entries SET username='changed_bot' WHERE id=?").bind(id).run();
+  expect((await summaryAdminDetail(db, id)).manualDisposition).toBe("identity");
+  await env.DB.prepare("UPDATE entries SET liveness='banned' WHERE id=?").bind(id).run();
+  expect((await summaryAdminDetail(db, id)).manualDisposition).toBe("inactive");
+  await summaryCommand(core, env.MEDIA, { action: "withdraw", ...(await base(id)) }, actor);
+  expect((await summaryAdminDetail(db, id)).manualDisposition).toBeNull();
+});
+
+test("admin does not advertise a malformed v3 language tuple as eligible", async () => {
+  const id = await entry();
+  await summaryCommand(
+    core,
+    env.MEDIA,
+    {
+      action: "publish_manual",
+      entryId: id,
+      expectedVersion: 0,
+      observationToken: null,
+      sourceGuard: (await summaryAdminDetail(db, id)).entry?.source_guard,
+      zh: "中文",
+      hant: "繁體",
+      en: "English.",
+    },
+    actor,
+  );
+  await env.DB.batch(
+    ["ai_summary_public", "ai_summary_reviews"].map((table) =>
+      env.DB.prepare(`UPDATE ${table} SET en='' WHERE entry_id=?`).bind(id),
+    ),
+  );
+  expect((await summaryAdminDetail(db, id)).manualDisposition).toBe("publication");
 });
 
 test("manual drafts preserve publication, reject stale writes, and restore only within entry", async () => {
