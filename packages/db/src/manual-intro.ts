@@ -1,5 +1,37 @@
 import type { Db } from "./access.ts";
 
+// The guard is the ordered JSON array in summarySourceGuardQuery. Retain the
+// publication binding and moderation fields only. Daily evidence is mutable.
+// CASE short-circuits malformed JSON before any json_extract calls.
+export const manualIntroGateQuery = `SELECT p.entry_id,e.username,e.kind,p.fingerprint,s.edit_version,
+  CASE
+    WHEN r.status IS NOT 'approved' OR r.revision_id IS NOT NULL
+      OR p.zh IS NOT r.zh OR p.hant IS NOT r.hant OR p.en IS NOT r.en
+      OR s.locked IS NULL OR s.locked NOT IN (0,1) THEN 'publication'
+    WHEN e.status!='approved' OR e.liveness NOT IN ('active','unknown') THEN 'inactive'
+    WHEN h.public_state='identity_review' AND h.binding_username=e.username COLLATE NOCASE
+      AND h.binding_kind=e.kind THEN 'identity'
+    WHEN NOT json_valid(s.input) OR NOT json_valid(s.source_guard) THEN 'publication'
+    WHEN json_array_length(s.source_guard)!=11 OR json_extract(s.source_guard,'$[0]') IS NOT e.id
+      OR json_extract(s.source_guard,'$[2]') IS NOT e.kind
+      OR lower(json_extract(s.source_guard,'$[4]')) IS NOT lower(e.username)
+      OR json_extract(s.input,'$.kind') IS NOT e.kind
+      OR json_extract(s.input,'$.username') IS NOT lower(e.username) THEN 'identity'
+    WHEN json_extract(s.source_guard,'$[7]') IS NOT e.hide_posts
+      OR json_extract(s.source_guard,'$[9]') IS NOT (SELECT json_group_array(post_id)
+        FROM (SELECT post_id FROM hidden_posts WHERE entry_id=e.id ORDER BY post_id))
+      OR json_extract(s.source_guard,'$[10]') IS NOT
+        (SELECT json_extract(value,'$.postBlocklist') FROM settings WHERE key='site') THEN 'visibility'
+    WHEN s.locked=0 THEN 'unlocked'
+    WHEN s.fingerprint IS NOT p.fingerprint THEN 'publication'
+    ELSE 'locked'
+  END AS disposition
+  FROM ai_summary_public p JOIN entries e ON e.id=p.entry_id
+  LEFT JOIN ai_summary_reviews r ON r.entry_id=p.entry_id
+  LEFT JOIN ai_summary_sources s ON s.entry_id=p.entry_id
+  LEFT JOIN entry_health h ON h.entry_id=p.entry_id
+  WHERE p.contract_version=3`;
+
 export type ManualIntroVersion = {
   entry_id: number;
   version: number;

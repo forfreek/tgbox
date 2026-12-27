@@ -437,7 +437,22 @@ function Editor({
       <h2 id="summary-editor-heading" className="font-semibold">
         #{detail.entry?.id} {detail.entry?.title} · 来源与三语草稿
       </h2>
-      {detail.source && detail.entry?.source_guard !== detail.source.sourceGuard ? (
+      {detail.manualDisposition === "locked" ? (
+        <p role="status">
+          人工正文已锁定，符合构建展示条件。更新帖子、原简介、分类、标签或启动参数不会使正文过期。线上内容以最近一次成功构建为准。
+        </p>
+      ) : detail.publicContract === 3 && detail.manualDisposition !== "unlocked" ? (
+        <p role="alert">
+          人工正文暂不符合构建展示条件。
+          {detail.manualDisposition === "identity"
+            ? "请复核资源身份和类型。"
+            : detail.manualDisposition === "inactive"
+              ? "请检查资源上架及可用状态。"
+              : detail.manualDisposition === "visibility"
+                ? "帖子可见性规则已变化，请核对后重新发布。"
+                : "请核对人工发布版本和审核状态。"}
+        </p>
+      ) : detail.source && detail.entry?.source_guard !== detail.source.sourceGuard ? (
         <p role="alert">简介或可见性已变化。请按当前资料更新手写稿，或解锁并重新生成机器稿。</p>
       ) : null}
       <Card className="p-4">
