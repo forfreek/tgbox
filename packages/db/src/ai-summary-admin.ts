@@ -1,4 +1,9 @@
-import type { AiSummaryModelInput, AiSummaryPreflight } from "@tgbox/shared";
+import {
+  type AiSummaryModelInput,
+  type AiSummaryPreflight,
+  type ManualIntroGate,
+  ManualPublicIntroduction,
+} from "@tgbox/shared";
 import type { Db } from "./access.ts";
 import type { SummaryConfig } from "./ai-summary.ts";
 import {
@@ -7,7 +12,11 @@ import {
   readSummaryEntry,
   summarySourceGuardQuery,
 } from "./ai-summary.ts";
-import { listManualIntroVersions, readManualIntroVersion } from "./manual-intro.ts";
+import {
+  listManualIntroVersions,
+  manualIntroGateQuery,
+  readManualIntroVersion,
+} from "./manual-intro.ts";
 
 export type SummaryReview = {
   entry_id: number;
@@ -31,10 +40,27 @@ export async function summaryAdminDetail(db: Db, entryId: number) {
       .bind(entryId)
       .first<SummaryReview>(),
     db.$client
-      .prepare("SELECT contract_version FROM ai_summary_public WHERE entry_id=?")
-      .bind(entryId)
-      .first<{ contract_version: number }>(),
+      .prepare(`SELECT contract_version,fingerprint, (SELECT disposition FROM (${manualIntroGateQuery} AND p.entry_id=?)) AS disposition
+        FROM ai_summary_public WHERE entry_id=?`)
+      .bind(entryId, entryId)
+      .first<{
+        contract_version: number;
+        fingerprint: string;
+        disposition: ManualIntroGate["disposition"] | null;
+      }>(),
   ]);
+  const manualDisposition =
+    publication?.contract_version !== 3
+      ? null
+      : ManualPublicIntroduction.safeParse({
+            zh: review?.zh,
+            hant: review?.hant,
+            en: review?.en,
+            fingerprint: publication.fingerprint,
+            contractVersion: 3,
+          }).success
+        ? publication.disposition
+        : "publication";
   const manualVersions = await listManualIntroVersions(db, entryId);
   return {
     entry,
@@ -42,6 +68,7 @@ export async function summaryAdminDetail(db: Db, entryId: number) {
     revisions,
     review,
     publicContract: publication?.contract_version ?? null,
+    manualDisposition,
     manualVersions,
     manualDraft: await readManualIntroVersion(db, entryId, manualVersions[0]?.version ?? 0),
   };
@@ -156,6 +183,7 @@ export async function changeSummaryReview(
     guard?: string;
     expectedDraftVersion?: number;
     manualEvidence?: {
+      previous?: { locked: boolean; sourceGuard: string } | undefined;
       input: AiSummaryModelInput;
       decision: AiSummaryPreflight;
       fingerprint: string;
@@ -293,17 +321,33 @@ export async function changeSummaryReview(
       .bind(now, data.entryId, token),
   );
   statements.push(audit(db, actor, `ai_summary.${data.action}`, String(data.entryId), token, now));
+  if (data.action === "lock" || data.action === "unlock") {
+    // A lock changes whether a v3 publication depends on current model evidence.
+    statements.push(
+      db.$client
+        .prepare(`INSERT INTO site_state(key,value)
+      SELECT 'dirty_since',? WHERE EXISTS (SELECT 1 FROM ai_summary_public p
+      JOIN ai_summary_sources s ON s.entry_id=p.entry_id
+      WHERE p.contract_version=3 AND s.observation_token=?)
+      ON CONFLICT(key) DO UPDATE SET value=excluded.value
+      WHERE CAST(site_state.value AS INTEGER)<CAST(excluded.value AS INTEGER)`)
+        .bind(String(now), token),
+    );
+  }
   if (data.action === "approve" || manual) {
+    // Reconfirming visibility can restore an identical introduction and fingerprint.
+    const eligibilityChanged =
+      manual && (!manual.previous?.locked || manual.previous.sourceGuard !== manual.guard);
     const candidate = `SELECT r.entry_id,r.zh,r.hant,r.en,s.fingerprint FROM ai_summary_reviews r
       JOIN ai_summary_sources s ON s.entry_id=r.entry_id WHERE s.observation_token=? AND r.status='approved'`;
     statements.push(
       db.$client
         .prepare(`INSERT INTO site_state(key,value)
       SELECT 'dirty_since',? WHERE EXISTS(SELECT 1 FROM (${candidate}) n LEFT JOIN ai_summary_public p ON p.entry_id=n.entry_id
-        WHERE p.entry_id IS NULL OR p.zh IS NOT n.zh OR p.hant IS NOT n.hant OR p.en IS NOT n.en
+        WHERE ?=1 OR p.entry_id IS NULL OR p.zh IS NOT n.zh OR p.hant IS NOT n.hant OR p.en IS NOT n.en
         OR p.fingerprint IS NOT n.fingerprint OR p.contract_version!=${manual ? 3 : 1}) ON CONFLICT(key) DO UPDATE SET value=excluded.value
         WHERE CAST(site_state.value AS INTEGER)<CAST(excluded.value AS INTEGER)`)
-        .bind(String(now), token),
+        .bind(String(now), token, eligibilityChanged ? 1 : 0),
     );
     statements.push(
       db.$client
