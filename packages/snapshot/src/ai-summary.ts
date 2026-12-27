@@ -1,10 +1,11 @@
 import type { DatabaseSync } from "node:sqlite";
-import { summaryEntryQuery } from "@tgbox/db";
+import { manualIntroGateQuery, summaryEntryQuery } from "@tgbox/db";
 import { toHant } from "@tgbox/hant";
 import {
   AiSummarySourceInput,
   AutomaticPublicSummary,
   aiSummaryFingerprint,
+  ManualIntroGate,
   ManualPublicIntroduction,
   PostView,
   PublicSummary,
@@ -56,6 +57,7 @@ export async function readPublicSummaries(
   readMedia: (key: string) => Promise<unknown>,
   projectionDb: DatabaseSync | null = db,
   all = false,
+  manualGates?: ReadonlyMap<number, ManualIntroGate>,
 ) {
   const summaries = new Map<number, ReturnType<typeof PublicSummaryText.parse>>();
   if (!projectionDb) return summaries;
@@ -78,6 +80,27 @@ export async function readPublicSummaries(
           ? ManualPublicIntroduction.safeParse(row)
           : PublicSummary.safeParse(row);
       if (!parsed.success) continue;
+      if (parsed.data.contractVersion === 3) {
+        // Only a full local database can compute the decision. Exported
+        // snapshots never receive the private review, source or health tables.
+        const gate = manualGates
+          ? manualGates.get(id)
+          : projectionDb === db
+            ? ManualIntroGate.parse(db.prepare(`${manualIntroGateQuery} AND p.entry_id=?`).get(id))
+            : undefined;
+        if (!gate || gate.entry_id !== id || gate.fingerprint !== parsed.data.fingerprint) continue;
+        if (gate.disposition !== "locked" && gate.disposition !== "unlocked") continue;
+        const bound = db
+          .prepare(`SELECT 1 FROM entries WHERE id=? AND status='approved'
+          AND liveness IN ('active','unknown') AND username=? COLLATE NOCASE AND kind=?`)
+          .get(id, gate.username, gate.kind);
+        if (!bound) continue;
+        if (gate.disposition === "locked") {
+          const { zh, hant, en } = parsed.data;
+          summaries.set(id, { zh, hant, en });
+          continue;
+        }
+      }
       const source = await snapshotSummarySource(db, id, readMedia);
       if (!source) continue;
       const { status } = prepareAiSummary(source).decision;

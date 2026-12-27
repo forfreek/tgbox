@@ -15,6 +15,7 @@ const copy = guideLinksUi(locale);
 const available = new Set((await listGuides(locale)).map((guide) => guide.data.slug));
 const targets = {
   search: "telegram-kuai-search-review",
+  quality: "why-fewer-listings",
   safety: "telegram-scam-prevention",
   language: "telegram-chinese-language-pack",
   moderation: "telegram-group-admin-bots",
@@ -22,7 +23,7 @@ const targets = {
 type Key = keyof typeof targets | "rank";
 let keys: Key[] = [];
 if (props.context === "home") {
-  keys = ["search", "safety", "rank", "language"];
+  keys = ["search", "safety", "rank", "language", "quality"];
 } else if (props.context === "kind") {
   keys =
     props.kind === "bot"

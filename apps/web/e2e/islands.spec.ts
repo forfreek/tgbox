@@ -77,7 +77,7 @@ test("search results on English pages link to English detail pages", async ({ pa
   );
 });
 
-test("drift bottle shows an entry and fishes again within the chosen kind", async ({ page }) => {
+test("random discovery shows an entry and picks again within the chosen kind", async ({ page }) => {
   await page.goto("/random/");
   const card = page.locator("article[data-bottle-card]");
   await expect(card).toBeVisible();
@@ -90,7 +90,7 @@ test("drift bottle shows an entry and fishes again within the chosen kind", asyn
   const seen = new Set<string>();
   for (let attempt = 0; attempt < 3; attempt++) {
     const previous = await card.getAttribute("data-bottle-card");
-    await page.getByRole("button", { name: "再捞一个" }).click();
+    await page.getByRole("button", { name: "换一个看看" }).click();
     await expect(card).not.toHaveAttribute("data-bottle-card", previous ?? "");
     await expect(card.locator("[data-card-kind]")).toHaveText("频道");
     const href = await card.locator("[data-card-title]").getAttribute("href");
