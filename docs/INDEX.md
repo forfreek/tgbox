@@ -2,6 +2,8 @@
 
 2026-12-27 锁定人工三语正文的展示修复已提交[草稿 PR #258](https://github.com/forfreek/tgbox/pull/258)。分支 `codex/tgsearch-locked-intro`，工作树 `C:/Users/123/.codex/worktrees/tgsearch-locked-intro/tgbox`。先读 [AI 摘要状态](ai-summary/STATE.md) 和 [修复记录](ai-summary/LOCKED-INTRO.md)。未合并、未部署。
 
+2026-12-26 PR #253已按用户“部署”授权合并，main源码6cc958c66a5f25773fc15c72b0cffb0780c66c9d；PR CI51954638620与main CI51956194455均成功，Web51956194355成功，Worker版本751d3049-f744-4b71-986a-5f0d559b35b0。三语首页、随机页与指南页共9项生产标准HTTP/HTML核验全部通过：相关入口改名、旧文案无残留、标题/再选按钮/加载提示、自canonical及随机页Google noindex正常。发布记录草稿[PR #254](https://github.com/forfreek/tgbox/pull/254)，分支codex/tgsearch-random-label-release，工作树C:/Users/123/.codex/worktrees/tgsearch-random-label/tgbox。 恢复[发布记录](search-quality/RANDOM-LABEL.md)。
+
 2026-12-26 全站随机入口改名：简体“随便看看”、繁体“隨便看看”、英文“Take a look”，覆盖共用导航/页脚/指南后续入口及随机页标题，配套简介、按钮与加载提示同步调整。工作树C:/Users/123/.codex/worktrees/tgsearch-random-label/tgbox，分支codex/tgsearch-random-label，草稿[PR #253](https://github.com/forfreek/tgbox/pull/253)。121项实际构建检查通过，Web类型检查0错误、0警告、2条既有hint；4个修改源码文件Biome通过，git diff --check通过。未合并部署。见[改名记录](search-quality/RANDOM-LABEL.md)。
 
 2026-12-26 PR #251已按用户“推送部署”授权合并，main源码2e36a7ffea7f0dea0e0bd6ba57548b0552d0b69c；PR CI51952638445成功，Web51952825664成功，Worker版本c7060443-944f-4e2f-9b2c-e2ce1b1b6251。11项标准HTTP检查全部通过：三语首页/指南列表入口、三语文章正文/唯一H1/Article结构化数据/自canonical/hreflang/无noindex及Google与指南地图保留新三语URL。发布记录草稿[PR #252](https://github.com/forfreek/tgbox/pull/252)，分支codex/tgsearch-listing-quality-release，工作树C:/Users/123/.codex/worktrees/tgsearch-listing-quality/tgbox。 恢复[发布记录](search-quality/LISTING-QUALITY-GUIDE.md)。

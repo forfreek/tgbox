@@ -1,6 +1,8 @@
 # 收录与内容质量项目记忆
 
-2026-12-27 纯文档合并核对。已核对主线和各分支的记录，保留原始验收证据。冲突标记、文档链接及 git diff --check 检查通过，无运行代码变更。文中的草稿状态为当时快照。本批涉及 [#243](https://github.com/forfreek/tgbox/pull/243)（原提交 589b9e8）、[#244](https://github.com/forfreek/tgbox/pull/244)（原提交 38ee312）、[#245](https://github.com/forfreek/tgbox/pull/245)（原提交 2cfd644）、[#247](https://github.com/forfreek/tgbox/pull/247)（原提交 83add4b）、[#248](https://github.com/forfreek/tgbox/pull/248)（原提交 d82e41a）、[#250](https://github.com/forfreek/tgbox/pull/250)（原提交 b1180c7）、[#252](https://github.com/forfreek/tgbox/pull/252)（原提交 66d7ca1）。
+2026-12-27 纯文档合并核对。已核对主线和各分支的记录，保留原始验收证据。冲突标记、文档链接及 git diff --check 检查通过，无运行代码变更。文中的草稿状态为当时快照。本批涉及 [#243](https://github.com/forfreek/tgbox/pull/243)（原提交 589b9e8）、[#244](https://github.com/forfreek/tgbox/pull/244)（原提交 38ee312）、[#245](https://github.com/forfreek/tgbox/pull/245)（原提交 2cfd644）、[#247](https://github.com/forfreek/tgbox/pull/247)（原提交 83add4b）、[#248](https://github.com/forfreek/tgbox/pull/248)（原提交 d82e41a）、[#250](https://github.com/forfreek/tgbox/pull/250)（原提交 b1180c7）、[#252](https://github.com/forfreek/tgbox/pull/252)（原提交 66d7ca1）、[#254](https://github.com/forfreek/tgbox/pull/254)（原提交 147abbf）。
+
+2026-12-26 PR #253已按用户“部署”授权合并，main源码6cc958c66a5f25773fc15c72b0cffb0780c66c9d；PR CI51954638620与main CI51956194455均成功，Web51956194355成功，Worker版本751d3049-f744-4b71-986a-5f0d559b35b0。三语首页、随机页与指南页共9项生产标准HTTP/HTML核验全部通过：相关入口改名、旧文案无残留、标题/再选按钮/加载提示、自canonical及随机页Google noindex正常。发布记录草稿[PR #254](https://github.com/forfreek/tgbox/pull/254)，分支codex/tgsearch-random-label-release，工作树C:/Users/123/.codex/worktrees/tgsearch-random-label/tgbox。
 
 2026-12-26 全站随机入口改名：简体“随便看看”、繁体“隨便看看”、英文“Take a look”，覆盖共用导航/页脚/指南后续入口及随机页标题，配套简介、按钮与加载提示同步调整。工作树C:/Users/123/.codex/worktrees/tgsearch-random-label/tgbox，分支codex/tgsearch-random-label，草稿[PR #253](https://github.com/forfreek/tgbox/pull/253)。121项实际构建检查通过，Web类型检查0错误、0警告、2条既有hint；4个修改源码文件Biome通过，git diff --check通过。未合并部署。见[改名记录](RANDOM-LABEL.md)。
 
