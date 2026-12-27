@@ -2,7 +2,8 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { aiSummaryFingerprint } from "@tgbox/shared";
+import { manualIntroGateQuery, summarySourceGuardQuery } from "@tgbox/db";
+import { aiSummaryFingerprint, ManualIntroGate, prepareAiSummary } from "@tgbox/shared";
 import { expect, test } from "vitest";
 import { buildFixtureDb, fixtureNow } from "../test/fixtures/build-fixture.ts";
 import { readPublicSummaries, snapshotSummarySource } from "./ai-summary.ts";
@@ -45,6 +46,118 @@ async function fixture() {
   }
   return { file, db, posts, read };
 }
+
+async function publishManual(f: Awaited<ReturnType<typeof fixture>>) {
+  const source = await snapshotSummarySource(f.db, 1, f.read);
+  const fingerprint = await aiSummaryFingerprint(source, (b) => crypto.subtle.digest("SHA-256", b));
+  f.db
+    .prepare("UPDATE ai_summary_public SET fingerprint=?,contract_version=3 WHERE entry_id=1")
+    .run(fingerprint);
+  f.db
+    .prepare(`INSERT INTO ai_summary_sources
+    (entry_id,generation,fingerprint,input,decision,source_guard,observation_token,locked,edit_version,updated_at)
+    VALUES(1,1,?,?,'eligible',(${summarySourceGuardQuery}),'private-token',1,1,0)`)
+    .run(fingerprint, JSON.stringify(prepareAiSummary(source).input), 1);
+  f.db.exec(`INSERT INTO ai_summary_reviews(entry_id,zh,hant,en,status,version,actor,updated_at)
+    SELECT entry_id,zh,hant,en,'approved',1,'private-actor',0 FROM ai_summary_public WHERE entry_id=1`);
+}
+
+test("locked v3 stays verbatim across successive builds with new posts, profile and taxonomy edits", async () => {
+  const f = await fixture();
+  try {
+    f.db.exec("UPDATE entries SET description='' WHERE id=1");
+    await publishManual(f);
+    const build = async () =>
+      (
+        await buildSiteData({
+          dbPath: f.file,
+          readMedia: f.read,
+          summaryAll: true,
+          now: fixtureNow,
+        })
+      ).entries.find((e) => e.username === "channel_one")?.aiSummary;
+    const expected = {
+      zh: "分享软件说明。",
+      hant: "分享軟體說明。",
+      en: "Shares software instructions.",
+    };
+    expect(await build()).toEqual(expected);
+    f.posts.push({ id: 2, date: "2026-11-24T01:00:00Z", text: "日常更新", views: 2 });
+    expect(await build()).toEqual(expected);
+    for (const sql of [
+      "UPDATE entries SET description='更新简介' WHERE id=1",
+      "UPDATE entries SET category_id=2 WHERE id=1",
+      "DELETE FROM entry_tags WHERE entry_id=1",
+      "UPDATE entries SET description='' WHERE id=1",
+    ]) {
+      f.db.exec(sql);
+      expect(await build()).toEqual(expected);
+    }
+    let reads = 0;
+    const result = await readPublicSummaries(f.db, [1], async () => {
+      reads++;
+      throw new Error("R2 unavailable");
+    });
+    expect(result.get(1)).toEqual(expected);
+    expect(reads).toBe(0);
+    f.db.exec("UPDATE ai_summary_sources SET locked=0 WHERE entry_id=1");
+    expect(await build()).toBeNull();
+  } finally {
+    f.db.close();
+  }
+});
+
+test("a locked bot with no source evidence survives Start and profile changes until withdrawn", async () => {
+  const f = await fixture();
+  try {
+    f.db.exec("UPDATE entries SET kind='bot',category_id=24,description='' WHERE id=1");
+    await publishManual(f);
+    const visible = async () => (await readPublicSummaries(f.db, [1], f.read)).has(1);
+    f.db.exec("UPDATE entries SET start_payload='new_start' WHERE id=1");
+    expect(await visible()).toBe(true);
+    f.db.exec("UPDATE entries SET description='新的原简介' WHERE id=1");
+    expect(await visible()).toBe(true);
+    f.db.exec("DELETE FROM ai_summary_public WHERE entry_id=1");
+    expect(await visible()).toBe(false);
+  } finally {
+    f.db.close();
+  }
+});
+
+test("v3 never bypasses visibility, binding, approval or publication checks even with a matching fingerprint", async () => {
+  const f = await fixture();
+  try {
+    await publishManual(f);
+    for (const sql of [
+      "UPDATE entries SET status='hidden_by_admin' WHERE id=1",
+      "UPDATE entries SET status='hidden_by_system' WHERE id=1",
+      "UPDATE entries SET status='removed' WHERE id=1",
+      "UPDATE entries SET liveness='banned' WHERE id=1",
+      "UPDATE entries SET liveness='not_found' WHERE id=1",
+      "UPDATE entries SET liveness='type_changed' WHERE id=1",
+      "UPDATE entries SET username='rebound' WHERE id=1",
+      "UPDATE entries SET kind='group' WHERE id=1",
+      "INSERT INTO entry_health(entry_id,binding_username,binding_kind,public_state) VALUES(1,'channel_one','channel','identity_review')",
+      "UPDATE entries SET hide_posts=1 WHERE id=1",
+      "INSERT INTO hidden_posts(entry_id,post_id,created_at) VALUES(1,99,0)",
+      "INSERT INTO settings(key,value,updated_at) VALUES('site','{\"postBlocklist\":[\"blocked\"]}',0)",
+      "UPDATE ai_summary_sources SET source_guard='broken' WHERE entry_id=1",
+      "UPDATE ai_summary_sources SET input='{}' WHERE entry_id=1",
+      "DELETE FROM ai_summary_sources WHERE entry_id=1",
+      "UPDATE ai_summary_reviews SET status='withdrawn' WHERE entry_id=1",
+      "UPDATE ai_summary_reviews SET zh='different' WHERE entry_id=1",
+      "UPDATE ai_summary_public SET hant='' WHERE entry_id=1",
+    ]) {
+      f.db.exec("SAVEPOINT changed");
+      f.db.exec(sql);
+      expect((await readPublicSummaries(f.db, [1], f.read)).has(1), sql).toBe(false);
+      f.db.exec("ROLLBACK TO changed; RELEASE changed");
+    }
+  } finally {
+    f.db.close();
+  }
+});
+
 test("v3 human long text survives snapshot; automatic v2 remains short", async () => {
   const f = await fixture();
   try {
@@ -56,6 +169,7 @@ test("v3 human long text survives snapshot; automatic v2 remains short", async (
     f.db
       .prepare("UPDATE ai_summary_public SET zh=?,hant=?,en=?,contract_version=3 WHERE entry_id=1")
       .run(text.zh, text.hant, text.en);
+    await publishManual(f);
     expect((await readPublicSummaries(f.db, undefined, f.read, f.db, true)).get(1)).toEqual({
       zh: text.zh.trim(),
       hant: text.hant.trim(),
@@ -63,6 +177,77 @@ test("v3 human long text survives snapshot; automatic v2 remains short", async (
     });
     f.db.prepare("UPDATE ai_summary_public SET contract_version=2 WHERE entry_id=1").run();
     expect((await readPublicSummaries(f.db, undefined, f.read, f.db, true)).has(1)).toBe(false);
+  } finally {
+    f.db.close();
+  }
+});
+
+test("remote v3 needs matching decisions without exporting private tables or metadata", async () => {
+  const f = await fixture();
+  await publishManual(f);
+  const gate = ManualIntroGate.parse(f.db.prepare(manualIntroGateQuery).get());
+  expect(gate.disposition).toBe("locked");
+  const aux = path.join(path.dirname(f.file), "public.sql");
+  const insert = f.db
+    .prepare(
+      `SELECT 'INSERT INTO ai_summary_public VALUES('||entry_id||','||quote(zh)||','||quote(hant)||','||quote(en)||','||quote(fingerprint)||',3);' AS sql FROM ai_summary_public WHERE entry_id=1`,
+    )
+    .get();
+  writeFileSync(
+    aux,
+    `CREATE TABLE ai_summary_public(entry_id INTEGER,zh TEXT,hant TEXT,en TEXT,fingerprint TEXT,contract_version INTEGER); ${insert?.sql}`,
+  );
+  f.db.exec(
+    "DROP TABLE ai_summary_public; DROP TABLE ai_summary_sources; DROP TABLE ai_summary_reviews; DROP TABLE entry_health; UPDATE entries SET description='' WHERE id=1",
+  );
+  f.db.close();
+  f.posts.push({ id: 5, date: "2026-11-25T01:00:00Z", text: "normal update", views: 1 });
+  const build = (manualGates?: Map<number, ManualIntroGate>) =>
+    buildSiteData({
+      dbPath: f.file,
+      summaryDbPath: aux,
+      readMedia: f.read,
+      summaryAll: true,
+      now: fixtureNow,
+      manualGates,
+    });
+  const allowed = await build(new Map([[1, gate]]));
+  expect(allowed.entries.find((e) => e.username === "channel_one")?.aiSummary).toEqual({
+    zh: "分享软件说明。",
+    hant: "分享軟體說明。",
+    en: "Shares software instructions.",
+  });
+  expect(JSON.stringify(allowed)).not.toMatch(
+    /fingerprint|disposition|edit_version|private-actor|private-token/,
+  );
+  expect((await build()).entries.every((e) => !e.aiSummary)).toBe(true);
+  for (const change of [
+    { username: "another" },
+    { kind: "bot" as const },
+    { disposition: "identity" as const },
+  ])
+    expect(
+      (await build(new Map([[1, { ...gate, ...change }]]))).entries.every((e) => !e.aiSummary),
+    ).toBe(true);
+  await expect(build(new Map())).rejects.toThrow("changed during export");
+  await expect(build(new Map([[1, { ...gate, fingerprint: "different" }]]))).rejects.toThrow(
+    "changed during export",
+  );
+  writeFileSync(aux, "not valid SQL");
+  await expect(build(new Map([[1, gate]]))).rejects.toThrow("Cannot verify");
+});
+
+test("v2 still rejects a stale post, unlike a locked v3 sharing the same input", async () => {
+  const f = await fixture();
+  try {
+    await publishManual(f);
+    f.db.exec("UPDATE ai_summary_public SET contract_version=2,hant=zh WHERE entry_id=2");
+    const read = () => readPublicSummaries(f.db, [], f.read, f.db, true);
+    expect((await read()).size).toBe(2);
+    f.posts.push({ id: 3, date: "2026-11-24T00:00:00Z", text: "新帖", views: 0 });
+    expect([...(await read()).keys()]).toEqual([1]);
+    f.db.exec("UPDATE ai_summary_sources SET locked=0 WHERE entry_id=1");
+    expect((await read()).size).toBe(0);
   } finally {
     f.db.close();
   }
@@ -130,7 +315,7 @@ test("all 50 approved rollout projections are consumed, including IDs beyond the
   }
 });
 
-test("manual summaries can publish without model evidence but still expire on source changes", async () => {
+test("legacy v1 summaries can publish without model evidence but still expire on source changes", async () => {
   const f = await fixture();
   try {
     f.db.exec("UPDATE entries SET description='', hide_posts=1 WHERE id=1");

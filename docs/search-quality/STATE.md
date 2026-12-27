@@ -1,12 +1,28 @@
 # TGsearch 收录与内容质量状态
 
+2026-12-27 纯文档合并核对。工作树 C:/Users/123/.codex/worktrees/tgbox-merge-dec25-27/tgbox，在各 PR 原分支同步 main，保留验收和审查记录。未触发生产部署。本批涉及 [#243](https://github.com/forfreek/tgbox/pull/243)、[#244](https://github.com/forfreek/tgbox/pull/244)、[#245](https://github.com/forfreek/tgbox/pull/245)、[#247](https://github.com/forfreek/tgbox/pull/247)、[#248](https://github.com/forfreek/tgbox/pull/248)、[#250](https://github.com/forfreek/tgbox/pull/250)、[#252](https://github.com/forfreek/tgbox/pull/252)。
+
+2026-12-26 全站随机入口改名：简体“随便看看”、繁体“隨便看看”、英文“Take a look”，覆盖共用导航/页脚/指南后续入口及随机页标题，配套简介、按钮与加载提示同步调整。工作树C:/Users/123/.codex/worktrees/tgsearch-random-label/tgbox，分支codex/tgsearch-random-label，草稿[PR #253](https://github.com/forfreek/tgbox/pull/253)。121项实际构建检查通过，Web类型检查0错误、0警告、2条既有hint；4个修改源码文件Biome通过，git diff --check通过。未合并部署。见[改名记录](RANDOM-LABEL.md)。
+
 2026-12-26 PR #251已按用户“推送部署”授权合并，main源码2e36a7ffea7f0dea0e0bd6ba57548b0552d0b69c；PR CI51952638445成功，Web51952825664成功，Worker版本c7060443-944f-4e2f-9b2c-e2ce1b1b6251。11项标准HTTP检查全部通过：三语首页/指南列表入口、三语文章正文/唯一H1/Article结构化数据/自canonical/hreflang/无noindex及Google与指南地图保留新三语URL。发布记录草稿[PR #252](https://github.com/forfreek/tgbox/pull/252)，分支codex/tgsearch-listing-quality-release，工作树C:/Users/123/.codex/worktrees/tgsearch-listing-quality/tgbox。
 
 2026-12-26 新增收录数量说明指南：按站主提供的简体、繁体及英文定稿新增why-fewer-listings，三语首页指南区增加入口，保留快搜优先；正文仅整理标题层级与空行，英文末句按中文原意修正增长与质量关系。工作树C:/Users/123/.codex/worktrees/tgsearch-listing-quality/tgbox，分支codex/tgsearch-listing-quality，草稿[PR #251](https://github.com/forfreek/tgbox/pull/251)。121项构建检查、Web类型检查和修改文件Biome通过；未合并部署。详见[交付记录](LISTING-QUALITY-GUIDE.md)。
 
+2026-12-26 PR #249已按用户确认合并至main，源码ecafd4690a5f6d5f21cd56f7ea06ea844ba0f4d2；PR CI 51944641528成功，Web发布51945141333成功。8项标准HTTP核验全部通过：三语首页新文案生效，三语收录规则页200、自canonical、无noindex、无本站adsbygoogle加载地址且保留AdSense验证元数据；Google与指南地图200且保留三语规则页。用户确认防诈骗指南来自亲身经历、已仔细审阅，取消来源核查待办并保留定稿。发布记录草稿[PR #250](https://github.com/forfreek/tgbox/pull/250)，分支codex/tgsearch-ad-policy-release，工作树C:/Users/123/.codex/worktrees/tgsearch-ad-policy-copy/tgbox。
+
 2026-12-26 广告候选与首页文案：三语收录规则页退出本站广告候选，仍保留正文、索引、canonical和地图；首页三语改为说明目录用途、维护与问题反馈，不保证资源质量或持续可用性。独立工作树 C:/Users/123/.codex/worktrees/tgsearch-ad-policy-copy/tgbox，分支 codex/tgsearch-ad-policy-copy，草稿 [PR #249](https://github.com/forfreek/tgbox/pull/249)。147项广告资格/构建检查、11个类型检查任务及修改文件检查通过；全仓pnpm check受Windows CRLF格式阻塞。未合并、未部署。详见 [交付记录](AD-POLICY-COPY.md)。
 
+2026-12-26 语言识别修复#246已按授权合并发布，main cab7a4a；PR CI51939149341、main CI51939797602、自动Web51939797558及Bot runtime51939801824均成功。Bot版本257cfe47-6f52-4808-afe2-7a2447f5651d。发布后只读观察Rose字段/网页标签尚未更新，待正常刷新后验证；不直接改库、强制刷新或处理反馈。记录分支codex/tgsearch-language-release-record，工作树C:/Users/123/.codex/worktrees/tgsearch-language-evidence/tgbox。 见[发布](LANGUAGE-RELEASE.md)。
+
+2026-12-26 首页/广告候选内容核查：20项标准URL有明确响应；收录规则三语仍有广告候选，建议仅排除其广告资格；首页简中过强质量/可用性承诺需收敛；防诈骗指南部分具体陈述需补对应来源。中文教程help/guides重复怀疑已排除，不新增无必要文章。不改正文或配置，仅问题清单。树C:/Users/123/.codex/worktrees/tgsearch-ad-content-audit/tgbox，分支codex/tgsearch-ad-content-audit。 见[核查](AD-CONTENT-AUDIT.md)。
+
 2026-12-26 反馈原意/语言复核：待办说明为不同目标的邀请链接、缺少故障描述，未打开或结案，私有说明不写入PR。Rose标签是抓取文本推断而非支持语言；公开长混合标识可复现英文误判fr。识别临时文本过滤长度32以上的混合字母数字标识，原始正文不变，四项回归修复前三失败，修复后Telegram模块115项/类型/Biome通过。未改生产数据、未部署Bot或Web。树C:/Users/123/.codex/worktrees/tgsearch-language-evidence/tgbox，分支codex/tgsearch-language-evidence。 见[复核](LANGUAGE-EVIDENCE.md)。
+
+2026-12-25 发布收尾已完成：#241及仅测试修正/回执的#242均已合并，最终main8613c4647834d4607ceac75805a1ed8803bca02e；Web部署[51790196885](https://github.com/forfreek/tgbox/actions/runs/51790196885)成功，Worker版本c2b40881-572c-4df0-ade6-9d49344c3712。最终main CI51790196850及#242 head CI51790191705成功，旧#241失败已由测试断言修正解决。最终部署后再次23项HTTP核验全通过：三语9个旧文章404、三语首页/指南列表/频道目录/频道详情及两份地图无旧slug残留。未重复本地全套测试，未操作GSC。独立发布记录分支codex/remove-three-guides-release-record，工作树C:/Users/123/.codex/worktrees/tgsearch-remove-three-guides/tgbox；本节点仅文档，生产删除已完成。下方CI待核验和未发布均为历史快照。
+
+2026-12-26 按最新main8613c46复核现行内容：旧比较文已被快搜专文替换，三篇旧指南已删除，旧审查对海搜/Argo评价的整改建议不再适用。现行快搜三语15行数据及合计一致，9项正式文章HTTP检查通过；不改正文、不恢复旧文。下一有界公开资源/反馈风险抽审，CMP/地区待办保留，未部署复审。恢复树C:/Users/123/.codex/worktrees/tgsearch-current-content-check/tgbox，分支codex/tgsearch-current-content-check。 见[现行复核](CURRENT-CONTENT-CHECK.md)。
+
+2026-12-26 首批公开资源/反馈只读抽审：六组本站与Telegram资料页可访问，生产反馈仍有待复核项，不能仅凭200/active结案；Rose语言标签与当前简介存在需核对差异。未发消息、未处理反馈或下架。稳定ID及范围见RESOURCE-RISK-SAMPLE.md；不公开反馈者信息/内部待办与用户名关联，不宣称全站安全。树C:/Users/123/.codex/worktrees/tgsearch-resource-risk-sample/tgbox，分支codex/tgsearch-resource-risk-sample，仅文档。 见[抽审](RESOURCE-RISK-SAMPLE.md)。
 
 2026-12-25 三篇指南删除已按授权发布：#241普通合并main，源码5734a209a187e0c469f090bad6dfe9cd6d1b8e93，Web部署51789310304成功，Worker版本8f745508-de82-4175-89cc-b119536d2f5f。23项标准URL正式HTTP核验全部通过（9个三语旧文章404、三语首页/指南列表/频道目录/频道详情无旧slug残留、Google与指南地图无旧slug）。原PR CI51789108118发现1条测试断言错误：扩展删除检查时误将频道目录/详情也加入防诈骗文章正向推荐断言；本次仅删除这2项错误测试目标，保留删除检查覆盖，无运行源码修改。发布记录与测试修正分支codex/remove-three-guides-release，工作树C:/Users/123/.codex/worktrees/tgsearch-remove-three-guides/tgbox，[PR #242](https://github.com/forfreek/tgbox/pull/242)；修正CI待核验。原先“未发布”为历史，本轮未操作GSC或新增资源。
 
@@ -211,4 +227,20 @@ A1 独立交付 [PR #210](https://github.com/forfreek/tgbox/pull/210)，未部�
 
 2026-12-21 首轮复审核查草稿PR #230：https://github.com/forfreek/tgbox/pull/230 。12项正式页面检查、458个文档相对链接及diff检查通过；仅审查记录，无运行时变更。
 
+2026-12-26 首批抽审草稿PR #245：https://github.com/forfreek/tgbox/pull/245 。仅只读数据/公开资料审查，未改变生产状态。
+
+2026-12-26 现行内容证据复核草稿PR #244：https://github.com/forfreek/tgbox/pull/244 。三语表格/合计及9项线上检查通过，仅文档、未改正文或部署。
+
 2026-12-26 反馈原意/语言识别修复草稿PR #246：https://github.com/forfreek/tgbox/pull/246 。115项与类型通过，未部署、未改生产标签或处理反馈。
+
+2026-12-26 首页/广告候选内容核查草稿PR #248：https://github.com/forfreek/tgbox/pull/248 。20项URL核查完成，仅文档；正文及广告配置未改，未部署。
+
+2026-12-26 语言修复发布记录草稿PR #247：https://github.com/forfreek/tgbox/pull/247 。#246及Bot发布已成功，实际标签更新仍待正常刷新验证。
+
+2026-12-26 19:32（Asia/Shanghai）只读跟进：fr是Rose条目原始文本推断为法语的代码，不是站点界面/整页HTML语言被改为法语。生产资料仍保留旧标签；两路抓取退避均未阻塞，刷新进度最近仍推进在其他ID区段，Rose没有部署后的新健康观察记录。五分钟Cron是分批轮询，不是每条每五分钟重算；不以updated_at单独推断抓取历史，不承诺下一tick完成。正常队列仍需轮巡，后续Web构建才会更新静态页，未直接改库、强制刷新或调批次。
+
+## 首页新近收录前移与扩容
+
+2026-12-27 [PR #256](https://github.com/forfreek/tgbox/pull/256) 已经用户明确确认合并和部署。`main` 合并提交 `b7151366e37b06e4a3a19ebb051dfc7bb9c09104`，[Web 部署 52034190706](https://github.com/forfreek/tgbox/actions/runs/52034190706)成功，线上版本 `6653d1c7-d5b5-4829-ac12-659850b423ec`。三语 9 组首页布局与交互均通过，详情及排行页抽查通过。本节点已完成，无待执行的合并或部署。
+
+原功能分支 `codex/tgsearch-home-latest`，PR 最终提交 `1904f91`。工作树 `C:/Users/123/.codex/worktrees/tgsearch-home-latest/tgbox` 已切到 `codex/tgsearch-home-latest-release`，发布记录已提交独立文档草稿 [PR #257](https://github.com/forfreek/tgbox/pull/257)。详见[计划](PLAN.md#首页新近收录前移与扩容)和[项目记忆](MEMORY.md#首页新近收录的展示依据)。

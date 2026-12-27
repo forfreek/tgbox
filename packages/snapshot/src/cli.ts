@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-import { writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { parseArgs } from "node:util";
+import { ManualIntroGate } from "@tgbox/shared";
 import { buildSiteData, projectedStaticFileCount } from "./build-site-data.ts";
 import { createR2MediaReader } from "./r2-media.ts";
 import { summaryEntryIds } from "./summary-options.ts";
@@ -16,6 +17,7 @@ const { values } = parseArgs({
     "media-dir": { type: "string" },
     "media-source": { type: "string" },
     "summary-db": { type: "string" },
+    "manual-gates": { type: "string" },
   },
 });
 
@@ -34,6 +36,9 @@ if (Boolean(values["media-dir"]) === Boolean(values["media-source"])) {
 }
 const r2 = values["media-source"] === "r2" ? createR2MediaReader() : undefined;
 const dbPath = values.db;
+const gates = values["manual-gates"]
+  ? ManualIntroGate.array().parse(JSON.parse(await readFile(values["manual-gates"], "utf8")))
+  : undefined;
 const data = await (async () => {
   try {
     return await buildSiteData({
@@ -45,6 +50,7 @@ const data = await (async () => {
       summaryEntryIds: summaryEntryIds(process.env.AI_SUMMARY_ENTRY_IDS),
       summaryAll: process.env.AI_SUMMARY_AUTO_PUBLISH === "1",
       summaryDbPath: values["summary-db"],
+      manualGates: gates && new Map(gates.map((g) => [g.entry_id, g])),
     });
   } finally {
     r2?.close();
