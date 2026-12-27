@@ -12,7 +12,11 @@ import { summaryEntryIds } from "../packages/snapshot/src/summary-options.ts";
 import { embedFeaturedPages } from "./lib/featured-home-pages.ts";
 import { buildFeaturedManifest } from "./lib/featured-manifest.ts";
 import { repoRoot, run, wrangler } from "./lib/run.ts";
-import { optionalSummaryExport } from "./lib/summary-export.ts";
+import {
+  optionalSummaryExport,
+  readManualIntroGates,
+  verifyManualIntroGates,
+} from "./lib/summary-export.ts";
 
 // Only what the snapshot reads. D1 export refuses databases with virtual tables (entries_fts),
 // and leaving out submissions/blacklist/orders/credentials/bot_chats keeps private data out of CI
@@ -74,6 +78,15 @@ await mkdir(dataDir, { recursive: true });
 // 1. Export D1
 let dbFile: string;
 let summaryDbFile: string | undefined;
+const summariesEnabled =
+  process.env.AI_SUMMARY_AUTO_PUBLISH === "1" ||
+  summaryEntryIds(process.env.AI_SUMMARY_ENTRY_IDS).length > 0;
+const loadManualGates = () =>
+  readManualIntroGates((sql) =>
+    wrangler(["d1", "execute", "tgbox", "--remote", "--json", "--command", sql], { capture: true }),
+  );
+const manualGates = values.remote && summariesEnabled ? loadManualGates() : undefined;
+let gatesFile: string | undefined;
 if (values.remote) {
   dbFile = path.join(dataDir, "tgbox.sql");
   await rm(dbFile, { force: true });
@@ -88,10 +101,7 @@ if (values.remote) {
     ...tables,
     "--skip-confirmation",
   ]);
-  if (
-    process.env.AI_SUMMARY_AUTO_PUBLISH === "1" ||
-    summaryEntryIds(process.env.AI_SUMMARY_ENTRY_IDS).length
-  ) {
+  if (manualGates) {
     const extra = await optionalSummaryExport(
       path.join(dataDir, "ai-summary-public.sql"),
       (file) => {
@@ -108,7 +118,10 @@ if (values.remote) {
         ]);
       },
     );
+    if (!extra && manualGates.length) throw new Error("Missing manual publication export");
     if (extra) {
+      gatesFile = path.join(dataDir, "manual-gates.json");
+      await writeFile(gatesFile, JSON.stringify(manualGates));
       summaryDbFile = path.join(dataDir, "ai-summary-input.sql");
       await writeFile(summaryDbFile, extra);
     }
@@ -144,6 +157,7 @@ run("node", [
   "--out",
   siteData,
   ...(summaryDbFile ? ["--summary-db", summaryDbFile] : []),
+  ...(gatesFile ? ["--manual-gates", gatesFile] : []),
   ...(mediaDir ? ["--media-dir", path.resolve(repoRoot, mediaDir)] : []),
   ...(!mediaDir && values.remote ? ["--media-source", "r2"] : []),
   ...(values["media-base-url"] ? ["--media-base-url", values["media-base-url"]] : []),
@@ -188,3 +202,5 @@ console.log(
     `${await countFiles(client)} static files in apps/web/dist/client, ` +
     `${await countFiles(path.join(webDir, "dist/pagefind"))} Pagefind files in apps/web/dist/pagefind`,
 );
+// Prevent a withdrawal, rebind or re-publication during export/Astro from shipping stale text.
+if (manualGates) verifyManualIntroGates(manualGates, loadManualGates());
