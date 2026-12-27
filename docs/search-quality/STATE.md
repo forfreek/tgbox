@@ -1,8 +1,10 @@
 # TGsearch 收录与内容质量状态
 
-2026-12-27 纯文档合并核对。工作树 C:/Users/123/.codex/worktrees/tgbox-merge-dec25-27/tgbox，在各 PR 原分支同步 main，保留验收和审查记录。未触发生产部署。本批涉及 [#243](https://github.com/forfreek/tgbox/pull/243)、[#244](https://github.com/forfreek/tgbox/pull/244)、[#245](https://github.com/forfreek/tgbox/pull/245)、[#247](https://github.com/forfreek/tgbox/pull/247)、[#248](https://github.com/forfreek/tgbox/pull/248)、[#250](https://github.com/forfreek/tgbox/pull/250)。
+2026-12-27 纯文档合并核对。工作树 C:/Users/123/.codex/worktrees/tgbox-merge-dec25-27/tgbox，在各 PR 原分支同步 main，保留验收和审查记录。未触发生产部署。本批涉及 [#243](https://github.com/forfreek/tgbox/pull/243)、[#244](https://github.com/forfreek/tgbox/pull/244)、[#245](https://github.com/forfreek/tgbox/pull/245)、[#247](https://github.com/forfreek/tgbox/pull/247)、[#248](https://github.com/forfreek/tgbox/pull/248)、[#250](https://github.com/forfreek/tgbox/pull/250)、[#252](https://github.com/forfreek/tgbox/pull/252)。
 
 2026-12-26 全站随机入口改名：简体“随便看看”、繁体“隨便看看”、英文“Take a look”，覆盖共用导航/页脚/指南后续入口及随机页标题，配套简介、按钮与加载提示同步调整。工作树C:/Users/123/.codex/worktrees/tgsearch-random-label/tgbox，分支codex/tgsearch-random-label，草稿[PR #253](https://github.com/forfreek/tgbox/pull/253)。121项实际构建检查通过，Web类型检查0错误、0警告、2条既有hint；4个修改源码文件Biome通过，git diff --check通过。未合并部署。见[改名记录](RANDOM-LABEL.md)。
+
+2026-12-26 PR #251已按用户“推送部署”授权合并，main源码2e36a7ffea7f0dea0e0bd6ba57548b0552d0b69c；PR CI51952638445成功，Web51952825664成功，Worker版本c7060443-944f-4e2f-9b2c-e2ce1b1b6251。11项标准HTTP检查全部通过：三语首页/指南列表入口、三语文章正文/唯一H1/Article结构化数据/自canonical/hreflang/无noindex及Google与指南地图保留新三语URL。发布记录草稿[PR #252](https://github.com/forfreek/tgbox/pull/252)，分支codex/tgsearch-listing-quality-release，工作树C:/Users/123/.codex/worktrees/tgsearch-listing-quality/tgbox。
 
 2026-12-26 新增收录数量说明指南：按站主提供的简体、繁体及英文定稿新增why-fewer-listings，三语首页指南区增加入口，保留快搜优先；正文仅整理标题层级与空行，英文末句按中文原意修正增长与质量关系。工作树C:/Users/123/.codex/worktrees/tgsearch-listing-quality/tgbox，分支codex/tgsearch-listing-quality，草稿[PR #251](https://github.com/forfreek/tgbox/pull/251)。121项构建检查、Web类型检查和修改文件Biome通过；未合并部署。详见[交付记录](LISTING-QUALITY-GUIDE.md)。
 
