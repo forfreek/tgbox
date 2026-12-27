@@ -53,6 +53,32 @@ for (const [path, heading, href] of [
   });
 }
 
+test("recent listings show four extra desktop rows and expand in place on narrow screens", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const latest = page.locator("[data-home-latest]");
+  const cards = latest.locator("[data-entry-card]:visible");
+  const toggle = latest.locator("button");
+  await expect(cards).toHaveCount(28);
+  await expect(toggle).toBeHidden();
+  for (const width of [390, 768]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(cards).toHaveCount(12);
+    await expect(toggle).toHaveAccessibleName("查看更多");
+    await toggle.focus();
+    await page.keyboard.press("Enter");
+    await expect(cards).toHaveCount(28);
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await page.keyboard.press("Tab");
+    await expect(cards.nth(12).getByRole("link")).toBeFocused();
+    await toggle.click();
+    await expect(cards).toHaveCount(12);
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  }
+});
+
 for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
   test(`layout, themes and wrap coverage at ${width}px`, async ({ page }, info) => {
     await page.setViewportSize({ width, height: 1000 });

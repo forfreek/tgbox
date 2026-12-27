@@ -14,7 +14,7 @@ import { DatabaseSync } from "node:sqlite";
 import { runInNewContext } from "node:vm";
 import { gzipSync } from "node:zlib";
 import { toHant } from "@tgbox/hant";
-import { categoriesOf, RankingsData } from "@tgbox/shared";
+import { categoriesOf, RankingsData, type SiteData } from "@tgbox/shared";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { buildSiteData } from "../../../packages/snapshot/src/index.ts";
 import {
@@ -1156,6 +1156,31 @@ describe("site build from snapshot data", () => {
           `<link rel="alternate" hreflang="${lang}" href="${siteUrl}/${route}">`,
         );
       }
+    }
+  });
+
+  test("home lists the 28 newest entries before the hot columns in every locale", () => {
+    const snapshot: SiteData = JSON.parse(readFileSync(path.join(work, "site-data.json"), "utf8"));
+    const expected = snapshot.entries
+      .sort((a, b) => b.listedAt.localeCompare(a.listedAt) || a.username.localeCompare(b.username))
+      .slice(0, 28)
+      .map((entry) => entry.username);
+    expect(expected).toHaveLength(28);
+    for (const prefix of ["", "zh-hant/", "en/"]) {
+      const page = html(prefix);
+      const start = page.indexOf("data-home-latest");
+      expect(page.indexOf("data-home-promos")).toBeGreaterThan(-1);
+      expect(start).toBeGreaterThan(page.indexOf("data-home-promos"));
+      expect(page.indexOf("data-home-hot")).toBeGreaterThan(start);
+      expect(page.indexOf("data-home-rankings")).toBeGreaterThan(page.lastIndexOf("data-home-hot"));
+      const latest = page.slice(start).split("</section>")[0] ?? "";
+      expect([...latest.matchAll(/data-entry-card="([^"]+)"/g)].map((m) => m[1])).toEqual(expected);
+      for (const username of expected) {
+        expect(latest).toContain(`href="/${prefix}detail/${username}/"`);
+      }
+      const extra = latest.split('id="home-latest-more"')[1] ?? "";
+      expect(extra.match(/data-entry-card=/g)).toHaveLength(16);
+      expect(extra).not.toContain('loading="eager"');
     }
   });
 
