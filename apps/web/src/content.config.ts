@@ -6,7 +6,7 @@ import { z } from "astro/zod";
 /**
  * Long-form guides, one markdown file per guide per locale under `src/content/guides/<locale>/`.
  * `slug` pairs the language versions of an article so hreflang resolves; the loader id
- * (`zh/find-telegram-channels`) is never used in a URL.
+ * (`zh/listing-requirements`) is never used in a URL.
  *
  * `z` comes from `astro/zod` on purpose: Astro validates frontmatter with its own bundled zod,
  * which is a different instance from the workspace's.

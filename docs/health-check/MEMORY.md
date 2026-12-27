@@ -1,5 +1,7 @@
 # 决策与证据入口
 
+2026-12-27 纯文档合并核对。已核对主线和各分支的记录，保留原始验收证据。冲突标记、文档链接及 git diff --check 检查通过，无运行代码变更。文中的草稿状态为当时快照。本批涉及 [#240](https://github.com/forfreek/tgbox/pull/240)（原提交 65e5277）。
+
 ## 2026-12-02 通知链发布记录
 
 - 用户明确授权合并部署；PR #109合并main e281b1a，0028成功应用（id28，16:20:41），原部署工作流target=bot 46840452408成功，Bot新版本于16:23:30接100%流量。独立记录工作树tgbox-health-notifications-release/分支codex/health-notifications-release；详见NOTIFICATIONS-RELEASE.md。

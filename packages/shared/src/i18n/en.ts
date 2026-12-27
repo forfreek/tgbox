@@ -9,7 +9,7 @@ export const en: Dictionary = {
     groups: "Groups",
     bots: "Bots",
     search: "Search",
-    random: "Random pick",
+    random: "Take a look",
     submit: "Submit",
     notFound: "Page not found",
     source: "Source code",

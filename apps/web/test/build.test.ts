@@ -14,7 +14,7 @@ import { DatabaseSync } from "node:sqlite";
 import { runInNewContext } from "node:vm";
 import { gzipSync } from "node:zlib";
 import { toHant } from "@tgbox/hant";
-import { categoriesOf, RankingsData } from "@tgbox/shared";
+import { categoriesOf, RankingsData, type SiteData } from "@tgbox/shared";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { buildSiteData } from "../../../packages/snapshot/src/index.ts";
 import {
@@ -941,9 +941,7 @@ describe("site build from snapshot data", () => {
     for (const route of ["zh-hant", "zh-hant/channel", "zh-hant/tags", "zh-hant/links"]) {
       expect(existsSync(path.join(client, route, "index.html")), route).toBe(true);
     }
-    expect(html("zh-hant/guides/find-telegram-channels")).toMatch(
-      /<h1[^>]*>\s*怎麼找 Telegram 頻道，並判斷是否值得訂閱/,
-    );
+    expect(html("zh-hant/guides/listing-requirements")).toContain("哪些內容不收錄");
     expect(readFileSync(path.join(client, "zh-hant/404.html"), "utf8")).toContain(
       '<html lang="zh-Hant">',
     );
@@ -1036,7 +1034,7 @@ describe("site build from snapshot data", () => {
           item["@type"] === "FAQPage",
       );
       expect(JSON.stringify(faq)).toContain("/support");
-      for (const route of ["", "about", "enroll", "guides/grow-a-telegram-channel"]) {
+      for (const route of ["", "about", "enroll", "guides/listing-requirements"]) {
         const page = html(`${prefix}${route}`);
         expect(page, `${prefix}${route}`).not.toContain("tgboxccbot");
         expect(page, `${prefix}${route}`).not.toContain("tgbox.cc");
@@ -1143,7 +1141,7 @@ describe("site build from snapshot data", () => {
       }
       expect(page).toContain(`<link rel="canonical" href="${siteUrl}/${prefix}">`);
       if (prefix === "zh-hant/") {
-        expect(page).toContain(toHant("TG搜尋是專為 Telegram 打造的資源搜尋與導覽平台"));
+        expect(page).toContain(toHant("TG搜尋整理公開的 Telegram 頻道、群組與機器人"));
         expect(page).toContain('aria-label="搜尋頻道、群組或機器人…"');
         expect(page).toContain("最新收錄");
         expect(description).toContain("輕鬆探索電報精選內容");
@@ -1158,6 +1156,31 @@ describe("site build from snapshot data", () => {
           `<link rel="alternate" hreflang="${lang}" href="${siteUrl}/${route}">`,
         );
       }
+    }
+  });
+
+  test("home lists the 28 newest entries before the hot columns in every locale", () => {
+    const snapshot: SiteData = JSON.parse(readFileSync(path.join(work, "site-data.json"), "utf8"));
+    const expected = snapshot.entries
+      .sort((a, b) => b.listedAt.localeCompare(a.listedAt) || a.username.localeCompare(b.username))
+      .slice(0, 28)
+      .map((entry) => entry.username);
+    expect(expected).toHaveLength(28);
+    for (const prefix of ["", "zh-hant/", "en/"]) {
+      const page = html(prefix);
+      const start = page.indexOf("data-home-latest");
+      expect(page.indexOf("data-home-promos")).toBeGreaterThan(-1);
+      expect(start).toBeGreaterThan(page.indexOf("data-home-promos"));
+      expect(page.indexOf("data-home-hot")).toBeGreaterThan(start);
+      expect(page.indexOf("data-home-rankings")).toBeGreaterThan(page.lastIndexOf("data-home-hot"));
+      const latest = page.slice(start).split("</section>")[0] ?? "";
+      expect([...latest.matchAll(/data-entry-card="([^"]+)"/g)].map((m) => m[1])).toEqual(expected);
+      for (const username of expected) {
+        expect(latest).toContain(`href="/${prefix}detail/${username}/"`);
+      }
+      const extra = latest.split('id="home-latest-more"')[1] ?? "";
+      expect(extra.match(/data-entry-card=/g)).toHaveLength(16);
+      expect(extra).not.toContain('loading="eager"');
     }
   });
 
@@ -1749,81 +1772,6 @@ describe("site build from snapshot data", () => {
     expect(channelsHant).toContain(`<loc>${siteUrl}/zh-hant/detail/techdaily/</loc>`);
   });
 
-  test("guide articles render in both locales with dates, a table of contents and internal links", () => {
-    for (const [route, heading, tocLabel, next] of [
-      [
-        "guides/find-telegram-channels",
-        "怎么找 Telegram 频道，并判断是否值得订阅",
-        "本文目录",
-        "/channel/",
-      ],
-      [
-        "en/guides/find-telegram-channels",
-        "How to find Telegram channels worth following",
-        "On this page",
-        "/en/channel/",
-      ],
-    ] as const) {
-      const page = html(route);
-      expect(page, route).toMatch(new RegExp(`<h1[^>]*>\\s*${heading}`));
-      expect(page, route).toContain(tocLabel);
-      // Published and updated dates are machine-readable and differ, as the frontmatter says.
-      expect(page, route).toContain('<time datetime="2026-09-15T00:00:00.000Z">');
-      expect(page, route).toContain('<time datetime="2026-12-20T00:00:00.000Z">');
-      // Every markdown h2 has an id and a matching entry in the table of contents.
-      const ids = [...page.matchAll(/<h2 id="([^"]+)"/g)].map((match) => match[1] ?? "");
-      expect(ids.length, route).toBeGreaterThanOrEqual(5);
-      for (const id of ids) expect(page, `${route} → #${id}`).toContain(`href="#${id}"`);
-      // The point of the section: links back into the directory.
-      expect(page, route).toContain(`href="${next}"`);
-      expect(page, route).toContain("data-guide-next");
-    }
-    // Inside the prose the zh copy links only zh pages; the language switch in the header is
-    // the sole route across locales.
-    const zh = html("guides/find-telegram-channels");
-    const prose = zh.split('class="prose-tg')[1]?.split("</article>")[0] ?? "";
-    expect(prose).toContain('href="/guides/channels-groups-bots/"');
-    expect(prose).not.toContain('href="/en/');
-    const en = html("en/guides/find-telegram-channels");
-    const enProse = en.split('class="prose-tg')[1]?.split("</article>")[0] ?? "";
-    expect(enProse).toContain('href="/en/guides/channels-groups-bots/"');
-  });
-
-  test("channel selection examples preserve sampled-data limits across three authored versions", () => {
-    const slug = "find-telegram-channels";
-    const sitemap = readFileSync(path.join(client, "sitemap-guides.xml"), "utf8");
-    for (const [prefix, locale] of [
-      ["", "zh"],
-      ["zh-hant/", "zh-hant"],
-      ["en/", "en"],
-    ]) {
-      const page = html(`${prefix}guides/${slug}/`);
-      expect(page).toContain(`data-guide-locale="${locale}"`);
-      expect(page).toContain("776.1%");
-      for (const route of ["detail/telegramtips/", "detail/cocoon/", "channel/ai/", "rank/"]) {
-        expect(page).toContain(`href="/${prefix}${route}"`);
-      }
-      expect(page).toContain('href="https://cocoon.org/"');
-      expect(jsonLd(page)[0]).toMatchObject({
-        datePublished: "2026-09-15T00:00:00.000Z",
-        dateModified: "2026-12-20T00:00:00.000Z",
-      });
-      expect(sitemap).toContain(
-        `<loc>${siteUrl}/${prefix}guides/${slug}/</loc><lastmod>2026-12-20T00:00:00.000Z</lastmod>`,
-      );
-      expect(
-        html(`${prefix}guides/`).match(/data-guide-card="find-telegram-channels"/g),
-      ).toHaveLength(1);
-    }
-    expect(html(`guides/${slug}/`)).toContain("不能记成零增长");
-    expect(html(`zh-hant/guides/${slug}/`)).toContain("不能記成零成長");
-    expect(html(`zh-hant/guides/${slug}/`)).toContain("回報失效");
-    expect(html(`en/guides/${slug}/`)).toContain(
-      "unavailable growth data, rather than zero growth",
-    );
-    expect(html(`en/guides/${slug}/`)).toContain("Another issue");
-  });
-
   test("task links connect the home, directories and matching details to localized guides", () => {
     const links = (page: string, context: string) => {
       const block =
@@ -1840,11 +1788,10 @@ describe("site build from snapshot data", () => {
         `/${prefix}guides/telegram-kuai-search-review/`,
         `/${prefix}guides/telegram-scam-prevention/`,
         `/${prefix}rank/`,
-        prefix === "en/"
-          ? "/en/guides/find-telegram-channels/"
-          : `/${prefix}help/telegram-chinese-language-pack/`,
+        ...(prefix === "en/" ? [] : [`/${prefix}help/telegram-chinese-language-pack/`]),
+        `/${prefix}guides/why-fewer-listings/`,
       ]);
-      expect(new Set(homeLinks).size).toBe(4);
+      expect(new Set(homeLinks).size).toBe(prefix === "en/" ? 4 : 5);
       expect(home.indexOf('data-guide-links="home"')).toBeLessThan(
         home.indexOf("data-home-promos"),
       );
@@ -1855,15 +1802,11 @@ describe("site build from snapshot data", () => {
       expect(links(html(`${prefix}group/`), "kind")).toEqual([
         `/${prefix}guides/telegram-scam-prevention/`,
       ]);
-      expect(links(html(`${prefix}channel/`), "kind")).toEqual([
-        `/${prefix}guides/find-telegram-channels/`,
-        `/${prefix}rank/`,
-      ]);
+      expect(links(html(`${prefix}channel/`), "kind")).toEqual([`/${prefix}rank/`]);
       for (const [username, slug, category] of [
         ["kuai", "telegram-kuai-search-review", "bot/search"],
         ["cherrystudioai", "telegram-scam-prevention", "group/ai"],
         ["missrose_bot", "telegram-group-admin-bots", "bot/group-admin"],
-        ["telegramtips", "find-telegram-channels", "channel/news"],
       ]) {
         const page = html(`${prefix}detail/${username}/`);
         expect(links(page, "detail")).toEqual([`/${prefix}guides/${slug}/`]);
@@ -1884,7 +1827,6 @@ describe("site build from snapshot data", () => {
       for (const target of [
         "guides/telegram-kuai-search-review/",
         "guides/telegram-group-admin-bots/",
-        "guides/find-telegram-channels/",
         "detail/kuai/",
         "detail/haisou/",
         "detail/nisou/",
@@ -1900,7 +1842,8 @@ describe("site build from snapshot data", () => {
     const enHome =
       html("en/").match(/<nav[^>]*data-guide-links="home"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? "";
     expect(enHome).not.toContain("/en/help/");
-    expect(enHome).toContain("Find channels worth following");
+    expect(enHome).not.toContain("Find channels worth following");
+    expect(html("detail/telegramtips/")).not.toContain('data-guide-links="detail"');
   });
 
   test("the tab icon and the bookmark icon are both linked", () => {
@@ -1919,7 +1862,7 @@ describe("site build from snapshot data", () => {
     const adUrl =
       "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1797920702200847";
     for (const prefix of ["", "en/", "zh-hant/"]) {
-      for (const route of ["", "guides/find-telegram-channels", "guides/channels-groups-bots"]) {
+      for (const route of ["", "guides/telegram-group-admin-bots"]) {
         const page = html(prefix + route);
         expect(page).toContain(
           '<meta name="google-adsense-account" content="ca-pub-1797920702200847">',
@@ -1943,6 +1886,7 @@ describe("site build from snapshot data", () => {
         "channel/games",
         "rank",
         "guides",
+        "guides/listing-requirements",
       ]) {
         const page = html(prefix + route);
         expect(page, prefix + route).not.toContain("adsbygoogle.js");
@@ -1986,39 +1930,73 @@ describe("site build from snapshot data", () => {
       const page = html(route);
       const slugs = [...page.matchAll(/data-guide-card="([^"]+)"/g)].map((match) => match[1] ?? "");
       expect(slugs, route).toEqual([
+        "why-fewer-listings",
         "telegram-kuai-search-review",
         "telegram-scam-prevention",
         "telegram-group-admin-bots",
         ...(route === "guides" ? ["telegram-chinese-language-pack"] : []),
         "listing-requirements",
-        "find-telegram-channels",
-        "channels-groups-bots",
-        "grow-a-telegram-channel",
       ]);
       expect(types(page), route).toEqual(["ItemList", "BreadcrumbList"]);
     }
-    expect(html("guides")).toContain("怎么找 Telegram 频道，并判断是否值得订阅");
-    expect(html("en/guides")).toContain("How to find Telegram channels worth following");
     // Reachable from the footer of every page, and from the guides index breadcrumb.
     expect(html("")).toContain('href="/guides/"');
     expect(html("en/")).toContain('href="/en/guides/"');
   });
 
+  test("the listing quality article uses each supplied locale and is linked from home and guides", () => {
+    const sitemap = readFileSync(path.join(client, "sitemap-guides.xml"), "utf8");
+    const googleSitemap = readFileSync(path.join(client, "sitemap-google.xml"), "utf8");
+    const slug = "why-fewer-listings";
+    for (const [prefix, title, section] of [
+      ["", "为什么 TGSearch 收录的条目并不多？", "我们更重视收录质量，而不是数量"],
+      ["zh-hant/", "為什麼 TGSearch 收錄的項目並不多？", "我們更重視收錄品質，而不是數量"],
+      ["en/", "Why Doesn't TGSearch Have More Listings?", "We Prioritize Quality Over Quantity"],
+    ] as const) {
+      const route = `${prefix}guides/${slug}/`;
+      const page = html(route);
+      const text = page.replaceAll("&#39;", "'").replaceAll("&#x27;", "'");
+      expect(text, route).toContain(title);
+      expect(text, route).toContain(section);
+      expect(page.match(/<h1\b/g), route).toHaveLength(1);
+      expect(page.match(/<h2\b/g)?.length, route).toBeGreaterThanOrEqual(3);
+      expect(types(page), route).toEqual(["Article", "BreadcrumbList"]);
+      expect(page, route).toContain(`<link rel="canonical" href="${siteUrl}/${route}">`);
+      expect(page.split("</head>")[0], route).not.toContain("noindex");
+      expect(html(prefix), route).toContain(`href="/${route}"`);
+      expect(html(`${prefix}guides`), route).toContain(`href="/${route}"`);
+      expect(sitemap, route).toContain(`<loc>${siteUrl}/${route}</loc>`);
+      expect(googleSitemap, route).toContain(`<loc>${siteUrl}/${route}</loc>`);
+      for (const [lang, localePrefix] of [
+        ["zh-CN", ""],
+        ["zh-Hant", "zh-hant/"],
+        ["en", "en/"],
+      ]) {
+        expect(page, route).toContain(
+          `hreflang="${lang}" href="${siteUrl}/${localePrefix}guides/${slug}/"`,
+        );
+      }
+    }
+    expect(html(`en/guides/${slug}`)).toContain(
+      "growth should never come at the expense of quality",
+    );
+  });
+
   test("guide articles emit Article, FAQPage and BreadcrumbList JSON-LD", () => {
-    const page = html("en/guides/find-telegram-channels");
+    const page = html("en/guides/listing-requirements");
     expect(types(page)).toEqual(["Article", "FAQPage", "BreadcrumbList"]);
     const [article, faq, breadcrumb] = jsonLd(page) as Record<string, unknown>[];
     expect(article).toMatchObject({
       "@context": "https://schema.org",
       "@type": "Article",
-      headline: "How to find Telegram channels worth following",
-      url: `${siteUrl}/en/guides/find-telegram-channels/`,
+      headline: "TGsearch listing requirements and prohibited content",
+      url: `${siteUrl}/en/guides/listing-requirements/`,
       mainEntityOfPage: {
         "@type": "WebPage",
-        "@id": `${siteUrl}/en/guides/find-telegram-channels/`,
+        "@id": `${siteUrl}/en/guides/listing-requirements/`,
       },
-      datePublished: "2026-09-15T00:00:00.000Z",
-      dateModified: "2026-12-20T00:00:00.000Z",
+      datePublished: "2026-11-15T00:00:00.000Z",
+      dateModified: "2026-11-15T00:00:00.000Z",
       inLanguage: "en",
       author: { "@type": "Organization", "@id": `${siteUrl}/#organization`, name: "TGsearch" },
       publisher: { "@type": "Organization", "@id": `${siteUrl}/#organization` },
@@ -2027,7 +2005,7 @@ describe("site build from snapshot data", () => {
     expect(breadcrumb?.itemListElement).toMatchObject([
       { position: 1, item: `${siteUrl}/en/` },
       { position: 2, item: `${siteUrl}/en/guides/` },
-      { position: 3, name: "How to find Telegram channels worth following" },
+      { position: 3, name: "TGsearch listing requirements and prohibited content" },
     ]);
   });
 
@@ -2101,11 +2079,23 @@ describe("site build from snapshot data", () => {
     }
   });
 
-  test("the removed AI guide has no pages, links or sitemap entries", () => {
-    const slug = "choose-ai-telegram-groups";
+  test.each([
+    "choose-ai-telegram-groups",
+    "find-telegram-channels",
+    "channels-groups-bots",
+    "grow-a-telegram-channel",
+  ])("removed guide %s has no pages, links or sitemap entries", (slug) => {
     for (const prefix of ["", "zh-hant/", "en/"]) {
       expect(existsSync(path.join(client, `${prefix}guides/${slug}/index.html`))).toBe(false);
-      for (const route of ["", "guides/", "group/", "group/ai/", "detail/cherrystudioai/"]) {
+      for (const route of [
+        "",
+        "guides/",
+        "group/",
+        "group/ai/",
+        "detail/cherrystudioai/",
+        "channel/",
+        "detail/telegramtips/",
+      ]) {
         expect(html(`${prefix}${route}`)).not.toContain(slug);
       }
     }
@@ -2151,12 +2141,7 @@ describe("site build from snapshot data", () => {
   });
 
   test("each zh guide pairs with the en guide of the same slug through canonical and hreflang", () => {
-    for (const slug of [
-      "find-telegram-channels",
-      "channels-groups-bots",
-      "grow-a-telegram-channel",
-      "listing-requirements",
-    ]) {
+    for (const slug of ["listing-requirements"]) {
       const zh = html(`guides/${slug}`);
       const en = html(`en/guides/${slug}`);
       expect(zh, slug).toContain(`<link rel="canonical" href="${siteUrl}/guides/${slug}/">`);
@@ -2222,30 +2207,6 @@ describe("site build from snapshot data", () => {
     }
   });
 
-  test("rewritten guides carry sources, current FAQs and localized submission links", () => {
-    for (const prefix of ["", "en/", "zh-hant/"]) {
-      for (const slug of ["grow-a-telegram-channel", "channels-groups-bots"]) {
-        const page = html(`${prefix}guides/${slug}`);
-        const [article, faq] = jsonLd(page) as Record<string, unknown>[];
-        expect(article).toMatchObject({ dateModified: "2026-11-15T00:00:00.000Z" });
-        expect(Array.isArray(faq?.mainEntity) && faq.mainEntity.length).toBe(3);
-        expect(page).toContain(`href="/${prefix}enroll/"`);
-        expect(page).toContain(`href="/${prefix}guides/listing-requirements/"`);
-        expect(page).toContain(
-          'href="https://telegram.org/blog/filters-anonymous-admins-comments#channel-comments"',
-        );
-        expect(page).not.toContain("tgboxccbot");
-        expect(page).not.toContain("20%");
-      }
-      expect(html(`${prefix}guides/grow-a-telegram-channel`)).toContain(
-        'href="https://telegram.org/faq_spam"',
-      );
-      expect(html(`${prefix}guides/channels-groups-bots`)).toContain(
-        'href="https://core.telegram.org/bots/features#privacy-mode"',
-      );
-    }
-  });
-
   test("the guides sitemap carries both locales with each guide's own lastmod", () => {
     expect(readFileSync(path.join(client, "sitemap-index.xml"), "utf8")).toContain(
       `${siteUrl}/sitemap-guides.xml`,
@@ -2254,17 +2215,11 @@ describe("site build from snapshot data", () => {
     for (const prefix of ["", "en/"]) {
       expect(sitemap).toContain(`<loc>${siteUrl}/${prefix}guides/</loc>`);
       expect(sitemap).toContain(
-        `<loc>${siteUrl}/${prefix}guides/channels-groups-bots/</loc><lastmod>2026-11-15T00:00:00.000Z</lastmod>`,
-      );
-      expect(sitemap).toContain(
-        `<loc>${siteUrl}/${prefix}guides/find-telegram-channels/</loc><lastmod>2026-12-20T00:00:00.000Z</lastmod>`,
-      );
-      expect(sitemap).toContain(
         `<loc>${siteUrl}/${prefix}guides/listing-requirements/</loc><lastmod>2026-11-15T00:00:00.000Z</lastmod>`,
       );
     }
     expect(sitemap).toContain(
-      `<xhtml:link rel="alternate" hreflang="en" href="${siteUrl}/en/guides/find-telegram-channels/"/>`,
+      `<xhtml:link rel="alternate" hreflang="en" href="${siteUrl}/en/guides/listing-requirements/"/>`,
     );
   });
 

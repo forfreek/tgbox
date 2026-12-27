@@ -6,6 +6,7 @@ import {
   EntryKind,
   type EntryProductKind,
   isEntryProduct,
+  type ManualIntroGate,
   MemberPoint,
   PaymentSettings,
   PostView,
@@ -34,6 +35,8 @@ export type BuildSiteDataOptions = {
   summaryAll?: boolean;
   /** Optional independent public-only SQL export; parse failures disable just AI consumption. */
   summaryDbPath?: string;
+  /** Remote v3 decisions, read separately from the public text and never emitted. */
+  manualGates?: ReadonlyMap<number, ManualIntroGate>;
 };
 
 const RELATED_LIMIT = 6;
@@ -93,7 +96,20 @@ export async function buildSiteData(options: BuildSiteDataOptions): Promise<Site
         projectionDb = optional;
       } catch {
         optional.close();
+        if (options.manualGates?.size) throw new Error("Cannot verify manual introduction export");
         console.warn("Invalid optional AI projection; using existing summaries");
+      }
+    }
+    if (projectionDb && options.manualGates) {
+      const manual = projectionDb
+        .prepare("SELECT entry_id,fingerprint FROM ai_summary_public WHERE contract_version=3")
+        .all();
+      const gates = options.manualGates;
+      if (
+        manual.length !== gates.size ||
+        manual.some((row) => gates.get(Number(row.entry_id))?.fingerprint !== row.fingerprint)
+      ) {
+        throw new Error("Manual publications changed during export");
       }
     }
     return await build(db);
@@ -329,6 +345,7 @@ export async function buildSiteData(options: BuildSiteDataOptions): Promise<Site
       readMedia,
       projectionDb,
       options.summaryAll,
+      options.manualGates,
     );
     mediaCache.clear();
     return SiteData.parse({

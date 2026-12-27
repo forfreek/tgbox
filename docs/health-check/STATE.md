@@ -1,5 +1,7 @@
 # 当前状态
 
+2026-12-27 纯文档合并核对。工作树 C:/Users/123/.codex/worktrees/tgbox-merge-dec25-27/tgbox，在各 PR 原分支同步 main，保留验收和审查记录。未触发生产部署。本批涉及 [#240](https://github.com/forfreek/tgbox/pull/240)。
+
 ## 2026-12-25 结构诊断已合并部署
 
 按用户明确授权，#239已合并main8c4b363，Web51765320438/Bot51765329037/Admin51765718243及PR/main CI全部成功。三端100%流量且生产代码含新字段。原ioslitmit后台只读实时预览成功，未复现失败；不改原审核结果或已有资料。最终bindings/完整observability/Cron及AI设置与发布前一致；Bot Issues被发布覆盖后已恢复。详见 [PROFILE-PARSE-RELEASE](PROFILE-PARSE-RELEASE.md)。

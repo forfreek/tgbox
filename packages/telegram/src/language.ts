@@ -92,7 +92,12 @@ const PERSIAN = /[پچژگکی]/u;
  */
 export function detectLanguage(input: string): string {
   // Links, @mentions and hashtags are Latin regardless of the language people write in.
-  const text = input.replace(/https?:\/\/\S+|t\.me\/\S+|[@#][\p{L}\p{N}_]+/gu, " ");
+  const text = input
+    .replace(/https?:\/\/\S+|t\.me\/\S+|[@#][\p{L}\p{N}_]+/gu, " ")
+    // Long mixed identifiers carry no natural-language evidence and can dominate short bios.
+    .replace(/\b[A-Za-z0-9]{32,}\b/g, (word) =>
+      /[A-Za-z]/.test(word) && /\d/.test(word) ? " " : word,
+    );
   const counts = new Map<string, number>();
   let best = { lang: "und", score: 0 };
   for (const [lang, pattern] of SCRIPTS) {
