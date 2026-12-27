@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-27 锁定人工三语正文的展示修复已提交[草稿 PR #258](https://github.com/forfreek/tgbox/pull/258)。分支 `codex/tgsearch-locked-intro`，工作树 `C:/Users/123/.codex/worktrees/tgsearch-locked-intro/tgbox`。先读 [AI 摘要状态](ai-summary/STATE.md) 和 [修复记录](ai-summary/LOCKED-INTRO.md)。未合并、未部署。
+
 2026-12-26 全站随机入口改名：简体“随便看看”、繁体“隨便看看”、英文“Take a look”，覆盖共用导航/页脚/指南后续入口及随机页标题，配套简介、按钮与加载提示同步调整。工作树C:/Users/123/.codex/worktrees/tgsearch-random-label/tgbox，分支codex/tgsearch-random-label，草稿[PR #253](https://github.com/forfreek/tgbox/pull/253)。121项实际构建检查通过，Web类型检查0错误、0警告、2条既有hint；4个修改源码文件Biome通过，git diff --check通过。未合并部署。见[改名记录](search-quality/RANDOM-LABEL.md)。
 
 2026-12-26 新增收录数量说明指南：按站主提供的简体、繁体及英文定稿新增why-fewer-listings，三语首页指南区增加入口，保留快搜优先；正文仅整理标题层级与空行，英文末句按中文原意修正增长与质量关系。工作树C:/Users/123/.codex/worktrees/tgsearch-listing-quality/tgbox，分支codex/tgsearch-listing-quality，草稿[PR #251](https://github.com/forfreek/tgbox/pull/251)。121项构建检查、Web类型检查和修改文件Biome通过；未合并部署。详见[交付记录](search-quality/LISTING-QUALITY-GUIDE.md)。
