@@ -2,7 +2,7 @@
 
 ## 2026-12-27 锁定人工正文的展示资格
 
-实现提交 [d110700](https://github.com/forfreek/tgbox/commit/d1107008e2a26287faf13c2e780ba3eed62797f9)，[PR #258](https://github.com/forfreek/tgbox/pull/258) 已合入 `c726e41`。Web 和 Admin 从该提交发布，Bot 所用的 `8e2fd98` 仅多文档差异。
+实现提交 [d110700](https://github.com/forfreek/tgbox/commit/d1107008e2a26287faf13c2e780ba3eed62797f9)，[PR #258](https://github.com/forfreek/tgbox/pull/258) 已合入 `c726e41`。Web 和 Admin 从该提交发布，Bot 所用的 `8e2fd98` 仅多文档差异。[发布记录 PR #259](https://github.com/forfreek/tgbox/pull/259) 只维护验收证据和恢复入口，已检查专题相对链接与 Git 差异。
 
 后台 `source_guard` 只描述 D1，频道的 R2 更新可能仅改变构建指纹。旧实现会跳过完整 v3。保留发布时的并发校验与存储指纹，展示时由 [manualIntroGateQuery](../../packages/db/src/manual-intro.ts) 统一检查审核与公开稿一致、发布绑定、身份和可见性。只有合格且锁定的 v3 可绕过最新模型输入校验。机器 v2、旧 v1 及解锁后的 v3 仍需当前来源匹配。若改动 guard 数组顺序，必须同步评估既有绑定的兼容性。
 

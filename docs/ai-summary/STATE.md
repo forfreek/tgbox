@@ -2,7 +2,7 @@
 
 ## 2026-12-27 锁定人工三语正文
 
-用户确认后，[PR #258](https://github.com/forfreek/tgbox/pull/258) 从 `codex/tgsearch-locked-intro` 合入 main `c726e41`。Web、Admin、Bot 已发布，核验时均承接 100% 流量。工作树 `C:/Users/123/.codex/worktrees/tgsearch-locked-intro/tgbox`，发布记录分支 `codex/tgsearch-locked-intro-release`，基线 `566a6e3`。见 [发布与验收](LOCKED-INTRO.md)。
+用户确认后，[PR #258](https://github.com/forfreek/tgbox/pull/258) 从 `codex/tgsearch-locked-intro` 合入 main `c726e41`。Web、Admin、Bot 已发布，核验时均承接 100% 流量。工作树 `C:/Users/123/.codex/worktrees/tgsearch-locked-intro/tgbox`，发布记录分支 `codex/tgsearch-locked-intro-release`，基线 `566a6e3`。[草稿 PR #259](https://github.com/forfreek/tgbox/pull/259) 仅同步文档，详见 [发布与验收](LOCKED-INTRO.md)。
 
 本地 192 项定向测试、脚本及全仓 11 个类型检查任务、14 个改动文件的 Biome 检查通过。线上三语详情 18/18、卡片 9/9、保护检查 5/5 通过。未迁移或手工写入 D1，未更改生成设置。后台受 Cloudflare Access 保护，登录后的提示仍待点验。下次有自然更新和成功构建时复查正文，生产未模拟撤回、身份冲突或触发 Telegram 消息。
 
