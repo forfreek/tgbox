@@ -256,3 +256,5 @@ A1 独立交付 [PR #210](https://github.com/forfreek/tgbox/pull/210)，未部�
 2026-12-29 用户已确认合并部署 [PR #260](https://github.com/forfreek/tgbox/pull/260)，main 提交 `6ab647a`，与 PR 最终提交 `dec7e2b` 的文件一致。[PR CI](https://github.com/forfreek/tgbox/actions/runs/52466924123)、[main CI](https://github.com/forfreek/tgbox/actions/runs/52468092834) 和 [Web 部署](https://github.com/forfreek/tgbox/actions/runs/52468092884) 均成功。Web 版本 `95b1003c-ab28-460f-aa8a-dd7b28c8f018`。
 
 三语首页线上复测完成。工作树 `C:/Users/123/.codex/worktrees/tgsearch-home-latest/tgbox` 已切到 `codex/home-rank-first-release`，仅补充发布记录。
+
+2026-12-29 [发布记录草稿 PR #261](https://github.com/forfreek/tgbox/pull/261) 仅含文档，未合并。
