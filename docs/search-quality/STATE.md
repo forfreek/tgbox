@@ -246,3 +246,9 @@ A1 独立交付 [PR #210](https://github.com/forfreek/tgbox/pull/210)，未部�
 2026-12-27 [PR #256](https://github.com/forfreek/tgbox/pull/256) 已经用户明确确认合并和部署。`main` 合并提交 `b7151366e37b06e4a3a19ebb051dfc7bb9c09104`，[Web 部署 52034190706](https://github.com/forfreek/tgbox/actions/runs/52034190706)成功，线上版本 `6653d1c7-d5b5-4829-ac12-659850b423ec`。三语 9 组首页布局与交互均通过，详情及排行页抽查通过。本节点已完成，无待执行的合并或部署。
 
 原功能分支 `codex/tgsearch-home-latest`，PR 最终提交 `1904f91`。工作树 `C:/Users/123/.codex/worktrees/tgsearch-home-latest/tgbox` 已切到 `codex/tgsearch-home-latest-release`，发布记录已提交独立文档草稿 [PR #257](https://github.com/forfreek/tgbox/pull/257)。详见[计划](PLAN.md#首页新近收录前移与扩容)和[项目记忆](MEMORY.md#首页新近收录的展示依据)。
+
+## 首页恢复排行在前
+
+2026-12-29 工作树 `C:/Users/123/.codex/worktrees/tgsearch-home-latest/tgbox`，分支 `codex/home-rank-first`，基线 `9d15d4d`。已恢复三语首页排行在前的布局并完成[本地验证](MEMORY.md#首页恢复排行在前)。未合并、未部署，下一步等待用户明确确认。
+
+2026-12-29 已提交[草稿 PR #260](https://github.com/forfreek/tgbox/pull/260)，功能提交 b2effb0。

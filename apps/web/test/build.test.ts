@@ -1159,7 +1159,7 @@ describe("site build from snapshot data", () => {
     }
   });
 
-  test("home lists the 28 newest entries before the hot columns in every locale", () => {
+  test("home lists the 28 newest entries after the rankings in every locale", () => {
     const snapshot: SiteData = JSON.parse(readFileSync(path.join(work, "site-data.json"), "utf8"));
     const expected = snapshot.entries
       .sort((a, b) => b.listedAt.localeCompare(a.listedAt) || a.username.localeCompare(b.username))
@@ -1170,9 +1170,10 @@ describe("site build from snapshot data", () => {
       const page = html(prefix);
       const start = page.indexOf("data-home-latest");
       expect(page.indexOf("data-home-promos")).toBeGreaterThan(-1);
-      expect(start).toBeGreaterThan(page.indexOf("data-home-promos"));
-      expect(page.indexOf("data-home-hot")).toBeGreaterThan(start);
+      expect(page.indexOf("data-home-hot")).toBeGreaterThan(page.indexOf("data-home-promos"));
       expect(page.indexOf("data-home-rankings")).toBeGreaterThan(page.lastIndexOf("data-home-hot"));
+      expect(start).toBeGreaterThan(page.indexOf("data-home-rankings"));
+      expect(page.indexOf("data-count-up")).toBeGreaterThan(start);
       const latest = page.slice(start).split("</section>")[0] ?? "";
       expect([...latest.matchAll(/data-entry-card="([^"]+)"/g)].map((m) => m[1])).toEqual(expected);
       for (const username of expected) {
