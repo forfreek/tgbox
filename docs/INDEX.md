@@ -663,3 +663,7 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 2026-12-11 Telegram 固定机器人搜索入口草稿 [PR #186](https://github.com/forfreek/tgbox/pull/186)：恢复 [STATE](telegram-search-link/STATE.md)、[PLAN](telegram-search-link/PLAN.md)、[MEMORY](telegram-search-link/MEMORY.md)，独立工作树 C:/Users/123/.codex/worktrees/telegram-search-link/tgbox，分支 codex/telegram-search-link。三语固定按钮与64项测试、类型/构建/12组浏览器检查通过；尚未配置远端 Secret 或部署。
 
 2026-12-27 首页「新近收录」前移扩容已上线。[PR #256](https://github.com/forfreek/tgbox/pull/256) 合并至 `b715136`，[Web 部署 52034190706](https://github.com/forfreek/tgbox/actions/runs/52034190706)成功。三语 9 组布局与交互验收通过。工作树 `C:/Users/123/.codex/worktrees/tgsearch-home-latest/tgbox` 已切到 `codex/tgsearch-home-latest-release`，发布记录已提交独立文档草稿 [PR #257](https://github.com/forfreek/tgbox/pull/257)。见[计划](search-quality/PLAN.md#首页新近收录前移与扩容)、[状态](search-quality/STATE.md#首页新近收录前移与扩容)及[线上验收](search-quality/MEMORY.md#三语首页生产验收)。
+
+## 首页恢复排行在前
+
+2026-12-29 三语首页恢复排行在前、新近收录在后。保留桌面 28 条及窄屏 12 条按需展开。见[计划](search-quality/PLAN.md#首页恢复排行在前)、[状态](search-quality/STATE.md#首页恢复排行在前)和[项目记忆](search-quality/MEMORY.md#首页恢复排行在前)。
