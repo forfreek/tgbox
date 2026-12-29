@@ -2,7 +2,7 @@
 
 ## 2026-12-29 机器人收录重试
 
-独立工作树 C:/Users/123/.codex/worktrees/tgbox-submit-profile/tgbox，分支 `codex/submit-profile-fallback`，基线 main 6ab647a。独立草稿 PR 准备中，未合并部署。先看 [故障记录](BOT-PROFILE-RETRY.md)。12 月 25 日的诊断补丁已捕捉页面缺资料的特征，仍不能确定上游为何返回该页面。
+独立工作树 C:/Users/123/.codex/worktrees/tgbox-submit-profile/tgbox，分支 `codex/submit-profile-fallback`，基线 main 6ab647a。[草稿 PR #262](https://github.com/forfreek/tgbox/pull/262)，代码 2185d4f，未合并部署。先看 [故障记录](BOT-PROFILE-RETRY.md)。12 月 25 日的诊断补丁已捕捉页面缺资料的特征，仍不能确定上游为何返回该页面。
 
 Telegram 129、core 260、Bot 201 项通过，Telegram/core/Bot/Admin 类型及 9 个 TS 文件 Biome 检查通过。下一步待人工明确确认合并部署，按真实请求复核，尤其关注重试是否仍收到相同页面。保留已有生产冷却、配置和条目。
 
