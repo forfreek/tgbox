@@ -4,11 +4,12 @@ import {
   getBotDraft,
   listCategories,
   listTags,
+  setSiteState,
   submissions,
   tags,
 } from "@tgbox/db";
 import { eq } from "drizzle-orm";
-import { beforeEach, describe, expect, test } from "vitest";
+import { beforeEach, describe, expect, test, vi } from "vitest";
 import {
   ADMIN,
   ADMIN_CHAT_ID,
@@ -40,6 +41,74 @@ const press = async (from: typeof owner, prefix: string, index = 0) => {
 };
 
 describe("submission flow", () => {
+  test("distinguishes a placeholder from a cooldown even when both display unavailable", async () => {
+    const info = vi.spyOn(console, "info").mockImplementation(() => {});
+    try {
+      await h.message(owner, "@zzqq_not_exist_987654");
+      expect(info).toHaveBeenCalledWith(
+        expect.objectContaining({
+          event: "bot_submit_unavailable",
+          reason: expect.stringMatching(/^(contact|view)$/),
+        }),
+      );
+      const now = Date.now();
+      await setSiteState(
+        db,
+        "health_source_v1:tme_profile",
+        JSON.stringify({
+          failures: 1,
+          lastObservedAt: now,
+          notBefore: now + 300000,
+        }),
+      );
+      await h.message(owner, "@telegram");
+      expect(info).toHaveBeenCalledWith(
+        expect.objectContaining({
+          event: "bot_submit_unavailable",
+          reason: "cooldown",
+          deferredUntil: now + 300000,
+        }),
+      );
+      expect(h.tme).toEqual(["/zzqq_not_exist_987654"]);
+    } finally {
+      info.mockRestore();
+    }
+  });
+
+  test("an incomplete first page can reach category selection on retry", async () => {
+    h.profileOverrides.set(
+      "/telegram",
+      '<div class="tgme_page">tg://resolve?domain=telegram</div>',
+    );
+    await h.message(owner, "@telegram");
+    expect(h.tme).toEqual(["/telegram", "/telegram/", "/s/telegram"]);
+    expect(h.lastText()).toContain("Telegram News");
+    expect(h.lastButtons().some((b) => b.callback_data?.startsWith("sc:"))).toBe(true);
+  });
+
+  test("two matching incomplete pages cannot create a draft or block the next username", async () => {
+    for (const path of ["/telegram", "/telegram/"])
+      h.profileOverrides.set(path, '<div class="tgme_page">tg://resolve?domain=telegram</div>');
+    const info = vi.spyOn(console, "info").mockImplementation(() => {});
+    try {
+      await h.message(owner, "@telegram");
+      expect(info).toHaveBeenCalledWith(
+        expect.objectContaining({
+          event: "bot_submit_unavailable",
+          target: "telegram",
+          reason: "repeated_incomplete",
+        }),
+      );
+    } finally {
+      info.mockRestore();
+    }
+    expect(h.lastText()).toContain("暂时无法获取资料");
+    expect(await getBotDraft(db, owner.id, Date.now())).toBeUndefined();
+    await h.message(owner, "@grammyjs");
+    expect(h.tme).toEqual(["/telegram", "/telegram/", "/grammyjs"]);
+    expect(h.lastButtons().some((b) => b.callback_data?.startsWith("sc:"))).toBe(true);
+  });
+
   test("tag keyboard and summary use the taxonomy stored in D1", async () => {
     // Whatever the keyboard offers first for this category, renamed in D1 behind its back.
     await h.message(owner, "https://t.me/sample_channel");

@@ -1,5 +1,11 @@
 # 决策与证据入口
 
+## 2026-12-29 Bot 提交的缺资料页面
+
+近期三次 AMS 入口的提交收到相似 Telegram HTML，结构诊断显示缺少资料，无法确定上游生成原因。详见 [排查与验证](BOT-PROFILE-RETRY.md)。仅通过聊天提交启用一次同用户名尾斜杠重试。两次都指向目标且同样缺资料时保持未知，不更新全局来源状态。其他解析错误、限流及真实故障保留退避。入口在 packages/core/src/health.ts 与 packages/telegram/src/snapshot.ts。
+
+后续按 bot_submit_unavailable 定位提示，结合相同调用的 health_source_failure 和 retryOf 区分首轮、重试与最终结果。首轮失败不等于收录失败。缓存信号仅为可选响应头，缺失时不能推断是否缓存。590 项测试和四包类型通过，未验证生产重试。
+
 2026-12-27 纯文档合并核对。已核对主线和各分支的记录，保留原始验收证据。冲突标记、文档链接及 git diff --check 检查通过，无运行代码变更。文中的草稿状态为当时快照。本批涉及 [#240](https://github.com/forfreek/tgbox/pull/240)（原提交 65e5277）。
 
 ## 2026-12-02 通知链发布记录

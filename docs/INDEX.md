@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-29 机器人收录缺资料排查和一次重试，见 [健康检查状态](health-check/STATE.md) 和 [生产证据与验证](health-check/BOT-PROFILE-RETRY.md)。分支 `codex/submit-profile-fallback`，未合并部署。
+
 2026-12-27 锁定人工三语正文的展示修复已提交[草稿 PR #258](https://github.com/forfreek/tgbox/pull/258)。分支 `codex/tgsearch-locked-intro`，工作树 `C:/Users/123/.codex/worktrees/tgsearch-locked-intro/tgbox`。先读 [AI 摘要状态](ai-summary/STATE.md) 和 [修复记录](ai-summary/LOCKED-INTRO.md)。未合并、未部署。
 
 2026-12-26 PR #253已按用户“部署”授权合并，main源码6cc958c66a5f25773fc15c72b0cffb0780c66c9d；PR CI51954638620与main CI51956194455均成功，Web51956194355成功，Worker版本751d3049-f744-4b71-986a-5f0d559b35b0。三语首页、随机页与指南页共9项生产标准HTTP/HTML核验全部通过：相关入口改名、旧文案无残留、标题/再选按钮/加载提示、自canonical及随机页Google noindex正常。发布记录草稿[PR #254](https://github.com/forfreek/tgbox/pull/254)，分支codex/tgsearch-random-label-release，工作树C:/Users/123/.codex/worktrees/tgsearch-random-label/tgbox。 恢复[发布记录](search-quality/RANDOM-LABEL.md)。

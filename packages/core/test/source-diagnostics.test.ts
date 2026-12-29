@@ -4,6 +4,35 @@ import { expect, test, vi } from "vitest";
 import { saveSourceResults, sourceFailureLogger } from "../src/health.ts";
 import { db, NOW, setup } from "./fake.ts";
 
+test("only bot submission retries a matching incomplete page, without resetting or extending global backoff", async () => {
+  const { ctx } = await setup();
+  const prior = { failures: 1, lastObservedAt: NOW - 400000, notBefore: NOW - 100000 };
+  await setSiteState(db, "health_source_v1:tme_profile", JSON.stringify(prior));
+  const before = await readHealthSources(db);
+  const fetch = vi.fn(
+    async () =>
+      new Response('<div class="tgme_page">tg://resolve?domain=some_bot</div>', {
+        headers: { "content-type": "text/html" },
+      }),
+  );
+  ctx.fetch = fetch;
+  const opts = { knownKind: null, needCreatedAt: false };
+  const snap = await fetchResourceSnapshot(ctx, "some_bot", { ...opts, trigger: "bot_submit" });
+  expect(snap).toMatchObject({
+    liveness: "unknown",
+    subrequests: 2,
+    health: null,
+    sourceResults: {},
+  });
+  expect(await readHealthSources(db)).toEqual(before);
+  const admin = await fetchResourceSnapshot(ctx, "some_bot", { ...opts, trigger: "admin_preview" });
+  expect(admin.subrequests).toBe(1);
+  expect((await readHealthSources(db)).tme_profile.state.failures).toBe(2);
+  const deferred = await fetchResourceSnapshot(ctx, "some_bot", { ...opts, trigger: "bot_submit" });
+  expect(deferred.subrequests).toBe(0);
+  expect(fetch).toHaveBeenCalledTimes(3);
+});
+
 test("failures are logged before persistence; cooldown and ordinary success are quiet; recovery is correlated", async () => {
   const { ctx } = await setup();
   const healthyFetch = ctx.fetch;

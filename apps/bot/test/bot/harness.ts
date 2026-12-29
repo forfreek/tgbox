@@ -145,6 +145,7 @@ export async function startHarness(overrides: Partial<BotEnv> = {}) {
   const telegram: TelegramCall[] = [];
   const dispatches: { url: string; body: string }[] = [];
   const tme: string[] = [];
+  const profileOverrides = new Map<string, string>();
   const cryptoPay: { url: string; body: Record<string, unknown> }[] = [];
   let nextMessageId = 5000;
   let nextTopicId = 100;
@@ -206,6 +207,9 @@ export async function startHarness(overrides: Partial<BotEnv> = {}) {
     if (url.hostname === "t.me") {
       tme.push(url.pathname);
       if (tmeGate) await tmeGate;
+      const override = profileOverrides.get(url.pathname);
+      if (override !== undefined)
+        return new Response(override, { headers: { "content-type": "text/html" } });
       const [first = "", , third] = url.pathname.split("/").filter(Boolean);
       if (first === "s") {
         return new Response(third ? firstPostHtml : postsHtml, { status: 200 });
@@ -289,6 +293,7 @@ export async function startHarness(overrides: Partial<BotEnv> = {}) {
     telegram,
     dispatches,
     tme,
+    profileOverrides,
     cryptoPay,
     site,
     files,

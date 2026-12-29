@@ -278,7 +278,23 @@ export function submit(app: App) {
       if (snap.liveness === "not_found") return answer(m.notFound(username));
       if (snap.liveness === "banned") return answer(m.banned(username));
       const kind = entryKinds.find((k) => k === snap.kind);
-      if (snap.liveness !== "active" || !kind || !snap.profile) return answer(m.unavailable);
+      if (snap.liveness !== "active" || !kind || !snap.profile) {
+        const source = snap.sourceResults.tme_profile;
+        console.info({
+          event: "bot_submit_unavailable",
+          target: username.toLowerCase(),
+          deferredUntil: snap.deferredUntil,
+          reason: snap.deferredUntil
+            ? "cooldown"
+            : !source
+              ? "repeated_incomplete"
+              : source.outcome !== "parsed"
+                ? source.outcome
+                : (snap.profile?.pageShape ?? "no_profile"),
+          ...source?.diagnostic,
+        });
+        return answer(m.unavailable);
+      }
 
       const title = snap.profile.title ?? username;
       const description = snap.profile.description ?? "";

@@ -56,7 +56,16 @@ export function sourceFailureLogger(
   trigger: HealthTrigger,
 ): NonNullable<SnapshotOptions["onSourceResult"]> {
   return (source, result) => {
-    if (result.outcome === "parsed") return;
+    if (result.outcome === "parsed") {
+      if (result.diagnostic?.retryOf)
+        console.info({
+          event: "health_source_retry_result",
+          trigger,
+          source,
+          ...result.diagnostic,
+        });
+      return;
+    }
     console.warn({
       event: "health_source_failure",
       subject: `health_source_v1:${source}`,
@@ -118,13 +127,17 @@ export async function saveSourceResults(
 export async function fetchResourceSnapshot(
   ctx: CoreContext,
   username: string,
-  options: Omit<SnapshotOptions, "fetch" | "now" | "cooldowns" | "onSourceResult"> & {
+  options: Omit<
+    SnapshotOptions,
+    "fetch" | "now" | "cooldowns" | "onSourceResult" | "retryIncompleteProfile"
+  > & {
     trigger?: HealthTrigger;
   },
 ) {
   const controls = await readHealthSources(ctx.db);
   const snapshot = await fetchEntrySnapshot(username, {
     ...options,
+    retryIncompleteProfile: options.trigger === "bot_submit" && options.knownKind === null,
     onSourceResult: sourceFailureLogger(options.trigger ?? "interactive"),
     fetch: ctx.fetch,
     now: new Date(ctx.now()),
