@@ -667,3 +667,5 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 ## 首页恢复排行在前
 
 2026-12-29 三语首页恢复排行在前、新近收录在后。保留桌面 28 条及窄屏 12 条按需展开。见[计划](search-quality/PLAN.md#首页恢复排行在前)、[状态](search-quality/STATE.md#首页恢复排行在前)和[项目记忆](search-quality/MEMORY.md#首页恢复排行在前)。
+
+2026-12-29 已提交[草稿 PR #260](https://github.com/forfreek/tgbox/pull/260)，功能提交 b2effb0。

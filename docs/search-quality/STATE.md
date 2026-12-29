@@ -250,3 +250,5 @@ A1 独立交付 [PR #210](https://github.com/forfreek/tgbox/pull/210)，未部�
 ## 首页恢复排行在前
 
 2026-12-29 工作树 `C:/Users/123/.codex/worktrees/tgsearch-home-latest/tgbox`，分支 `codex/home-rank-first`，基线 `9d15d4d`。已恢复三语首页排行在前的布局并完成[本地验证](MEMORY.md#首页恢复排行在前)。未合并、未部署，下一步等待用户明确确认。
+
+2026-12-29 已提交[草稿 PR #260](https://github.com/forfreek/tgbox/pull/260)，功能提交 b2effb0。
