@@ -49,7 +49,7 @@
 
 ## 2026-12-30 快搜评测「极搜没了用什么？」
 
-[PR #263](https://github.com/forfreek/tgbox/pull/263) 的纯 Markdown 合并按 `.github/workflows/build-deploy.yml` 中的 `paths-ignore` 不会触发 push 发布。授权后手动触发[现有 Web 工作流](https://github.com/forfreek/tgbox/actions/runs/52765912236)，目标提交 `4f0c733`，发布成功。逐一读取三语正式 URL，核对状态码、两套目录锚点、正文与本地构建一致，保留原 H1、title、自 canonical 和语言互链，描述及 Article 修改日期已更新，无 noindex。核验脚本在发布工作树 `.scratch/kuai/verify-release.ps1`，本地证据未提交。验证限于 HTTP 和 HTML，未测 Google 抓取或点击变化。 英文首次连接重置，标准地址重试成功。繁体描述和 Article 按 `packages/hant/src/index.ts` 的 `toHant` 将「廣告占比」转为「廣告佔比」，以该转换复核一致。原生正文与摘要未变。
+发布记录见[草稿 PR #264](https://github.com/forfreek/tgbox/pull/264)，仅更新文档。[PR #263](https://github.com/forfreek/tgbox/pull/263) 的纯 Markdown 合并按 `.github/workflows/build-deploy.yml` 中的 `paths-ignore` 不会触发 push 发布。授权后手动触发[现有 Web 工作流](https://github.com/forfreek/tgbox/actions/runs/52765912236)，目标提交 `4f0c733`，发布成功。逐一读取三语正式 URL，核对状态码、两套目录锚点、正文与本地构建一致，保留原 H1、title、自 canonical 和语言互链，描述及 Article 修改日期已更新，无 noindex。核验脚本在发布工作树 `.scratch/kuai/verify-release.ps1`，本地证据未提交。验证限于 HTTP 和 HTML，未测 Google 抓取或点击变化。英文首次连接重置，标准地址重试成功。繁体描述和 Article 按 `packages/hant/src/index.ts` 的 `toHant` 将「廣告占比」转为「廣告佔比」，以该转换复核一致。原生正文与摘要未变。
 
 [草稿 PR #263](https://github.com/forfreek/tgbox/pull/263)。站主提供 GSC 查询及停服背景，未推测原因。`apps/web/src/content/guides/{zh,zh-hant,en}/telegram-kuai-search-review.md` 原第四节是本次依据。英语学习、Photography、Python 前十条分别有 7、8、5 条直接相关，Programming 前八条为博彩推广。用选词和筛选建议解释差别。收录类型丰富不能推出索引总量或与极搜收录一致。未重新测试机器人。FAQ 沿用正文 H3，不加 schema。更新 `updatedAt`，保留 `publishedAt`、原摘要和 12 月 23 日测试日期。
 
