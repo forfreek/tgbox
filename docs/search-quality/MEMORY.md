@@ -49,7 +49,7 @@
 
 ## 2026-12-30 快搜评测「极搜没了用什么？」
 
-独立草稿 PR。站主提供 GSC 查询及停服背景，未推测原因。`apps/web/src/content/guides/{zh,zh-hant,en}/telegram-kuai-search-review.md` 原第四节是本次依据。英语学习、Photography、Python 前十条分别有 7、8、5 条直接相关，Programming 前八条为博彩推广。用选词和筛选建议解释差别。收录类型丰富不能推出索引总量或与极搜收录一致。未重新测试机器人。FAQ 沿用正文 H3，不加 schema。更新 `updatedAt`，保留 `publishedAt`、原摘要和 12 月 23 日测试日期。
+[草稿 PR #263](https://github.com/forfreek/tgbox/pull/263)。站主提供 GSC 查询及停服背景，未推测原因。`apps/web/src/content/guides/{zh,zh-hant,en}/telegram-kuai-search-review.md` 原第四节是本次依据。英语学习、Photography、Python 前十条分别有 7、8、5 条直接相关，Programming 前八条为博彩推广。用选词和筛选建议解释差别。收录类型丰富不能推出索引总量或与极搜收录一致。未重新测试机器人。FAQ 沿用正文 H3，不加 schema。更新 `updatedAt`，保留 `publishedAt`、原摘要和 12 月 23 日测试日期。
 
 `pnpm --filter @tgbox/web exec vitest run test/build.test.ts src/lib/hant.test.ts --no-file-parallelism` 通过 133 项。线上原页三语 HTTP 200，去掉两处新增内容后，本地 article 内部 HTML 与原页逐字一致。统一测试域名后对照唯一 H1、title、canonical、4 个 hreflang、摘要及 Article，确认描述与修改时间同步。Edge 1440×900 和 390×900 下三语均无横向溢出，12 次新增目录跳转通过。英文桌面长目录需向下滚动，未改布局。浏览器本地验证屏蔽站外请求，未测第三方服务、发布后表现或 GSC 数据。
 
