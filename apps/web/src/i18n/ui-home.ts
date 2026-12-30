@@ -2,7 +2,7 @@ import type { EntryKind, SiteLocale } from "@tgbox/shared";
 
 const zh = {
   heading: "查找 Telegram 频道、群组和机器人",
-  lead: "TG搜索提供公开 Telegram 频道、群组和机器人目录，可按关键词搜索或按分类浏览。我们结合自动检测与人工复核维护资料。链接和内容可能变化，发现问题可在详情页反馈。",
+  lead: "TG搜索收录公开的 Telegram（纸飞机）频道、群组和机器人，支持关键词搜索和分类浏览。我们结合自动检测与人工复核维护资料。链接和内容可能变化，发现问题可在详情页反馈。",
   searchPlaceholder: "搜索 Telegram 频道、群组、机器人…",
   hotCategories: "按分类浏览",
   featured: "精选资源",

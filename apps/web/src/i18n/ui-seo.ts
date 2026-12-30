@@ -16,7 +16,7 @@ const zh = {
   home: {
     title: "TG搜索 · Telegram 电报频道、群组与机器人导航",
     description:
-      "TG搜索是一个 Telegram 综合资源导航，已收录 {total} 个频道、群组和机器人，通过站内搜索、分类和标签，轻松查找与发现电报精选内容。",
+      "TG搜索是一个 Telegram（纸飞机）资源导航网站，已收录 {total} 个频道、群组和机器人。通过关键词搜索、分类和标签，查找感兴趣的电报频道、交流群和实用工具。",
   },
   kind: {
     channel: {

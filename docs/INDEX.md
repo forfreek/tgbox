@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-30 简体「纸飞机」别称试用。独立草稿 PR，未合并或部署。恢复 `C:/Users/123/.codex/worktrees/tgsearch-zh-paper-plane/tgbox` 的 `codex/tgsearch-zh-paper-plane` 分支，见[状态](search-quality/STATE.md)、[项目记忆](search-quality/MEMORY.md)和[计划](search-quality/PLAN.md)中的简体「纸飞机」段落。
+
 2026-12-27 锁定人工三语正文的展示修复已提交[草稿 PR #258](https://github.com/forfreek/tgbox/pull/258)。分支 `codex/tgsearch-locked-intro`，工作树 `C:/Users/123/.codex/worktrees/tgsearch-locked-intro/tgbox`。先读 [AI 摘要状态](ai-summary/STATE.md) 和 [修复记录](ai-summary/LOCKED-INTRO.md)。未合并、未部署。
 
 2026-12-26 PR #253已按用户“部署”授权合并，main源码6cc958c66a5f25773fc15c72b0cffb0780c66c9d；PR CI51954638620与main CI51956194455均成功，Web51956194355成功，Worker版本751d3049-f744-4b71-986a-5f0d559b35b0。三语首页、随机页与指南页共9项生产标准HTTP/HTML核验全部通过：相关入口改名、旧文案无残留、标题/再选按钮/加载提示、自canonical及随机页Google noindex正常。发布记录草稿[PR #254](https://github.com/forfreek/tgbox/pull/254)，分支codex/tgsearch-random-label-release，工作树C:/Users/123/.codex/worktrees/tgsearch-random-label/tgbox。 恢复[发布记录](search-quality/RANDOM-LABEL.md)。
