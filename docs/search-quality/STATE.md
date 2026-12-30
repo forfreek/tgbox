@@ -2,7 +2,7 @@
 
 ## 2026-12-30 简体「纸飞机」试用
 
-独立草稿 PR，工作树 `C:/Users/123/.codex/worktrees/tgsearch-zh-paper-plane/tgbox`，分支 `codex/tgsearch-zh-paper-plane`，基于 main `4f0c733`。简体 6 处 Meta Description 和其中 4 处可见简介已同步，两个机器人页面仅更新描述。三语 24 份构建页面检查、共 216 项测试、Web 类型检查及简体 12 组本地 Edge 检查通过。未合并、部署或操作 GSC，下一步等待人工确认。
+[草稿 PR #265](https://github.com/forfreek/tgbox/pull/265)，工作树 `C:/Users/123/.codex/worktrees/tgsearch-zh-paper-plane/tgbox`，分支 `codex/tgsearch-zh-paper-plane`，基于 main `4f0c733`。简体 6 处 Meta Description 和其中 4 处可见简介已同步，两个机器人页面仅更新描述。三语 24 份构建页面检查、共 216 项测试、Web 类型检查及简体 12 组本地 Edge 检查通过。未合并、部署或操作 GSC，下一步等待人工确认。
 
 2026-12-27 纯文档合并核对。工作树 C:/Users/123/.codex/worktrees/tgbox-merge-dec25-27/tgbox，在各 PR 原分支同步 main，保留验收和审查记录。未触发生产部署。本批涉及 [#243](https://github.com/forfreek/tgbox/pull/243)、[#244](https://github.com/forfreek/tgbox/pull/244)、[#245](https://github.com/forfreek/tgbox/pull/245)、[#247](https://github.com/forfreek/tgbox/pull/247)、[#248](https://github.com/forfreek/tgbox/pull/248)、[#250](https://github.com/forfreek/tgbox/pull/250)、[#252](https://github.com/forfreek/tgbox/pull/252)、[#254](https://github.com/forfreek/tgbox/pull/254)。
 

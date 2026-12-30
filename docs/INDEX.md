@@ -1,6 +1,6 @@
 # 项目资料索引
 
-2026-12-30 简体「纸飞机」别称试用。独立草稿 PR，未合并或部署。恢复 `C:/Users/123/.codex/worktrees/tgsearch-zh-paper-plane/tgbox` 的 `codex/tgsearch-zh-paper-plane` 分支，见[状态](search-quality/STATE.md)、[项目记忆](search-quality/MEMORY.md)和[计划](search-quality/PLAN.md)中的简体「纸飞机」段落。
+2026-12-30 简体「纸飞机」别称试用。[草稿 PR #265](https://github.com/forfreek/tgbox/pull/265)，未合并或部署。恢复 `C:/Users/123/.codex/worktrees/tgsearch-zh-paper-plane/tgbox` 的 `codex/tgsearch-zh-paper-plane` 分支，见[状态](search-quality/STATE.md)、[项目记忆](search-quality/MEMORY.md)和[计划](search-quality/PLAN.md)中的简体「纸飞机」段落。
 
 2026-12-27 锁定人工三语正文的展示修复已提交[草稿 PR #258](https://github.com/forfreek/tgbox/pull/258)。分支 `codex/tgsearch-locked-intro`，工作树 `C:/Users/123/.codex/worktrees/tgsearch-locked-intro/tgbox`。先读 [AI 摘要状态](ai-summary/STATE.md) 和 [修复记录](ai-summary/LOCKED-INTRO.md)。未合并、未部署。
 
