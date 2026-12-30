@@ -47,6 +47,12 @@
 
 2026-12-23 按站主截图补齐快搜基础表格“机器人名称”和“主机器人 @kuai”的站内详情链接，简繁英均本地化至/detail/kuai/。分支codex/kuai-table-links，沿用工作树tgsearch-remove-ai-guide/tgbox；仅Markdown文字链接，按最新要求不跑测试、不等待CI，只核对diff。合并后手动触发现有Web发布（Markdown变更被push部署过滤）。[PR #237](https://github.com/forfreek/tgbox/pull/237)。
 
+## 2026-12-30 快搜评测「极搜没了用什么？」
+
+[草稿 PR #263](https://github.com/forfreek/tgbox/pull/263)。站主提供 GSC 查询及停服背景，未推测原因。`apps/web/src/content/guides/{zh,zh-hant,en}/telegram-kuai-search-review.md` 原第四节是本次依据。英语学习、Photography、Python 前十条分别有 7、8、5 条直接相关，Programming 前八条为博彩推广。用选词和筛选建议解释差别。收录类型丰富不能推出索引总量或与极搜收录一致。未重新测试机器人。FAQ 沿用正文 H3，不加 schema。更新 `updatedAt`，保留 `publishedAt`、原摘要和 12 月 23 日测试日期。
+
+`pnpm --filter @tgbox/web exec vitest run test/build.test.ts src/lib/hant.test.ts --no-file-parallelism` 通过 133 项。线上原页三语 HTTP 200，去掉两处新增内容后，本地 article 内部 HTML 与原页逐字一致。统一测试域名后对照唯一 H1、title、canonical、4 个 hreflang、摘要及 Article，确认描述与修改时间同步。Edge 1440×900 和 390×900 下三语均无横向溢出，12 次新增目录跳转通过。英文桌面长目录需向下滚动，未改布局。浏览器本地验证屏蔽站外请求，未测第三方服务、发布后表现或 GSC 数据。
+
 2026-12-23 快搜三语评测发布完成：#234与摘要修补#235均已按授权普通合并，最终源码529c7f263f3e5e0a479dc6620061ff7af4ddb46c。Web部署51223811092成功（UTC02:02:41，Worker版本90dd54fa-9b36-495b-9dc6-da9a9baf1ab3），补丁PR CI51223503191成功，main CI51223810947最终成功。标准URL22项线上核验全部通过，含三语SEO标题/描述/摘要原文、正文仅站内链接、快搜详情本地化链接、15组测试数据、规范地址/语言互链、五类替换入口、旧比较文章三语404和Google地图。简体SEO标题为“Telegram 快搜（@kuai）使用指南与真实评测：15组关键词实测”，描述和摘要独立配置。发布记录分支codex/tgsearch-kuai-release-record，记录[草稿PR #236](https://github.com/forfreek/tgbox/pull/236)，工作树沿用 C:/Users/123/.codex/worktrees/tgsearch-remove-ai-guide/tgbox。下方未部署及首次失败记录为历史。
 
 2026-12-23 #234已按授权合并发布，源码d880f93，部署51222134358成功。线上22项核验仅繁体文章/列表摘要原文比较2项发现“占比”被OpenCC变为“佔比”，其余20项通过。现补原生繁体指南摘要保留标记及定向回归；简体SEO标题/描述/摘要均已确认。分支codex/tgsearch-kuai-release；补丁131项测试通过（完整构建120+繁体11，165.66秒），Web类型零错误警告/2项既有提示，diff通过；补丁待发布。
