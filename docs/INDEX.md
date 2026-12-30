@@ -671,3 +671,7 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 2026-12-29 三语首页恢复排行在前、新近收录在后。保留桌面 28 条及窄屏 12 条按需展开。见[计划](search-quality/PLAN.md#首页恢复排行在前)、[状态](search-quality/STATE.md#首页恢复排行在前)和[项目记忆](search-quality/MEMORY.md#首页恢复排行在前)。
 
 2026-12-29 已提交[草稿 PR #260](https://github.com/forfreek/tgbox/pull/260)，功能提交 b2effb0。
+
+2026-12-29 [PR #260](https://github.com/forfreek/tgbox/pull/260) 已上线，首页恢复排行在前，三语复测通过。见[发布状态](search-quality/STATE.md#首页恢复排行在前)和[验收记录](search-quality/MEMORY.md#首页恢复排行在前)。
+
+2026-12-29 [发布记录草稿 PR #261](https://github.com/forfreek/tgbox/pull/261) 仅含文档，未合并。

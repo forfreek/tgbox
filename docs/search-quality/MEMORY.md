@@ -344,3 +344,9 @@ A1 独立交付 [PR #210](https://github.com/forfreek/tgbox/pull/210)，未部�
 本地串行首页单测及构建 125 项、本地 Worker 浏览器回归 1 项通过。使用 Playwright 和 Edge 对本地构建的简繁英首页分别检查 390、768、1440 像素共 9 组，排行入口在新近收录上方，桌面 28 条，窄屏 12 条可展开、收起，无横向溢出。修改文件 Biome 通过，构建测试文件保留原有非空断言警告。Web 类型检查 0 错误、0 警告、2 条既有提示。
 
 2026-12-29 已提交[草稿 PR #260](https://github.com/forfreek/tgbox/pull/260)，功能提交 b2effb0。
+
+2026-12-29 用户已确认合并部署 [PR #260](https://github.com/forfreek/tgbox/pull/260)，main 提交 `6ab647a`，与 PR 最终提交 `dec7e2b` 的文件一致。[PR CI](https://github.com/forfreek/tgbox/actions/runs/52466924123)、[main CI](https://github.com/forfreek/tgbox/actions/runs/52468092834) 和 [Web 部署](https://github.com/forfreek/tgbox/actions/runs/52468092884) 均成功。Web 版本 `95b1003c-ab28-460f-aa8a-dd7b28c8f018`。
+
+首次简体首页顺序断言失败，控制台出现一次 404，未记录资源路径，原因未确定。普通请求复查及全新 Edge 会话复测通过。SJC 节点的简体、繁体和英文首页均直接返回 200，canonical 自指。三语在 390、768、1440 像素共 9 组检查均通过，三栏排行及入口在新近收录之前，统计在后。桌面 4 列 7 行，窄屏 12 条可展开至 28 条并收起，键盘访问正常，无横向溢出。三语条目顺序相同，84 个详情链接路径匹配，排行页与第 13 条详情各三语抽查均返回 200。手机折叠时新增卡片独有头像请求均为 0，展开并滚动后各加载 16 张头像，含与其他区块共用的图片。复测无控制台报错，仅代表本次浏览器样本。
+
+2026-12-29 [发布记录草稿 PR #261](https://github.com/forfreek/tgbox/pull/261) 仅含文档，未合并。
