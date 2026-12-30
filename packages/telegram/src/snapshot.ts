@@ -14,6 +14,7 @@ import { parseChannelPage, parseCreatedAt } from "./channel.ts";
 import { detectLanguage } from "./language.ts";
 import { classifyLiveness } from "./liveness.ts";
 import { type Profile, type ProfileKind, parseProfile } from "./profile.ts";
+import { profileEvidence } from "./profile-evidence.ts";
 import { responseMediaType, responseStructure } from "./response-diagnostics.ts";
 
 const USER_AGENT =
@@ -33,6 +34,7 @@ export type SourceDiagnostic = {
   errorCode: string | null;
   responseMediaType?: ReturnType<typeof responseMediaType>;
   responseStructure?: ReturnType<typeof responseStructure>;
+  evidence?: ReturnType<typeof profileEvidence>;
 };
 export type SnapshotSourceResult = HealthSourceResult & { diagnostic?: SourceDiagnostic };
 export type SnapshotOptions = {
@@ -174,7 +176,12 @@ export async function fetchEntrySnapshot(
   });
   const shape = snapshot.profile?.pageShape ?? null;
   const sourceResult = (source: Source, page: Page, malformed = false): SnapshotSourceResult => {
-    if (page && malformed) diagnostic.responseStructure = responseStructure(page.html);
+    if (page && malformed) {
+      diagnostic.responseStructure = responseStructure(page.html);
+      if (source === "tme_profile") {
+        diagnostic.evidence = profileEvidence(page.html, username);
+      }
+    }
     const result: SnapshotSourceResult = {
       at,
       outcome: !page

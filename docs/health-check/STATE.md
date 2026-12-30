@@ -1,5 +1,11 @@
 # 当前状态
 
+## 2026-12-30 提交隔离与 Workers Logs
+
+工作树 /workspace/tgbox，分支 `codex/profile-failure-evidence`，基线 `4f0c733`，[草稿 PR #266](https://github.com/forfreek/tgbox/pull/266)。已撤回早期草稿的 D1 诊断存储、清理与后台查询设计。保留对照请求和脱敏日志，详见 [MEMORY](MEMORY.md)。未合并、未部署，生产数据未改动。
+
+本地验证通过。Telegram 118 项、Core 来源诊断 9 项、Bot 巡检 38 项。Telegram 和 Core 类型检查、变更文件 Biome、git diff --check 通过。对照基线 apps 和 packages/db 无差异。线上日志需发布后验证。
+
 2026-12-27 纯文档合并核对。工作树 C:/Users/123/.codex/worktrees/tgbox-merge-dec25-27/tgbox，在各 PR 原分支同步 main，保留验收和审查记录。未触发生产部署。本批涉及 [#240](https://github.com/forfreek/tgbox/pull/240)。
 
 ## 2026-12-25 结构诊断已合并部署

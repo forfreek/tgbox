@@ -1,5 +1,9 @@
 # 资源健康检查实施计划
 
+## 2026-12-30 用户提交隔离和脱敏日志
+
+[PR #266](https://github.com/forfreek/tgbox/pull/266) 复用 Workers Logs，验证脱敏与截断、失败前置记录、对照正常/失败/不确定、Retry-After 和冷却期跳过。保留原目标结果与现有发布规则。无需数据库迁移、诊断表、清理任务或后台入口。上线后按自然故障的 checkId 检查日志链路，不清除生产冷却。
+
 ## 2026-12-02 通知链修复节点
 
 用户授权“列出计划并按项目规则实现”。独立工作树 C:/Users/123/tgbox-health-notifications，分支 codex/health-notifications，基线main 953367a；独立PR，原阶段历史与未完成事项保留。
