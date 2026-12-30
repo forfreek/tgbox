@@ -45,7 +45,6 @@ import {
   statusVariant,
 } from "./labels.ts";
 import { EntryPostsSheet } from "./posts-sheet.tsx";
-import { ProfileFailures } from "./profile-failures.tsx";
 import { RowActions } from "./row-actions.tsx";
 import { ENTRIES_PAGE_SIZE, type EntriesSearch } from "./search.ts";
 
@@ -204,7 +203,6 @@ export function EntriesPage({
     <>
       <PageHeader
         title="条目管理"
-        actions={<ProfileFailures />}
         description={
           list.data ? `共 ${total.toLocaleString("zh-CN")} 条` : "筛选、搜索与批量操作已收录条目。"
         }

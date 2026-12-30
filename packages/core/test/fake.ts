@@ -33,7 +33,6 @@ export async function setup(config: Partial<CoreContext["config"]> = {}) {
       "entry_tags",
       "entries_fts",
       "site_state",
-      "profile_failures",
       "audit_log",
       "settings",
       "credentials",

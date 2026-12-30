@@ -79,6 +79,9 @@ export function profileEvidence(html: string, target: string) {
     }
   }
   return {
+    parseReason: html.includes('<div class="tgme_page">')
+      ? "no_entity_or_matching_placeholder"
+      : "missing_exact_profile_container",
     title: titleInfo(title, target),
     ogTitle: titleInfo(ogTitle?.[1] ?? ogTitle?.[2], target),
     exactView: /^Telegram: View @/i.test(title ?? ""),

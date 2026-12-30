@@ -1,5 +1,5 @@
 import { fetchResourceSnapshot } from "@tgbox/core";
-import { listProfileFailures, readHealthSources, setSiteState } from "@tgbox/db";
+import { readHealthSources, setSiteState } from "@tgbox/db";
 import { expect, test, vi } from "vitest";
 import channelHtml from "../../telegram/fixtures/profile-channel.html?raw";
 import { saveSourceResults, sourceFailureLogger } from "../src/health.ts";
@@ -122,24 +122,21 @@ test("bad submissions do not poison the source or borrow the reference profile",
     "https://t.me/telegram",
   ]);
   expect((await readHealthSources(db)).tme_profile.state.failures).toBe(0);
-  const rows = await listProfileFailures(db, ctx.now());
-  expect(rows).toHaveLength(2);
-  expect(JSON.parse(rows[0]?.detail ?? "{}")).toMatchObject({
-    diagnostic: { checkId: rows[0]?.checkId },
-    control: { decision: "healthy" },
-  });
 });
 
 test("failed reference counts once; a source cooldown skips both requests", async () => {
   const { ctx } = await setup();
-  ctx.fetch = async () => new Response(broken);
+  const urls: string[] = [];
+  ctx.fetch = async (url) => {
+    urls.push(url);
+    return new Response(broken);
+  };
   await fetchResourceSnapshot(ctx, "telegram", submit);
   expect((await readHealthSources(db)).tme_profile.state).toMatchObject({
     failures: 1,
     notBefore: NOW + 300000,
   });
-  const [row] = await listProfileFailures(db, NOW);
-  expect(JSON.parse(row?.detail ?? "{}").control.result.diagnostic.target).toBe("durov");
+  expect(urls).toEqual(["https://t.me/telegram", "https://t.me/durov"]);
   expect((await fetchResourceSnapshot(ctx, "another", submit)).subrequests).toBe(0);
 });
 
@@ -157,31 +154,51 @@ test("a placeholder control cannot clear a previous failure or increment it", as
   expect((await readHealthSources(db)).tme_profile.state).toEqual(state);
 });
 
-test("reference Retry-After is respected even if evidence persistence fails", async () => {
+test("Workers logs correlate the redacted failure, reference Retry-After and backoff", async () => {
   const { ctx } = await setup();
-  await db.$client
-    .prepare(
-      "CREATE TRIGGER fail_profile_write BEFORE INSERT ON profile_failures BEGIN SELECT RAISE(ABORT, 'mock failure'); END;",
-    )
-    .run();
-  ctx.fetch = async (url) =>
-    url.endsWith("/telegram")
-      ? new Response(null, { status: 429, headers: { "retry-after": "900" } })
-      : new Response(broken);
-  const error = vi.spyOn(console, "error").mockImplementation(() => {});
+  const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+  const info = vi.spyOn(console, "info").mockImplementation(() => {});
   try {
-    await fetchResourceSnapshot(ctx, "some_bot", submit);
-    expect(error).toHaveBeenCalledWith(
+    ctx.fetch = async (url) => {
+      if (url.endsWith("/telegram")) {
+        expect(warn).toHaveBeenCalledTimes(1);
+        return new Response(null, { status: 429, headers: { "retry-after": "900" } });
+      }
+      return new Response(`<title>private-title</title><script>secret</script>${broken}`);
+    };
+    const snap = await fetchResourceSnapshot(ctx, "some_bot", submit);
+    const checkId = snap.sourceResults.tme_profile?.diagnostic?.checkId;
+    const controlCheckId = warn.mock.calls[1]?.[0]?.checkId;
+    expect(controlCheckId).toEqual(expect.any(String));
+    expect(controlCheckId).not.toEqual(checkId);
+    expect(warn.mock.calls[0]?.[0]).toMatchObject({
+      event: "health_source_failure",
+      checkId,
+      trigger: "bot_submit",
+      outcome: "parse_error",
+      evidence: { html: expect.stringContaining("Send Message"), title: { masked: "[redacted]" } },
+    });
+    expect(JSON.stringify(warn.mock.calls)).not.toMatch(/private-title|secret|domain=bad/);
+    expect(info).toHaveBeenCalledWith(
       expect.objectContaining({
-        event: "health_profile_evidence_write_failed",
-        evidence: expect.objectContaining({ html: expect.stringContaining("Send Message") }),
-        control: expect.objectContaining({ decision: "backoff" }),
+        event: "health_profile_control",
+        checkId,
+        controlCheckId,
+        decision: "backoff",
+        httpStatus: 429,
+      }),
+    );
+    expect(info).toHaveBeenCalledWith(
+      expect.objectContaining({
+        event: "health_source_backoff",
+        checkId: controlCheckId,
+        accepted: true,
       }),
     );
     expect((await readHealthSources(db)).tme_profile.state.notBefore).toBe(NOW + 900000);
   } finally {
-    error.mockRestore();
-    await db.$client.prepare("DROP TRIGGER fail_profile_write").run();
+    info.mockRestore();
+    warn.mockRestore();
   }
 });
 

@@ -1,13 +1,12 @@
 # 决策与证据入口
 
-## 2026-12-30 提交解析失败与对照请求
+## 2026-12-30 主页诊断仅使用 Workers Logs
 
-生产 Workers Logs 中，12 月 27 日以来有 20 次 Bot 提交返回 HTTP 200、Telegram 容器与 resolve 链接存在、标题/资料/头像缺失。12 月 30 日北京时间 22:53:52 和 22:59:33 两次写入全局退避，23:10:40 头像巡检成功。旧日志缺少响应片段，不能确定上游是否限流，也不能据此认定目标无效。
+北京时间 22:53:52 与 22:59:33 的 Bot 提交返回 HTTP 200，包含 Telegram 容器和 resolve 链接，缺少标题、头像、附加资料。两次全局退避影响巡检，23:10:40 头像任务成功。历史日志无法确定上游原因。
 
-- 主页解析失败记录单独存放。Workers Logs 的原始 failure 用 checkId 对应后台记录，health_profile_control 将其关联到 controlCheckId。退避和恢复仍以来源状态 CAS 结果为准。
-- Bot 与 Mini App 用户提交、预览出现 parse_error 时，最多再请求一次 @telegram 主页，原目标同名则使用 @durov。仅使用头像模式读取主页，不抓预览、头像或首帖。对照识别为频道可结束已到期的退避。对照失败仅计一次，重定向、占位和无法确认身份的结果不改来源。原请求有正 Retry-After 时直接退避。管理员和巡检仍执行原策略。
-- 0042 将 checkId、目标、触发入口和脱敏证据保存在现有 D1。仅分析前 65536 个字符，重建最多 2048 个字符的安全标签与固定短语，标题保留模板、长度及目标匹配结果。未知文字会被遮蔽，不能还原原始页面。单条 JSON 限 16384 字符，插入触发器保留最新 64 条，7 天后查询排除，Bot 每小时维护删除过期行。写入失败时通过 health_profile_evidence_write_failed 在 Workers Logs 留下脱敏片段和对照结果，不影响退避。
-- Admin 条目管理 → 来源诊断按需读取，使用 adminMiddleware，纯文本显示。现有日志不回填。生产先应用 0042 再发布 Bot、Admin、Web。回滚代码可保留独立表，旧版本不会执行过期清理。
+- 在 Workers Logs 中按 subject=health_source_v1:tme_profile、event=health_source_failure 和时间定位失败。evidence.parseReason 区分容器不匹配和资料、占位页均未命中。标题只保留模板、长度与用户名匹配结果。取前 65536 个字符重建最多 2048 个字符的标签及固定短语，遮蔽未知文字，不保留原始正文、URL、Cookie 或脚本。日志留存和采样由 Cloudflare 管理。
+- 用失败 checkId 查 health_profile_control，再用 controlCheckId 对照检查请求的 failure、backoff 或 recovered。是否实际退避以 health_source_backoff.accepted 为准。
+- 用户提交或预览遇到主页解析失败时，最多补查一次 @telegram 主页，目标同名则检查 @durov。对照确认为频道时隔离原目标失败，对照失败只计一次，对照不确定时保持旧状态。原响应明确要求等待时直接退避。管理员和巡检沿用原策略。
 
 2026-12-27 纯文档合并核对。已核对主线和各分支的记录，保留原始验收证据。冲突标记、文档链接及 git diff --check 检查通过，无运行代码变更。文中的草稿状态为当时快照。本批涉及 [#240](https://github.com/forfreek/tgbox/pull/240)（原提交 65e5277）。
 

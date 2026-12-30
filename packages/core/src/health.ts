@@ -8,7 +8,6 @@ import {
   recordHealthObservation,
   recordHealthSource,
   recordIdentityReview,
-  recordProfileFailure,
   unverifiedHealth,
 } from "@tgbox/db";
 import { FunctionCheck, IdentityReview, nextHealthSource } from "@tgbox/shared";
@@ -94,40 +93,19 @@ async function confirmProfileFailure(ctx: CoreContext, failed: SnapshotSourceRes
         : "inconclusive";
   console.info({
     event: "health_profile_control",
+    subject: "health_source_v1:tme_profile",
+    source: "tme_profile",
+    observedAt: result?.at,
+    httpStatus: result?.diagnostic?.httpStatus,
+    durationMs: result?.diagnostic?.durationMs,
+    outcome: result?.outcome,
+    pageShape: control.profile?.pageShape,
     checkId: failed.diagnostic?.checkId,
     controlCheckId: result?.diagnostic?.checkId,
     target,
     decision,
   });
   return { decision, result, subrequests: control.subrequests };
-}
-
-export async function persistProfileFailure(
-  ctx: Pick<CoreContext, "db">,
-  result: SnapshotSourceResult | undefined,
-  trigger: HealthTrigger,
-  control?: Awaited<ReturnType<typeof confirmProfileFailure>>,
-) {
-  if (result?.outcome !== "parse_error" || !result.diagnostic) return 0;
-  const { checkId, target } = result.diagnostic;
-  try {
-    await recordProfileFailure(ctx.db, {
-      checkId,
-      target,
-      observedAt: result.at,
-      trigger,
-      detail: JSON.stringify({ parserVersion: "tme-profile-v2", ...result, control }, null, 2),
-    });
-  } catch {
-    // A missing migration or failed diagnostics write must not break source protection.
-    console.error({
-      event: "health_profile_evidence_write_failed",
-      checkId,
-      evidence: result.evidence,
-      control,
-    });
-  }
-  return 1;
 }
 
 export async function saveSourceResults(
@@ -182,10 +160,11 @@ export async function fetchResourceSnapshot(
     trigger?: HealthTrigger;
   },
 ) {
+  const trigger = options.trigger ?? "interactive";
   const controls = await readHealthSources(ctx.db);
   const snapshot = await fetchEntrySnapshot(username, {
     ...options,
-    onSourceResult: sourceFailureLogger(options.trigger ?? "interactive"),
+    onSourceResult: sourceFailureLogger(trigger),
     fetch: ctx.fetch,
     now: new Date(ctx.now()),
     cooldowns: {
@@ -193,7 +172,6 @@ export async function fetchResourceSnapshot(
       tme_preview: controls.tme_preview.state.notBefore,
     },
   });
-  const trigger = options.trigger ?? "interactive";
   const profile = snapshot.sourceResults.tme_profile;
   const results = { ...snapshot.sourceResults };
   const control =
@@ -207,7 +185,6 @@ export async function fetchResourceSnapshot(
     if (control.decision === "inconclusive" || !control.result) delete results.tme_profile;
     else results.tme_profile = control.result;
   }
-  await persistProfileFailure(ctx, profile, trigger, control);
   await saveSourceResults(ctx, controls, results, control ? "profile_control" : trigger);
   return snapshot;
 }

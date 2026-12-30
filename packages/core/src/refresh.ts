@@ -18,7 +18,6 @@ import { markDirtyAndDispatch } from "./build.ts";
 import type { CoreContext } from "./context.ts";
 import {
   mergeSourceResults,
-  persistProfileFailure,
   type SourceResults,
   saveEntryObservation,
   saveSourceResults,
@@ -244,12 +243,6 @@ export async function runRefresh(
         cooldowns: blockedUntil,
       });
       result.subrequests += snapshot.subrequests;
-      // A malformed profile skips the active-entry writes, leaving room for one diagnostic.
-      result.subrequests += await persistProfileFailure(
-        { db },
-        snapshot.sourceResults.tme_profile,
-        result.lane === "missing_avatar" ? "cron_avatar" : "cron_refresh",
-      );
       mergeSourceResults(observedSources, snapshot.sourceResults);
       for (const source of ["tme_profile", "tme_preview"] as const) {
         const result = snapshot.sourceResults[source];

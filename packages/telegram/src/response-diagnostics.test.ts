@@ -39,6 +39,7 @@ test("logs structural evidence for HTTP 200 parse failures through the existing 
     outcome: "parse_error",
     diagnostic: {
       responseMediaType: "text/plain",
+      evidence: { parseReason: "missing_exact_profile_container" },
       responseStructure: { bodyChars: 16, emptyBody: false, hasProfileContainer: false },
     },
   });
@@ -64,8 +65,9 @@ test("preserves a masked template and mismatched metadata without arbitrary text
     needCreatedAt: false,
     fetch: async () => new Response(html),
   });
-  const evidence = snap.sourceResults.tme_profile?.evidence;
+  const evidence = snap.sourceResults.tme_profile?.diagnostic?.evidence;
   expect(evidence).toMatchObject({
+    parseReason: "no_entity_or_matching_placeholder",
     title: { matchesTarget: false },
     ogTitle: { matchesTarget: true },
     exactContact: false,

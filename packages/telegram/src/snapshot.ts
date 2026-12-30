@@ -34,11 +34,9 @@ export type SourceDiagnostic = {
   errorCode: string | null;
   responseMediaType?: ReturnType<typeof responseMediaType>;
   responseStructure?: ReturnType<typeof responseStructure>;
-};
-export type SnapshotSourceResult = HealthSourceResult & {
-  diagnostic?: SourceDiagnostic;
   evidence?: ReturnType<typeof profileEvidence>;
 };
+export type SnapshotSourceResult = HealthSourceResult & { diagnostic?: SourceDiagnostic };
 export type SnapshotOptions = {
   fetch: Fetch;
   now: Date;
@@ -178,7 +176,12 @@ export async function fetchEntrySnapshot(
   });
   const shape = snapshot.profile?.pageShape ?? null;
   const sourceResult = (source: Source, page: Page, malformed = false): SnapshotSourceResult => {
-    if (page && malformed) diagnostic.responseStructure = responseStructure(page.html);
+    if (page && malformed) {
+      diagnostic.responseStructure = responseStructure(page.html);
+      if (source === "tme_profile") {
+        diagnostic.evidence = profileEvidence(page.html, username);
+      }
+    }
     const result: SnapshotSourceResult = {
       at,
       outcome: !page
@@ -192,9 +195,6 @@ export async function fetchEntrySnapshot(
               : "parsed",
       retryAfterMs: page?.retryAfterMs,
       diagnostic: { ...diagnostic },
-      ...(page && malformed && source === "tme_profile"
-        ? { evidence: profileEvidence(page.html, username) }
-        : {}),
     };
     options.onSourceResult?.(source, result);
     return result;
