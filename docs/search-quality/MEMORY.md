@@ -1,5 +1,11 @@
 # 收录与内容质量项目记忆
 
+## 2026-12-30 简体「纸飞机」试用
+
+[草稿 PR #265](https://github.com/forfreek/tgbox/pull/265)。站主选择简体试用。此前本站 GSC 可见查询中「纸飞机ai频道」仅有 1 次曝光、1 次点击（2026-09-27 至 2026-12-27），不足以判断整体需求。别称限定在 `apps/web/src/i18n` 的简体词条。`ui-seo.ts` 和 `ui-home.ts` 分别控制首页描述和简介，保留 `{total}` 及维护与反馈说明。`ui-channel-directory.ts`、`ui-group-directory.ts`、`ui-bot-directory.ts` 控制目录与分类。AI 频道及搜索机器人沿用原排序和分页共用文案的机制。部分频道才有消息预览，群成员和在线人数按可用数据表述。未改资源简介、繁英词条、公共模板或标题。
+
+`apps/web/test/build.test.ts` 新增构建回归，三语各覆盖六处目标及 AI 群组、排行榜两处对照。首轮依赖安装尚未结束，构建缺少 lucide-react 图标模块。安装完成后串行重跑 build、seo、hant 及三个目录测试，6 个文件 216 项全部通过。`astro check` 检查 383 个文件，0 错误、0 警告、2 个已有提示。修改的 6 个 TS 文件 Biome 无错误，保留旧测试处 1 警告及 3 条提示。Edge 390×900、1440×900 下简体六页的描述、简介、H1、canonical 和横向溢出检查均通过。使用本地样本，屏蔽站外请求，未测真实资源、第三方服务或搜索效果。
+
 2026-12-27 纯文档合并核对。已核对主线和各分支的记录，保留原始验收证据。冲突标记、文档链接及 git diff --check 检查通过，无运行代码变更。文中的草稿状态为当时快照。本批涉及 [#243](https://github.com/forfreek/tgbox/pull/243)（原提交 589b9e8）、[#244](https://github.com/forfreek/tgbox/pull/244)（原提交 38ee312）、[#245](https://github.com/forfreek/tgbox/pull/245)（原提交 2cfd644）、[#247](https://github.com/forfreek/tgbox/pull/247)（原提交 83add4b）、[#248](https://github.com/forfreek/tgbox/pull/248)（原提交 d82e41a）、[#250](https://github.com/forfreek/tgbox/pull/250)（原提交 b1180c7）、[#252](https://github.com/forfreek/tgbox/pull/252)（原提交 66d7ca1）、[#254](https://github.com/forfreek/tgbox/pull/254)（原提交 147abbf）。
 
 2026-12-26 PR #253已按用户“部署”授权合并，main源码6cc958c66a5f25773fc15c72b0cffb0780c66c9d；PR CI51954638620与main CI51956194455均成功，Web51956194355成功，Worker版本751d3049-f744-4b71-986a-5f0d559b35b0。三语首页、随机页与指南页共9项生产标准HTTP/HTML核验全部通过：相关入口改名、旧文案无残留、标题/再选按钮/加载提示、自canonical及随机页Google noindex正常。发布记录草稿[PR #254](https://github.com/forfreek/tgbox/pull/254)，分支codex/tgsearch-random-label-release，工作树C:/Users/123/.codex/worktrees/tgsearch-random-label/tgbox。

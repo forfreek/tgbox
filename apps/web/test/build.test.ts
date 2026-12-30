@@ -1097,7 +1097,7 @@ describe("site build from snapshot data", () => {
         "",
         "TG搜索 · Telegram 电报频道、群组与机器人导航",
         "查找 Telegram 频道、群组和机器人",
-        "通过站内搜索、分类和标签",
+        "通过关键词搜索、分类和标签",
       ],
       [
         "zh-hant/",
@@ -1154,6 +1154,27 @@ describe("site build from snapshot data", () => {
       ]) {
         expect(page).toContain(
           `<link rel="alternate" hreflang="${lang}" href="${siteUrl}/${route}">`,
+        );
+      }
+    }
+  });
+
+  test("the Telegram alias is localized separately in descriptions and visible introductions", () => {
+    const withIntro = ["", "channel/", "group/", "channel/ai/"];
+    const withMeta = [...withIntro, "bot/", "bot/search/"];
+    for (const prefix of ["", "zh-hant/", "en/"]) {
+      for (const route of [...withMeta, "group/ai/", "rank/"]) {
+        const path = prefix + route;
+        const page = html(path);
+        const description = page.match(/<meta name="description" content="([^"]+)"/)?.[1];
+        expect(description, path).toBeTruthy();
+        const paragraphs = [...page.matchAll(/<p\b[^>]*>([^<]*)<\/p>/g)].map((m) => m[1]).join(" ");
+        const alias = /纸飞机|紙飛機/g;
+        expect(description?.match(alias) ?? [], path).toEqual(
+          !prefix && withMeta.includes(route) ? ["纸飞机"] : [],
+        );
+        expect(paragraphs.match(alias) ?? [], path).toEqual(
+          !prefix && withIntro.includes(route) ? ["纸飞机"] : [],
         );
       }
     }
