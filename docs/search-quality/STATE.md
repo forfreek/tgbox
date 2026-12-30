@@ -49,6 +49,8 @@
 
 ## 2026-12-30 快搜评测「极搜没了用什么？」
 
+发布记录见[草稿 PR #264](https://github.com/forfreek/tgbox/pull/264)，仅更新文档。按站主授权合并 [#263](https://github.com/forfreek/tgbox/pull/263) 并完成生产发布。[PR CI](https://github.com/forfreek/tgbox/actions/runs/52764576423) 通过，main `4f0c7337c33af86816d3589593501ea689d2518d`。[手动 Web 发布](https://github.com/forfreek/tgbox/actions/runs/52765912236)成功，[main CI](https://github.com/forfreek/tgbox/actions/runs/52765874066) 通过。Worker 版本 `1546f251-8658-47e0-9879-3632c45faced`。简体、繁体、英文正式页面均返回 200 并显示新增章节和 FAQ。记录分支 `codex/kuai-jisou-release`，沿用下方工作树。未更改 GSC，实际搜索表现待新版重抓后观察。下方原交付状态为历史记录。
+
 工作树 `C:/Users/123/.codex/worktrees/kuai-jisou-review/tgbox`，`codex/kuai-jisou-review`，基于 `main` 的 `6ab647a`。[草稿 PR #263](https://github.com/forfreek/tgbox/pull/263)，未合并或部署。三语评测导语后新增 H2，原 FAQ 从 8 问增至 9 问，更新 meta description 和修订日期。原实测及标题不变。
 
 本地构建和繁体回归 133 项通过。三语原页与本地 HTML 对照、Edge 6 组桌面及手机检查通过，详见 [MEMORY](MEMORY.md)。等待人工确认合并和发布。`.github/workflows/build-deploy.yml` 忽略仅 Markdown 变更的 main 推送，合并本身不会立即触发 Web 发布。未操作 GSC。
