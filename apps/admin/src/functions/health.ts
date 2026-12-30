@@ -1,7 +1,7 @@
 import { queryOptions } from "@tanstack/react-query";
 import { createServerFn } from "@tanstack/react-start";
 import { confirmEntryIdentity, currentEntryHealth, verifyEntryFunction } from "@tgbox/core";
-import { getEntryHealthEvidence, getEntryWithStats } from "@tgbox/db";
+import { getEntryHealthEvidence, getEntryWithStats, listProfileFailures } from "@tgbox/db";
 import { z } from "zod";
 import { functionVerificationInput, identityReviewInput } from "@/features/entries/health-input.ts";
 import { adminMiddleware } from "@/server/middleware.ts";
@@ -53,3 +53,7 @@ export const $confirmEntryIdentity = createServerFn({ method: "POST" })
       actor: context.auth.actor,
     }),
   );
+
+export const $listProfileFailures = createServerFn({ method: "POST" })
+  .middleware([adminMiddleware])
+  .handler(({ context }) => listProfileFailures(context.core.db, context.core.now()));

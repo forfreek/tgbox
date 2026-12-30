@@ -7,6 +7,7 @@ import {
   getSiteState,
   insertApprovedEntry,
   listEntryHealth,
+  listProfileFailures,
   setSiteState,
   upsertSetting,
 } from "@tgbox/db";
@@ -105,9 +106,15 @@ const adminEnv = { ...env, ADMIN_CHAT_ID: "-100123" };
 
 beforeEach(async () => {
   await env.DB.batch(
-    ["entries", "entry_stats", "entry_tags", "entries_fts", "site_state", "settings"].map((table) =>
-      env.DB.prepare(`DELETE FROM ${table}`),
-    ),
+    [
+      "entries",
+      "entry_stats",
+      "entry_tags",
+      "entries_fts",
+      "site_state",
+      "settings",
+      "profile_failures",
+    ].map((table) => env.DB.prepare(`DELETE FROM ${table}`)),
   );
   const listed = await env.MEDIA.list();
   if (listed.objects.length) await env.MEDIA.delete(listed.objects.map((object) => object.key));
@@ -846,3 +853,17 @@ test.each([false, true])(
     }
   },
 );
+
+test("cron saves a malformed profile within budget without probing another channel", async () => {
+  await addEntry("diagnostic_group", { kind: "group" });
+  const fetch = vi.fn(
+    async (_input: string) => new Response('<div class="tgme_page">unrecognized</div>'),
+  );
+  const result = await runRefresh(env, T0, { fetch });
+  expect(result.subrequests).toBeLessThanOrEqual(45);
+  expect(fetch.mock.calls.map(([url]) => url)).toEqual(["https://t.me/diagnostic_group"]);
+  expect(await listProfileFailures(db, T0)).toMatchObject([
+    { target: "diagnostic_group", trigger: "cron_refresh", decision: null },
+  ]);
+  expect((await entry("diagnostic_group")).status).toBe("approved");
+});

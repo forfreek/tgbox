@@ -22,6 +22,7 @@ export * from "./home-featured.ts";
 export * from "./home-featured-publication.ts";
 export * from "./manual-intro.ts";
 export * from "./prefs.ts";
+export * from "./profile-failures.ts";
 export * from "./promotions.ts";
 export * from "./schema.ts";
 export * from "./settings.ts";

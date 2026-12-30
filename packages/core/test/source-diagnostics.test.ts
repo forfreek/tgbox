@@ -1,6 +1,7 @@
 import { fetchResourceSnapshot } from "@tgbox/core";
-import { readHealthSources, setSiteState } from "@tgbox/db";
+import { listProfileFailures, readHealthSources, setSiteState } from "@tgbox/db";
 import { expect, test, vi } from "vitest";
+import channelHtml from "../../telegram/fixtures/profile-channel.html?raw";
 import { saveSourceResults, sourceFailureLogger } from "../src/health.ts";
 import { db, NOW, setup } from "./fake.ts";
 
@@ -92,4 +93,112 @@ test("rejected stale recovery never logs a recovery; failure callback does not r
     info.mockRestore();
     warn.mockRestore();
   }
+});
+
+const submit = { knownKind: null, needCreatedAt: false, trigger: "bot_submit" } as const;
+const broken = '<div class="tgme_page"><a href="tg://resolve?domain=bad">Send Message</a></div>';
+
+test("bad submissions do not poison the source or borrow the reference profile", async () => {
+  const { ctx } = await setup();
+  const requests: string[] = [];
+  ctx.fetch = async (url) => {
+    requests.push(url);
+    return new Response(url.endsWith("/telegram") ? channelHtml : broken);
+  };
+  for (const [i, target] of ["gglist", "keyringkodak"].entries()) {
+    ctx.now = () => NOW + i * 341000;
+    const snap = await fetchResourceSnapshot(ctx, target, submit);
+    expect(snap).toMatchObject({
+      liveness: "unknown",
+      subrequests: 2,
+      profile: { pageShape: "malformed" },
+    });
+    expect(snap.sourceResults.tme_profile?.outcome).toBe("parse_error");
+  }
+  expect(requests).toEqual([
+    "https://t.me/gglist",
+    "https://t.me/telegram",
+    "https://t.me/keyringkodak",
+    "https://t.me/telegram",
+  ]);
+  expect((await readHealthSources(db)).tme_profile.state.failures).toBe(0);
+  const rows = await listProfileFailures(db, ctx.now());
+  expect(rows).toHaveLength(2);
+  expect(JSON.parse(rows[0]?.detail ?? "{}")).toMatchObject({
+    diagnostic: { checkId: rows[0]?.checkId },
+    control: { decision: "healthy" },
+  });
+});
+
+test("failed reference counts once; a source cooldown skips both requests", async () => {
+  const { ctx } = await setup();
+  ctx.fetch = async () => new Response(broken);
+  await fetchResourceSnapshot(ctx, "telegram", submit);
+  expect((await readHealthSources(db)).tme_profile.state).toMatchObject({
+    failures: 1,
+    notBefore: NOW + 300000,
+  });
+  const [row] = await listProfileFailures(db, NOW);
+  expect(JSON.parse(row?.detail ?? "{}").control.result.diagnostic.target).toBe("durov");
+  expect((await fetchResourceSnapshot(ctx, "another", submit)).subrequests).toBe(0);
+});
+
+test("a placeholder control cannot clear a previous failure or increment it", async () => {
+  const { ctx } = await setup();
+  const state = { failures: 1, lastObservedAt: NOW - 400000, notBefore: NOW - 100000 };
+  await setSiteState(db, "health_source_v1:tme_profile", JSON.stringify(state));
+  ctx.fetch = async (url) =>
+    new Response(
+      url.endsWith("/telegram")
+        ? '<title>Telegram: View @telegram</title><div class="tgme_page">'
+        : broken,
+    );
+  await fetchResourceSnapshot(ctx, "some_bot", submit);
+  expect((await readHealthSources(db)).tme_profile.state).toEqual(state);
+});
+
+test("reference Retry-After is respected even if evidence persistence fails", async () => {
+  const { ctx } = await setup();
+  await db.$client
+    .prepare(
+      "CREATE TRIGGER fail_profile_write BEFORE INSERT ON profile_failures BEGIN SELECT RAISE(ABORT, 'mock failure'); END;",
+    )
+    .run();
+  ctx.fetch = async (url) =>
+    url.endsWith("/telegram")
+      ? new Response(null, { status: 429, headers: { "retry-after": "900" } })
+      : new Response(broken);
+  const error = vi.spyOn(console, "error").mockImplementation(() => {});
+  try {
+    await fetchResourceSnapshot(ctx, "some_bot", submit);
+    expect(error).toHaveBeenCalledWith(
+      expect.objectContaining({
+        event: "health_profile_evidence_write_failed",
+        evidence: expect.objectContaining({ html: expect.stringContaining("Send Message") }),
+        control: expect.objectContaining({ decision: "backoff" }),
+      }),
+    );
+    expect((await readHealthSources(db)).tme_profile.state.notBefore).toBe(NOW + 900000);
+  } finally {
+    error.mockRestore();
+    await db.$client.prepare("DROP TRIGGER fail_profile_write").run();
+  }
+});
+
+test.each(["submission", "interactive"] as const)(
+  "also isolates %s submission failures",
+  async (trigger) => {
+    const { ctx } = await setup();
+    ctx.fetch = async (url) => new Response(url.endsWith("/telegram") ? channelHtml : broken);
+    await fetchResourceSnapshot(ctx, "test_target", { ...submit, trigger });
+    expect((await readHealthSources(db)).tme_profile.state.failures).toBe(0);
+  },
+);
+
+test("explicit Retry-After prevents a reference fetch even on a malformed 200", async () => {
+  const { ctx } = await setup();
+  ctx.fetch = async () => new Response(broken, { headers: { "retry-after": "700" } });
+  const snap = await fetchResourceSnapshot(ctx, "test_target", submit);
+  expect(snap.subrequests).toBe(1);
+  expect((await readHealthSources(db)).tme_profile.state.notBefore).toBe(NOW + 700000);
 });

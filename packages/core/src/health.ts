@@ -8,6 +8,7 @@ import {
   recordHealthObservation,
   recordHealthSource,
   recordIdentityReview,
+  recordProfileFailure,
   unverifiedHealth,
 } from "@tgbox/db";
 import { FunctionCheck, IdentityReview, nextHealthSource } from "@tgbox/shared";
@@ -43,6 +44,7 @@ export function mergeSourceResults(target: SourceResults, observed: SourceResult
 }
 export type HealthTrigger =
   | "bot_submit"
+  | "profile_control"
   | "submission"
   | "submission_approve"
   | "admin_preview"
@@ -70,6 +72,64 @@ export function sourceFailureLogger(
     });
   };
 }
+// A malformed submission is only a signal about that page until a separate
+// known channel fails. Never return a control profile as the submitted resource.
+async function confirmProfileFailure(ctx: CoreContext, failed: SnapshotSourceResult) {
+  const target = failed.diagnostic?.target === "telegram" ? "durov" : "telegram";
+  const control = await fetchEntrySnapshot(target, {
+    fetch: ctx.fetch,
+    now: new Date(ctx.now()),
+    knownKind: "channel",
+    needCreatedAt: false,
+    purpose: "avatar",
+    onSourceResult: sourceFailureLogger("profile_control"),
+  });
+  const result = control.sourceResults.tme_profile;
+  // A placeholder, redirect or 404 is not proof of recovery or an outage.
+  const decision =
+    result && result.outcome !== "parsed"
+      ? "backoff"
+      : control.liveness === "active" && control.kind === "channel"
+        ? "healthy"
+        : "inconclusive";
+  console.info({
+    event: "health_profile_control",
+    checkId: failed.diagnostic?.checkId,
+    controlCheckId: result?.diagnostic?.checkId,
+    target,
+    decision,
+  });
+  return { decision, result, subrequests: control.subrequests };
+}
+
+export async function persistProfileFailure(
+  ctx: Pick<CoreContext, "db">,
+  result: SnapshotSourceResult | undefined,
+  trigger: HealthTrigger,
+  control?: Awaited<ReturnType<typeof confirmProfileFailure>>,
+) {
+  if (result?.outcome !== "parse_error" || !result.diagnostic) return 0;
+  const { checkId, target } = result.diagnostic;
+  try {
+    await recordProfileFailure(ctx.db, {
+      checkId,
+      target,
+      observedAt: result.at,
+      trigger,
+      detail: JSON.stringify({ parserVersion: "tme-profile-v2", ...result, control }, null, 2),
+    });
+  } catch {
+    // A missing migration or failed diagnostics write must not break source protection.
+    console.error({
+      event: "health_profile_evidence_write_failed",
+      checkId,
+      evidence: result.evidence,
+      control,
+    });
+  }
+  return 1;
+}
+
 export async function saveSourceResults(
   ctx: Pick<CoreContext, "db">,
   controls: Awaited<ReturnType<typeof readHealthSources>>,
@@ -133,7 +193,22 @@ export async function fetchResourceSnapshot(
       tme_preview: controls.tme_preview.state.notBefore,
     },
   });
-  await saveSourceResults(ctx, controls, snapshot.sourceResults, options.trigger);
+  const trigger = options.trigger ?? "interactive";
+  const profile = snapshot.sourceResults.tme_profile;
+  const results = { ...snapshot.sourceResults };
+  const control =
+    (trigger === "bot_submit" || trigger === "submission" || trigger === "interactive") &&
+    profile?.outcome === "parse_error" &&
+    !profile.retryAfterMs
+      ? await confirmProfileFailure(ctx, profile)
+      : undefined;
+  if (control) {
+    snapshot.subrequests += control.subrequests;
+    if (control.decision === "inconclusive" || !control.result) delete results.tme_profile;
+    else results.tme_profile = control.result;
+  }
+  await persistProfileFailure(ctx, profile, trigger, control);
+  await saveSourceResults(ctx, controls, results, control ? "profile_control" : trigger);
   return snapshot;
 }
 export async function saveEntryObservation(

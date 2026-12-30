@@ -1,6 +1,7 @@
 import { dispatchStaleBuild, markDirtyAndDispatch, runPromotionMaintenance } from "@tgbox/core";
 import {
   listEntriesNeedingTranslation,
+  pruneProfileFailures,
   setEntryTranslation,
   stampTranslationSkipped,
 } from "@tgbox/db";
@@ -125,7 +126,10 @@ export async function runHourlyMaintenance(app: App, scheduledTime: number) {
     (result.expired.length > 0 ? 5 : 0) +
     result.expiringSoon.length +
     (result.deletedPending > 0 ? 1 : 0);
-  const left = SUBREQUEST_BUDGET - promotionCost - Math.min(notices.length, MAX_NOTICES);
+  await pruneProfileFailures(app.db, scheduledTime).catch(() =>
+    console.error("profile_failure_prune_failed"),
+  );
+  const left = SUBREQUEST_BUDGET - 1 - promotionCost - Math.min(notices.length, MAX_NOTICES);
   const translations = await translateDescriptions(
     app,
     scheduledTime,

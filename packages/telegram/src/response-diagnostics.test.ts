@@ -1,4 +1,6 @@
 import { expect, test } from "vitest";
+import { fixture } from "./fixtures.ts";
+import { profileEvidence } from "./profile-evidence.ts";
 import { responseMediaType, responseStructure } from "./response-diagnostics.ts";
 import { fetchEntrySnapshot } from "./snapshot.ts";
 
@@ -48,4 +50,42 @@ test("content types are normalized to an allowlist", () => {
   expect(responseMediaType("TEXT/HTML; charset=utf-8")).toBe("text/html");
   expect(responseMediaType("application/private-token")).toBe("other");
   expect(responseMediaType(null)).toBe("missing");
+});
+
+test("preserves a masked template and mismatched metadata without arbitrary text or tokens", async () => {
+  const html = `<title>Telegram: View @someone</title>
+    <meta content='Telegram: Contact @example' property='og:title'>
+    <script>private-secret</script><div class="tgme_page">
+    <a href="tg://resolve?domain=someone&token=private">Send Message</a>
+    <div class="tgme_page_description private">private-name</div></div>`;
+  const snap = await fetchEntrySnapshot("example", {
+    now: new Date(),
+    knownKind: null,
+    needCreatedAt: false,
+    fetch: async () => new Response(html),
+  });
+  const evidence = snap.sourceResults.tme_profile?.evidence;
+  expect(evidence).toMatchObject({
+    title: { matchesTarget: false },
+    ogTitle: { matchesTarget: true },
+    exactContact: false,
+    resolveMatchesTarget: false,
+  });
+  expect(evidence?.html).toContain("Send Message");
+  expect(JSON.stringify(evidence)).not.toMatch(/private|someone|token|<script/);
+});
+
+test("retains the real contact template without retaining the username or download link", () => {
+  const sample = profileEvidence(fixture("profile-not-found.html"), "zzqq_not_exist_987654");
+  expect(sample.ogTitle?.matchesTarget).toBe(true);
+  expect(sample.resolveMatchesTarget).toBe(true);
+  expect(sample.html).toContain("you can contact");
+  expect(JSON.stringify(sample)).not.toMatch(/zzqq|https?:|tg:|tme=/);
+});
+
+test("caps capture even for repeated markup and discards unclosed scripts", () => {
+  const evidence = profileEvidence("<div>".repeat(20000), "sample");
+  expect(evidence.html.length).toBeLessThanOrEqual(2048);
+  expect(evidence.truncated).toBe(true);
+  expect(profileEvidence("<script>Send Message", "sample").html).toBe("");
 });

@@ -1,5 +1,11 @@
 # 当前状态
 
+## 2026-12-30 主页异常诊断与提交隔离
+
+分支 `codex/profile-failure-evidence`，基线 `4f0c733`，工作树 /workspace/tgbox。新增 0042、脱敏证据、用户提交对照与后台入口。详见 [MEMORY](MEMORY.md) 和 [PLAN](PLAN.md)。未合并，未执行生产迁移或部署。
+
+本地验证通过。Telegram 118 项、DB 128 项、Admin 183 项，Core 来源诊断 9 项、Bot 巡检 39 项。11 个项目类型检查通过（Web 单独重跑，保留 2 个既有提示）。变更文件 Biome 和 git diff --check 通过。尚未核验线上自然异常及生产后台展示。
+
 2026-12-27 纯文档合并核对。工作树 C:/Users/123/.codex/worktrees/tgbox-merge-dec25-27/tgbox，在各 PR 原分支同步 main，保留验收和审查记录。未触发生产部署。本批涉及 [#240](https://github.com/forfreek/tgbox/pull/240)。
 
 ## 2026-12-25 结构诊断已合并部署
