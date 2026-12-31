@@ -57,7 +57,19 @@ export function sourceFailureLogger(
   trigger: HealthTrigger,
 ): NonNullable<SnapshotOptions["onSourceResult"]> {
   return (source, result) => {
-    if (result.outcome === "parsed") return;
+    if (result.outcome === "parsed") {
+      if (result.diagnostic?.retryOf)
+        console.info({
+          event: "health_source_retry_result",
+          subject: `health_source_v1:${source}`,
+          observedAt: result.at,
+          outcome: result.outcome,
+          trigger,
+          source,
+          ...result.diagnostic,
+        });
+      return;
+    }
     console.warn({
       event: "health_source_failure",
       subject: `health_source_v1:${source}`,
@@ -156,7 +168,10 @@ export async function saveSourceResults(
 export async function fetchResourceSnapshot(
   ctx: CoreContext,
   username: string,
-  options: Omit<SnapshotOptions, "fetch" | "now" | "cooldowns" | "onSourceResult"> & {
+  options: Omit<
+    SnapshotOptions,
+    "fetch" | "now" | "cooldowns" | "onSourceResult" | "retryIncompleteProfile"
+  > & {
     trigger?: HealthTrigger;
   },
 ) {
@@ -164,6 +179,7 @@ export async function fetchResourceSnapshot(
   const controls = await readHealthSources(ctx.db);
   const snapshot = await fetchEntrySnapshot(username, {
     ...options,
+    retryIncompleteProfile: trigger === "bot_submit" && options.knownKind === null,
     onSourceResult: sourceFailureLogger(trigger),
     fetch: ctx.fetch,
     now: new Date(ctx.now()),
@@ -177,7 +193,9 @@ export async function fetchResourceSnapshot(
   const control =
     (trigger === "bot_submit" || trigger === "submission" || trigger === "interactive") &&
     profile?.outcome === "parse_error" &&
-    !profile.retryAfterMs
+    profile.retryAfterMs === undefined &&
+    !profile.diagnostic?.responseStructure?.hasChallengeMarker &&
+    !profile.diagnostic?.responseStructure?.hasRateLimitText
       ? await confirmProfileFailure(ctx, profile)
       : undefined;
   if (control) {

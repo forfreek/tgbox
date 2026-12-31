@@ -1,3 +1,41 @@
+function titleKind(title: string | undefined) {
+  if (!title) return "missing";
+  if (/^Telegram: Contact @/i.test(title)) return "contact";
+  if (/^Telegram: View @/i.test(title)) return "view";
+  if (/^Telegram: Launch @/i.test(title)) return "launch";
+  return "other";
+}
+
+export function profileSignals(html: string, matchesTarget: boolean) {
+  return {
+    matchesTarget,
+    titleKind: titleKind(/<title>([^<]*)<\/title>/i.exec(html)?.[1]),
+    ogTitleKind: titleKind(/<meta property="og:title" content="([^"]*)"/i.exec(html)?.[1]),
+  };
+}
+
+export function cacheSignals(headers: Headers) {
+  const status = headers.get("cf-cache-status")?.toUpperCase();
+  const age = headers.get("age");
+  return {
+    cacheStatus: !status
+      ? "missing"
+      : [
+            "HIT",
+            "MISS",
+            "BYPASS",
+            "DYNAMIC",
+            "EXPIRED",
+            "REVALIDATED",
+            "STALE",
+            "UPDATING",
+          ].includes(status)
+        ? status
+        : "other",
+    ageSeconds: age && /^\d{1,9}$/.test(age) ? Number(age) : null,
+  };
+}
+
 /** Structural evidence for an unreadable public page; never returns page text or header values. */
 export function responseStructure(html: string) {
   const trimmed = html.trim();

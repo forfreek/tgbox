@@ -1,5 +1,7 @@
 # 项目资料索引
 
+2026-12-31 [草稿 PR #262](https://github.com/forfreek/tgbox/pull/262) 已整合 #266 的来源对照和脱敏日志，详见[聊天收录重试](health-check/BOT-PROFILE-RETRY.md)和[状态](health-check/STATE.md)。尚未发布重试。
+
 2026-12-27 锁定人工三语正文展示修复 [PR #258](https://github.com/forfreek/tgbox/pull/258) 已合并并发布 Web、Admin 和 Bot。三语详情 18/18、首页卡片 9/9 和 5 项保护检查通过。工作树 `C:/Users/123/.codex/worktrees/tgsearch-locked-intro/tgbox`，发布记录分支 `codex/tgsearch-locked-intro-release`。先读 [AI 摘要状态](ai-summary/STATE.md) 和 [上线验证](ai-summary/LOCKED-INTRO.md)。
 
 2026-12-26 PR #253已按用户“部署”授权合并，main源码6cc958c66a5f25773fc15c72b0cffb0780c66c9d；PR CI51954638620与main CI51956194455均成功，Web51956194355成功，Worker版本751d3049-f744-4b71-986a-5f0d559b35b0。三语首页、随机页与指南页共9项生产标准HTTP/HTML核验全部通过：相关入口改名、旧文案无残留、标题/再选按钮/加载提示、自canonical及随机页Google noindex正常。发布记录草稿[PR #254](https://github.com/forfreek/tgbox/pull/254)，分支codex/tgsearch-random-label-release，工作树C:/Users/123/.codex/worktrees/tgsearch-random-label/tgbox。 恢复[发布记录](search-quality/RANDOM-LABEL.md)。

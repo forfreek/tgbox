@@ -1,5 +1,13 @@
 # 当前状态
 
+## 2026-12-31 聊天收录重试
+
+[PR #266](https://github.com/forfreek/tgbox/pull/266) 已合并至 da556b0 并发布，见 [Web](https://github.com/forfreek/tgbox/actions/runs/52783573171)、[Bot](https://github.com/forfreek/tgbox/actions/runs/52784163524)、[Admin](https://github.com/forfreek/tgbox/actions/runs/52784308820)。下方未发布状态为历史记录。
+
+[草稿 PR #262](https://github.com/forfreek/tgbox/pull/262)，工作树 /workspace/tgbox，分支 `codex/submit-profile-fallback`，整合 main 8acff08。保留原分支 07c7e9c 的提交历史，更新[重试与对照验证](BOT-PROFILE-RETRY.md)。本次重试尚未合并、部署。
+
+整合后本地验证通过。Telegram 133 项、Core 来源诊断 14 项、Bot 收录和巡检 70 项，共 217 项。Telegram、Core、Bot、Admin 类型检查、9 个 TypeScript 文件的 Biome 和 git diff --check 通过。相对基线未修改数据库、后台、Web 或工作流。
+
 ## 2026-12-30 提交隔离与 Workers Logs
 
 工作树 /workspace/tgbox，分支 `codex/profile-failure-evidence`，基线 `4f0c733`，[草稿 PR #266](https://github.com/forfreek/tgbox/pull/266)。已撤回早期草稿的 D1 诊断存储、清理与后台查询设计。保留对照请求和脱敏日志，详见 [MEMORY](MEMORY.md)。未合并、未部署，生产数据未改动。

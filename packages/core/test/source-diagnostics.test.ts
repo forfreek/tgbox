@@ -5,6 +5,103 @@ import channelHtml from "../../telegram/fixtures/profile-channel.html?raw";
 import { saveSourceResults, sourceFailureLogger } from "../src/health.ts";
 import { db, NOW, setup } from "./fake.ts";
 
+const missingProfile = (target: string, extra = "") =>
+  new Response(
+    `<title>Telegram: Contact @${target}</title><div class="tgme_page"><a href="tg://resolve?domain=${target}">Send Message</a>${extra}</div>`,
+    {
+      headers: { "content-type": "text/html" },
+    },
+  );
+
+test("two incomplete pages keep the target unknown and delegate the one source decision to the control", async () => {
+  const { ctx } = await setup();
+  const prior = { failures: 1, lastObservedAt: NOW - 400000, notBefore: NOW - 100000 };
+  await setSiteState(db, "health_source_v1:tme_profile", JSON.stringify(prior));
+  const fetch = vi.fn(async (url: string) =>
+    url.endsWith("/telegram") ? new Response(null, { status: 404 }) : missingProfile("some_bot"),
+  );
+  ctx.fetch = fetch;
+  const snap = await fetchResourceSnapshot(ctx, "some_bot", submit);
+  expect(fetch.mock.calls.map(([url]) => url)).toEqual([
+    "https://t.me/some_bot",
+    "https://t.me/some_bot/",
+    "https://t.me/telegram",
+  ]);
+  expect(snap).toMatchObject({
+    liveness: "unknown",
+    subrequests: 3,
+    health: null,
+    sourceResults: {
+      tme_profile: {
+        outcome: "parse_error",
+        diagnostic: { retryOf: expect.any(String), repeatedIncomplete: true },
+      },
+    },
+  });
+  expect((await readHealthSources(db)).tme_profile.state).toEqual(prior);
+  const admin = await fetchResourceSnapshot(ctx, "some_bot", {
+    ...submit,
+    trigger: "admin_preview",
+  });
+  expect(admin.subrequests).toBe(1);
+  expect((await readHealthSources(db)).tme_profile.state.failures).toBe(2);
+  const deferred = await fetchResourceSnapshot(ctx, "some_bot", submit);
+  expect(deferred.subrequests).toBe(0);
+  expect(fetch).toHaveBeenCalledTimes(4);
+});
+
+test("three incomplete pages count once with all three diagnostics linked", async () => {
+  const { ctx } = await setup();
+  ctx.fetch = async (url) => missingProfile(url.endsWith("/telegram") ? "telegram" : "some_bot");
+  const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+  const info = vi.spyOn(console, "info").mockImplementation(() => {});
+  try {
+    const snap = await fetchResourceSnapshot(ctx, "some_bot", submit);
+    expect(snap.subrequests).toBe(3);
+    const [first, retry, control] = warn.mock.calls.map(([event]) => event);
+    expect(retry.retryOf).toBe(first.checkId);
+    expect(retry.evidence.title.matchesTarget).toBe(true);
+    expect(info).toHaveBeenCalledWith(
+      expect.objectContaining({
+        event: "health_profile_control",
+        checkId: retry.checkId,
+        controlCheckId: control.checkId,
+        decision: "backoff",
+      }),
+    );
+    expect(info.mock.calls.filter(([e]) => e.event === "health_source_backoff")).toHaveLength(1);
+    expect((await readHealthSources(db)).tme_profile.state.failures).toBe(1);
+  } finally {
+    warn.mockRestore();
+    info.mockRestore();
+  }
+});
+
+test.each(["Too Many Requests", "cf-chl-"])(
+  "stop after a %s signal, including on retry",
+  async (marker) => {
+    const { ctx } = await setup();
+    ctx.fetch = async (url) => missingProfile("some_bot", url.endsWith("/") ? marker : "");
+    const snap = await fetchResourceSnapshot(ctx, "some_bot", submit);
+    expect(snap.subrequests).toBe(2);
+    expect((await readHealthSources(db)).tme_profile.state.failures).toBe(1);
+  },
+);
+
+test("a retry 429 honors Retry-After without calling the control", async () => {
+  const { ctx } = await setup();
+  ctx.fetch = async (url) =>
+    url.endsWith("/")
+      ? new Response(null, { status: 429, headers: { "retry-after": "900" } })
+      : missingProfile("some_bot");
+  const snap = await fetchResourceSnapshot(ctx, "some_bot", submit);
+  expect(snap).toMatchObject({ subrequests: 2, rateLimited: true });
+  expect((await readHealthSources(db)).tme_profile.state).toMatchObject({
+    failures: 1,
+    notBefore: NOW + 900000,
+  });
+});
+
 test("failures are logged before persistence; cooldown and ordinary success are quiet; recovery is correlated", async () => {
   const { ctx } = await setup();
   const healthyFetch = ctx.fetch;

@@ -12,10 +12,15 @@ import {
 import { activityTier } from "./activity.ts";
 import { parseChannelPage, parseCreatedAt } from "./channel.ts";
 import { detectLanguage } from "./language.ts";
-import { classifyLiveness } from "./liveness.ts";
+import { classifyLiveness, usernameFromPage } from "./liveness.ts";
 import { type Profile, type ProfileKind, parseProfile } from "./profile.ts";
 import { profileEvidence } from "./profile-evidence.ts";
-import { responseMediaType, responseStructure } from "./response-diagnostics.ts";
+import {
+  cacheSignals,
+  profileSignals,
+  responseMediaType,
+  responseStructure,
+} from "./response-diagnostics.ts";
 
 const USER_AGENT =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
@@ -24,6 +29,13 @@ type Fetch = (input: string, init?: RequestInit) => Promise<Response>;
 type Source = "tme_profile" | "tme_preview";
 export type SourceDiagnostic = {
   checkId: string;
+  retryOf?: string;
+  repeatedIncomplete?: boolean;
+  cache?: ReturnType<typeof cacheSignals>;
+  page?: ReturnType<typeof profileSignals> & {
+    shape: Profile["pageShape"] | null;
+    kind: ProfileKind | null;
+  };
   requestStartedAt: number;
   target: string;
   requestKind: "profile" | "preview" | "first_post";
@@ -43,6 +55,7 @@ export type SnapshotOptions = {
   knownKind: EntryKind | null;
   needCreatedAt: boolean;
   purpose?: "full" | "avatar";
+  retryIncompleteProfile?: boolean;
   onSourceResult?: (source: Source, result: SnapshotSourceResult) => void;
   cooldowns?: Partial<Record<Source, number>>;
 };
@@ -96,6 +109,7 @@ export async function fetchEntrySnapshot(
         signal: AbortSignal.timeout(TIMEOUT_MS),
       });
       diagnostic.httpStatus = res.status;
+      if (requestKind === "profile") diagnostic.cache = cacheSignals(res.headers);
       diagnostic.responseMediaType = responseMediaType(res.headers.get("content-type"));
       if (res.status === 429) rateLimited = true;
       const redirected = res.status >= 300 && res.status < 400;
@@ -167,16 +181,8 @@ export async function fetchEntrySnapshot(
     snapshot.deferredUntil = options.cooldowns?.tme_profile ?? null;
     return snapshot;
   }
-  const profilePage = await get(`/${username}`, "profile");
-  if (profilePage?.status === 200 && !profilePage.redirected)
-    snapshot.profile = parseProfile(profilePage.html, username);
-  const verdict = classifyLiveness({
-    profileResponse: profilePage && !profilePage.redirected ? profilePage : null,
-    previousKind: options.knownKind,
-  });
-  const shape = snapshot.profile?.pageShape ?? null;
   const sourceResult = (source: Source, page: Page, malformed = false): SnapshotSourceResult => {
-    if (page && malformed) {
+    if (page?.status === 200 && malformed) {
       diagnostic.responseStructure = responseStructure(page.html);
       if (source === "tme_profile") {
         diagnostic.evidence = profileEvidence(page.html, username);
@@ -199,11 +205,53 @@ export async function fetchEntrySnapshot(
     options.onSourceResult?.(source, result);
     return result;
   };
-  snapshot.sourceResults.tme_profile = sourceResult(
-    "tme_profile",
-    profilePage,
-    profilePage?.status === 200 && shape === "malformed",
-  );
+  async function readProfile(retryOf?: string) {
+    // The trailing slash requests the same public profile through a distinct URL.
+    const page = await get(`/${username}${retryOf ? "/" : ""}`, "profile");
+    if (retryOf) diagnostic.retryOf = retryOf;
+    const html = page?.status === 200 ? page.html : null;
+    const sameTarget =
+      html !== null && usernameFromPage(html).toLowerCase() === username.toLowerCase();
+    const profile = html !== null && (!retryOf || sameTarget) ? parseProfile(html, username) : null;
+    if (html !== null && (retryOf || profile?.pageShape === "malformed")) {
+      diagnostic.page = {
+        ...profileSignals(html, sameTarget),
+        shape: profile?.pageShape ?? null,
+        kind: profile?.kind ?? null,
+      };
+    }
+    // A redirect or unrelated 4xx on retry cannot establish a recovered source.
+    const malformed = html !== null ? !profile || profile.pageShape === "malformed" : !!retryOf;
+    const result = sourceResult("tme_profile", page, malformed);
+    const structure = result.diagnostic?.responseStructure;
+    const incomplete =
+      sameTarget &&
+      structure?.hasTelegramResolve &&
+      result.diagnostic?.responseMediaType === "text/html" &&
+      page?.retryAfterMs === undefined &&
+      structure?.exactProfileContainer &&
+      !structure.hasProfileTitle &&
+      !structure.hasProfileExtra &&
+      !structure.hasProfilePhoto &&
+      !structure.hasChallengeMarker &&
+      !structure.hasRateLimitText;
+    return { page, profile, result, incomplete };
+  }
+  let attempt = await readProfile();
+  if (options.retryIncompleteProfile && attempt.incomplete) {
+    attempt = await readProfile(attempt.result.diagnostic?.checkId);
+    // Keep the final result for the single independent control check in core.
+    if (attempt.incomplete && attempt.result.diagnostic)
+      attempt.result.diagnostic.repeatedIncomplete = true;
+  }
+  const { page: profilePage, profile, result } = attempt;
+  snapshot.profile = profile;
+  snapshot.sourceResults.tme_profile = result;
+  const verdict = classifyLiveness({
+    profileResponse: profile ? profilePage : null,
+    previousKind: options.knownKind,
+  });
+  const shape = profile?.pageShape ?? null;
   let previewUnavailable = false;
   if (options.purpose !== "avatar" && verdict.liveness === "active" && verdict.kind === "channel") {
     if ((options.cooldowns?.tme_preview ?? 0) > at) previewUnavailable = true;

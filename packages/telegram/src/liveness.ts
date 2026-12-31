@@ -35,6 +35,6 @@ export function classifyLiveness(input: LivenessInput): {
 }
 
 /** Every t.me profile page carries `tg://resolve?domain={u}`. */
-function usernameFromPage(html: string): string {
+export function usernameFromPage(html: string): string {
   return /tg:\/\/resolve\?domain=([A-Za-z0-9_]+)/.exec(html)?.[1] ?? "";
 }
