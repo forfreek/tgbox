@@ -14,6 +14,7 @@ import { parseChannelPage, parseCreatedAt } from "./channel.ts";
 import { detectLanguage } from "./language.ts";
 import { classifyLiveness, usernameFromPage } from "./liveness.ts";
 import { type Profile, type ProfileKind, parseProfile } from "./profile.ts";
+import { profileEvidence } from "./profile-evidence.ts";
 import {
   cacheSignals,
   profileSignals,
@@ -29,6 +30,7 @@ type Source = "tme_profile" | "tme_preview";
 export type SourceDiagnostic = {
   checkId: string;
   retryOf?: string;
+  repeatedIncomplete?: boolean;
   cache?: ReturnType<typeof cacheSignals>;
   page?: ReturnType<typeof profileSignals> & {
     shape: Profile["pageShape"] | null;
@@ -44,6 +46,7 @@ export type SourceDiagnostic = {
   errorCode: string | null;
   responseMediaType?: ReturnType<typeof responseMediaType>;
   responseStructure?: ReturnType<typeof responseStructure>;
+  evidence?: ReturnType<typeof profileEvidence>;
 };
 export type SnapshotSourceResult = HealthSourceResult & { diagnostic?: SourceDiagnostic };
 export type SnapshotOptions = {
@@ -179,7 +182,12 @@ export async function fetchEntrySnapshot(
     return snapshot;
   }
   const sourceResult = (source: Source, page: Page, malformed = false): SnapshotSourceResult => {
-    if (page && malformed) diagnostic.responseStructure = responseStructure(page.html);
+    if (page?.status === 200 && malformed) {
+      diagnostic.responseStructure = responseStructure(page.html);
+      if (source === "tme_profile") {
+        diagnostic.evidence = profileEvidence(page.html, username);
+      }
+    }
     const result: SnapshotSourceResult = {
       at,
       outcome: !page
@@ -212,10 +220,12 @@ export async function fetchEntrySnapshot(
         kind: profile?.kind ?? null,
       };
     }
-    const malformed = html !== null && (!profile || profile.pageShape === "malformed");
+    // A redirect or unrelated 4xx on retry cannot establish a recovered source.
+    const malformed = html !== null ? !profile || profile.pageShape === "malformed" : !!retryOf;
     const result = sourceResult("tme_profile", page, malformed);
     const structure = result.diagnostic?.responseStructure;
     const incomplete =
+      sameTarget &&
       structure?.hasTelegramResolve &&
       result.diagnostic?.responseMediaType === "text/html" &&
       page?.retryAfterMs === undefined &&
@@ -225,20 +235,14 @@ export async function fetchEntrySnapshot(
       !structure.hasProfilePhoto &&
       !structure.hasChallengeMarker &&
       !structure.hasRateLimitText;
-    return { page, profile, result, incomplete, sameTarget };
+    return { page, profile, result, incomplete };
   }
   let attempt = await readProfile();
   if (options.retryIncompleteProfile && attempt.incomplete) {
-    const first = attempt;
-    attempt = await readProfile(first.result.diagnostic?.checkId);
-    // Two matching Telegram shells give no evidence about other usernames. Neither
-    // back off the whole source nor clear an earlier failure on that evidence.
-    if (attempt.incomplete && first.sameTarget && attempt.sameTarget) {
-      snapshot.subrequests = subrequests;
-      return snapshot;
-    }
-    // A redirect or an unrelated 4xx is not evidence of a recovered source.
-    if (!attempt.profile && attempt.result.outcome === "parsed") attempt.result = first.result;
+    attempt = await readProfile(attempt.result.diagnostic?.checkId);
+    // Keep the final result for the single independent control check in core.
+    if (attempt.incomplete && attempt.result.diagnostic)
+      attempt.result.diagnostic.repeatedIncomplete = true;
   }
   const { page: profilePage, profile, result } = attempt;
   snapshot.profile = profile;

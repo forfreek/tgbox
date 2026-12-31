@@ -286,12 +286,13 @@ export function submit(app: App) {
           deferredUntil: snap.deferredUntil,
           reason: snap.deferredUntil
             ? "cooldown"
-            : !source
+            : source?.diagnostic?.repeatedIncomplete
               ? "repeated_incomplete"
-              : source.outcome !== "parsed"
+              : source && source.outcome !== "parsed"
                 ? source.outcome
                 : (snap.profile?.pageShape ?? "no_profile"),
-          ...source?.diagnostic,
+          checkId: source?.diagnostic?.checkId,
+          retryOf: source?.diagnostic?.retryOf,
         });
         return answer(m.unavailable);
       }

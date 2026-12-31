@@ -105,7 +105,7 @@ describe("submission flow", () => {
     expect(h.lastText()).toContain("暂时无法获取资料");
     expect(await getBotDraft(db, owner.id, Date.now())).toBeUndefined();
     await h.message(owner, "@grammyjs");
-    expect(h.tme).toEqual(["/telegram", "/telegram/", "/grammyjs"]);
+    expect(h.tme).toEqual(["/telegram", "/telegram/", "/durov", "/grammyjs"]);
     expect(h.lastButtons().some((b) => b.callback_data?.startsWith("sc:"))).toBe(true);
   });
 

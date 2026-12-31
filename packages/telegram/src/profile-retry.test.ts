@@ -59,12 +59,13 @@ test.each([
   html(`${shell}cf-chl-`),
   html(shell, { "retry-after": "60" }),
   html("<html>unexpected</html>"),
-  html(fixture("profile-not-found.html")),
+  html(fixture("profile-not-found.html").replaceAll("zzqq_not_exist_987654", "botfather")),
+  html(shell.replace("botfather", "someone_else")),
   new Response(null, { status: 429 }),
   new Response(shell, { headers: { "content-type": "text/plain" } }),
 ])("never retries unrelated errors, rate limits or challenge pages (%#)", async (response) => {
   const fetch = vi.fn().mockResolvedValue(response);
-  const snap = await fetchEntrySnapshot("zzqq_not_exist_987654", { ...options, fetch });
+  const snap = await fetchEntrySnapshot("botfather", { ...options, fetch });
   expect(fetch).toHaveBeenCalledTimes(1);
   expect(snap.liveness).toBe("unknown");
 });

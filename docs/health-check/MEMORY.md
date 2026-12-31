@@ -1,12 +1,18 @@
 # 决策与证据入口
 
-## 2026-12-29 Bot 提交的缺资料页面
+## 2026-12-31 聊天收录先重试再对照
 
-实现和测试见 [草稿 PR #262](https://github.com/forfreek/tgbox/pull/262) 的 2185d4f。登记 PR 仅同步文档，未合并部署，未等待 CI。
+12 月 31 日 00:21:54（北京时间），#266 的线上日志记录到目标和对照均返回带 Contact 标题的缺资料页。仅计一次退避，00:30:40 头像巡检恢复。该样本没有测试尾斜杠重试。上游返回模板的原因仍不确定。
 
-近期三次 AMS 入口的提交收到相似 Telegram HTML，结构诊断显示缺少资料，无法确定上游生成原因。详见 [排查与验证](BOT-PROFILE-RETRY.md)。仅通过聊天提交启用一次同用户名尾斜杠重试。两次都指向目标且同样缺资料时保持未知，不更新全局来源状态。其他解析错误、限流及真实故障保留退避。入口在 packages/core/src/health.ts 与 packages/telegram/src/snapshot.ts。
+[PR #262](https://github.com/forfreek/tgbox/pull/262) 的早期版本在第二次遇到缺资料页时直接返回，跳过了 #266 的对照检查。整合后保留最终目标结果，只有对照结果影响本次解析失败的全局判定。明确限流、挑战或 Retry-After 时不追加请求。详见[验证与日志查询](BOT-PROFILE-RETRY.md)。
 
-后续按 bot_submit_unavailable 定位提示，结合相同调用的 health_source_failure 和 retryOf 区分首轮、重试与最终结果。首轮失败不等于收录失败。缓存信号仅为可选响应头，缺失时不能推断是否缓存。590 项测试和四包类型通过，未验证生产重试。
+## 2026-12-30 主页诊断仅使用 Workers Logs
+
+北京时间 22:53:52 与 22:59:33 的 Bot 提交返回 HTTP 200，包含 Telegram 容器和 resolve 链接，缺少标题、头像、附加资料。两次全局退避影响巡检，23:10:40 头像任务成功。历史日志无法确定上游原因。
+
+- 在 Workers Logs 中按 subject=health_source_v1:tme_profile、event=health_source_failure 和时间定位失败。evidence.parseReason 区分容器不匹配和资料、占位页均未命中。标题只保留模板、长度与用户名匹配结果。取前 65536 个字符重建最多 2048 个字符的标签及固定短语，遮蔽未知文字，不保留原始正文、URL、Cookie 或脚本。日志留存和采样由 Cloudflare 管理。
+- 用失败 checkId 查 health_profile_control，再用 controlCheckId 对照检查请求的 failure、backoff 或 recovered。是否实际退避以 health_source_backoff.accepted 为准。
+- 用户提交或预览遇到主页解析失败时，最多补查一次 @telegram 主页，目标同名则检查 @durov。对照确认为频道时隔离原目标失败，对照失败只计一次，对照不确定时保持旧状态。原响应明确要求等待时直接退避。管理员和巡检沿用原策略。
 
 2026-12-27 纯文档合并核对。已核对主线和各分支的记录，保留原始验收证据。冲突标记、文档链接及 git diff --check 检查通过，无运行代码变更。文中的草稿状态为当时快照。本批涉及 [#240](https://github.com/forfreek/tgbox/pull/240)（原提交 65e5277）。
 

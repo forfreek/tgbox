@@ -1,10 +1,18 @@
 # 当前状态
 
-## 2026-12-29 机器人收录重试
+## 2026-12-31 聊天收录重试
 
-独立工作树 C:/Users/123/.codex/worktrees/tgbox-submit-profile/tgbox，分支 `codex/submit-profile-fallback`，基线 main 6ab647a。[草稿 PR #262](https://github.com/forfreek/tgbox/pull/262)，代码 2185d4f，未合并部署。先看 [故障记录](BOT-PROFILE-RETRY.md)。12 月 25 日的诊断补丁已捕捉页面缺资料的特征，仍不能确定上游为何返回该页面。
+[PR #266](https://github.com/forfreek/tgbox/pull/266) 已合并至 da556b0 并发布，见 [Web](https://github.com/forfreek/tgbox/actions/runs/52783573171)、[Bot](https://github.com/forfreek/tgbox/actions/runs/52784163524)、[Admin](https://github.com/forfreek/tgbox/actions/runs/52784308820)。下方未发布状态为历史记录。
 
-Telegram 129、core 260、Bot 201 项通过，Telegram/core/Bot/Admin 类型及 9 个 TS 文件 Biome 检查通过。下一步待人工明确确认合并部署，按真实请求复核，尤其关注重试是否仍收到相同页面。保留已有生产冷却、配置和条目。
+[草稿 PR #262](https://github.com/forfreek/tgbox/pull/262)，工作树 /workspace/tgbox，分支 `codex/submit-profile-fallback`，整合 main 8acff08。保留原分支 07c7e9c 的提交历史，更新[重试与对照验证](BOT-PROFILE-RETRY.md)。本次重试尚未合并、部署。
+
+整合后本地验证通过。Telegram 133 项、Core 来源诊断 14 项、Bot 收录和巡检 70 项，共 217 项。Telegram、Core、Bot、Admin 类型检查、9 个 TypeScript 文件的 Biome 和 git diff --check 通过。相对基线未修改数据库、后台、Web 或工作流。
+
+## 2026-12-30 提交隔离与 Workers Logs
+
+工作树 /workspace/tgbox，分支 `codex/profile-failure-evidence`，基线 `4f0c733`，[草稿 PR #266](https://github.com/forfreek/tgbox/pull/266)。已撤回早期草稿的 D1 诊断存储、清理与后台查询设计。保留对照请求和脱敏日志，详见 [MEMORY](MEMORY.md)。未合并、未部署，生产数据未改动。
+
+本地验证通过。Telegram 118 项、Core 来源诊断 9 项、Bot 巡检 38 项。Telegram 和 Core 类型检查、变更文件 Biome、git diff --check 通过。对照基线 apps 和 packages/db 无差异。线上日志需发布后验证。
 
 2026-12-27 纯文档合并核对。工作树 C:/Users/123/.codex/worktrees/tgbox-merge-dec25-27/tgbox，在各 PR 原分支同步 main，保留验收和审查记录。未触发生产部署。本批涉及 [#240](https://github.com/forfreek/tgbox/pull/240)。
 

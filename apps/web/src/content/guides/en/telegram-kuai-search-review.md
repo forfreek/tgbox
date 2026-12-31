@@ -1,14 +1,14 @@
 ---
 title: "Telegram Kuai Search Bot (@kuai): Hands-On Review and User Guide"
 seoTitle: "Telegram Kuai Search Bot (@kuai): Hands-On Review and User Guide"
-description: "Is Telegram Kuai Search worth using? TGSearch tests 15 keywords and 150 search result positions to evaluate its features, accuracy, advertising, pricing, and safety."
+description: "Looking for an alternative to Jisou? We tested Kuai Search on Telegram with 15 Chinese and English queries and checked 150 results for relevance and ads."
 summary: "Kuai Search is a Telegram search bot with over 6.71 million monthly active users. It supports searches for groups, channels, bots, and various media resources. TGSearch tested 15 keywords to evaluate its search quality, advertising practices, features, and potential safety concerns."
 keywords:
   - Telegram
   - "Kuai Search"
   - "@kuai"
 publishedAt: 2026-12-23
-updatedAt: 2026-12-23
+updatedAt: 2026-12-30
 locale: en
 slug: "telegram-kuai-search-review"
 ---
@@ -22,6 +22,14 @@ However, a large user base does not necessarily mean accurate search results or 
 To evaluate the actual user experience, TGSearch investigated Kuai Search's features and conducted searches using 15 Chinese and English keywords. We analyzed 150 search result positions, focusing on relevance, advertising, and content safety.
 
 This review explains how Kuai Search works, what features it offers, and where it performs well or falls short, based on hands-on testing.
+
+## What Can I Use Instead of Jisou?
+
+When Jisou (极搜) shut down, some users began looking for another Telegram search bot. If you mainly used it to find groups and channels, [Kuai Search (@kuai)](/en/detail/kuai/) is worth a try. The reasons given online for the shutdown remain unverified.
+
+In our tests, Kuai Search covered a broad range of resources and returned useful results for everyday searches in both Chinese and English. Seven of the first 10 results for 英语学习 (learning English) were directly relevant. The English query Photography returned 8 directly relevant results in the top 10, though many focused on photography with Xiaomi and POCO phones.
+
+Word choice mattered when looking for a programming group. The first eight results for Programming were all gambling promotions. For Python, 5 of the first 10 results were directly relevant. If the top results are ads or seem unrelated, try a more specific term and filter by group or channel.
 
 ## 1. What Is Telegram Kuai Search?
 
@@ -346,6 +354,10 @@ If you are looking for a wide range of resources related to a specific topic, a 
 Human review does not guarantee that third-party resources are completely safe. Users should still independently evaluate any service they choose to use.
 
 ## 11. Frequently Asked Questions
+
+### Can Kuai Search help me find a channel I remember from Jisou?
+
+Possibly. We did not check whether the two bots covered the same channels. If you remember the @username, search for it directly in Telegram. If you only remember part of the name, send the most distinctive words to Kuai Search, filter by channel, and check the description and recent posts for a match.
 
 ### What is the username of the Telegram Kuai Search bot?
 

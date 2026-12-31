@@ -1,8 +1,8 @@
 # 项目资料索引
 
-2026-12-29 机器人收录缺资料排查和一次重试，见 [健康检查状态](health-check/STATE.md) 和 [生产证据与验证](health-check/BOT-PROFILE-RETRY.md)。分支 `codex/submit-profile-fallback`，未合并部署。
+2026-12-31 [草稿 PR #262](https://github.com/forfreek/tgbox/pull/262) 已整合 #266 的来源对照和脱敏日志，详见[聊天收录重试](health-check/BOT-PROFILE-RETRY.md)和[状态](health-check/STATE.md)。尚未发布重试。
 
-2026-12-27 锁定人工三语正文的展示修复已提交[草稿 PR #258](https://github.com/forfreek/tgbox/pull/258)。分支 `codex/tgsearch-locked-intro`，工作树 `C:/Users/123/.codex/worktrees/tgsearch-locked-intro/tgbox`。先读 [AI 摘要状态](ai-summary/STATE.md) 和 [修复记录](ai-summary/LOCKED-INTRO.md)。未合并、未部署。
+2026-12-27 锁定人工三语正文展示修复 [PR #258](https://github.com/forfreek/tgbox/pull/258) 已合并并发布 Web、Admin 和 Bot。三语详情 18/18、首页卡片 9/9 和 5 项保护检查通过。工作树 `C:/Users/123/.codex/worktrees/tgsearch-locked-intro/tgbox`，发布记录分支 `codex/tgsearch-locked-intro-release`。先读 [AI 摘要状态](ai-summary/STATE.md) 和 [上线验证](ai-summary/LOCKED-INTRO.md)。
 
 2026-12-26 PR #253已按用户“部署”授权合并，main源码6cc958c66a5f25773fc15c72b0cffb0780c66c9d；PR CI51954638620与main CI51956194455均成功，Web51956194355成功，Worker版本751d3049-f744-4b71-986a-5f0d559b35b0。三语首页、随机页与指南页共9项生产标准HTTP/HTML核验全部通过：相关入口改名、旧文案无残留、标题/再选按钮/加载提示、自canonical及随机页Google noindex正常。发布记录草稿[PR #254](https://github.com/forfreek/tgbox/pull/254)，分支codex/tgsearch-random-label-release，工作树C:/Users/123/.codex/worktrees/tgsearch-random-label/tgbox。 恢复[发布记录](search-quality/RANDOM-LABEL.md)。
 
@@ -42,6 +42,10 @@
 2026-12-23 发布切换修复：现有Cron先确认再发布；构建后把已验证语言详情路径写入静态容器，Web一次KV读取后按当前静态详情筛选跨构建包，移除仅编号不同造成的隐藏；过期/禁用/非法包仍隐藏。87项定向测试、四处类型检查、Biome/diff通过；无新增依赖/访客请求/调度或生产操作，CPU解析增量未线上量化。独立工作树home-featured-handoff/tgbox，codex/home-featured-handoff，base main529c7f2。恢复 [HANDOFF](home-featured/HANDOFF.md)。Web需正常构建发布、Admin需现有runtime部署，尚未执行。
 
 2026-12-23 按站主截图补齐快搜基础表格“机器人名称”和“主机器人 @kuai”的站内详情链接，简繁英均本地化至/detail/kuai/。分支codex/kuai-table-links，沿用工作树tgsearch-remove-ai-guide/tgbox；仅Markdown文字链接，按最新要求不跑测试、不等待CI，只核对diff。合并后手动触发现有Web发布（Markdown变更被push部署过滤）。[PR #237](https://github.com/forfreek/tgbox/pull/237)。
+
+2026-12-30 快搜评测「极搜没了用什么？」三语已上线。[PR #263](https://github.com/forfreek/tgbox/pull/263) 合入 main `4f0c733`，[Web 发布](https://github.com/forfreek/tgbox/actions/runs/52765912236)及三语正式地址核验通过。发布记录见 `C:/Users/123/.codex/worktrees/kuai-jisou-review/tgbox`（`codex/kuai-jisou-release`）的[状态](search-quality/STATE.md)与[项目记忆](search-quality/MEMORY.md)。下方未部署状态为此前快照。
+
+2026-12-30 快搜评测补充极搜停服后的替代选择。恢复 `C:/Users/123/.codex/worktrees/kuai-jisou-review/tgbox`（`codex/kuai-jisou-review`），见[内容状态](search-quality/STATE.md)和[实测依据](search-quality/MEMORY.md)内的「极搜没了用什么？」。[草稿 PR #263](https://github.com/forfreek/tgbox/pull/263)，未合并或部署。
 
 2026-12-23 快搜三语评测发布完成：#234与摘要修补#235均已按授权普通合并，最终源码529c7f263f3e5e0a479dc6620061ff7af4ddb46c。Web部署51223811092成功（UTC02:02:41，Worker版本90dd54fa-9b36-495b-9dc6-da9a9baf1ab3），补丁PR CI51223503191成功，main CI51223810947最终成功。标准URL22项线上核验全部通过，含三语SEO标题/描述/摘要原文、正文仅站内链接、快搜详情本地化链接、15组测试数据、规范地址/语言互链、五类替换入口、旧比较文章三语404和Google地图。简体SEO标题为“Telegram 快搜（@kuai）使用指南与真实评测：15组关键词实测”，描述和摘要独立配置。发布记录分支codex/tgsearch-kuai-release-record，记录[草稿PR #236](https://github.com/forfreek/tgbox/pull/236)，工作树沿用 C:/Users/123/.codex/worktrees/tgsearch-remove-ai-guide/tgbox。下方未部署及首次失败记录为历史。
 
@@ -671,3 +675,7 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 2026-12-29 三语首页恢复排行在前、新近收录在后。保留桌面 28 条及窄屏 12 条按需展开。见[计划](search-quality/PLAN.md#首页恢复排行在前)、[状态](search-quality/STATE.md#首页恢复排行在前)和[项目记忆](search-quality/MEMORY.md#首页恢复排行在前)。
 
 2026-12-29 已提交[草稿 PR #260](https://github.com/forfreek/tgbox/pull/260)，功能提交 b2effb0。
+
+2026-12-29 [PR #260](https://github.com/forfreek/tgbox/pull/260) 已上线，首页恢复排行在前，三语复测通过。见[发布状态](search-quality/STATE.md#首页恢复排行在前)和[验收记录](search-quality/MEMORY.md#首页恢复排行在前)。
+
+2026-12-29 [发布记录草稿 PR #261](https://github.com/forfreek/tgbox/pull/261) 仅含文档，未合并。
