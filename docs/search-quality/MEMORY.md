@@ -359,3 +359,5 @@ A1 独立交付 [PR #210](https://github.com/forfreek/tgbox/pull/210)，未部�
 
 - apps/web/src/content/guides/{zh,zh-hant,en}/telegram-sms-verification.md 对应三语。GuideLinks.astro 与 ui-guide-links.ts 控制首页入口。英文在 GuidePage.astro 用可选 titleReferral 生成完整标题及 Article headline，列表和面包屑沿用无品牌短标题，避免嵌套链接。
 - Markdown 自动识别裸网址会在手写 a 内再包一层 a，故末段使用完整 HTML 段落。复核修正后的构建 HTML，简繁英品牌链接分别 4、4、5 处，另各有一个文末地址，均为 https://numisim.com/r/P1LWL8 并设 sponsored nofollow，无嵌套。三语首页入口及 sitemap-guides.xml、sitemap-google.xml 均已核验。
+
+2027-01-01 [PR #267](https://github.com/forfreek/tgbox/pull/267) 首轮发现文末嵌套与基线超时，修正链接后未调整超时，pnpm --filter @tgbox/web exec vitest run test/build.test.ts 复跑 123/123 通过。测试索引 842 页、0 问题。Web typecheck 0 错误、0 警告、3 提示。Biome 5 文件无错误，既有 1 警告、3 信息。git diff --check 通过。未验证线上。

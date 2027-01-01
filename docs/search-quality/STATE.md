@@ -270,3 +270,5 @@ A1 独立交付 [PR #210](https://github.com/forfreek/tgbox/pull/210)，未部�
 ## Telegram 短信验证指南
 
 2027-01-01 工作树 C:/Users/123/tgbox-numisim，分支 codex/numisim-guide，基于 main 4f94d50。已完成三语文章、首页入口及构建回归用例。核验结果见 [项目记忆](MEMORY.md#telegram-短信验证指南)。待审阅，尚未合并或部署。
+
+2027-01-01 [草稿 PR #267](https://github.com/forfreek/tgbox/pull/267)，本地构建 123 项通过，等待人工确认合并和发布。
