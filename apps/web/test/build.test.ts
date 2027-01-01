@@ -1787,12 +1787,13 @@ describe("site build from snapshot data", () => {
       const homeLinks = links(home, "home");
       expect(homeLinks).toEqual([
         `/${prefix}guides/telegram-kuai-search-review/`,
+        `/${prefix}guides/telegram-sms-verification/`,
         `/${prefix}guides/telegram-scam-prevention/`,
         `/${prefix}rank/`,
         ...(prefix === "en/" ? [] : [`/${prefix}help/telegram-chinese-language-pack/`]),
         `/${prefix}guides/why-fewer-listings/`,
       ]);
-      expect(new Set(homeLinks).size).toBe(prefix === "en/" ? 4 : 5);
+      expect(new Set(homeLinks).size).toBe(prefix === "en/" ? 5 : 6);
       expect(home.indexOf('data-guide-links="home"')).toBeLessThan(
         home.indexOf("data-home-promos"),
       );
@@ -1931,6 +1932,7 @@ describe("site build from snapshot data", () => {
       const page = html(route);
       const slugs = [...page.matchAll(/data-guide-card="([^"]+)"/g)].map((match) => match[1] ?? "");
       expect(slugs, route).toEqual([
+        "telegram-sms-verification",
         "why-fewer-listings",
         "telegram-kuai-search-review",
         "telegram-scam-prevention",
@@ -1943,6 +1945,31 @@ describe("site build from snapshot data", () => {
     // Reachable from the footer of every page, and from the guides index breadcrumb.
     expect(html("")).toContain('href="/guides/"');
     expect(html("en/")).toContain('href="/en/guides/"');
+  });
+
+  test("every visible provider mention and final URL use the referral link", () => {
+    const url = "https://numisim.com/r/P1LWL8";
+    for (const [prefix, count] of [
+      ["", 4],
+      ["zh-hant/", 4],
+      ["en/", 5],
+    ] as const) {
+      const route = `${prefix}guides/telegram-sms-verification/`;
+      const page = html(route);
+      const article = page.slice(page.indexOf("<h1"), page.indexOf("data-guide-next"));
+      const links = [...article.matchAll(/<a ([^>]+)>(NumiSIM|https:[^<]+)<\/a>/g)];
+      expect(
+        links.map((link) => link[2]),
+        route,
+      ).toEqual([...Array(count).fill("NumiSIM"), url]);
+      for (const [, attrs] of links) {
+        expect(attrs).toContain(`href="${url}"`);
+        expect(attrs).toContain('rel="sponsored nofollow"');
+      }
+      expect(article.match(/NumiSIM/g)).toHaveLength(count);
+      expect(html(`${prefix}guides`)).toContain(`href="/${route}"`);
+      expect(page).toContain(`<link rel="canonical" href="${siteUrl}/${route}">`);
+    }
   });
 
   test("the listing quality article uses each supplied locale and is linked from home and guides", () => {

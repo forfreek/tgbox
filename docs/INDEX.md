@@ -679,3 +679,5 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 2026-12-29 [PR #260](https://github.com/forfreek/tgbox/pull/260) 已上线，首页恢复排行在前，三语复测通过。见[发布状态](search-quality/STATE.md#首页恢复排行在前)和[验收记录](search-quality/MEMORY.md#首页恢复排行在前)。
 
 2026-12-29 [发布记录草稿 PR #261](https://github.com/forfreek/tgbox/pull/261) 仅含文档，未合并。
+
+2027-01-01 [Telegram 短信验证指南及三语首页入口](search-quality/STATE.md#telegram-短信验证指南)，分支 codex/numisim-guide。

@@ -266,3 +266,7 @@ A1 独立交付 [PR #210](https://github.com/forfreek/tgbox/pull/210)，未部�
 三语首页线上复测完成。工作树 `C:/Users/123/.codex/worktrees/tgsearch-home-latest/tgbox` 已切到 `codex/home-rank-first-release`，仅补充发布记录。
 
 2026-12-29 [发布记录草稿 PR #261](https://github.com/forfreek/tgbox/pull/261) 仅含文档，未合并。
+
+## Telegram 短信验证指南
+
+2027-01-01 工作树 C:/Users/123/tgbox-numisim，分支 codex/numisim-guide，基于 main 4f94d50。已完成三语文章、首页入口及构建回归用例。核验结果见 [项目记忆](MEMORY.md#telegram-短信验证指南)。待审阅，尚未合并或部署。
