@@ -27,12 +27,13 @@ interface Props {
 const { locale, guide } = Astro.props;
 const strings = ui(locale);
 const { Content, headings } = await render(guide);
-const { title, description, publishedAt, updatedAt, faq } = guide.data;
+const { title, titleReferral, description, publishedAt, updatedAt, faq } = guide.data;
 // The FAQ section is rendered by this component, so it isn't among the markdown headings.
 const toc = [
   ...tableOfContents(headings),
   ...(faq && faq.length > 0 ? [{ slug: "faq", text: seoUi(locale).faqHeading, children: [] }] : []),
 ];
+const headline = titleReferral ? `${titleReferral.name}: ${title}` : title;
 const url = absoluteUrl(localizePath(guidePath(guide.data.slug), locale));
 const others = (await listGuides(locale)).filter((item) => item.data.slug !== guide.data.slug);
 
@@ -51,7 +52,7 @@ const jsonLd = [
   articleJsonLd({
     siteUrl,
     url,
-    headline: title,
+    headline,
     description,
     datePublished: publishedAt.toISOString(),
     dateModified: updatedAt.toISOString(),
@@ -69,7 +70,7 @@ const jsonLd = [
 <BaseLayout
   adsEnabled
   locale={locale}
-  title={title}
+  title={headline}
   seoTitle={guide.data.seoTitle}
   description={description}
   keywords={keywords(guide.data.keywords, seoUi(locale).keywords.base)}
@@ -95,7 +96,9 @@ const jsonLd = [
           <h1
             class="mt-3 max-w-3xl text-[1.9rem] leading-tight font-bold tracking-tight text-balance text-primary-accent sm:text-[2.35rem]"
           >
-            {title}
+            {titleReferral && (
+              <><a href={titleReferral.url} rel="sponsored nofollow" class="underline underline-offset-4">{titleReferral.name}</a>{": "}</>
+            )}{title}
           </h1>
           <p
             data-guide-summary

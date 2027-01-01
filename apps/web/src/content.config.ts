@@ -20,6 +20,9 @@ const guides = defineCollection({
   }),
   schema: z.object({
     title: z.string(),
+    titleReferral: z
+      .object({ name: z.string(), url: z.string().url().startsWith("https://") })
+      .optional(),
     seoTitle: z.string().optional(),
     description: z.string(),
     summary: z.string().optional(),

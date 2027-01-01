@@ -352,3 +352,12 @@ A1 独立交付 [PR #210](https://github.com/forfreek/tgbox/pull/210)，未部�
 首次简体首页顺序断言失败，控制台出现一次 404，未记录资源路径，原因未确定。普通请求复查及全新 Edge 会话复测通过。SJC 节点的简体、繁体和英文首页均直接返回 200，canonical 自指。三语在 390、768、1440 像素共 9 组检查均通过，三栏排行及入口在新近收录之前，统计在后。桌面 4 列 7 行，窄屏 12 条可展开至 28 条并收起，键盘访问正常，无横向溢出。三语条目顺序相同，84 个详情链接路径匹配，排行页与第 13 条详情各三语抽查均返回 200。手机折叠时新增卡片独有头像请求均为 0，展开并滚动后各加载 16 张头像，含与其他区块共用的图片。复测无控制台报错，仅代表本次浏览器样本。
 
 2026-12-29 [发布记录草稿 PR #261](https://github.com/forfreek/tgbox/pull/261) 仅含文档，未合并。
+
+## Telegram 短信验证指南
+
+2027-01-01 站主提供简繁英原稿、注册经历、价格、服务限制和引荐地址。保留第一人称，补充摘要、引荐说明。未独立测试服务、价格或引荐归因。
+
+- apps/web/src/content/guides/{zh,zh-hant,en}/telegram-sms-verification.md 对应三语。GuideLinks.astro 与 ui-guide-links.ts 控制首页入口。英文在 GuidePage.astro 用可选 titleReferral 生成完整标题及 Article headline，列表和面包屑沿用无品牌短标题，避免嵌套链接。
+- Markdown 自动识别裸网址会在手写 a 内再包一层 a，故末段使用完整 HTML 段落。复核修正后的构建 HTML，简繁英品牌链接分别 4、4、5 处，另各有一个文末地址，均为 https://numisim.com/r/P1LWL8 并设 sponsored nofollow，无嵌套。三语首页入口及 sitemap-guides.xml、sitemap-google.xml 均已核验。
+
+2027-01-01 [PR #267](https://github.com/forfreek/tgbox/pull/267) 首轮发现文末嵌套与基线超时，修正链接后未调整超时，pnpm --filter @tgbox/web exec vitest run test/build.test.ts 复跑 123/123 通过。测试索引 842 页、0 问题。Web typecheck 0 错误、0 警告、3 提示。Biome 5 文件无错误，既有 1 警告、3 信息。git diff --check 通过。未验证线上。
