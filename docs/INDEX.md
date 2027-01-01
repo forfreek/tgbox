@@ -681,3 +681,5 @@ Google 标签接入见 [交付记录](google-tag/DELIVERY.md)。
 2026-12-29 [发布记录草稿 PR #261](https://github.com/forfreek/tgbox/pull/261) 仅含文档，未合并。
 
 2027-01-01 [Telegram 短信验证指南及三语首页入口](search-quality/STATE.md#telegram-短信验证指南)，分支 codex/numisim-guide。
+
+2027-01-01 [PR #267](https://github.com/forfreek/tgbox/pull/267) 已按站主授权合并至 main ad1af1f，[Web 部署](https://github.com/forfreek/tgbox/actions/runs/53100631623)成功。三语首页、指南列表、文章及两份站点地图共 11 项线上检查通过。 详见[发布核验](search-quality/MEMORY.md#telegram-短信验证指南)。

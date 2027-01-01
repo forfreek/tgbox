@@ -361,3 +361,5 @@ A1 独立交付 [PR #210](https://github.com/forfreek/tgbox/pull/210)，未部�
 - Markdown 自动识别裸网址会在手写 a 内再包一层 a，故末段使用完整 HTML 段落。复核修正后的构建 HTML，简繁英品牌链接分别 4、4、5 处，另各有一个文末地址，均为 https://numisim.com/r/P1LWL8 并设 sponsored nofollow，无嵌套。三语首页入口及 sitemap-guides.xml、sitemap-google.xml 均已核验。
 
 2027-01-01 [PR #267](https://github.com/forfreek/tgbox/pull/267) 首轮发现文末嵌套与基线超时，修正链接后未调整超时，pnpm --filter @tgbox/web exec vitest run test/build.test.ts 复跑 123/123 通过。测试索引 842 页、0 问题。Web typecheck 0 错误、0 警告、3 提示。Biome 5 文件无错误，既有 1 警告、3 信息。git diff --check 通过。未验证线上。
+
+2027-01-01 [PR #267](https://github.com/forfreek/tgbox/pull/267) 已按站主授权合并至 main ad1af1f，[Web 部署](https://github.com/forfreek/tgbox/actions/runs/53100631623)成功。三语首页、指南列表、文章及两份站点地图共 11 项线上检查通过。 PR CI 53099957128 通过。Worker 版本 5dc822ef-d580-4ca1-941b-2afb82768aaf。对 https://tgsearch.app 三语路径执行标准 GET，确认首页指南区与列表入口、文章自指 canonical、英文标题、13 处品牌与 3 个末尾网址均指向指定引荐地址且无嵌套，sitemap-google.xml 与 sitemap-guides.xml 均含三语 URL。未验证供应商归因、注册或搜索引擎实际收录。

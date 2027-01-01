@@ -255,3 +255,5 @@
 ## Telegram 短信验证指南
 
 2027-01-01 按站主三语来稿添加 telegram-sms-verification。首页快搜之后进入同语种文章，指南列表按日期排序。验收覆盖标题与正文品牌链接、末尾地址、三语首页及指南列表、canonical 与站点地图。合并及发布待明确授权。
+
+2027-01-01 [PR #267](https://github.com/forfreek/tgbox/pull/267) 已按站主授权合并至 main ad1af1f，[Web 部署](https://github.com/forfreek/tgbox/actions/runs/53100631623)成功。三语首页、指南列表、文章及两份站点地图共 11 项线上检查通过。 本节点验收完成。
